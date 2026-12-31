@@ -30,7 +30,8 @@
 #define TEXTURE_REPLACES 3
 // Shapes that end this close to the edge of the picture still cover it.
 #define COVER_EDGE 1.5f
-#define COPY_EDGE 0.75f
+// Blurred copies are half a point larger than the picture on each side.
+#define COPY_EDGE 1.25f
 // Like in game.hlsl
 #define PIECE_SIZE 1024
 #define MOST_COVER_VERTICES 6
@@ -46,6 +47,11 @@
 #define FRAME_FADE 0.75f
 // A movie whose brightest spot is darker than this darkens the frame with it. The frame needs this many steps to follow.
 #define FULL_LIGHT 96
+#define LEAST_EFFECT_WIDTH 200
+#define LEAST_EFFECT_HEIGHT 136
+// Already a weak effect has a full frame, which needs a few steps to come and go.
+#define EFFECT_STRENGTH 4
+#define EFFECT_STEP 40
 #define LIGHT_STEPS 15
 #define LIGHT_STRIDE 8
 #define NARROWEST 1.0f
@@ -162,6 +168,7 @@ static int s_SymbolLook;
 
 static GraphicsDraw s_Next;
 static Shape s_Shape;
+static int s_EffectAlpha, s_EffectWanted;
 static int s_IsSkipped;
 
 static GraphicsCommand *AddCommand(GraphicsCommandKind kind)
@@ -1055,6 +1062,13 @@ static void NoteLight(void)
 static void MoveVertices(GraphicsVertex *list, int count, const Edges *edges)
 {
     int i;
+    if (edges->stretchX || edges->stretchY) {
+        for (i = 0; i < count; i++) {
+            list[i].x += (list[i].x - edges->x - SCREEN_WIDTH / 2) * 2 * edges->stretchX / SCREEN_WIDTH;
+            list[i].y += (list[i].y - edges->y - SCREEN_HEIGHT / 2) * 2 * edges->stretchY / SCREEN_HEIGHT;
+        }
+        return;
+    }
     if (!edges->moveX && !edges->moveY)
         return;
     for (i = 0; i < count; i++) {
@@ -1076,6 +1090,21 @@ static void MoveLimits(GraphicsDraw *draw, const Edges *edges)
     }
 }
 
+static void StretchThing(int x, int y)
+{
+    Edges move = {0};
+    int i;
+    move.x = s_MarginX;
+    move.y = s_MarginY;
+    move.stretchX = x;
+    move.stretchY = y;
+    MoveVertices(&s_Step->vertices.list[s_Thing.firstVertex], s_Step->vertices.count - s_Thing.firstVertex, &move);
+    for (i = s_Thing.firstPart; i < s_Step->partCount; i++) {
+        s_Step->parts[i].shape.edges.stretchX = x;
+        s_Step->parts[i].shape.edges.stretchY = y;
+    }
+}
+
 static void MoveThing(float left, float top, float right, float bottom)
 {
     Edges move = {0};
@@ -1084,8 +1113,11 @@ static void MoveThing(float left, float top, float right, float bottom)
     move.y = s_MarginY;
     move.isSpreadY = s_Thing.place == LABEL_AROUND;
     move.isSpreadX = move.isSpreadY || right - left >= SPREAD_WIDTH;
-    move.moveX = s_Thing.place == LABEL_BOTTOM ? 0 : move.isSpreadX || left >= RIGHT_HALF ? s_MarginX : -s_MarginX;
-    move.moveY = move.isSpreadY || s_Thing.place == LABEL_BOTTOM || top + bottom >= SCREEN_HEIGHT ? s_MarginY : -s_MarginY;
+    move.moveX = s_Thing.place == LABEL_BOTTOM || s_Thing.place == LABEL_TOP ? 0 : move.isSpreadX || left >= RIGHT_HALF ? s_MarginX : -s_MarginX;
+    if (s_Thing.place == LABEL_TOP)
+        move.moveY = -s_MarginY;
+    else
+        move.moveY = move.isSpreadY || s_Thing.place == LABEL_BOTTOM || top + bottom >= SCREEN_HEIGHT ? s_MarginY : -s_MarginY;
     MoveVertices(&s_Step->vertices.list[s_Thing.firstVertex], s_Step->vertices.count - s_Thing.firstVertex, &move);
     for (i = s_Thing.firstCommand; i < s_Step->commandCount; i++) {
         if (s_Step->commands[i].kind == GRAPHICS_DRAW)
@@ -1097,6 +1129,49 @@ static void MoveThing(float left, float top, float right, float bottom)
         s_Step->parts[i].shape.edges.isSpreadX = move.isSpreadX;
         s_Step->parts[i].shape.edges.isSpreadY = move.isSpreadY;
     }
+}
+
+// A layer that does not hide the scene, but ends where the PSP's screen did. Plain colours go on into the margin instead.
+static int IsEffect(float left, float top, float right, float bottom)
+{
+    const int isAcross = left <= COVER_EDGE && right >= SCREEN_WIDTH - COVER_EDGE;
+    const int isDown = top <= COVER_EDGE && bottom >= SCREEN_HEIGHT - COVER_EDGE;
+    if (s_Thing.place != LABEL_PICTURE || s_Shape.edges.kind != EDGE_NONE || (s_Thing.isOpaque && isAcross && isDown))
+        return 0;
+    return s_MarginY ? isDown && right - left >= LEAST_EFFECT_WIDTH : isAcross && bottom - top >= LEAST_EFFECT_HEIGHT;
+}
+
+// Light and shade over the whole scene. What is drawn on top of a page belongs to that page.
+static int IsLight(float left, float top, float right, float bottom)
+{
+    return !s_HasPage && s_Next.blend > GRAPHICS_BLEND_ALPHA && left <= COVER_EDGE && top <= COVER_EDGE &&
+        right >= SCREEN_WIDTH - COVER_EDGE && bottom >= SCREEN_HEIGHT - COVER_EDGE;
+}
+
+// Decoration along the upper or lower edge, from one side to the other
+static int IsBand(float left, float top, float right, float bottom)
+{
+    return s_Thing.place == LABEL_PICTURE && s_Shape.edges.kind == EDGE_NONE && !s_HasPage && s_MarginX && left <= COVER_EDGE &&
+        right >= SCREEN_WIDTH - COVER_EDGE && bottom - top < LEAST_EFFECT_HEIGHT && (top <= COVER_EDGE || bottom >= SCREEN_HEIGHT - COVER_EDGE);
+}
+
+// The frame comes with the effect and goes with it, but does not flash like it.
+static void DrawEffectFrame(void)
+{
+    const int alpha = s_Step->vertices.list[s_Thing.firstVertex].color[3] * EFFECT_STRENGTH;
+    s_EffectWanted = alpha > s_EffectWanted ? alpha : s_EffectWanted;
+    if (s_HasPage || !s_EffectAlpha)
+        return;
+    DrawFrame(255, s_EffectAlpha);
+    s_HasPage = 1;
+}
+
+static void FollowEffect(void)
+{
+    const int wanted = s_EffectWanted > 255 ? 255 : s_EffectWanted;
+    const int change = wanted - s_EffectAlpha;
+    s_EffectAlpha += change > EFFECT_STEP ? EFFECT_STEP : change < -EFFECT_STEP ? -EFFECT_STEP : change;
+    s_EffectWanted = 0;
 }
 
 static void FinishThing(void)
@@ -1116,7 +1191,14 @@ static void FinishThing(void)
     }
     if (s_Thing.place > LABEL_MOVIE)
         MoveThing(left, top, right, bottom);
-    else if (s_Thing.isOpaque && left <= COVER_EDGE && top <= COVER_EDGE && right >= SCREEN_WIDTH - COVER_EDGE &&
+    else if (IsEffect(left, top, right, bottom)) {
+        if (IsLight(left, top, right, bottom))
+            StretchThing(s_MarginX, s_MarginY);
+        else
+            DrawEffectFrame();
+    } else if (IsBand(left, top, right, bottom)) {
+        StretchThing(s_MarginX, 0);
+    } else if (s_Thing.isOpaque && left <= COVER_EDGE && top <= COVER_EDGE && right >= SCREEN_WIDTH - COVER_EDGE &&
         bottom >= SCREEN_HEIGHT - COVER_EDGE) {
         DrawFrame(s_Thing.light < 255 ? s_Thing.light : 255, s_Thing.alpha);
         s_HasPage = 1;
@@ -1168,6 +1250,21 @@ static void DrawLayer(void)
     s_Next = draw;
 }
 
+// Effects are drawn into the scene, and those for the whole screen see it without perspective.
+static int IsScreenEffect(const GraphicsVertex *list, int count)
+{
+    const float *p = g_Ge.projection;
+    int sides = 0;
+    int i;
+    if ((!s_MarginX && !s_MarginY) || s_HasPage || s_Thing.place != LABEL_MIDDLE || s_Shape.edges.kind != EDGE_NONE ||
+        s_Next.blend == GRAPHICS_BLEND_OFF || !s_Target || s_Target->width != SCREEN_STRIDE ||
+        Ge_Bits(GE_VERTEX_TYPE, 23, 1) || p[11] != 0 || p[15] != 1)
+        return 0;
+    for (i = 0; i < count; i++)
+        sides |= (list[i].x <= s_MarginX + COVER_EDGE) | (list[i].x >= s_MarginX + SCREEN_WIDTH - COVER_EDGE) << 1;
+    return sides == 3;
+}
+
 static void End(void)
 {
     GraphicsCommand *last = s_Step->commandCount ? &s_Step->commands[s_Step->commandCount - 1] : 0;
@@ -1175,6 +1272,13 @@ static void End(void)
     if (!s_IsSkipped && s_Next.vertexCount && s_Shape.edges.kind != EDGE_BY_TEXTURE &&
         (s_Shape.edges.kind == EDGE_BY_PLACE || s_Next.vertexCount <= MOST_COVER_VERTICES)) {
         CoverMargin(&s_Step->vertices.list[s_Next.firstVertex], s_Next.vertexCount, &s_Shape.edges);
+        if (s_PicturesPerStep > 1)
+            Motion_SetEdges(s_Step, &s_Shape.edges);
+    }
+    if (!s_IsSkipped && IsScreenEffect(&s_Step->vertices.list[s_Next.firstVertex], s_Next.vertexCount)) {
+        s_Shape.edges.stretchX = s_MarginX;
+        s_Shape.edges.stretchY = s_MarginY;
+        MoveVertices(&s_Step->vertices.list[s_Next.firstVertex], s_Next.vertexCount, &s_Shape.edges);
         if (s_PicturesPerStep > 1)
             Motion_SetEdges(s_Step, &s_Shape.edges);
     }
@@ -1682,6 +1786,7 @@ static void Show(const void *frame, int stride, int format)
     Step *oldest = s_Before;
     StartThing(0);
     s_HasPage = 0;
+    FollowEffect();
     if (picture && !IsStillThere(picture))
         picture = 0;
     if (!picture)

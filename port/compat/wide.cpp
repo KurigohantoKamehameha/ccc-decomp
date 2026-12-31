@@ -6,10 +6,12 @@
 #include "game/gfx_cmd.h"
 #include "game/layout_funcs.h"
 #include "game/mob_layout.h"
+#include "game/poem_funcs.h"
 #include "game/render_task.h"
 
 extern "C" {
 #include "../psp/hardware.h"
+#include "../psp/kernel.h"
 }
 
 static const float WIDTH = 480.0f;
@@ -18,6 +20,8 @@ static const float HEIGHT = 272.0f;
 static const int DIALOGUE_LAYOUT = 0x20;
 static const int SENTENCE_LAYOUT = 0x23;
 static const int PLACE_NAME_LAYOUT = 0x24;
+// In vertical blanks
+static const int NARRATION_GAP = 10;
 
 void Wide_GetView(float *x, float *y)
 {
@@ -25,6 +29,14 @@ void Wide_GetView(float *x, float *y)
     Hardware_GetMargins(&marginX, &marginY);
     *x = 1.0f + 2.0f * marginX / WIDTH;
     *y = 1.0f + 2.0f * marginY / HEIGHT;
+}
+
+void Wide_ReachEdges(float *x, float *y)
+{
+    int marginX, marginY;
+    Hardware_GetMargins(&marginX, &marginY);
+    *x += *x <= 0.0f ? -marginX : *x >= WIDTH ? marginX : 0;
+    *y += *y <= 0.0f ? -marginY : *y >= HEIGHT ? marginY : 0;
 }
 
 void Wide_GetDrawnView(float *x, float *y)
@@ -51,7 +63,7 @@ WidePlace::~WidePlace()
     s_Place = before;
 }
 
-// Narration has a frame around the whole screen, and its text stays in the middle of that.
+// Narration has a frame around the whole screen, and its text begins at the top of that.
 static bool IsNarration(const MobLayout *layout)
 {
     const RenderTask *tasks = (const RenderTask *)layout->parts;
@@ -61,6 +73,21 @@ static bool IsNarration(const MobLayout *layout)
             return true;
     }
     return false;
+}
+
+static int s_NarratedAt = -NARRATION_GAP;
+
+static LabelPlace PlaceDialogue(const MobLayout *layout)
+{
+    if (!IsNarration(layout))
+        return LABEL_BOTTOM;
+    s_NarratedAt = Kernel_GetVblankCount();
+    return LABEL_TOP;
+}
+
+bool Wide_IsNarrating()
+{
+    return Poem_IsOpen() || Kernel_GetVblankCount() - s_NarratedAt < NARRATION_GAP;
 }
 
 LabelPlace Wide_FindPlace(const MobLayout *layout, const RenderTask *task)
@@ -85,7 +112,7 @@ LabelPlace Wide_FindPlace(const MobLayout *layout, const RenderTask *task)
         isDialogue = true;
         break;
     }
-    return !isDialogue ? s_Place : IsNarration(layout) ? LABEL_DISPLAY : LABEL_BOTTOM;
+    return !isDialogue ? s_Place : PlaceDialogue(layout);
 }
 
 void *Wide_Mark(void *room)

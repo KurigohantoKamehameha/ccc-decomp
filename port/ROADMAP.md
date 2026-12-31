@@ -97,7 +97,7 @@ Parts of 3 to 6 can be done side by side. PC Settings gets each option when the 
 - [x] Any aspect ratio: 16:9, 16:10, 4:3, 3:2, ultrawide and others. 16:9 is the original, comes first in the list, is the recommended one
       and the default; "Automatic" follows the window. Black bars fill the rest where picture and monitor differ. When the monitor is not
       16:9, the first start asks once: keep 16:9 (recommended) or fill the screen. Only for graphics cards, not in the software renderer.
-- [x] 60 and 120 frames per second (`--rate`, 60 by default). The software renderer stays at 30.
+- [x] 60 frames per second (`--rate`, 60 by default). The software renderer stays at 30.
 - [x] Choice of renderer: Vulkan, Direct3D 12, OpenGL and software.
 - [ ] Choice of graphics card in PC Settings, for computers with more than one, such as laptops: Automatic (default), and each one by its
       name. Until then the start option `--low-power` takes the power-saving one.
@@ -167,7 +167,7 @@ Options asked for:
 |---|---|
 | Display | monitor; resolution; aspect ratio; windowed, borderless or full screen; VSync; brightness |
 | Graphics | renderer (Vulkan, OpenGL, ...); graphics card; 3D resolution; enlarging of 2D pictures; smooth edges (anti-aliasing); sharper textures at a distance; reduce flashing and screen shake (off by default) |
-| Performance | 30, 60 or 120 frames per second; frame counter; presets Low, Medium, High and Ultra |
+| Performance | 30 or 60 frames per second; frame counter; presets Low, Medium, High and Ultra |
 | Audio | output device; separate volume for music, voices, effects and movies, where the game has none of its own; mute while the window is in the background |
 | Controls | button symbols: automatic, PlayStation, Xbox, keyboard and mouse; swap confirm and back; vibration; dead zone and sensitivity of the sticks; camera on the right stick or the mouse |
 | Buttons and keys | changing every button and key, those for fast-forward, quick save and quick load included |
@@ -181,7 +181,7 @@ the result of each exchange.
 
 Features these need, besides the ones under Input and Picture:
 
-- [x] Fast-forward while a button is held: scenes of the story and battles run twice as fast, with an effect on the screen. It is silent and turns no pages.
+- [x] Fast-forward while a button is held: scenes of the story and battles run four times as fast, with an effect on the screen. It is silent, turns the pages of dialogues and stops at choices.
 - [x] Quick save (F5) and quick load (F9), wherever the game allows saves
 - [x] Autosave when changing areas, in a place of its own so that it never replaces a save of the player
 - [x] Vibration, which follows the shakes of the camera in the game

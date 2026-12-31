@@ -35,6 +35,8 @@ typedef struct Edges {
     // How far a thing goes to its edge of the screen. One that spans the screen is pulled apart from its middle instead.
     int moveX, moveY;
     int isSpreadX, isSpreadY;
+    // It is made larger by so much at each side, so that it covers the margin as well.
+    int stretchX, stretchY;
 } Edges;
 
 // How the renderer turns shapes into vertices of the graphics card.
@@ -105,6 +107,9 @@ typedef struct Step {
     CameraView view;
     int hasView;
     float camera[16];
+    // The camera of most things, now and in the step before. What was not found again moves with it.
+    int hasMainCamera;
+    float mainCamera[16], mainCameraBefore[16];
     // It builds on its own last picture and must not be drawn more than once.
     int isOnce;
 } Step;

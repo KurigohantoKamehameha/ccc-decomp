@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-#define FAST_FORWARD_SPEED 2
+#define FAST_FORWARD_SPEED 4
 
 // Scenes of the story and battles
 int FastForward_IsPossible(void);

@@ -42,12 +42,15 @@ void Notice_Draw(void)
     if (!s_Text && !isCounting)
         return;
     Overlay_Begin();
+    Overlay_Place(LABEL_EDGE);
     if (isCounting) {
         snprintf(text, sizeof(text), "%3d", Kernel_GetPictureRate());
         DrawBox(text, right);
         right -= Overlay_GetTextWidth(TEXT_SIZE, text) + 3 * MARGIN;
     }
-    if (s_Text)
+    if (s_Text) {
+        Overlay_Place(LABEL_EDGE);
         DrawBox(s_Text[Language_Get()], right);
+    }
     Overlay_End();
 }

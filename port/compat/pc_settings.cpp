@@ -2,6 +2,7 @@
 
 #include "english.h"
 #include "game_text.h"
+#include "label_text.h"
 #include "menu_pointer.h"
 #include "quick_save.h"
 
@@ -30,12 +31,14 @@
 extern "C" {
 extern const char *g_OptionBgParts[8];
 extern int g_LayoutHidden;
+extern const char *g_OptionMenuShar32x3201Part;
 }
 
 static const int ROWS = 7;
 static const int BACK_ROW = 7;
 static const int TEXT_SIZE = 16;
 static const int TITLE_SIZE = 20;
+static const int SMALL_SIZE = 12;
 static const int MAX_TEXT = 160;
 static const float LABEL_LEFT = 42.0f;
 // The pictures beside it start further to the left.
@@ -43,15 +46,19 @@ static const float ENGLISH_LABEL_LEFT = 38.0f;
 static const float VALUE_MIDDLE = 352.0f;
 static const float VALUE_LEFT = 240.0f;
 static const float VALUE_WIDTH = 150.0f;
+// After a symbol of a button between letters
+static const float SYMBOL_GAP = 3.0f;
 static const float BAR_LEFT = 288.0f;
 static const float BAR_STEP = 11.0f;
 static const float NUMBER_MIDDLE = 416.0f;
 // The list that opens for a row with more than two options
 static const int FEWEST_OPTIONS = 3;
-static const int LIST_ROWS = 9;
+static const int LIST_ROWS = 15;
 static const float LIST_LEFT = 246.0f;
 static const float LIST_RIGHT = 462.0f;
+// Many options stand closer together, so that all of them can be seen.
 static const float LIST_ROW = 19.0f;
+static const float SMALL_ROW = 17.0f;
 static const float LIST_TOP = 48.0f;
 static const float LIST_BOTTOM = 232.0f;
 static const float LIST_BORDER = 1.0f;
@@ -59,6 +66,16 @@ static const float LIST_TEXT = 190.0f;
 static const float LIST_ARROW = 452.0f;
 static const float OPEN_ARROW = 448.0f;
 static const int LIST_TEXT_PRIORITY = 15;
+// The table of the keys and of the buttons, whose last row is the way back
+static const int COLUMNS = 2;
+static const float TABLE_LEFT = 22.0f;
+static const float TABLE_TOP = 46.0f;
+static const float TABLE_WIDTH = 220.0f;
+static const float TABLE_HEIGHT = 190.0f;
+static const float CELL_GAP = 1.0f;
+static const float CELL_TEXT = 8.0f;
+static const float CELL_VALUE = 182.0f;
+static const float CELL_VALUE_WIDTH = 70.0f;
 static const float HALF_ARROW = 4.0f;
 static const float HALF_ROW = 10.5f;
 // Farther than any picture goes
@@ -81,6 +98,7 @@ static const unsigned int COLOR_CHOSEN = 0x48300D;
 static const unsigned int COLOR_OFF = 0x808080;
 static const unsigned int COLOR_LIST = 0x302808;
 static const unsigned int COLOR_LIST_BORDER = 0xFFA8C85F;
+static const unsigned int COLOR_CELL = 0xA0302808;
 
 struct Text {
     const char *in[LANGUAGE_COUNT];
@@ -120,16 +138,15 @@ struct Page {
 
 enum PageId {
     PAGE_MAIN,
+    PAGE_SYSTEM,
     PAGE_DISPLAY,
     PAGE_GRAPHICS,
     PAGE_PERFORMANCE,
     PAGE_AUDIO,
-    PAGE_CONTROLS,
     PAGE_CAMERA,
-    PAGE_INPUTS,
+    PAGE_CONTROLS,
     PAGE_KEYS,
     PAGE_BUTTONS,
-    PAGE_SYSTEM,
     PAGE_COUNT,
     PAGE_NONE = -1
 };
@@ -186,17 +203,24 @@ static const Option s_Presets[] = {
 };
 static const Option s_Languages[] = {{LANGUAGE_JAPANESE, {{"日本語", "日本語"}}}, {LANGUAGE_ENGLISH, {{"English", "English"}}}};
 static const Option s_Devices[] = {{0, {{"自動", "Automatic"}}}};
-static const Option s_Rates[] = {{30, {{"30", "30"}}}, {60, {{"60", "60"}}}, {120, {{"120", "120"}}}};
+static const Option s_Rates[] = {{30, {{"30", "30"}}}, {60, {{"60", "60"}}}};
 
 static const Row s_MainRows[] = {
+    {KIND_PAGE, PAGE_SYSTEM, {{"システム", "System"}}, {{"言語やセーブの設定を変更します", "Language and saves."}}},
     {KIND_PAGE, PAGE_DISPLAY, {{"ディスプレイ", "Display"}}, {{"ウィンドウや解像度を変更します", "The window and its size."}}},
     {KIND_PAGE, PAGE_GRAPHICS, {{"グラフィック", "Graphics"}}, {{"描画の方法や細かさを変更します", "How the picture is drawn."}}},
     {KIND_PAGE, PAGE_PERFORMANCE, {{"パフォーマンス", "Performance"}}, {{"フレームレートを変更します", "Pictures per second."}}},
     {KIND_PAGE, PAGE_AUDIO, {{"オーディオ", "Audio"}}, {{"全体の音量などを変更します", "The volume of everything."}}},
-    {KIND_PAGE, PAGE_CONTROLS, {{"コントローラー", "Controller"}}, {{"ボタンや振動を変更します", "Buttons and vibration."}}},
     {KIND_PAGE, PAGE_CAMERA, {{"カメラ", "Camera"}}, {{"カメラの操作を変更します", "How it is turned."}}},
-    {KIND_PAGE, PAGE_INPUTS, {{"ボタンとキー", "Buttons and keys"}}, {{"キーやボタンの割り当てを変更します", "What each of them does."}}},
-    {KIND_PAGE, PAGE_SYSTEM, {{"システム", "System"}}, {{"そのほかの設定を変更します", "Everything else."}}},
+    {KIND_PAGE, PAGE_CONTROLS, {{"操作", "Controls"}}, {{"キー、ボタン、振動を変更します", "Keys, buttons and vibration."}}},
+};
+static const Row s_SystemRows[] = {
+    {KIND_CHOICE, SETTING_LANGUAGE, {{"言語／Language", "Language"}}, {{"ゲームが再起動します", "The game starts again."}}, s_Languages, COUNT(s_Languages)},
+    {KIND_CHOICE, SETTING_READS_ALONE, {{"オートモード", "Auto mode"}}, {{"会話を自動で進めます", "Dialogues go on by themselves."}}, s_OffOn, COUNT(s_OffOn)},
+    {KIND_CHOICE, SETTING_AUTOSAVES, {{"オートセーブ", "Autosave"}}, {{"場所が変わるとセーブします", "When the area changes."}}, s_OffOn, COUNT(s_OffOn)},
+    {KIND_CHOICE, SETTING_WAITS_BEHIND, {{"背面で一時停止", "Pause behind"}}, {{"背面では一時停止します", "Waits behind other windows."}}, s_OffOn, COUNT(s_OffOn)},
+    {KIND_FOLDER, PLATFORM_FOLDER_SAVE, {{"セーブフォルダー", "Folder of saves"}}, {{"セーブデータのフォルダーを開きます", "Opens the folder."}}},
+    {KIND_FOLDER, PLATFORM_FOLDER_PICTURES, {{"画像フォルダー", "Folder of pictures"}}, {{"Ｆ１２で保存した画像を開きます", "Pictures saved with F12."}}},
 };
 static const Row s_DisplayRows[] = {
     {KIND_CHOICE, SETTING_WINDOW, {{"表示モード", "Window"}}, {{"画面の表示方法を変更します", "Window or full screen."}}, s_Windows, COUNT(s_Windows)},
@@ -208,19 +232,19 @@ static const Row s_DisplayRows[] = {
     {KIND_BAR, SETTING_BRIGHTNESS, {{"明るさ", "Brightness"}}, {{"画面の明るさを変更します", "Of the picture."}}, 0, BAR_STEPS},
 };
 static const Row s_GraphicsRows[] = {
-    {KIND_CHOICE, SETTING_RENDERER, {{"レンダラー", "Renderer"}}, {{"次の起動から有効になります", "From the next start on."}}, s_Renderers, COUNT(s_Renderers)},
-    {KIND_CHOICE, SETTING_SAVES_POWER, {{"グラフィックカード", "Graphics card"}}, {{"次の起動から有効になります", "From the next start on."}}, s_Cards, COUNT(s_Cards)},
     {KIND_CHOICE, SETTING_SCALE, {{"３Ｄ解像度", "3D resolution"}}, {{"３Ｄの細かさを変更します", "How fine everything is drawn."}}, s_Scales, COUNT(s_Scales)},
     {KIND_CHOICE, SETTING_SMOOTHS_EDGES, {{"輪郭を滑らかに", "Smooth edges"}}, {{"高い性能が必要になります", "Needs a fast graphics card."}}, s_OffOn, COUNT(s_OffOn)},
+    {KIND_CHOICE, SETTING_SMOOTHS_DISTANCE, {{"遠景を滑らかに", "Smooth distance"}}, {{"次の場所から有効になります", "From the next area on."}}, s_OffOn, COUNT(s_OffOn)},
     {KIND_CHOICE, SETTING_SHARPENS, {{"文字と２Ｄをくっきり", "Sharp text and 2D"}}, {{"拡大した文字と絵の輪郭を整えます", "Cleaner edges when enlarged."}}, s_OffOn, COUNT(s_OffOn)},
     {KIND_CHOICE, SETTING_REDRAWS_MOVIES, {{"ムービーをきれいに", "Redrawn movies"}}, {{"Ａｎｉｍｅ４Ｋで描き直します", "Clean lines with Anime4K."}}, s_OffOn, COUNT(s_OffOn)},
-    {KIND_CHOICE, SETTING_SMOOTHS_DISTANCE, {{"遠景を滑らかに", "Smooth distance"}}, {{"次の場所から有効になります", "From the next area on."}}, s_OffOn, COUNT(s_OffOn)},
     {KIND_CHOICE, SETTING_TEXTURE_PACK, {{"テクスチャパック", "Texture pack"}}, {{"次の起動から有効になります", "From the next start on."}}, s_OffOn, COUNT(s_OffOn)},
 };
 static const Row s_PerformanceRows[] = {
     {KIND_CHOICE, SETTING_PRESET, {{"画質プリセット", "Preset"}}, {{"描画の設定をまとめて変更します", "Several options at once."}}, s_Presets, COUNT(s_Presets)},
     {KIND_CHOICE, SETTING_RATE, {{"フレームレート", "Frame rate"}}, {{"１秒間に表示する枚数です", "Pictures per second."}}, s_Rates, COUNT(s_Rates)},
     {KIND_CHOICE, SETTING_SHOWS_RATE, {{"レート表示", "Show frame rate"}}, {{"画面の右上に枚数を表示します", "In the corner."}}, s_OffOn, COUNT(s_OffOn)},
+    {KIND_CHOICE, SETTING_RENDERER, {{"レンダラー", "Renderer"}}, {{"次の起動から有効になります", "From the next start on."}}, s_Renderers, COUNT(s_Renderers)},
+    {KIND_CHOICE, SETTING_SAVES_POWER, {{"グラフィックカード", "Graphics card"}}, {{"次の起動から有効になります", "From the next start on."}}, s_Cards, COUNT(s_Cards)},
 };
 static const Row s_AudioRows[] = {
     {KIND_BAR, SETTING_VOLUME, {{"全体の音量", "Volume"}}, {{"すべての音の大きさを変更します", "The volume of everything."}}, 0, BAR_STEPS},
@@ -233,30 +257,22 @@ static const Row s_CameraRows[] = {
     {KIND_BAR, SETTING_CAMERA_TURN, {{"左右の速さ", "Turning speed"}}, {{"カメラを左右に動かす速さです", "To the sides."}}, 0, BAR_STEPS},
     {KIND_BAR, SETTING_CAMERA_TILT, {{"上下の速さ", "Tilting speed"}}, {{"カメラを上下に動かす速さです", "Up and down."}}, 0, BAR_STEPS},
     {KIND_CHOICE, SETTING_CAMERA_UPSIDE_DOWN, {{"上下反転", "Invert up and down"}}, {{"カメラの上下を反対にします", "For tilting."}}, s_OffOn, COUNT(s_OffOn)},
+    {KIND_CHOICE, SETTING_MOTION, {{"傾きでカメラ操作", "Motion camera"}}, {{"傾けてカメラを動かします", "Turn it to look around."}}, s_OffOn, COUNT(s_OffOn)},
     {KIND_CHOICE, SETTING_CALMS_SHAKES, {{"画面の揺れを軽減", "Less shaking"}}, {{"画面の揺れを小さくします", "Of the screen."}}, s_OffOn, COUNT(s_OffOn)},
     {KIND_CHOICE, SETTING_CALMS_FLASHES, {{"画面の点滅を軽減", "Less flashing"}}, {{"強い光を暗くします", "Darker bright lights."}}, s_OffOn, COUNT(s_OffOn)},
 };
 static const Row s_ControlRows[] = {
-    {KIND_CHOICE, SETTING_SWAPS_CONFIRM, {{"○×ボタンの入替", "Swap ○ and ×"}}, {{"決定と戻るを入れ替えます", "Of the controller."}}, s_OffOn, COUNT(s_OffOn)},
-    {KIND_CHOICE, SETTING_SYMBOLS, {{"ボタンの表示", "Button symbols"}}, {{"自動では使っている機器に合わせます", "Shown in the game."}}, s_Symbols, COUNT(s_Symbols)},
+    {KIND_PAGE, PAGE_KEYS, {{"キーの割り当て", "Keyboard keys"}}, {{"キーの割り当てを変更します", "What each key does."}}},
+    {KIND_PAGE, PAGE_BUTTONS, {{"ボタンの割り当て", "Controller buttons"}}, {{"ボタンの割り当てを変更します", "What each button does."}}},
     {KIND_BAR, SETTING_VIBRATION, {{"振動の強さ", "Vibration"}}, {{"コントローラーの振動の強さです", "Of the controller."}}, 0, BAR_STEPS},
     {KIND_BAR, SETTING_DEAD_ZONE, {{"スティックの遊び", "Dead zone"}}, {{"勝手に動くときは大きくします", "Larger for worn sticks."}}, 0, 50},
     {KIND_CHOICE, SETTING_LIGHT, {{"ライトバー", "Light bar"}}, {{"サーヴァントの色で光ります", "The colour of the Servant."}}, s_OffOn, COUNT(s_OffOn)},
     {KIND_CHOICE, SETTING_TOUCHPAD, {{"タッチパッド", "Touchpad"}}, {{"マウスのように使います", "Works like a mouse."}}, s_OffOn, COUNT(s_OffOn)},
     {KIND_CHOICE, SETTING_TRIGGERS, {{"トリガーの抵抗", "Trigger resistance"}}, {{"ＰＳ５のコントローラーだけです", "Only for PS5 controllers."}}, s_OffOn, COUNT(s_OffOn)},
-    {KIND_CHOICE, SETTING_MOTION, {{"傾きでカメラ操作", "Motion camera"}}, {{"傾けてカメラを動かします", "Turn it to look around."}}, s_OffOn, COUNT(s_OffOn)},
-};
-static const Row s_InputRows[] = {
-    {KIND_PAGE, PAGE_KEYS, {{"キーボード", "Keyboard"}}, {{"キーの割り当てを変更します", "What each key does."}}},
-    {KIND_PAGE, PAGE_BUTTONS, {{"コントローラー", "Controller"}}, {{"ボタンの割り当てを変更します", "What each button does."}}},
 };
 #define KEY_HELP {{"決定のあと新しいキーを押します", "Confirm, then press a key."}}
 #define BUTTON_HELP {{"決定のあと新しいボタンを押します", "Confirm, then press a button."}}
 static const Row s_KeyRows[] = {
-    {KIND_KEY, SETTING_KEYS + INPUT_UP, {{"十字キー上", "D-pad up"}}, KEY_HELP},
-    {KIND_KEY, SETTING_KEYS + INPUT_DOWN, {{"十字キー下", "D-pad down"}}, KEY_HELP},
-    {KIND_KEY, SETTING_KEYS + INPUT_LEFT, {{"十字キー左", "D-pad left"}}, KEY_HELP},
-    {KIND_KEY, SETTING_KEYS + INPUT_RIGHT, {{"十字キー右", "D-pad right"}}, KEY_HELP},
     {KIND_KEY, SETTING_KEYS + INPUT_CIRCLE, {{"決定", "Confirm"}}, KEY_HELP},
     {KIND_KEY, SETTING_KEYS + INPUT_CROSS, {{"キャンセル", "Cancel, jump"}}, KEY_HELP},
     {KIND_KEY, SETTING_KEYS + INPUT_SQUARE, {{"スキル、アイテム、ログ", "Skills, items, log"}}, KEY_HELP},
@@ -267,20 +283,20 @@ static const Row s_KeyRows[] = {
     {KIND_KEY, SETTING_KEYS + INPUT_SELECT, {{"マップ", "Map"}}, KEY_HELP},
     {KIND_KEY, SETTING_KEYS + INPUT_FAST, {{"早送り", "Fast-forward"}}, KEY_HELP},
     {KIND_KEY, SETTING_KEYS + INPUT_AUTO, {{"オートモード", "Auto mode"}}, KEY_HELP},
-    {KIND_KEY, SETTING_KEYS + INPUT_QUICK_SAVE, {{"クイックセーブ", "Quick save"}}, KEY_HELP},
-    {KIND_KEY, SETTING_KEYS + INPUT_QUICK_LOAD, {{"クイックロード", "Quick load"}}, KEY_HELP},
     {KIND_KEY, SETTING_KEYS + INPUT_HIDE, {{"画面表示を消す", "Hide interface"}}, KEY_HELP},
-    {KIND_KEY, SETTING_KEYS + INPUT_PHOTO, {{"フォトモード", "Photo mode"}}, KEY_HELP},
     {KIND_KEY, SETTING_KEYS + INPUT_STICK_UP, {{"移動：上", "Walk up"}}, KEY_HELP},
     {KIND_KEY, SETTING_KEYS + INPUT_STICK_DOWN, {{"移動：下", "Walk down"}}, KEY_HELP},
     {KIND_KEY, SETTING_KEYS + INPUT_STICK_LEFT, {{"移動：左", "Walk left"}}, KEY_HELP},
     {KIND_KEY, SETTING_KEYS + INPUT_STICK_RIGHT, {{"移動：右", "Walk right"}}, KEY_HELP},
+    {KIND_KEY, SETTING_KEYS + INPUT_UP, {{"十字キー上", "D-pad up"}}, KEY_HELP},
+    {KIND_KEY, SETTING_KEYS + INPUT_DOWN, {{"十字キー下", "D-pad down"}}, KEY_HELP},
+    {KIND_KEY, SETTING_KEYS + INPUT_LEFT, {{"十字キー左", "D-pad left"}}, KEY_HELP},
+    {KIND_KEY, SETTING_KEYS + INPUT_RIGHT, {{"十字キー右", "D-pad right"}}, KEY_HELP},
+    {KIND_KEY, SETTING_KEYS + INPUT_QUICK_SAVE, {{"クイックセーブ", "Quick save"}}, KEY_HELP},
+    {KIND_KEY, SETTING_KEYS + INPUT_QUICK_LOAD, {{"クイックロード", "Quick load"}}, KEY_HELP},
+    {KIND_KEY, SETTING_KEYS + INPUT_PHOTO, {{"フォトモード", "Photo mode"}}, KEY_HELP},
 };
 static const Row s_ButtonRows[] = {
-    {KIND_BUTTON, SETTING_BUTTONS + INPUT_UP, {{"十字キー上", "D-pad up"}}, BUTTON_HELP},
-    {KIND_BUTTON, SETTING_BUTTONS + INPUT_DOWN, {{"十字キー下", "D-pad down"}}, BUTTON_HELP},
-    {KIND_BUTTON, SETTING_BUTTONS + INPUT_LEFT, {{"十字キー左", "D-pad left"}}, BUTTON_HELP},
-    {KIND_BUTTON, SETTING_BUTTONS + INPUT_RIGHT, {{"十字キー右", "D-pad right"}}, BUTTON_HELP},
     {KIND_BUTTON, SETTING_BUTTONS + INPUT_CIRCLE, {{"○ボタン", "○ button"}}, BUTTON_HELP},
     {KIND_BUTTON, SETTING_BUTTONS + INPUT_CROSS, {{"×ボタン", "× button"}}, BUTTON_HELP},
     {KIND_BUTTON, SETTING_BUTTONS + INPUT_SQUARE, {{"□ボタン", "□ button"}}, BUTTON_HELP},
@@ -291,33 +307,30 @@ static const Row s_ButtonRows[] = {
     {KIND_BUTTON, SETTING_BUTTONS + INPUT_SELECT, {{"ＳＥＬＥＣＴ", "SELECT"}}, BUTTON_HELP},
     {KIND_BUTTON, SETTING_BUTTONS + INPUT_FAST, {{"早送り", "Fast-forward"}}, BUTTON_HELP},
     {KIND_BUTTON, SETTING_BUTTONS + INPUT_AUTO, {{"オートモード", "Auto mode"}}, BUTTON_HELP},
+    {KIND_BUTTON, SETTING_BUTTONS + INPUT_UP, {{"十字キー上", "D-pad up"}}, BUTTON_HELP},
+    {KIND_BUTTON, SETTING_BUTTONS + INPUT_DOWN, {{"十字キー下", "D-pad down"}}, BUTTON_HELP},
+    {KIND_BUTTON, SETTING_BUTTONS + INPUT_LEFT, {{"十字キー左", "D-pad left"}}, BUTTON_HELP},
+    {KIND_BUTTON, SETTING_BUTTONS + INPUT_RIGHT, {{"十字キー右", "D-pad right"}}, BUTTON_HELP},
     {KIND_BUTTON, SETTING_BUTTONS + INPUT_QUICK_SAVE, {{"クイックセーブ", "Quick save"}}, BUTTON_HELP},
     {KIND_BUTTON, SETTING_BUTTONS + INPUT_QUICK_LOAD, {{"クイックロード", "Quick load"}}, BUTTON_HELP},
     {KIND_BUTTON, SETTING_BUTTONS + INPUT_HIDE, {{"画面表示を消す", "Hide interface"}}, BUTTON_HELP},
     {KIND_BUTTON, SETTING_BUTTONS + INPUT_PHOTO, {{"フォトモード", "Photo mode"}}, BUTTON_HELP},
-};
-static const Row s_SystemRows[] = {
-    {KIND_CHOICE, SETTING_LANGUAGE, {{"言語／Language", "Language／言語"}}, {{"ゲームが再起動します", "The game starts again."}}, s_Languages, COUNT(s_Languages)},
-    {KIND_CHOICE, SETTING_READS_ALONE, {{"オートモード", "Auto mode"}}, {{"会話を自動で進めます", "Dialogues go on by themselves."}}, s_OffOn, COUNT(s_OffOn)},
-    {KIND_CHOICE, SETTING_AUTOSAVES, {{"オートセーブ", "Autosave"}}, {{"場所が変わるとセーブします", "When the area changes."}}, s_OffOn, COUNT(s_OffOn)},
-    {KIND_CHOICE, SETTING_WAITS_BEHIND, {{"背面で一時停止", "Pause behind"}}, {{"背面では一時停止します", "Waits behind other windows."}}, s_OffOn, COUNT(s_OffOn)},
-    {KIND_FOLDER, PLATFORM_FOLDER_SAVE, {{"セーブフォルダー", "Folder of saves"}}, {{"セーブデータのフォルダーを開きます", "Opens the folder."}}},
-    {KIND_FOLDER, PLATFORM_FOLDER_PICTURES, {{"画像フォルダー", "Folder of pictures"}}, {{"Ｆ１２で保存した画像を開きます", "Pictures saved with F12."}}},
+    {KIND_CHOICE, SETTING_SWAPS_CONFIRM, {{"○×ボタンの入替", "Swap ○ and ×"}}, {{"決定と戻るを入れ替えます", "Of the controller."}}, s_OffOn, COUNT(s_OffOn)},
+    {KIND_CHOICE, SETTING_SYMBOLS, {{"ボタンの表示", "Button symbols"}}, {{"自動では使っている機器に合わせます", "Shown in the game."}}, s_Symbols, COUNT(s_Symbols)},
 };
 
 #define PAGE(japanese, english, rows) {{{japanese, english}}, rows, COUNT(rows)}
 static const Page s_Pages[PAGE_COUNT] = {
     PAGE("ＰＣ設定", "PC Settings", s_MainRows),
+    PAGE("システム", "System", s_SystemRows),
     PAGE("ディスプレイ", "Display", s_DisplayRows),
     PAGE("グラフィック", "Graphics", s_GraphicsRows),
     PAGE("パフォーマンス", "Performance", s_PerformanceRows),
     PAGE("オーディオ", "Audio", s_AudioRows),
-    PAGE("コントローラー", "Controller", s_ControlRows),
     PAGE("カメラ", "Camera", s_CameraRows),
-    PAGE("ボタンとキー", "Buttons and keys", s_InputRows),
-    PAGE("キーボード", "Keyboard", s_KeyRows),
-    PAGE("コントローラー", "Controller", s_ButtonRows),
-    PAGE("システム", "System", s_SystemRows),
+    PAGE("操作", "Controls", s_ControlRows),
+    PAGE("キーの割り当て", "Keyboard keys", s_KeyRows),
+    PAGE("ボタンの割り当て", "Controller buttons", s_ButtonRows),
 };
 static const char *const s_OneLanguage[LANGUAGE_COUNT] = {
     "英語版のディスクイメージをプログラムにドロップすると選べます", "Drop the other disc image on the program first"};
@@ -335,7 +348,6 @@ static int s_NextPage = PAGE_NONE;
 static bool s_IsChanging;
 static bool s_IsOpening;
 static int s_Index;
-static int s_Top;
 // Where the cursor was on each page
 static int s_Indexes[PAGE_COUNT];
 // The row waits for a new key or button.
@@ -355,6 +367,23 @@ static const char *Get(const Text &text)
 static const Page &GetPage()
 {
     return s_Pages[s_Page];
+}
+
+// More than fits below each other, so it is a table.
+static bool IsTable()
+{
+    return s_Page == PAGE_KEYS || s_Page == PAGE_BUTTONS;
+}
+
+static int GetTableRows()
+{
+    return (GetPage().rowCount + COLUMNS - 1) / COLUMNS;
+}
+
+// The way back is as high as the others.
+static float GetCellHeight()
+{
+    return TABLE_HEIGHT / (float)(GetTableRows() + 1);
 }
 
 static bool IsUsable(const Row &row)
@@ -399,7 +428,7 @@ static bool HasValue(const Row &row)
 
 static int GetParent(int page)
 {
-    return page == PAGE_MAIN ? PAGE_NONE : page == PAGE_KEYS || page == PAGE_BUTTONS ? PAGE_INPUTS : PAGE_MAIN;
+    return page == PAGE_MAIN ? PAGE_NONE : page == PAGE_KEYS || page == PAGE_BUTTONS ? PAGE_CONTROLS : PAGE_MAIN;
 }
 
 static PlatformDevice GetDevice(const Row &row)
@@ -471,7 +500,10 @@ static void ShowPage(OptionMenu *menu)
     ShowParts(menu, s_InstallParts, COUNT(s_InstallParts), false);
     ShowParts(menu, s_HelpParts, COUNT(s_HelpParts), isOwn || HasValue(GetPage().rows[0]));
     for (int i = 0; i < ROWS; i++)
-        Layout_ShowPartImageNamed(&menu->layout, g_OptionBgParts[i], isOwn || i < GetPage().rowCount);
+        Layout_ShowPartImageNamed(&menu->layout, g_OptionBgParts[i], isOwn || (!IsTable() && i < GetPage().rowCount));
+    Layout_ShowPartImageNamed(&menu->layout, g_OptionBgParts[BACK_ROW], isOwn || !IsTable());
+    // The light behind the chosen row
+    Layout_ShowPartImageNamed(&menu->layout, g_OptionMenuShar32x3201Part, !(s_Page != PAGE_NONE && IsTable()));
     menu->helpChars = 0;
 }
 
@@ -486,11 +518,7 @@ static void GoTo(OptionMenu *menu, int page)
 static void PlaceCursor(OptionMenu *menu)
 {
     const int count = GetPage().rowCount;
-    if (s_Index < s_Top)
-        s_Top = s_Index;
-    if (s_Index < count && s_Index >= s_Top + ROWS)
-        s_Top = s_Index - ROWS + 1;
-    menu->cursor = s_Index == count ? BACK_ROW : s_Index - s_Top;
+    menu->cursor = s_Index == count || IsTable() ? BACK_ROW : s_Index;
 }
 
 static void Change(OptionMenu *menu)
@@ -505,7 +533,6 @@ static void Change(OptionMenu *menu)
         s_Indexes[s_Page] = s_Index;
     // Back on a page the cursor is where it was; a new one begins at the top.
     s_Index = s_Page != PAGE_NONE && GetParent(s_Page) == s_NextPage && s_NextPage != PAGE_NONE ? s_Indexes[s_NextPage] : 0;
-    s_Top = 0;
     s_Page = s_NextPage;
     if (s_Page == PAGE_NONE)
         menu->cursor = PC_SETTINGS_ROW;
@@ -571,14 +598,55 @@ void PcSettings_ReportRows(OptionMenu *menu)
     ReportRows(menu, ROWS);
 }
 
+// Goes to a cell of the table. Below the last row is the way back, which is as wide as both columns.
+static int GetCell(int column, int row)
+{
+    const int rows = GetTableRows();
+    if (row == rows)
+        return GetPage().rowCount;
+    return column * rows + row;
+}
+
+static void MoveInTable(OptionMenu *menu)
+{
+    static int column;
+    const int rows = GetTableRows();
+    const int old = s_Index;
+    const bool isBack = s_Index == GetPage().rowCount;
+    int row = isBack ? rows : s_Index % rows;
+    if (!isBack)
+        column = s_Index / rows;
+    const MenuGrid shape = {TABLE_LEFT, TABLE_TOP, TABLE_WIDTH, GetCellHeight(), COLUMNS, rows + 1, 0, 0};
+    MenuPointer_ReportGrid(&shape, column, row);
+    if (MenuInput_IsDownPressed(false))
+        row = (row + 1) % (rows + 1);
+    else if (MenuInput_IsUpPressed(false))
+        row = (row + rows) % (rows + 1);
+    else if (MenuInput_IsDownRepeat(false) && row < rows)
+        row++;
+    else if (MenuInput_IsUpRepeat(false) && row > 0)
+        row--;
+    else if (MenuInput_IsLeftPressed(false) || MenuInput_IsRightPressed(false))
+        column = (column + 1) % COLUMNS;
+    s_Index = GetCell(column, row);
+    if (old == s_Index)
+        return;
+    Se_Play(SE_CURSOR);
+    menu->helpChars = 0;
+}
+
 static void Move(OptionMenu *menu)
 {
+    if (IsTable()) {
+        MoveInTable(menu);
+        PlaceCursor(menu);
+        return;
+    }
     const int count = GetPage().rowCount + 1;
-    const int shown = count - 1 > ROWS ? ROWS + 1 : count;
     const int old = s_Index;
     int moved;
-    MenuPointer_ReportList(&s_Pages[s_Page], s_Index, count, s_Index == count - 1 ? shown - 1 : s_Index - s_Top, shown);
-    ReportRows(menu, shown - 1);
+    MenuPointer_ReportList(&s_Pages[s_Page], s_Index, count, s_Index, count);
+    ReportRows(menu, count - 1);
     if (s_Index < count - 1 && HasSides(GetPage().rows[s_Index]) && !HasList(GetPage().rows[s_Index]))
         MenuPointer_ReportSides(VALUE_LEFT, VALUE_MIDDLE);
     if (MenuInput_IsDownPressed(false))
@@ -606,7 +674,7 @@ static const Preset s_PresetValues[] = {
     {PRESET_LOW, 2, 30, 0, 0},
     {PRESET_MEDIUM, 3, 60, 0, 0},
     {PRESET_HIGH, 0, 60, 0, 0},
-    {PRESET_ULTRA, 0, 120, 1, 1},
+    {PRESET_ULTRA, 0, 60, 1, 1},
 };
 
 static void UsePreset(int kind)
@@ -660,6 +728,12 @@ static int GetListRows()
     return s_ListCount < LIST_ROWS ? s_ListCount : LIST_ROWS;
 }
 
+static float GetListRow()
+{
+    const float room = (LIST_BOTTOM - LIST_TOP) / (float)GetListRows();
+    return room < LIST_ROW ? room : LIST_ROW;
+}
+
 static void ScrollList()
 {
     if (s_ListIndex < s_ListTop)
@@ -679,9 +753,9 @@ static void OpenList(OptionMenu *menu, const Row &row)
     s_ListTop = 0;
     ScrollList();
     GetRowPlace(menu, menu->cursor, &place, &color);
-    s_ListPlace = place.y + TEXT_BELOW_ROW - LIST_ROW * ((float)(s_ListIndex - s_ListTop) + 0.5f);
-    if (s_ListPlace + LIST_ROW * (float)GetListRows() > LIST_BOTTOM)
-        s_ListPlace = LIST_BOTTOM - LIST_ROW * (float)GetListRows();
+    s_ListPlace = place.y + TEXT_BELOW_ROW - GetListRow() * ((float)(s_ListIndex - s_ListTop) + 0.5f);
+    if (s_ListPlace + GetListRow() * (float)GetListRows() > LIST_BOTTOM)
+        s_ListPlace = LIST_BOTTOM - GetListRow() * (float)GetListRows();
     if (s_ListPlace < LIST_TOP)
         s_ListPlace = LIST_TOP;
     s_IsListOpen = true;
@@ -696,15 +770,15 @@ static bool IsClickedBeside()
     const bool isClicked = pointer.isPressed && !s_WasPressed;
     s_WasPressed = pointer.isPressed != 0;
     return isClicked && (pointer.x < LIST_LEFT || pointer.x >= LIST_RIGHT || pointer.y < s_ListPlace ||
-        pointer.y >= s_ListPlace + LIST_ROW * (float)GetListRows());
+        pointer.y >= s_ListPlace + GetListRow() * (float)GetListRows());
 }
 
 static void UseList(const Row &row)
 {
-    MenuRows rows = {LIST_LEFT, LIST_RIGHT, LIST_ROW / 2, GetListRows(), {0}};
+    MenuRows rows = {LIST_LEFT, LIST_RIGHT, GetListRow() / 2, GetListRows(), {0}};
     const int old = s_ListIndex;
     for (int i = 0; i < rows.count; i++)
-        rows.middles[i] = s_ListPlace + LIST_ROW * ((float)i + 0.5f);
+        rows.middles[i] = s_ListPlace + GetListRow() * ((float)i + 0.5f);
     MenuPointer_ReportList(&s_ListIndex, s_ListIndex, s_ListCount, s_ListIndex - s_ListTop, rows.count);
     MenuPointer_ReportRows(&rows);
     if (MenuInput_IsCrossPressed(true)) {
@@ -790,7 +864,9 @@ static void Reset()
 
 static void Confirm(OptionMenu *menu, const Row &row)
 {
-    if (HasList(row)) {
+    if (IsTable() && HasSides(row)) {
+        ChangeChoice(row, 1);
+    } else if (HasList(row)) {
         if (IsUsable(row))
             OpenList(menu, row);
         else
@@ -858,7 +934,7 @@ bool PcSettings_Update(OptionMenu *menu)
         Confirm(menu, GetPage().rows[s_Index]);
     } else if (HasValue(GetPage().rows[0]) && MenuInput_IsSquarePressed(false)) {
         Reset();
-    } else if (HasSides(GetPage().rows[s_Index])) {
+    } else if (!IsTable() && HasSides(GetPage().rows[s_Index])) {
         ChangeValue(menu, GetPage().rows[s_Index]);
     }
     return true;
@@ -892,8 +968,8 @@ static int GetWidth(const char *text, int size)
     return width;
 }
 
-static void Write(OptionMenu *menu, float x, float y, int size, unsigned int color, const char *text, bool isCentred,
-    float widest = VALUE_WIDTH, int priority = TEXT_PRIORITY)
+static void WriteWithGameFont(OptionMenu *menu, float x, float y, int size, unsigned int color, const char *text, bool isCentred,
+    float widest, int priority)
 {
     const int width = GetWidth(text, size);
     float part = 1.0f;
@@ -925,18 +1001,72 @@ static void Write(OptionMenu *menu, float x, float y, int size, unsigned int col
     }
 }
 
-// The game's own options have capitals in English. The x of a resolution stays small.
+static LabelSize GetLabelSize(int size)
+{
+    return size == TITLE_SIZE ? LABEL_TITLE : size == SMALL_SIZE ? LABEL_SMALL : LABEL_NORMAL;
+}
+
+// How many characters from here on are in the same font
+static int CountRun(const char *text, bool *isLabel)
+{
+    int count = 0;
+    *isLabel = LabelText_Has(*text);
+    while (text[count] && LabelText_Has(text[count]) == *isLabel)
+        count++;
+    return count;
+}
+
+static float GetNameWidth(const char *text, int size)
+{
+    float width = 0;
+    while (*text) {
+        char piece[MAX_TEXT];
+        bool isLabel;
+        const int count = CountRun(text, &isLabel);
+        snprintf(piece, sizeof(piece), "%.*s", count, text);
+        for (int i = 0; isLabel && i < count; i++)
+            width += LabelText_GetAdvance(GetLabelSize(size), piece[i]);
+        width += isLabel ? 0 : (float)GetWidth(piece, size) + SYMBOL_GAP;
+        text += count;
+    }
+    return width;
+}
+
+// The game's own options have upright capitals in English. The x of a resolution stays small.
 static void WriteName(OptionMenu *menu, float x, float y, int size, unsigned int color, const char *text, bool isCentred,
     float widest = VALUE_WIDTH, int priority = TEXT_PRIORITY)
 {
     char name[MAX_TEXT];
+    float width, part;
+    if (Language_Get() != LANGUAGE_ENGLISH) {
+        WriteWithGameFont(menu, x, y, size, color, text, isCentred, widest, priority);
+        return;
+    }
+    if (!(color >> 24))
+        return;
     snprintf(name, sizeof(name), "%s", text);
-    for (char *at = name; *at && Language_Get() == LANGUAGE_ENGLISH; at++) {
+    for (char *at = name; *at; at++) {
         const bool isTimes = *at == 'x' && at > name && at[-1] >= '0' && at[-1] <= '9';
         if (*at >= 'a' && *at <= 'z' && !isTimes)
             *at += 'A' - 'a';
     }
-    Write(menu, x, y, size, color, name, isCentred, widest, priority);
+    width = GetNameWidth(name, size);
+    part = isCentred && width > widest ? widest / width : 1.0f;
+    if (isCentred)
+        x -= width * part / 2;
+    for (const char *at = name; *at;) {
+        bool isLabel;
+        const int count = CountRun(at, &isLabel);
+        if (isLabel) {
+            x = LabelText_Draw(&menu->layout, x, y, GetLabelSize(size), color, at, count, part, priority);
+        } else {
+            char piece[MAX_TEXT];
+            snprintf(piece, sizeof(piece), "%.*s", count, at);
+            WriteWithGameFont(menu, x, y, size, color, piece, false, widest, priority);
+            x += (GetWidth(piece, size) + SYMBOL_GAP) * part;
+        }
+        at += count;
+    }
 }
 
 static void DrawBar(OptionMenu *menu, float y, unsigned int color, int filled)
@@ -952,10 +1082,20 @@ static void DrawBar(OptionMenu *menu, float y, unsigned int color, int filled)
     }
 }
 
+static void GetValueText(const Row &row, char *text, int size)
+{
+    int count;
+    if (!IsInput(row))
+        FindOption(row, text, size, &count);
+    else if (s_IsWaiting && &row == &GetPage().rows[s_Index])
+        snprintf(text, size, "%s", s_WaitedSteps / BLINK_STEPS % 2 ? "" : Get(s_WaitText));
+    else
+        Platform_GetInputName(GetDevice(row), Settings_Get((SettingId)row.target), text, size);
+}
+
 static void DrawValue(OptionMenu *menu, const Row &row, float y, unsigned int color)
 {
     char text[MAX_TEXT];
-    int count;
     if (row.kind == KIND_BAR) {
         const int value = Settings_Get((SettingId)row.target);
         DrawBar(menu, y, color, value * BAR_STEPS / row.optionCount);
@@ -963,12 +1103,7 @@ static void DrawValue(OptionMenu *menu, const Row &row, float y, unsigned int co
         WriteName(menu, NUMBER_MIDDLE, y + TEXT_BELOW_ROW, TEXT_SIZE, color, text, true);
         return;
     }
-    if (!IsInput(row))
-        FindOption(row, text, sizeof(text), &count);
-    else if (s_IsWaiting && &row == &GetPage().rows[s_Index])
-        snprintf(text, sizeof(text), "%s", s_WaitedSteps / BLINK_STEPS % 2 ? "" : Get(s_WaitText));
-    else
-        Platform_GetInputName(GetDevice(row), Settings_Get((SettingId)row.target), text, sizeof(text));
+    GetValueText(row, text, sizeof(text));
     WriteName(menu, VALUE_MIDDLE, y + TEXT_BELOW_ROW, TEXT_SIZE, color, text, true);
 }
 
@@ -982,7 +1117,7 @@ static void DrawHelp(OptionMenu *menu, const char *help, const LayoutColor &like
         end = (char *)GetNext(end);
     *end = 0;
     menu->helpChars++;
-    Write(menu, HELP_LEFT, HELP_TOP, TEXT_SIZE, GetColor(COLOR_WHITE, like), shown, false);
+    WriteWithGameFont(menu, HELP_LEFT, HELP_TOP, TEXT_SIZE, GetColor(COLOR_WHITE, like), shown, false, VALUE_WIDTH, TEXT_PRIORITY);
 }
 
 const char *PcSettings_GetRowHelp(void)
@@ -1027,14 +1162,14 @@ static void DrawArrow(OptionMenu *menu, float x, float y, float half, unsigned i
 
 static bool IsBehindList(float top)
 {
-    return s_IsListOpen && top + 2 * HALF_ROW > s_ListPlace && top < s_ListPlace + LIST_ROW * (float)GetListRows();
+    return s_IsListOpen && top + 2 * HALF_ROW > s_ListPlace && top < s_ListPlace + GetListRow() * (float)GetListRows();
 }
 
 static void DrawRows(OptionMenu *menu)
 {
     const Page &page = GetPage();
-    for (int i = 0; i < ROWS && s_Top + i < page.rowCount; i++) {
-        const Row &row = page.rows[s_Top + i];
+    for (int i = 0; i < page.rowCount; i++) {
+        const Row &row = page.rows[i];
         const bool isChosen = menu->cursor == i;
         const bool isUsable = IsUsable(row);
         LayoutColor like;
@@ -1066,26 +1201,56 @@ static void DrawBox(OptionMenu *menu, float left, float top, float right, float 
     Gfx_DrawPoly(corners, 0.0f, 0.0f, 0, 0, -1, Layout_GetLayer(&menu->layout), priority);
 }
 
+static void DrawCell(OptionMenu *menu, int index, const LayoutColor &like)
+{
+    const bool isChosen = s_Index == index;
+    const bool isBack = index == GetPage().rowCount;
+    const int row = isBack ? GetTableRows() : index % GetTableRows();
+    const float left = TABLE_LEFT + (float)(isBack ? 0 : index / GetTableRows()) * TABLE_WIDTH;
+    const float right = left + (isBack ? COLUMNS : 1) * TABLE_WIDTH;
+    const float top = TABLE_TOP + (float)row * GetCellHeight();
+    const float middle = top + GetCellHeight() / 2;
+    const int textPriority = LIST_TEXT_PRIORITY - Layout_GetPartPriority(&menu->layout, 0);
+    const unsigned int color = GetColor(isChosen ? COLOR_CHOSEN : COLOR_WHITE, like);
+    const unsigned int box = isChosen ? COLOR_LIST_BORDER : COLOR_CELL;
+    char text[MAX_TEXT];
+    DrawBox(menu, left + CELL_GAP, top + CELL_GAP, right - CELL_GAP, top + GetCellHeight() - CELL_GAP,
+        (box & 0xFFFFFF) | (box >> 24) * like.rgba[3] / 255 << 24, LIST_TEXT_PRIORITY - 1);
+    if (isBack) {
+        WriteName(menu, (left + right) / 2, middle, SMALL_SIZE, color, Get(s_BackText), true, LIST_TEXT, textPriority);
+        return;
+    }
+    WriteName(menu, left + CELL_TEXT, middle, SMALL_SIZE, color, Get(GetPage().rows[index].name), false, LIST_TEXT, textPriority);
+    GetValueText(GetPage().rows[index], text, sizeof(text));
+    WriteName(menu, left + CELL_VALUE, middle, SMALL_SIZE, isChosen ? color : GetColor(COLOR_VALUE, like), text, true, CELL_VALUE_WIDTH, textPriority);
+}
+
+static void DrawTable(OptionMenu *menu, const LayoutColor &like)
+{
+    for (int i = 0; i <= GetPage().rowCount; i++)
+        DrawCell(menu, i, like);
+}
+
 static void DrawList(OptionMenu *menu, const Row &row)
 {
-    const float bottom = s_ListPlace + LIST_ROW * (float)GetListRows();
-    const float marked = s_ListPlace + LIST_ROW * (float)(s_ListIndex - s_ListTop);
+    const float bottom = s_ListPlace + GetListRow() * (float)GetListRows();
+    const float marked = s_ListPlace + GetListRow() * (float)(s_ListIndex - s_ListTop);
     const int textPriority = LIST_TEXT_PRIORITY - Layout_GetPartPriority(&menu->layout, 0);
     int count;
     const int now = FindOption(row, 0, 0, &count);
     DrawBox(menu, LIST_LEFT - LIST_BORDER, s_ListPlace - LIST_BORDER, LIST_RIGHT + LIST_BORDER, bottom + LIST_BORDER,
         COLOR_LIST_BORDER, LIST_TEXT_PRIORITY - 1);
     DrawBox(menu, LIST_LEFT, s_ListPlace, LIST_RIGHT, bottom, COLOR_LIST | 0xFF000000, LIST_TEXT_PRIORITY - 1);
-    DrawBox(menu, LIST_LEFT, marked, LIST_RIGHT, marked + LIST_ROW, COLOR_LIST_BORDER, LIST_TEXT_PRIORITY - 1);
+    DrawBox(menu, LIST_LEFT, marked, LIST_RIGHT, marked + GetListRow(), COLOR_LIST_BORDER, LIST_TEXT_PRIORITY - 1);
     for (int i = 0; i < GetListRows(); i++) {
         const int index = s_ListTop + i;
-        const float y = s_ListPlace + LIST_ROW * ((float)i + 0.5f);
+        const float y = s_ListPlace + GetListRow() * ((float)i + 0.5f);
         const unsigned int color = index == s_ListIndex ? COLOR_CHOSEN : index == now ? COLOR_VALUE : COLOR_WHITE;
         char name[MAX_TEXT];
         int value;
         if (!GetOption(row, index, &value, name, sizeof(name)))
             break;
-        WriteName(menu, (LIST_LEFT + LIST_RIGHT) / 2, y, TEXT_SIZE, color | 0xFF000000, name, true, LIST_TEXT, textPriority);
+        WriteName(menu, (LIST_LEFT + LIST_RIGHT) / 2, y, GetListRow() < SMALL_ROW ? SMALL_SIZE : TEXT_SIZE, color | 0xFF000000, name, true, LIST_TEXT, textPriority);
         if ((i == 0 && s_ListTop > 0) || (i == GetListRows() - 1 && index < s_ListCount - 1))
             DrawArrow(menu, LIST_ARROW, y, i ? HALF_ARROW : -HALF_ARROW, color | 0xFF000000, LIST_TEXT_PRIORITY);
     }
@@ -1111,16 +1276,21 @@ bool PcSettings_Draw(OptionMenu *menu)
     if (s_Page == PAGE_NONE)
         return false;
     GetRowPlace(menu, BACK_ROW, &place, &like);
-    if (menu->cursor == BACK_ROW || !HasSides(GetPage().rows[s_Index]) || HasList(GetPage().rows[s_Index]))
+    if (IsTable() || menu->cursor == BACK_ROW || !HasSides(GetPage().rows[s_Index]) || HasList(GetPage().rows[s_Index]))
         Layout_SetFlags(&menu->layoutB0, g_LayoutHidden);
     Layout_Draw(&menu->layout);
-    Layout_Draw(&menu->layoutB0);
-    MenuIndicator_Draw(&menu->indicator);
-    DrawRows(menu);
-    WriteName(menu, place.x + LABEL_LEFT, place.y + TEXT_BELOW_ROW, TEXT_SIZE,
-        GetColor(menu->cursor == BACK_ROW ? COLOR_CHOSEN : COLOR_WHITE, like), Get(s_BackText), false);
+    if (!IsTable())
+        Layout_Draw(&menu->layoutB0);
+    if (IsTable()) {
+        DrawTable(menu, like);
+    } else {
+        MenuIndicator_Draw(&menu->indicator);
+        DrawRows(menu);
+        WriteName(menu, place.x + LABEL_LEFT, place.y + TEXT_BELOW_ROW, TEXT_SIZE,
+            GetColor(menu->cursor == BACK_ROW ? COLOR_CHOSEN : COLOR_WHITE, like), Get(s_BackText), false);
+    }
     WriteName(menu, TITLE_LEFT, TITLE_TOP, TITLE_SIZE, GetColor(COLOR_WHITE, like), Get(GetPage().name), false);
-    if (menu->cursor != BACK_ROW)
+    if (s_Index != GetPage().rowCount)
         DrawHelp(menu, Get(GetPage().rows[s_Index].help), like);
     if (s_IsListOpen)
         DrawList(menu, GetPage().rows[s_Index]);

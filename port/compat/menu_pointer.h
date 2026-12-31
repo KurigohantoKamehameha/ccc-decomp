@@ -16,7 +16,7 @@ typedef struct MenuGrid {
     int scrolls;
 } MenuGrid;
 
-#define MENU_POINTER_ROWS 12
+#define MENU_POINTER_ROWS 16
 
 typedef struct MenuRows {
     float left, right;

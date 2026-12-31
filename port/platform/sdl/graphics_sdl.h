@@ -7,7 +7,7 @@
 #include <SDL3/SDL.h>
 
 // Wishes that replace the settings for this run: --renderer automatic, vulkan, direct3d12, opengl or software, and --scale N for N times the points of the PSP's screen.
-// --rate 30, 60 or 120 is the number of pictures per second. --low-power takes the power-saving chip of computers with two.
+// --rate 30 or 60 is the number of pictures per second. --low-power takes the power-saving chip of computers with two.
 void GraphicsSdl_ReadArguments(int argc, char **argv);
 // Without a window finished pictures go to Platform_Present. The window may be replaced by another one. Returns 0 for the
 // software renderer, which is also the answer when this computer has nothing suitable.

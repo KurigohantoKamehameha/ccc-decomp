@@ -410,6 +410,27 @@ static void FindStill(Step *step, const Step *before)
     }
 }
 
+// The camera that most of the standing scenery is seen with, in this step and in the one before.
+static void FindMainCamera(Step *step, const Step *before)
+{
+    const Part *chosen = 0;
+    int votes = 0;
+    int i;
+    for (i = 0; i < step->partCount; i++) {
+        const Part *part = &step->parts[i];
+        if (!HasPlace(part) || part->partner == NONE || !IsSameView(&part->batch, &before->parts[part->partner].batch))
+            continue;
+        if (!votes)
+            chosen = part;
+        votes += !memcmp(chosen->batch.camera, part->batch.camera, sizeof(part->batch.camera)) ? 1 : -1;
+    }
+    step->hasMainCamera = chosen != 0;
+    if (!chosen)
+        return;
+    memcpy(step->mainCamera, chosen->batch.camera, sizeof(step->mainCamera));
+    memcpy(step->mainCameraBefore, before->parts[chosen->partner].batch.camera, sizeof(step->mainCameraBefore));
+}
+
 int Motion_Match(Step *step, Step *before)
 {
     int seen = 0;
@@ -422,6 +443,7 @@ int Motion_Match(Step *step, Step *before)
     FindPartners(step, before, 1);
     FindPartners(step, before, 0);
     FindStill(step, before);
+    FindMainCamera(step, before);
     for (i = 0; i < step->partCount; i++) {
         const Part *part = &step->parts[i];
         if (part->isKept && !part->batch.isThrough && !part->batch.label && part->w > 0) {
@@ -653,6 +675,12 @@ static void TurnVertices(ClipVertex *points, int count)
     }
 }
 
+// Things that come, go or change their shape still stand in the scene, so they follow its camera.
+static int IsInScene(const Part *part, const Step *step)
+{
+    return step->hasMainCamera && !part->batch.isThrough && !memcmp(part->batch.camera, step->mainCamera, sizeof(step->mainCamera));
+}
+
 // Returns 0 when it stays where it is.
 static int MoveBetween(const Step *step, const Step *before, const Part *part, float along, ClipVertex *points)
 {
@@ -664,9 +692,13 @@ static int MoveBetween(const Step *step, const Step *before, const Part *part, f
         from = &before->points[before->parts[part->partner].firstPoint];
     if (from && !memcmp(from, to, count * sizeof(*to)))
         return 0;
+    if (part->batch.isThrough && !from)
+        return 0;
     if (from && (IsSameContent(part, from, to) || IsStanding(step, part, before, &before->parts[part->partner])))
         MixVertices(part, from, to, along, points);
     else if (part->still != NONE && GetCameraMove(part->batch.camera, before->parts[part->still].batch.camera, move))
+        MixCameras(move, to, count, along, points);
+    else if (IsInScene(part, step) && GetCameraMove(step->mainCamera, step->mainCameraBefore, move))
         MixCameras(move, to, count, along, points);
     else
         return 0;

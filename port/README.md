@@ -73,6 +73,7 @@ port/tools/build_basis.sh basis windows-x86 basis-windows       # or linux-x86
 cmake --preset windows-x86 -DBASIS_DIR=/path/to/basis-windows
 ```
 
+The letters of the PC settings in English are drawn from Open Sans (SIL Open Font License 1.1) by `tools/make_letters.py`.
 The option to redraw movies uses two networks of [Anime4K](https://github.com/bloc97/Anime4K) (MIT license), which are part of the shaders here.
 
 ## Installing the game's data
@@ -111,7 +112,7 @@ save folder from the PSP (`NPJH50247DATA00`, or `ULUS10576DATA00` of the America
 | clicking a prompt, a tab or a picture | what it says: `□ > HELP`, the pages of the information matrix, the gallery, a floor of the dungeon |
 | Mouse wheel | up, down |
 | Q, E | L, R: tabs, camera |
-| hold F, or the right trigger of a gamepad | runs scenes of the story and battles twice as fast, without sound |
+| hold F, or the right trigger of a gamepad | runs scenes of the story and battles four times as fast, without sound, and turns the pages up to the next choice |
 | T, or the left trigger of a gamepad | auto mode on or off: dialogues turn their pages when the voice has ended |
 | Left, right, confirm or a click in the backlog | chooses a line with a voice and plays it again |
 | F5, F9 | quick save, quick load; only where the player can walk around |

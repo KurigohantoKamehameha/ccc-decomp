@@ -1,5 +1,7 @@
 #include "fast_forward.h"
 
+#include "wide.h"
+
 #include "game/battle_funcs.h"
 #include "game/event_funcs.h"
 
@@ -16,6 +18,8 @@ extern "C" {
 #define SLIDE_TIME 6
 #define PANEL_WIDTH 190
 #define PANEL_TOP 12
+// Narration begins at the top, so the panel is at the bottom there.
+#define NARRATION_TOP 236
 // Battles have the health of the enemy there, so a small one without a word is below that.
 #define BATTLE_WIDTH 92
 #define BATTLE_TOP 47
@@ -38,9 +42,15 @@ extern "C" {
 #define COLOR_YELLOW 0x71F7FF
 #define COLOR_WHITE 0xFFFFFF
 
+// In vertical blanks. Between two events of a scene there is none for a moment.
+#define LONGEST_GAP 30
+
 int FastForward_IsPossible(void)
 {
-    return Event_Get() || Event_IsActive() || Battle_Get();
+    static int until;
+    if (Event_Get() || Event_IsActive() || Battle_Get())
+        until = Kernel_GetVblankCount() + LONGEST_GAP;
+    return Kernel_GetVblankCount() < until;
 }
 
 static uint32_t Fade(uint32_t color, int alpha)
@@ -114,7 +124,7 @@ void FastForward_Draw(void)
     }
     if (isOn || !time) {
         width = Battle_Get() ? BATTLE_WIDTH : PANEL_WIDTH;
-        top = Battle_Get() ? BATTLE_TOP : PANEL_TOP;
+        top = Battle_Get() ? BATTLE_TOP : Wide_IsNarrating() ? NARRATION_TOP : PANEL_TOP;
     }
     time++;
     left = SCREEN_WIDTH - width * shown * (2 * SLIDE_TIME - shown) / (SLIDE_TIME * SLIDE_TIME);
@@ -129,6 +139,6 @@ void FastForward_Draw(void)
     DrawArrows(time, left + 20, top);
     if (width == PANEL_WIDTH)
         Overlay_Text(left + 68, top + 4, width, PANEL_HEIGHT, TEXT_SIZE, Fade(COLOR_WHITE, 0xFF), texts[Language_Get()]);
-    Overlay_Text(left + width - 22, top + 4, width, PANEL_HEIGHT, TEXT_SIZE, Fade(COLOR_YELLOW, 0xFF), "x2");
+    Overlay_Text(left + width - 22, top + 4, width, PANEL_HEIGHT, TEXT_SIZE, Fade(COLOR_YELLOW, 0xFF), "x4");
     Overlay_End();
 }

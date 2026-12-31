@@ -35,7 +35,7 @@ static const Setting s_Settings[SETTING_COUNT] = {
     // Times the PSP's points in both directions, or 0 for as many as the monitor has
     [SETTING_SCALE] = {"scale", 0, 0, 16},
     [SETTING_TEXTURE_PACK] = {"texture pack", 1, 0, 1},
-    [SETTING_RATE] = {"pictures per second", 60, 30, 240},
+    [SETTING_RATE] = {"pictures per second", 60, 30, 60},
     [SETTING_SHOWS_RATE] = {"shows rate", 0, 0, 1},
     [SETTING_VOLUME] = {"volume", 10, 0, 10},
     [SETTING_IS_QUIET_BEHIND] = {"quiet in background", 0, 0, 1},

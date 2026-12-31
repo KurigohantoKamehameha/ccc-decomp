@@ -37,9 +37,13 @@ PROMPTS = {
         177: [('L', 1, 2, 13, 11, DISC)],
         178: [('R', 1, 2, 13, 11, DISC)],
     },
+    # The sign over doors and people
+    'interface/cmn/i_bpt.txb': {0: [disc('CIRCLE', 24, 13)]},
     'interface/dungeon/i_dun.txb': {172: [('SQUARE', 36, 20, 8, 8, PANEL)]},
     'interface/equip/equip_00.txb': {
         6: [disc('CIRCLE', 3)], 7: [disc('TRIANGLE', 1)], 8: [disc('SQUARE', 1)], 9: [disc('SQUARE', 1)]},
+    'interface/infomatrixex/0000.txb': {45: [disc('CROSS', 0)], 132: [disc('CIRCLE', 0)]},
+    'interface/item/item_00.txb': {5: [disc('SQUARE', 0)], 6: [disc('SQUARE', 0)]},
     'interface/myroom/myroom.txb': {52: [disc('CROSS', 0)]},
     'interface/nameentry/0000.txb': {
         7: [disc('TRIANGLE', 1)], 8: [disc('SQUARE', 1)],

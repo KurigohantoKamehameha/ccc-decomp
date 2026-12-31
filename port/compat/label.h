@@ -21,6 +21,8 @@ typedef enum LabelPlace {
     LABEL_MOVIE,
     // It goes to the lower edge of the screen, but not to a side.
     LABEL_BOTTOM,
+    // The same with the upper edge.
+    LABEL_TOP,
     // It goes to the nearest edge of the screen.
     LABEL_EDGE,
     // It is pulled apart from its middle, so that it surrounds the screen.

@@ -109,7 +109,9 @@ static int GetMonitorChoice(int index, int *value, char *name, int size)
     return isThere;
 }
 
-// Every size the monitor can show, the largest first, each one once.
+// The sizes the monitor can show, the largest first, each one once. The menu shows no more than these at once.
+#define MOST_SIZES 14
+
 static int GetSizeChoice(int index, int *value, char *name, int size)
 {
     const SDL_DisplayID monitor = GetMonitor(Settings_Get(SETTING_MONITOR));
@@ -118,7 +120,7 @@ static int GetSizeChoice(int index, int *value, char *name, int size)
     int last = 0;
     int isThere = 0;
     int i;
-    for (i = 0; i < count && !isThere; i++) {
+    for (i = 0; i < count && !isThere && index < MOST_SIZES; i++) {
         const int packed = modes[i]->w << 16 | modes[i]->h;
         if (packed == last)
             continue;

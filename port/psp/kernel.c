@@ -16,7 +16,7 @@
 #define MAX_VBLANK_HANDLERS 16
 #define VBLANK_INTERRUPT 30
 // While the game runs faster, nobody needs more pictures than it usually makes.
-#define FAST_PICTURE_TIME 33333
+#define FAST_PICTURE_TIME 16000
 // Compilers for other machines use more stack than the PSP's.
 #define EXTRA_STACK 0x40000
 // In millionths of a second

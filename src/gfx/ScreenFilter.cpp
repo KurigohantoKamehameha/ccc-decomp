@@ -6,6 +6,9 @@
 #include "game/vec.h"
 #include "game/gu.h"
 #include "game/gfx_cmd.h"
+#ifdef CCC_PORT
+#include "wide.h"
+#endif
 
 void *ScreenFilter_Get(void)
 {
@@ -100,6 +103,11 @@ void ScreenFilter_Draw(ScreenFilter *screenFilter)
         for (int j = 0; j < 4; j++) {
             vertex[j].color = screenFilter->colors[(i / 3 + j / 2) * 4 + i % 3 + j % 2];
         }
+#ifdef CCC_PORT
+        // The tint also goes over what a picture of another shape shows more of.
+        for (int j = 0; j < 4; j++)
+            Wide_ReachEdges(&vertex[j].x, &vertex[j].y);
+#endif
         sceGuDrawArray(GU_TRIANGLE_STRIP, (void *)GU_VERTEX_TEXTURED_SCREEN, 4, 0, vertex);
     }
     sceGuEnable(GU_TEXTURE);

@@ -10,6 +10,8 @@ void Wide_GetView(float *x, float *y);
 void Wide_GetDrawnView(float *x, float *y);
 // Whether that has just changed
 bool Wide_HasChanged();
+// Moves a corner that lies on an edge of the PSP's screen to that of the picture.
+void Wide_ReachEdges(float *x, float *y);
 // While one of these lives, the 2D things the game draws belong there.
 class WidePlace {
 public:
@@ -24,6 +26,8 @@ struct MobLayout;
 struct RenderTask;
 // Where a task of a script belongs: the dialogue with its portraits, the name of the place, or wherever the things around it go
 LabelPlace Wide_FindPlace(const MobLayout *layout, const RenderTask *task);
+// Whether text begins at the top of the screen, as in narration and the book of a chapter
+bool Wide_IsNarrating();
 // The game's 2D commands wait in a list. Each has room in front of it for its place.
 const int WIDE_MARK_SIZE = 8;
 void *Wide_Mark(void *room);

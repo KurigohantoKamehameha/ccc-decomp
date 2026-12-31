@@ -1,4 +1,5 @@
 #include "english.h"
+#include "label_text.h"
 #include "own_letters.h"
 
 #include "../platform/platform.h"
@@ -222,6 +223,8 @@ int English_HasOwnLetters(const void *pixels)
 {
     if (Language_Get() != LANGUAGE_ENGLISH)
         return 0;
+    if (LabelText_Owns(pixels))
+        return 1;
     for (unsigned int i = 0; i < sizeof(s_Letters) / sizeof(s_Letters[0]); i++) {
         for (int number = s_Letters[i].first; number <= s_Letters[i].last; number++) {
             if (IsInPicture(number, (const char *)pixels))

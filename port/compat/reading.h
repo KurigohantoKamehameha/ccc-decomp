@@ -1,4 +1,4 @@
-// Auto mode: turns the pages of dialogues and narrations by itself.
+// Auto mode: turns the pages of dialogues and narrations by itself. Fast-forward does the same, without waiting for voices.
 #ifndef PORT_READING_H
 #define PORT_READING_H
 

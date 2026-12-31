@@ -23,6 +23,9 @@
 #include "game/vfpu_funcs.h"
 #include "game/gu.h"
 #include "game/vram.h"
+#ifdef CCC_PORT
+#include "label.h"
+#endif
 
 using namespace vec_ops;
 
@@ -374,6 +377,10 @@ void Shadow_DrawOnGround(Shadow *shadow, CollisionMesh *collisionMesh, int *seen
                         v[1].y += 0.01f;
                         v[2].y += 0.01f;
                         color = BgField_GetLight()->shadowColor;
+#ifdef CCC_PORT
+                        // The same piece of the ground with the same shadow on it
+                        Label_Shapes((const void *)((unsigned long)shadow * 31 + triIndex * 16), 0);
+#endif
                         Shadow_DrawTriangle((Vec4 *)v, -1,
                             ((int)(alpha * 255.0f) & 0xFF) << 24 | (color >> 16 & 0xFF) << 16 |
                                 (color >> 8 & 0xFF) << 8 | (color & 0xFF));
@@ -381,6 +388,9 @@ void Shadow_DrawOnGround(Shadow *shadow, CollisionMesh *collisionMesh, int *seen
                 }
             }
         }
+#ifdef CCC_PORT
+        Label_Shapes(0, 0);
+#endif
     }
 }
 

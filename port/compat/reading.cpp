@@ -19,6 +19,8 @@ static const int AFTER_VOICE = 30;
 static const int AFTER_BACKLOG = 60;
 static const int LEAST_TIME = 90;
 static const int TIME_PER_BYTE = 4;
+// Fast-forward passes these faster, so that a page can still be seen.
+static const int FAST_TIME = 48;
 
 enum State {
     STATE_NONE,
@@ -28,6 +30,7 @@ enum State {
 
 static State s_State;
 static int s_ReadUntil;
+static int s_DoneSince;
 static int s_VoiceEnd;
 static bool s_HasVoice;
 
@@ -40,8 +43,10 @@ void Reading_StartText(const char *text)
 
 void Reading_EndText(void)
 {
-    if (s_State == STATE_WRITING)
+    if (s_State == STATE_WRITING) {
         s_State = STATE_DONE;
+        s_DoneSince = Kernel_GetVblankCount();
+    }
 }
 
 bool Reading_IsPressed(int button)
@@ -54,6 +59,12 @@ bool Reading_IsPressed(int button)
         if (s_State == STATE_DONE)
             s_State = STATE_NONE;
         return false;
+    }
+    if (Kernel_GetSpeed() > 1 && s_State == STATE_DONE && !Choice_IsActive() && !Backlog_IsOpen()) {
+        if (now - s_DoneSince < FAST_TIME)
+            return false;
+        s_State = STATE_NONE;
+        return true;
     }
     if (Sound_IsStreamPlaying(g_Sound, CHANNEL_VOICE)) {
         s_HasVoice = true;
