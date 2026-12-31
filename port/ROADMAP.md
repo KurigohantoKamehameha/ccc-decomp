@@ -168,7 +168,7 @@ Options asked for:
 | Audio | output device; separate volume for music, voices, effects and movies, where the game has none of its own; mute while the window is in the background |
 | Controls | button symbols: automatic, PlayStation, Xbox, keyboard and mouse; swap confirm and back; vibration; dead zone and sensitivity of the sticks; camera on the right stick or the mouse |
 | Buttons and keys | changing every button and key, those for fast-forward, quick save and quick load included |
-| System | language, changed without a restart; text size (the speed is in the game's own options, "instant" included); auto mode; autosave when changing areas; pause when the window loses focus; open the folders of saves and screenshots; import and export PSP saves |
+| System | language (the game starts again by itself and goes on in the same place); text size (the speed is in the game's own options, "instant" included); auto mode; autosave when changing areas; pause when the window loses focus; open the folders of saves and screenshots; import and export PSP saves |
 
 Blur and glow need no switch: of the 197 settings for places only two have the glow on, and there it is fully transparent. The blur behind
 narration belongs to the text.
@@ -182,9 +182,14 @@ Features these need, besides the ones under Input and Picture:
 - [x] Quick save (F5) and quick load (F9), wherever the game allows saves
 - [x] Autosave when changing areas, in a place of its own so that it never replaces a save of the player
 - [x] Vibration, which follows the shakes of the camera in the game
-- [ ] DualSense: adaptive triggers and light bar, the touchpad as a mouse, motion for the free camera, and real haptic feedback instead of
-      plain vibration. The haptic feedback is played like sound and only works over a cable; without one it becomes ordinary vibration.
-      The game has no data for any of this, so the effects are the port's own. Each part can be switched off.
+- [ ] DualSense. The game has no data for any of this, so the effects are the port's own. Each part can be switched off.
+  - [x] The light bar has the colour of the Servant and breathes when that one is nearly defeated (also DualShock 4 and others with a light)
+  - [x] The touchpad works as a mouse, and turns the free camera
+  - [x] Turning the controller turns the free camera (off by default)
+  - [x] Triggers push back at the point where they count as pressed
+  - [ ] Real haptic feedback instead of plain vibration. It is played like sound and only works over a cable; without one it stays ordinary
+        vibration.
+  - All of it is only tested with a simulated controller so far, not with a real one.
 - [x] A free camera on the right stick or the mouse, in dungeons and wherever else the game lets L and R turn it. Rooms with a fixed view,
       scenes and battles keep theirs. The mouse turns it directly, the stick has a curve and starts and stops softly. It turns all the way
       round like the game's own, and tilts within limits: above the horizon only in dungeons, never far enough to see what was not built.

@@ -1,5 +1,6 @@
 // Desktop computers: window, keyboard, gamepad and clock through SDL3.
 #include "../platform.h"
+#include "gamepad_extras.h"
 #include "input.h"
 #include "input_method.h"
 #include "graphics_sdl.h"
@@ -34,6 +35,11 @@
 // Sound that waits is sound that comes late, but the next piece only arrives with the next frame. In sample pairs.
 #define WANTED_QUEUE (SAMPLE_RATE / 25)
 #define LOOK_LENGTH 150
+// A finger from one side of a touchpad to the other moves the pointer or turns the camera this far.
+#define TOUCHPAD_WAY 700
+#define TOUCHPAD_LOOK 1500
+// The camera turns a little further than the hands, as if the mouse moved this much for every degree.
+#define MOTION_LOOK 15
 #define LEAST_QUEUE (SAMPLE_RATE / 200)
 #define LONGEST_QUEUE (SAMPLE_RATE / 10)
 #define DEVICE_PIECE "512"
@@ -52,8 +58,14 @@ static SDL_Gamepad *s_Gamepad;
 static PlatformDevice s_Device;
 // The way of the mouse for the camera, and when the game asked for it last
 static float s_LookX, s_LookY;
+// The same for the touchpad and for turning the gamepad
+static float s_HandX, s_HandY;
 static Uint64 s_LookTime;
 static int s_IsMouseCaught;
+// The touchpad moves the pointer: how far since the last frame, and where it was put
+static int s_IsPointing;
+static float s_FingerX, s_FingerY;
+static float s_PutX, s_PutY;
 static PlatformTyping s_Typing;
 static int s_TypingX, s_TypingY;
 // What the input method has not finished yet, and what waits to be read
@@ -173,6 +185,7 @@ void Platform_Shutdown(void)
 {
     InputMethod_Stop();
     GraphicsSdl_Close();
+    GamepadExtras_Close();
     SDL_Quit();
     if (s_StartsAgain)
         StartAgain();
@@ -483,6 +496,52 @@ static void CatchMouse(void)
     s_LookX = s_LookY = 0;
 }
 
+static int IsLooking(void)
+{
+    return s_LookTime && SDL_GetTicks() - s_LookTime < LOOK_LENGTH && Settings_Get(SETTING_CAMERA) != CAMERA_CONTROL_BUTTONS;
+}
+
+static void MovePointer(void)
+{
+    float x, y;
+    int width, height;
+    if (!s_FingerX && !s_FingerY)
+        return;
+    SDL_GetWindowSize(s_Window, &width, &height);
+    SDL_GetMouseState(&x, &y);
+    s_PutX = SDL_clamp(x + s_FingerX, 0, (float)width - 1);
+    s_PutY = SDL_clamp(y + s_FingerY, 0, (float)height - 1);
+    s_FingerX = s_FingerY = 0;
+    s_IsPointing = 1;
+    SDL_WarpMouseInWindow(s_Window, s_PutX, s_PutY);
+}
+
+// The system also tells when the pointer was moved by the touchpad.
+static int IsMouse(const SDL_MouseMotionEvent *motion)
+{
+    return !s_IsPointing || SDL_fabsf(motion->x - s_PutX) > 2 || SDL_fabsf(motion->y - s_PutY) > 2;
+}
+
+static void HandleExtras(const SDL_Event *event)
+{
+    float x, y;
+    if (SDL_GetKeyboardFocus() != s_Window)
+        return;
+    if (GamepadExtras_ReadFinger(event, &x, &y)) {
+        s_Device = PLATFORM_DEVICE_GAMEPAD;
+        if (IsLooking()) {
+            s_HandX += x * TOUCHPAD_LOOK;
+            s_HandY += y * TOUCHPAD_LOOK / 2;
+        } else {
+            s_FingerX += x * TOUCHPAD_WAY;
+            s_FingerY += y * TOUCHPAD_WAY / 2;
+        }
+    } else if (s_Device == PLATFORM_DEVICE_GAMEPAD && IsLooking() && GamepadExtras_ReadTurn(event, &x, &y)) {
+        s_HandX += x * MOTION_LOOK;
+        s_HandY += y * MOTION_LOOK;
+    }
+}
+
 int Platform_PumpEvents(void)
 {
     SDL_Event event;
@@ -518,6 +577,17 @@ int Platform_PumpEvents(void)
             break;
         case SDL_EVENT_GAMEPAD_BUTTON_DOWN:
             s_Device = PLATFORM_DEVICE_GAMEPAD;
+            if (event.gbutton.button == SDL_GAMEPAD_BUTTON_TOUCHPAD && s_IsPointing) {
+                Tap(PAD_CIRCLE);
+                s_IsClicked = 1;
+            } else {
+                s_IsPointing = 0;
+            }
+            break;
+        case SDL_EVENT_GAMEPAD_TOUCHPAD_DOWN:
+        case SDL_EVENT_GAMEPAD_TOUCHPAD_MOTION:
+        case SDL_EVENT_GAMEPAD_SENSOR_UPDATE:
+            HandleExtras(&event);
             break;
         case SDL_EVENT_GAMEPAD_AXIS_MOTION:
             if (SDL_abs(event.gaxis.value) > STICK_MOVED)
@@ -528,6 +598,9 @@ int Platform_PumpEvents(void)
             s_Wheel = SDL_clamp(s_Wheel + event.wheel.y, -MOST_WHEEL, MOST_WHEEL);
             break;
         case SDL_EVENT_MOUSE_MOTION:
+            if (!IsMouse(&event.motion))
+                break;
+            s_IsPointing = 0;
             s_Device = PLATFORM_DEVICE_KEYBOARD;
             s_LookX += event.motion.xrel;
             s_LookY += event.motion.yrel;
@@ -538,13 +611,16 @@ int Platform_PumpEvents(void)
             s_IsClicked |= event.button.button == SDL_BUTTON_LEFT;
             break;
         case SDL_EVENT_GAMEPAD_ADDED:
-            if (!s_Gamepad)
+            if (!s_Gamepad) {
                 s_Gamepad = SDL_OpenGamepad(event.gdevice.which);
+                GamepadExtras_Open(s_Gamepad);
+            }
             break;
         case SDL_EVENT_GAMEPAD_REMOVED:
             if (s_Gamepad && SDL_GetGamepadID(s_Gamepad) == event.gdevice.which) {
                 SDL_CloseGamepad(s_Gamepad);
                 s_Gamepad = 0;
+                GamepadExtras_Open(0);
             }
             break;
         case SDL_EVENT_WINDOW_EXPOSED:
@@ -554,6 +630,8 @@ int Platform_PumpEvents(void)
         }
     }
     Input_NoteGamepad(s_Gamepad);
+    GamepadExtras_Update();
+    MovePointer();
     CatchMouse();
     if (SmallPicture_IsWanted())
         TakeSmallPicture();
@@ -673,15 +751,23 @@ void Platform_ReadPad(PlatformPad *pad)
     pad->stickY = ToStick(y);
 }
 
+// What was counted since the last step
+static void GetCounted(PlatformLook *look)
+{
+    memset(look, 0, sizeof(*look));
+    if (Input_IsSilent(s_Gamepad))
+        return;
+    look->mouseX = s_HandX + (s_IsMouseCaught ? s_LookX : 0);
+    look->mouseY = s_HandY + (s_IsMouseCaught ? s_LookY : 0);
+}
+
 void Platform_PeekLook(PlatformLook *look)
 {
     static SDL_Event events[256];
     int count, i;
-    memset(look, 0, sizeof(*look));
+    GetCounted(look);
     if (!s_IsMouseCaught || Input_IsSilent(s_Gamepad))
         return;
-    look->mouseX = s_LookX;
-    look->mouseY = s_LookY;
     SDL_PumpEvents();
     count = SDL_PeepEvents(events, SDL_arraysize(events), SDL_PEEKEVENT, SDL_EVENT_MOUSE_MOTION, SDL_EVENT_MOUSE_MOTION);
     for (i = 0; i < count; i++) {
@@ -693,13 +779,9 @@ void Platform_PeekLook(PlatformLook *look)
 void Platform_ReadLook(PlatformLook *look)
 {
     int x = 0, y = 0;
-    memset(look, 0, sizeof(*look));
     s_LookTime = SDL_GetTicks();
-    if (s_IsMouseCaught && !Input_IsSilent(s_Gamepad)) {
-        look->mouseX = s_LookX;
-        look->mouseY = s_LookY;
-    }
-    s_LookX = s_LookY = 0;
+    GetCounted(look);
+    s_LookX = s_LookY = s_HandX = s_HandY = 0;
     if (!s_Gamepad || Input_IsSilent(s_Gamepad))
         return;
     x = SDL_GetGamepadAxis(s_Gamepad, SDL_GAMEPAD_AXIS_RIGHTX);
@@ -725,7 +807,7 @@ void Platform_GetPointer(PlatformPointer *pointer)
     scale = GetWindowScale(width, height);
     pointer->x = (x - (width - PICTURE_WIDTH * scale) / 2) / scale;
     pointer->y = (y - (height - PICTURE_HEIGHT * scale) / 2) / scale;
-    pointer->isThere = !s_IsMouseCaught && s_Device == PLATFORM_DEVICE_KEYBOARD && SDL_GetMouseFocus() == s_Window;
+    pointer->isThere = !s_IsMouseCaught && (s_IsPointing || s_Device == PLATFORM_DEVICE_KEYBOARD) && SDL_GetMouseFocus() == s_Window;
     pointer->isPressed = s_IsClicked || buttons & SDL_BUTTON_LMASK;
 }
 

@@ -4,8 +4,6 @@
 #include "../platform.h"
 
 #define TRIGGER_PULLED 16000
-// Triggers are no buttons for SDL and get numbers behind them.
-#define FIRST_TRIGGER 101
 
 typedef struct FixedKey {
     SDL_Scancode key;
@@ -84,8 +82,8 @@ int Input_IsKeyHeld(InputAction action)
 
 static int IsHeld(SDL_Gamepad *gamepad, int code)
 {
-    if (code >= FIRST_TRIGGER)
-        return SDL_GetGamepadAxis(gamepad, SDL_GAMEPAD_AXIS_LEFT_TRIGGER + code - FIRST_TRIGGER) > TRIGGER_PULLED;
+    if (code >= PLATFORM_FIRST_TRIGGER)
+        return SDL_GetGamepadAxis(gamepad, SDL_GAMEPAD_AXIS_LEFT_TRIGGER + code - PLATFORM_FIRST_TRIGGER) > TRIGGER_PULLED;
     return code && SDL_GetGamepadButton(gamepad, code - 1);
 }
 
@@ -176,7 +174,7 @@ int Input_Capture(const SDL_Event *event)
         Take(event->gbutton.button + 1);
     } else if (isGamepad && event->type == SDL_EVENT_GAMEPAD_AXIS_MOTION && event->gaxis.axis >= SDL_GAMEPAD_AXIS_LEFT_TRIGGER
         && event->gaxis.value > TRIGGER_PULLED) {
-        Take(FIRST_TRIGGER + event->gaxis.axis - SDL_GAMEPAD_AXIS_LEFT_TRIGGER);
+        Take(PLATFORM_FIRST_TRIGGER + event->gaxis.axis - SDL_GAMEPAD_AXIS_LEFT_TRIGGER);
     } else {
         return 0;
     }
@@ -193,8 +191,8 @@ int Input_IsSilent(SDL_Gamepad *gamepad)
         if (keys[i])
             return 1;
     }
-    for (i = 1; gamepad && i < FIRST_TRIGGER + 2; i++) {
-        if ((i <= SDL_GAMEPAD_BUTTON_COUNT || i >= FIRST_TRIGGER) && IsHeld(gamepad, i))
+    for (i = 1; gamepad && i < PLATFORM_FIRST_TRIGGER + 2; i++) {
+        if ((i <= SDL_GAMEPAD_BUTTON_COUNT || i >= PLATFORM_FIRST_TRIGGER) && IsHeld(gamepad, i))
             return 1;
     }
     s_IsSilent = SDL_GetMouseState(0, 0) != 0;
@@ -227,8 +225,8 @@ static void GetButtonName(int code, char *name, int size)
     const SDL_GamepadType type = count ? SDL_GetGamepadTypeForID(gamepads[0]) : SDL_GAMEPAD_TYPE_STANDARD;
     const SDL_GamepadButtonLabel label = SDL_GetGamepadButtonLabelForType(type, code - 1);
     SDL_free(gamepads);
-    if (code >= FIRST_TRIGGER)
-        SDL_strlcpy(name, code == FIRST_TRIGGER ? "L2" : "R2", size);
+    if (code >= PLATFORM_FIRST_TRIGGER)
+        SDL_strlcpy(name, code == PLATFORM_FIRST_TRIGGER ? "L2" : "R2", size);
     else if (label > 0 && label < SDL_arraysize(labels))
         SDL_strlcpy(name, labels[label], size);
     else if (code <= (int)SDL_arraysize(names))

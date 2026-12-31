@@ -77,6 +77,8 @@ void Platform_ReadLook(PlatformLook *look);
 void Platform_PeekLook(PlatformLook *look);
 // Shakes the gamepad, if that is what the player uses. The strength goes from 0 to 1; a new call replaces the one before.
 void Platform_Vibrate(float strength, int milliseconds);
+// The colour of the light some gamepads have, as 0xRRGGBB.
+void Platform_SetLight(int color);
 // The mouse, in points of the PSP's screen. Its left button is a button of the pad as well.
 typedef struct PlatformPointer {
     float x, y;
@@ -90,6 +92,9 @@ int Platform_WantsFast(void);
 int Platform_TakeAction(int action);
 // Whether the game should stand still, because the player is busy with another window.
 int Platform_WantsPause(void);
+
+// The codes of the two triggers of a gamepad in SETTING_BUTTONS, left and right. They stand behind all of its buttons.
+#define PLATFORM_FIRST_TRIGGER 101
 
 // What the player used last.
 typedef enum PlatformDevice {

@@ -210,6 +210,10 @@ static const Row s_ControlRows[] = {
     {KIND_CHOICE, SETTING_SWAPS_CONFIRM, {{"○×ボタンの入替", "Swap ○ and ×"}}, {{"決定と戻るを入れ替えます", "Of the controller."}}, s_OffOn, COUNT(s_OffOn)},
     {KIND_BAR, SETTING_VIBRATION, {{"振動の強さ", "Vibration"}}, {{"コントローラーの振動の強さです", "Of the controller."}}, 0, BAR_STEPS},
     {KIND_BAR, SETTING_DEAD_ZONE, {{"スティックの遊び", "Dead zone"}}, {{"勝手に動くときは大きくします", "Larger for worn sticks."}}, 0, 50},
+    {KIND_CHOICE, SETTING_LIGHT, {{"ライトバー", "Light bar"}}, {{"サーヴァントの色で光ります", "The colour of the Servant."}}, s_OffOn, COUNT(s_OffOn)},
+    {KIND_CHOICE, SETTING_TOUCHPAD, {{"タッチパッド", "Touchpad"}}, {{"マウスのように使います", "Works like a mouse."}}, s_OffOn, COUNT(s_OffOn)},
+    {KIND_CHOICE, SETTING_TRIGGERS, {{"トリガーの抵抗", "Trigger resistance"}}, {{"ＰＳ５のコントローラーだけです", "Only for PS5 controllers."}}, s_OffOn, COUNT(s_OffOn)},
+    {KIND_CHOICE, SETTING_MOTION, {{"傾きでカメラ操作", "Motion camera"}}, {{"傾けてカメラを動かします", "Turn it to look around."}}, s_OffOn, COUNT(s_OffOn)},
 };
 static const Row s_InputRows[] = {
     {KIND_PAGE, PAGE_KEYS, {{"キーボード", "Keyboard"}}, {{"キーの割り当てを変更します", "What each key does."}}},

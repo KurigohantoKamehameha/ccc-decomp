@@ -1,4 +1,5 @@
 #ifdef CCC_PORT
+#include "gamepad_light.h"
 #include "subtitles.h"
 #endif
 #include "game/unsized.h"
@@ -36,6 +37,7 @@ void NextObjective_Draw(char *objective)
 {
 #ifdef CCC_PORT
     Subtitles_Draw();
+    GamepadLight_Update();
 #endif
     Layout *layout = (Layout *)(objective + 0x50);
 #ifdef CCC_PORT

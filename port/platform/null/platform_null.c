@@ -172,6 +172,11 @@ void Platform_Vibrate(float strength, int milliseconds)
     (void)milliseconds;
 }
 
+void Platform_SetLight(int color)
+{
+    (void)color;
+}
+
 void Platform_GetPointer(PlatformPointer *pointer)
 {
     const char *next = s_Points;

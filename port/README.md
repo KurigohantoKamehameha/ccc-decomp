@@ -120,6 +120,10 @@ Keys and buttons can be changed in the PC Settings. Space, Escape, Tab and the m
 
 In dungeons the right stick or the mouse turns the camera. The pointer comes back as soon as a menu opens.
 
+The controllers of the PlayStation 4 and 5 can do more: the light has the colour of the Servant, the touchpad works like a mouse, and with "Motion
+camera" the camera follows the hands. The triggers of the PlayStation 5's push back where they count as pressed. The page "Controller" of the PC
+Settings switches each of these off.
+
 A gamepad vibrates whenever the camera of the game shakes, such as with every heavy hit.
 
 Names are typed. The game's table of characters only appears for a gamepad. In Japanese the port turns on the Japanese input method of Windows, if
