@@ -23,6 +23,10 @@
 #include "game/vec_copy.h"
 #include "game/vfpu_funcs.h"
 
+#ifdef CCC_PORT
+#include "../../port/compat/menu_pointer.h"
+#endif
+
 extern "C" {
 #ifdef CCC_PORT
 int Text_DrawFormatted(float, float, float, float, int, int, int, int, int, int, const char *, int, int, int,
@@ -1698,6 +1702,9 @@ int Layout_DrawPart(MobLayout *layout, MobPart *part, int color, int index, floa
                 VPOS(2, -(float)image->halfWidth, (float)image->halfHeight)
                 VPOS(3, (float)image->halfWidth, (float)image->halfHeight)
             }
+#ifdef CCC_PORT
+            MenuPointer_ReportPicture(id, alpha, quad[0].x, quad[0].y, quad[3].x, quad[3].y);
+#endif
             if (keys) {
                 if (part->flags & 0x1000) {
                     GfxCmd_PushCallback((int)Gfx_SetRecolorGray, layout->layer, part->priority);

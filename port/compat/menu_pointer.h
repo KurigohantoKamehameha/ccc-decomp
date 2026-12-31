@@ -7,6 +7,15 @@
 struct Layout;
 struct PadRepeat;
 
+// Pictures side by side and below each other, all equally far apart
+typedef struct MenuGrid {
+    float left, top, width, height;
+    int columns, rows;
+    int hasPages;
+    // The chosen one always stays in the same place, so only clicks count and pointing does not.
+    int scrolls;
+} MenuGrid;
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -22,6 +31,10 @@ void MenuPointer_ReportIndicator(struct Layout *indicator);
 void MenuPointer_ReportPopup(struct Layout *indicator);
 // A place on the picture that stands for a button. If it is a choice, pointing presses the button and a click also confirms.
 void MenuPointer_ReportSpot(float x, float y, float halfWidth, float halfHeight, int button, int isChoice);
+// Called when the player may choose a picture. If there are pages, a click left or right of all of them turns them.
+void MenuPointer_ReportGrid(const MenuGrid *shape, int column, int row);
+// Called for every picture of a menu. Those that name a button, such as "□ > HELP", and the tabs can be clicked.
+void MenuPointer_ReportPicture(int image, int alpha, float left, float top, float right, float bottom);
 // Called for every step, after the buttons were read.
 void MenuPointer_Update(struct PadRepeat *pad);
 

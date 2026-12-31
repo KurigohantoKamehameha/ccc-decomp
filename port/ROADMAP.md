@@ -63,9 +63,10 @@ Parts of 3 to 6 can be done side by side. PC Settings gets each option when the 
 
 ## Input
 
-- [ ] Proper keyboard and mouse control everywhere: the field, menus, battles, dungeons, dialogs. Today the keys and two mouse buttons
+- [x] Proper keyboard and mouse control everywhere: the field, menus, battles, dungeons, dialogs. Today the keys and two mouse buttons
       only stand in for PSP buttons.
-- [x] Mouse in menus: pointing selects, left click confirms, right click goes back, the wheel scrolls.
+- [x] Mouse in menus: pointing selects, left click confirms, right click goes back, the wheel scrolls. Prompts, tabs, the gallery and the
+      floors of the dungeon can be clicked.
 - [x] Typing with the system's own input methods (Windows IME and Japanese keyboards, and every other layout) wherever the game asks for text.
       The Japanese input method is the default while the game is in Japanese, plain Latin letters while it is in English.
 - [ ] English names as in the English patch, together with the English game: up to 11 letters of one byte in each of the three names, 7 points

@@ -42,6 +42,50 @@ struct Spot {
     bool isChoice;
 };
 
+// A picture that names a button, or one with its left and one with its right half. The numbers are those of the game.
+struct Prompt {
+    int image, button, otherButton;
+};
+
+// Pictures in a row, each with another tab in front
+struct Tabs {
+    int image, count;
+};
+
+struct ShownTabs {
+    float left, width, top, bottom;
+    int image, chosen, count;
+};
+
+static const Prompt PROMPTS[] = {
+    {0x1320006, PAD_CIRCLE, PAD_CIRCLE}, {0x1320007, PAD_TRIANGLE, PAD_TRIANGLE}, {0x1320008, PAD_SQUARE, PAD_SQUARE}, {0x1320009, PAD_SQUARE, PAD_SQUARE},
+    {0x1300005, PAD_CIRCLE, PAD_CIRCLE}, {0x1300006, PAD_TRIANGLE, PAD_TRIANGLE}, {0x1300007, PAD_SQUARE, PAD_SQUARE}, {0x1300008, PAD_SQUARE, PAD_SQUARE},
+    {0x1300027, PAD_CIRCLE, PAD_CIRCLE}, {0x1300028, PAD_CROSS, PAD_CROSS},    {0x130002A, PAD_CIRCLE, PAD_CIRCLE}, {0x1350005, PAD_SQUARE, PAD_SQUARE},
+    {0x1350006, PAD_SQUARE, PAD_SQUARE}, {0x1360022, PAD_SQUARE, PAD_SQUARE},   {0x1360023, PAD_SQUARE, PAD_SQUARE}, {0x1360024, PAD_R, PAD_R},
+    {0x1360025, PAD_R, PAD_R},      {0x13B000E, PAD_SQUARE, PAD_SQUARE},   {0x13D002D, PAD_CROSS, PAD_CROSS},  {0x13D0084, PAD_CIRCLE, PAD_CIRCLE},
+    {0x2580031, PAD_CROSS, PAD_CROSS}, {0x2EE0001, PAD_CIRCLE, PAD_CROSS},
+};
+static const Tabs TABS[] = {{0x135000C, 2}, {0x13D0078, 4}};
+static const int TAB_PAUSE = 12;
+static const int GRID_PAUSE = 3;
+// A scrolling list is busy for this long at most.
+static const int MOST_GRID_ABSENCE = 60;
+
+struct Grid {
+    MenuGrid shape;
+    int column, row;
+};
+
+static Grid s_Grid;
+static bool s_HasGrid;
+static int s_WantedColumn = NOTHING, s_WantedRow;
+static int s_GridPause, s_GridAbsence;
+static Spot s_Prompts[MAX_SPOTS];
+static int s_PromptCount;
+static ShownTabs s_Tabs;
+static bool s_HasTabs;
+static int s_WantedTab = NOTHING;
+static int s_TabPause, s_TabPresses;
 static Spot s_Spots[MAX_SPOTS];
 static int s_SpotCount;
 static List s_List;
@@ -107,6 +151,38 @@ void MenuPointer_ReportSpot(float x, float y, float halfWidth, float halfHeight,
     const Spot spot = {x, y, halfWidth, halfHeight, button, isChoice != 0};
     if (s_SpotCount < MAX_SPOTS)
         s_Spots[s_SpotCount++] = spot;
+}
+
+void MenuPointer_ReportPicture(int image, int alpha, float left, float top, float right, float bottom)
+{
+    unsigned int i;
+    if (alpha < LEAST_ALPHA)
+        return;
+    for (i = 0; i < sizeof(PROMPTS) / sizeof(PROMPTS[0]); i++) {
+        if (PROMPTS[i].image == image && s_PromptCount + 1 < MAX_SPOTS) {
+            const float quarter = (right - left) / 4, y = (top + bottom) / 2, halfHeight = (bottom - top) / 2;
+            const Spot spot = {left + quarter, y, quarter, halfHeight, PROMPTS[i].button, false};
+            const Spot other = {right - quarter, y, quarter, halfHeight, PROMPTS[i].otherButton, false};
+            s_Prompts[s_PromptCount++] = spot;
+            s_Prompts[s_PromptCount++] = other;
+        }
+    }
+    for (i = 0; i < sizeof(TABS) / sizeof(TABS[0]); i++) {
+        const int chosen = image - TABS[i].image;
+        if (chosen >= 0 && chosen < TABS[i].count) {
+            const ShownTabs tabs = {left, (right - left) / TABS[i].count, top, bottom, TABS[i].image, chosen, TABS[i].count};
+            s_Tabs = tabs;
+            s_HasTabs = true;
+        }
+    }
+}
+
+void MenuPointer_ReportGrid(const MenuGrid *shape, int column, int row)
+{
+    s_Grid.shape = *shape;
+    s_Grid.column = column;
+    s_Grid.row = row;
+    s_HasGrid = true;
 }
 
 void MenuPointer_ReportSides(float left, float middle)
@@ -200,11 +276,11 @@ static void Follow(const PlatformPointer *pointer)
     }
 }
 
-static const Spot *FindSpot(const PlatformPointer *pointer)
+static const Spot *FindSpot(const Spot *spots, int count, const PlatformPointer *pointer)
 {
     int i;
-    for (i = 0; i < s_SpotCount; i++) {
-        const Spot *spot = &s_Spots[i];
+    for (i = 0; i < count; i++) {
+        const Spot *spot = &spots[i];
         if (GetSize(pointer->x - spot->x) <= spot->halfWidth && GetSize(pointer->y - spot->y) <= spot->halfHeight)
             return spot;
     }
@@ -213,7 +289,7 @@ static const Spot *FindSpot(const PlatformPointer *pointer)
 
 static void UseSpots(PadRepeat *pad, const PlatformPointer *pointer, bool isClicked)
 {
-    const Spot *spot = FindSpot(pointer);
+    const Spot *spot = FindSpot(s_Spots, s_SpotCount, pointer);
     if (spot && (isClicked || (s_HasMoved && spot->isChoice)))
         SetButton(pad, spot->button, PAD_PRESSED);
     if (isClicked && spot && spot->isChoice)
@@ -221,12 +297,72 @@ static void UseSpots(PadRepeat *pad, const PlatformPointer *pointer, bool isClic
     s_HasMoved = false;
 }
 
+// Returns whether the pointer is on a tab.
+static bool ChooseTab(const PlatformPointer *pointer)
+{
+    if (s_HasTabs && pointer->y >= s_Tabs.top && pointer->y < s_Tabs.bottom && pointer->x >= s_Tabs.left &&
+        pointer->x < s_Tabs.left + s_Tabs.width * (float)s_Tabs.count) {
+        s_WantedTab = (int)((pointer->x - s_Tabs.left) / s_Tabs.width);
+        s_TabPause = s_TabPresses = 0;
+        return true;
+    }
+    return false;
+}
+
+static void FollowTabs(PadRepeat *pad)
+{
+    if (s_WantedTab == NOTHING || s_TabPause-- > 0)
+        return;
+    if (!s_HasTabs || s_Tabs.chosen == s_WantedTab || s_TabPresses++ >= s_Tabs.count) {
+        s_WantedTab = NOTHING;
+        return;
+    }
+    SetButton(pad, s_Tabs.chosen < s_WantedTab ? PAD_R : PAD_L, PAD_PRESSED);
+    s_TabPause = TAB_PAUSE;
+}
+
+static int GetWay(int from, int to, int back, int forth)
+{
+    return to < from ? back : forth;
+}
+
+static void UseGrid(PadRepeat *pad, const PlatformPointer *pointer, bool isClicked)
+{
+    const MenuGrid *shape = &s_Grid.shape;
+    const float x = (pointer->x - shape->left) / shape->width, y = (pointer->y - shape->top) / shape->height;
+    if ((s_HasMoved && !shape->scrolls) || isClicked) {
+        const bool isInside = x >= 0 && y >= 0 && x < (float)shape->columns && y < (float)shape->rows;
+        s_WantedColumn = isInside ? (int)x : NOTHING;
+        s_WantedRow = (int)y;
+        s_Confirms = isInside && isClicked;
+        s_HasMoved = false;
+        if (shape->hasPages && isClicked && y >= 0 && y < (float)shape->rows && !isInside)
+            SetButton(pad, x < 0 ? PAD_L : PAD_R, PAD_PRESSED);
+    }
+    if (s_WantedColumn == NOTHING || s_GridPause-- > 0)
+        return;
+    s_GridPause = GRID_PAUSE;
+    if (s_WantedColumn != s_Grid.column)
+        SetButton(pad, GetWay(s_Grid.column, s_WantedColumn, PAD_LEFT, PAD_RIGHT), PAD_PRESSED);
+    else if (s_WantedRow != s_Grid.row)
+        SetButton(pad, GetWay(s_Grid.row, s_WantedRow, PAD_UP, PAD_DOWN), PAD_PRESSED);
+    else {
+        if (s_Confirms)
+            SetButton(pad, PAD_CIRCLE, PAD_PRESSED);
+        s_WantedColumn = NOTHING;
+        s_GridPause = 0;
+        Forget();
+    }
+}
+
 void MenuPointer_Update(PadRepeat *pad)
 {
     static PlatformPointer last;
     static int lastRow;
     PlatformPointer pointer;
-    bool isReady, isClicked;
+    bool isReady, isClicked, isForTab;
+    const Spot *prompt = 0;
+    const bool hasBox = s_NewMark.isOnTop;
     Platform_GetPointer(&pointer);
     s_HasMoved |= pointer.isThere && last.isThere && (pointer.x != last.x || pointer.y != last.y);
     // Only when nothing moves, row and symbol belong together.
@@ -238,11 +374,20 @@ void MenuPointer_Update(PadRepeat *pad)
     s_NewSides.areThere = false;
     s_Way = 0;
     isClicked = pointer.isPressed && !last.isPressed;
+    if (isClicked && !hasBox)
+        prompt = FindSpot(s_Prompts, s_PromptCount, &pointer);
+    isForTab = isClicked && !hasBox && !prompt && ChooseTab(&pointer);
     // A click is used up until the button is released, or what it opened would take it for an answer.
-    s_IsSwallowed = pointer.isPressed && (s_IsSwallowed || (isClicked && (s_SpotCount || (!s_IdleSteps && s_Mark.isThere))));
+    s_IsSwallowed = pointer.isPressed && (s_IsSwallowed || (isClicked && (prompt || isForTab || s_HasGrid || s_SpotCount || (!s_IdleSteps && s_Mark.isThere))));
     if (s_IsSwallowed)
         SetButton(pad, PAD_CIRCLE, PAD_IDLE);
-    if (s_SpotCount && s_IdleSteps > 0) {
+    if (prompt || isForTab) {
+        if (prompt)
+            SetButton(pad, prompt->button, PAD_PRESSED);
+        Forget();
+    } else if (s_HasGrid && !hasBox) {
+        UseGrid(pad, &pointer, isClicked);
+    } else if (s_SpotCount && s_IdleSteps > 0) {
         UseSpots(pad, &pointer, isClicked);
         if (s_IsConfirmed)
             SetButton(pad, PAD_CIRCLE, PAD_PRESSED);
@@ -264,6 +409,11 @@ void MenuPointer_Update(PadRepeat *pad)
             SetButton(pad, s_Way < 0 ? PAD_UP : PAD_DOWN, PAD_PRESSED);
         }
     }
-    s_SpotCount = 0;
+    FollowTabs(pad);
+    s_GridAbsence = s_HasGrid ? 0 : s_GridAbsence + 1;
+    if (s_GridAbsence > MOST_GRID_ABSENCE)
+        s_WantedColumn = NOTHING;
+    s_SpotCount = s_PromptCount = 0;
+    s_HasTabs = s_HasGrid = false;
     last = pointer;
 }

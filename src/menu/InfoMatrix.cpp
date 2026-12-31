@@ -53,6 +53,10 @@
 #include "game/vec_copy.h"
 #include "game/vfpu_funcs.h"
 
+#ifdef CCC_PORT
+#include "../../port/compat/menu_pointer.h"
+#endif
+
 extern "C" {
 extern StateOf<InfoMatrixParams> *InfoMatrixState_Ctor(StateOf<InfoMatrixParams> *s);
 extern const char *g_InfoMatrixPanelParts[2];
@@ -1749,6 +1753,10 @@ void InfoMatrix_UpdateDetail(InfoMatrix *matrix)
                             lastSlot = 1;
                         }
                         InfoMatrixParams params = matrix->params;
+#ifdef CCC_PORT
+                        const MenuGrid grid = {8.0f, 92.0f, 290.0f, 55.0f, 1, lastSlot + 1, 0, 0};
+                        MenuPointer_ReportGrid(&grid, 0, params.slot);
+#endif
                         if (MenuInput_SelectUpDown(&params.slot, lastSlot, 0, true)) {
                             ResetDetailScrollBar(matrix, params);
                             Pos2 pos(452.0f, 58.0f);

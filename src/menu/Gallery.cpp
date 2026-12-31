@@ -38,6 +38,10 @@
 #include "game/vec.h"
 #include "game/se_ids.h"
 
+#ifdef CCC_PORT
+#include "../../port/compat/menu_pointer.h"
+#endif
+
 extern "C" {
 extern int g_GallerySelectPart;
 extern int g_GalleryPage01Part;
@@ -754,6 +758,10 @@ inline int Index(const GalleryScreenParams *galleryScreenParams)
 void Gallery_UpdateSelect(GalleryScreen *gallery)
 {
     GalleryScreenParams *cur = &gallery->params;
+#ifdef CCC_PORT
+    static const MenuGrid grid = {51.0f, 71.0f, 126.0f, 75.0f, 3, 2, 1, 0};
+    MenuPointer_ReportGrid(&grid, cur->column, cur->row);
+#endif
     if (MenuInput_IsCrossPressed(1)) {
         Gallery_SetState(&gallery->state, Gallery_UpdateClose_method, false);
     } else if (MenuInput_IsCirclePressed(-1)) {

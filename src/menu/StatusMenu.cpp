@@ -56,6 +56,10 @@
 #include "game/vec_copy.h"
 #include "game/vfpu_funcs.h"
 
+#ifdef CCC_PORT
+#include "../../port/compat/menu_pointer.h"
+#endif
+
 extern "C" {
 extern const char *g_StatusMenuStaChaL00Part;
 extern const char *g_StatusMenuStaChaS00Part;
@@ -601,6 +605,10 @@ void StatusMenu_UpdateMain(StatusMenu *menu)
                 }
             }
         } else if (menu->page == 1 && menu->skillsOpen == 1) {
+#ifdef CCC_PORT
+            static const MenuGrid grid = {24.0f, 65.0f, 216.0f, 21.0f, 2, 5, 0, 0};
+            MenuPointer_ReportGrid(&grid, menu->column, menu->row);
+#endif
             if (MenuInput_IsLeftRightShoulderPressed(0)) {
                 if ((&menu->row)[0] < 5) {
                     Se_Play(SE_CURSOR);

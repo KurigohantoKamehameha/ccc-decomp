@@ -43,6 +43,10 @@
 #include "game/var_funcs.h"
 #include "game/vec.h"
 
+#ifdef CCC_PORT
+#include "../../port/compat/menu_pointer.h"
+#endif
+
 extern "C" {
 extern int g_DungeonSelectFloorParts[7];
 extern int g_DungeonSelectOpenImages[7];
@@ -745,6 +749,13 @@ extern void DungeonSelect_UpdateSelect(UpdateSelectC *c)
     Msg g = c->sm.m;
     switch (c->sm.v) {
     case 0:
+#ifdef CCC_PORT
+    {
+        const MenuGrid grid = {0.0f, 134.0f - 28.0f * (float)g.a, 480.0f, 28.0f, 1,
+            DungeonSelect_CountOpenFloors((DungeonSelect *)c), 0, 1};
+        MenuPointer_ReportGrid(&grid, 0, g.a);
+    }
+#endif
         if (MenuInput_IsCrossPressed(1)) {
             DungeonSelect_SetState((ScreenState *)&c->sm, DungeonSelect_UpdateOpen_method, 0);
         } else if (MenuInput_IsCirclePressed(3)) {
