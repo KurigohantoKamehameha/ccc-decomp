@@ -10,6 +10,7 @@ Nothing of the game is in the package, and the script refuses to pack anything i
 import argparse
 import pathlib
 import shutil
+import struct
 import subprocess
 import sys
 import tarfile
@@ -37,14 +38,21 @@ This is a fan project without any connection to the makers of the game. It conta
 Source code and help: https://github.com/KurigohantoKamehameha/ccc-decomp
 The program is free software under the GNU General Public License 3.0 (LICENSE.txt). The licences of the libraries in it are in "licenses".
 """
-LINUX = """
-The program has 32 bits, as the game does. It needs the 32-bit libraries of your system for graphics, which are there when Steam is installed.
+LINUX_32 = """
+This is the 32-bit version. It needs the 32-bit libraries of your system for graphics, which are there when Steam is installed.
 """
 
 
 def get_version():
     return subprocess.run(["git", "-C", str(ROOT), "describe", "--always", "--tags", "--match", "port-*"], capture_output=True, text=True,
                           check=True).stdout.strip()
+
+
+def has_64_bits(program):
+    data = program.read_bytes()
+    if data[:4] == b"\x7fELF":
+        return data[4] == 2
+    return struct.unpack_from("<H", data, struct.unpack_from("<I", data, 0x3C)[0] + 4)[0] == 0x8664
 
 
 def copy_licenses(folders, target):
@@ -76,7 +84,9 @@ def main():
         subprocess.run([args.strip, "-o", str(folder / program), str(args.build / program)], check=True)
         if is_windows:
             shutil.copy(args.build / "SDL3.dll", folder)
-        text = TEXT.format(system="Windows" if is_windows else "Linux", version=get_version(), program=program, extra="" if is_windows else LINUX)
+        is_64 = has_64_bits(args.build / program)
+        system = f"{'64' if is_64 else '32'}-bit {'Windows' if is_windows else 'Linux'}"
+        text = TEXT.format(system=system, version=get_version(), program=program, extra="" if is_windows or is_64 else LINUX_32)
         write_text(folder / "READ ME.txt", text, is_windows)
         write_text(folder / "LICENSE.txt", (ROOT / "LICENSE").read_text(encoding="utf-8"), is_windows)
         copy_licenses(args.libraries, folder / "licenses")

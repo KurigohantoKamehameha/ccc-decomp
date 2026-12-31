@@ -18,21 +18,25 @@ concurrency:
 jobs:
   linux:
     runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        arch: [x86, x64]
     steps:
       - uses: actions/checkout@v5
-      - name: Install the 32-bit compiler
+      - name: Install the compiler
         run: sudo dpkg --add-architecture i386 && sudo apt-get update && sudo apt-get install -y ninja-build gcc-multilib g++-multilib
       - name: Build
         working-directory: port
-        run: cmake --preset linux-x86-test && cmake --build --preset linux-x86-test
+        run: cmake --preset linux-${{ matrix.arch }}-test && cmake --build --preset linux-${{ matrix.arch }}-test
       - name: Compare the game's structures with the PSP's
         working-directory: port
-        run: cmake --build --preset linux-x86-test -t layout
+        run: cmake --build --preset linux-${{ matrix.arch }}-test -t layout
       - name: Check that the port's own code is portable
-        run: python3 port/tools/check_portable.py build/port/linux-x86-test
+        if: matrix.arch == 'x86'
+        run: python3 port/tools/check_portable.py build/port/linux-${{ matrix.arch }}-test
       - name: Start it without the game's data
         run: |
-          build/port/linux-x86-test/ccc --frames 1 2>&1 | tee log.txt || true
+          build/port/linux-${{ matrix.arch }}-test/ccc --frames 1 2>&1 | tee log.txt || true
           grep -q "not installed yet" log.txt
 
   clang:
@@ -56,6 +60,11 @@ jobs:
 
   windows:
     runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        include:
+          - { arch: x86, tools: i686 }
+          - { arch: x64, tools: x86-64 }
     env:
       SDL: 3.4.22
       SDL_SHA256: ae41d22d9ce52214e9d691415caaa1205d9e3eedd0a903a87b0202dba73975c0
@@ -63,12 +72,12 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - name: Install the compiler for Windows
-        run: sudo apt-get update && sudo apt-get install -y ninja-build g++-mingw-w64-i686
+        run: sudo apt-get update && sudo apt-get install -y ninja-build g++-mingw-w64-${{ matrix.tools }}
       - uses: actions/cache@v5
         id: libraries
         with:
           path: ~/libraries
-          key: windows-x86-${{ env.SDL }}-n7.1-${{ env.BASIS_COMMIT }}-${{ hashFiles('port/tools/build_*.sh') }}-1
+          key: windows-${{ matrix.arch }}-${{ env.SDL }}-n7.1-${{ env.BASIS_COMMIT }}-${{ hashFiles('port/tools/build_*.sh') }}-1
       - name: Get the libraries
         if: steps.libraries.outputs.cache-hit != 'true'
         run: |
@@ -78,79 +87,84 @@ jobs:
           tar xzf sdl.tar.gz && mv SDL3-$SDL ~/libraries/sdl
           mkdir ~/libraries/sdl/licenses && cp ~/libraries/sdl/LICENSE.txt ~/libraries/sdl/licenses/SDL.txt
           git clone -q --depth 1 -b n7.1 https://github.com/FFmpeg/FFmpeg.git ffmpeg
-          sh $GITHUB_WORKSPACE/port/tools/build_ffmpeg.sh ffmpeg windows-x86 ~/libraries/ffmpeg > ffmpeg.log || (tail ffmpeg.log && false)
+          sh $GITHUB_WORKSPACE/port/tools/build_ffmpeg.sh ffmpeg windows-${{ matrix.arch }} ~/libraries/ffmpeg > ffmpeg.log || (tail ffmpeg.log && false)
           git init -q basis && git -C basis fetch -q --depth 1 https://github.com/BinomialLLC/basis_universal.git $BASIS_COMMIT
           git -C basis checkout -q FETCH_HEAD
-          sh $GITHUB_WORKSPACE/port/tools/build_basis.sh basis windows-x86 ~/libraries/basis
+          sh $GITHUB_WORKSPACE/port/tools/build_basis.sh basis windows-${{ matrix.arch }} ~/libraries/basis
           rm -rf ~/libraries/ffmpeg/work
       - name: Build
         working-directory: port
         run: |
           export SDL3_DIR=~/libraries/sdl/cmake
-          cmake --preset windows-x86 -DFFMPEG_DIR=$HOME/libraries/ffmpeg -DBASIS_DIR=$HOME/libraries/basis
-          cmake --build --preset windows-x86
+          cmake --preset windows-${{ matrix.arch }} -DFFMPEG_DIR=$HOME/libraries/ffmpeg -DBASIS_DIR=$HOME/libraries/basis
+          cmake --build --preset windows-${{ matrix.arch }}
       - name: Compare the game's structures with the PSP's
         working-directory: port
-        run: cmake --build --preset windows-x86 -t layout
+        run: cmake --build --preset windows-${{ matrix.arch }} -t layout
       - name: Pack it
-        run: python3 port/tools/package.py build/port/windows-x86 packages/fate-extra-ccc-windows --strip i686-w64-mingw32-strip --libraries ~/libraries/*
+        run: python3 port/tools/package.py build/port/windows-${{ matrix.arch }} packages/fate-extra-ccc-windows-${{ matrix.arch }} --strip ${{ matrix.arch == 'x64' && 'x86_64' || 'i686' }}-w64-mingw32-strip --libraries ~/libraries/*
       - uses: actions/upload-artifact@v5
         with:
-          name: windows
+          name: windows-${{ matrix.arch }}
           path: packages/*
           if-no-files-found: error
 
   linux-program:
     runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        include:
+          - { arch: x86, suffix: ":i386" }
+          - { arch: x64, suffix: "" }
     env:
       SDL: 3.4.22
       SDL_SHA256: 60311d7eb782ba4db8dcf29c01c25e04071973a464a31dd96016dcdbe3ec9427
       BASIS_COMMIT: 8925dfeb45d8da8ce9df65a390dde82a3055f58a
     steps:
       - uses: actions/checkout@v5
-      - name: Install the 32-bit compiler
+      - name: Install the compiler
         run: sudo dpkg --add-architecture i386 && sudo apt-get update && sudo apt-get install -y ninja-build gcc-multilib g++-multilib
       - uses: actions/cache@v5
         id: libraries
         with:
           path: ~/libraries
-          key: linux-x86-${{ env.SDL }}-n7.1-${{ env.BASIS_COMMIT }}-${{ hashFiles('port/tools/build_*.sh') }}-1
+          key: linux-${{ matrix.arch }}-${{ env.SDL }}-n7.1-${{ env.BASIS_COMMIT }}-${{ hashFiles('port/tools/build_*.sh') }}-1
       - name: Get the libraries
         if: steps.libraries.outputs.cache-hit != 'true'
         run: |
-          sudo apt-get install -y libwayland-bin libpulse0:i386 lib{x11,xext,xrandr,xcursor,xfixes,xi,xss,xkbcommon,wayland,egl,asound2,pipewire-0.3,dbus-1,udev}-dev:i386
+          sudo apt-get install -y libwayland-bin libpulse0${{ matrix.suffix }} lib{x11,xext,xrandr,xcursor,xfixes,xi,xss,xkbcommon,wayland,egl,asound2,pipewire-0.3,dbus-1,udev}-dev${{ matrix.suffix }}
           mkdir -p ~/libraries ~/sources && cd ~/sources
           # Its headers are enough. The package wants a 32-bit GLib with its tools, which cannot be installed.
-          apt-get download libpulse-dev:i386 && sudo dpkg -x libpulse-dev_*.deb /
+          apt-get download libpulse-dev${{ matrix.suffix }} && sudo dpkg -x libpulse-dev_*.deb /
           curl -fsSL -o sdl.tar.gz https://github.com/libsdl-org/SDL/releases/download/release-$SDL/SDL3-$SDL.tar.gz
           echo "$SDL_SHA256  sdl.tar.gz" | sha256sum -c
           tar xzf sdl.tar.gz
-          sh $GITHUB_WORKSPACE/port/tools/build_sdl.sh SDL3-$SDL ~/libraries/sdl > sdl.log || (tail -n 50 sdl.log && false)
+          sh $GITHUB_WORKSPACE/port/tools/build_sdl.sh SDL3-$SDL linux-${{ matrix.arch }} ~/libraries/sdl > sdl.log || (tail -n 50 sdl.log && false)
           grep -E '(Video|Audio) drivers' sdl.log
           git clone -q --depth 1 -b n7.1 https://github.com/FFmpeg/FFmpeg.git ffmpeg
-          sh $GITHUB_WORKSPACE/port/tools/build_ffmpeg.sh ffmpeg linux-x86 ~/libraries/ffmpeg > ffmpeg.log || (tail ffmpeg.log && false)
+          sh $GITHUB_WORKSPACE/port/tools/build_ffmpeg.sh ffmpeg linux-${{ matrix.arch }} ~/libraries/ffmpeg > ffmpeg.log || (tail ffmpeg.log && false)
           git init -q basis && git -C basis fetch -q --depth 1 https://github.com/BinomialLLC/basis_universal.git $BASIS_COMMIT
           git -C basis checkout -q FETCH_HEAD
-          sh $GITHUB_WORKSPACE/port/tools/build_basis.sh basis linux-x86 ~/libraries/basis
+          sh $GITHUB_WORKSPACE/port/tools/build_basis.sh basis linux-${{ matrix.arch }} ~/libraries/basis
           rm -rf ~/libraries/ffmpeg/work ~/libraries/sdl/work
       - name: Build
         working-directory: port
         run: |
-          cmake --preset linux-x86 -DSDL3_DIR=$HOME/libraries/sdl/lib/cmake/SDL3 -DFFMPEG_DIR=$HOME/libraries/ffmpeg -DBASIS_DIR=$HOME/libraries/basis
-          cmake --build --preset linux-x86
+          cmake --preset linux-${{ matrix.arch }} -DSDL3_DIR=$HOME/libraries/sdl/lib/cmake/SDL3 -DFFMPEG_DIR=$HOME/libraries/ffmpeg -DBASIS_DIR=$HOME/libraries/basis
+          cmake --build --preset linux-${{ matrix.arch }}
       - name: Start it without the game's data
         run: |
-          SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy build/port/linux-x86/ccc --frames 1 2>&1 | tee log.txt || true
+          SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy build/port/linux-${{ matrix.arch }}/ccc --frames 1 2>&1 | tee log.txt || true
           grep -q "not installed yet" log.txt
       - name: Pack it
-        run: python3 port/tools/package.py build/port/linux-x86 packages/fate-extra-ccc-linux --libraries ~/libraries/*
+        run: python3 port/tools/package.py build/port/linux-${{ matrix.arch }} packages/fate-extra-ccc-linux-${{ matrix.arch }} --libraries ~/libraries/*
       - uses: actions/upload-artifact@v5
         with:
-          name: linux
+          name: linux-${{ matrix.arch }}
           path: packages/*
           if-no-files-found: error
 
-  # A tag such as port-0.1 makes a page with both packages, as a draft that the owner publishes.
+  # A tag such as port-0.1 makes a page with all packages, as a draft that the owner publishes.
   release:
     if: startsWith(github.ref, 'refs/tags/port-')
     needs: [linux, clang, windows, linux-program]
