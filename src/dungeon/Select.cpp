@@ -27,6 +27,9 @@
 #include "game/text_funcs.h"
 #include "game/types.h"
 #include "game/pad_buttons.h"
+#ifdef CCC_PORT
+#include "menu_pointer.h"
+#endif
 
 extern "C" {
 extern PadRepeat g_Pad;
@@ -261,6 +264,9 @@ void Select_Update(Select *select)
         break;
     case 0xA: {
         int moved = 0;
+#ifdef CCC_PORT
+        MenuPointer_ReportList(select, select->row, 5, select->row, 5);
+#endif
         if ((unsigned char)(g_Pad.buttons[PAD_CIRCLE].state == 0)) {
             int areaId = Select_GetSelectedAreaId(select);
             if (select->targetRow != select->row && areaId >= 0) {

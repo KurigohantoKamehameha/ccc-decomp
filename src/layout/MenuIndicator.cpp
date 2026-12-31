@@ -24,6 +24,9 @@
 #include "game/ui_funcs.h"
 #include "game/vec.h"
 #include "game/vec_copy.h"
+#ifdef CCC_PORT
+#include "menu_pointer.h"
+#endif
 
 extern "C" {
 extern char s_shar_32x32_00_5[UNSIZED];
@@ -55,6 +58,9 @@ void MenuIndicator_Update(Layout *layout)
 void MenuIndicator_Draw(Layout *layout)
 {
     Layout_Draw(layout);
+#ifdef CCC_PORT
+    MenuPointer_ReportIndicator(layout);
+#endif
 }
 
 struct Panel {

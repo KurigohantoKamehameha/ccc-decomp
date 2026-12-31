@@ -48,6 +48,9 @@ struct Point {
 
 #ifdef CCC_PORT
 #include "game/vfpu_funcs.h"
+#ifdef CCC_PORT
+#include "menu_pointer.h"
+#endif
 
 // On the PSP a returned struct is an output pointer. Other machines pass the two in different ways.
 inline void Vfpu_Vec2Add(Point *out, const Point *a, const Point *b)
@@ -179,6 +182,9 @@ static inline void DrawIndicator(PopupDialog *popupDialog, Layout *layout, Layou
     color = Layout_GetPartColorNamed(layout, g_PopupDialogSharCsr00Part);
     SetAllPartColor(&popupDialog->indicator, color);
     MenuIndicator_Draw(&popupDialog->indicator);
+#ifdef CCC_PORT
+    MenuPointer_ReportPopup(&popupDialog->indicator);
+#endif
 }
 
 extern "C" void PopupDialog_Draw(PopupDialog *popupDialog)

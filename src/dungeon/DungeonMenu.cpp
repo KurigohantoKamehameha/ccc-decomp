@@ -44,6 +44,9 @@
 #include "game/types.h"
 #include "game/var_funcs.h"
 #include "game/vec.h"
+#ifdef CCC_PORT
+#include "menu_pointer.h"
+#endif
 
 int DungeonMenu_IsBlockedByFlag3E(int category, int id)
 {
@@ -598,6 +601,10 @@ void DungeonMenu_UpdateSkillList(DungeonMenu *dungeonMenu)
         int count = dungeonMenu->skillCount;
         int isPressed = IsPressed(PAD_CIRCLE);
         if (count) {
+#ifdef CCC_PORT
+            MenuPointer_ReportList(&dungeonMenu->skillRow, dungeonMenu->skillRow, count, dungeonMenu->skillCursor,
+                dungeonMenu->visibleSkills);
+#endif
             int moved = 0;
             int oldRow = dungeonMenu->skillRow;
             if (isPressed) {

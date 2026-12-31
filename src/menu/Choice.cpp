@@ -25,6 +25,9 @@
 #include "game/types.h"
 #include "game/vec.h"
 #include "game/pad_buttons.h"
+#ifdef CCC_PORT
+#include "menu_pointer.h"
+#endif
 
 extern "C" {
 extern const char *g_ChoiceFontParts[6];
@@ -296,6 +299,9 @@ void Choice_UpdateInput(Choice *choice)
         break;
     case 10: {
         int moved = 0;
+#ifdef CCC_PORT
+        MenuPointer_ReportList(choice, choice->row, choice->rowCount, choice->row, choice->rowCount);
+#endif
         if (IsCirclePressed(&g_Pad)) {
             if (choice->disabled[choice->row]) {
                 PlaySeB(7, true);

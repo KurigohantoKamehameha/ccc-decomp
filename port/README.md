@@ -88,6 +88,7 @@ save folder from the PSP (`NPJH50247DATA00`) into `save/`.
 | I, J, K, L | Triangle, Square, Cross, Circle |
 | Space or left mouse button | Circle: confirm |
 | Escape or right mouse button | Cross: back |
+| pointing with the mouse | chooses a row, an answer or a battle command; a click beside the rows does nothing |
 | Mouse wheel | up, down |
 | Q, E | L, R |
 | hold Ctrl, or the right trigger of a gamepad | runs the game up to four times faster, without sound |

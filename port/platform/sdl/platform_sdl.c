@@ -106,6 +106,7 @@ static int s_IsComposing;
 static char s_Text[MAX_TEXT];
 static uint32_t s_Tapped;
 static int s_TapFramesLeft;
+static int s_IsClicked;
 static float s_Wheel;
 static int s_WheelFramesLeft;
 static SDL_AudioStream *s_Audio;
@@ -313,6 +314,11 @@ void Platform_SetTyping(PlatformTyping typing, int x, int y)
     s_Text[0] = 0;
 }
 
+static float GetWindowScale(int width, int height)
+{
+    return SDL_min((float)width / PICTURE_WIDTH, (float)height / PICTURE_HEIGHT);
+}
+
 // Only the thread of the window may do this.
 static void UpdateTyping(void)
 {
@@ -334,7 +340,7 @@ static void UpdateTyping(void)
     if (!now)
         return;
     SDL_GetWindowSize(s_Window, &width, &height);
-    scale = SDL_min((float)width / PICTURE_WIDTH, (float)height / PICTURE_HEIGHT);
+    scale = GetWindowScale(width, height);
     wanted.x = (int)((width - PICTURE_WIDTH * scale) / 2 + s_TypingX * scale);
     wanted.y = (int)((height - PICTURE_HEIGHT * scale) / 2 + s_TypingY * scale);
     wanted.w = (int)(TYPING_WIDTH * scale);
@@ -410,7 +416,7 @@ int Platform_PumpEvents(void)
 {
     SDL_Event event;
     if (s_TapFramesLeft && !--s_TapFramesLeft)
-        s_Tapped = 0;
+        s_Tapped = s_IsClicked = 0;
     UpdateTyping();
     UpdateWheel();
     while (SDL_PollEvent(&event)) {
@@ -446,9 +452,13 @@ int Platform_PumpEvents(void)
             s_Device = PLATFORM_DEVICE_KEYBOARD;
             s_Wheel = SDL_clamp(s_Wheel + event.wheel.y, -MOST_WHEEL, MOST_WHEEL);
             break;
+        case SDL_EVENT_MOUSE_MOTION:
+            s_Device = PLATFORM_DEVICE_KEYBOARD;
+            break;
         case SDL_EVENT_MOUSE_BUTTON_DOWN:
             s_Device = PLATFORM_DEVICE_KEYBOARD;
             Tap(GetMouseButton(event.button.button));
+            s_IsClicked |= event.button.button == SDL_BUTTON_LEFT;
             break;
         case SDL_EVENT_GAMEPAD_ADDED:
             if (!s_Gamepad)
@@ -547,6 +557,19 @@ void Platform_Vibrate(float strength, int milliseconds)
 {
     if (s_Gamepad && s_Device == PLATFORM_DEVICE_GAMEPAD)
         SDL_RumbleGamepad(s_Gamepad, (Uint16)(strength * 0xFFFF), (Uint16)(strength * strength * 0xFFFF), milliseconds);
+}
+
+void Platform_GetPointer(PlatformPointer *pointer)
+{
+    int width, height;
+    float x, y, scale;
+    const SDL_MouseButtonFlags buttons = SDL_GetMouseState(&x, &y);
+    SDL_GetWindowSize(s_Window, &width, &height);
+    scale = GetWindowScale(width, height);
+    pointer->x = (x - (width - PICTURE_WIDTH * scale) / 2) / scale;
+    pointer->y = (y - (height - PICTURE_HEIGHT * scale) / 2) / scale;
+    pointer->isThere = s_Device == PLATFORM_DEVICE_KEYBOARD && SDL_GetMouseFocus() == s_Window;
+    pointer->isPressed = s_IsClicked || buttons & SDL_BUTTON_LMASK;
 }
 
 int Platform_WantsFast(void)

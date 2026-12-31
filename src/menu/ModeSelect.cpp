@@ -28,6 +28,9 @@
 #include "game/vec.h"
 #include "game/vec_copy.h"
 #include "game/vfpu_funcs.h"
+#ifdef CCC_PORT
+#include "menu_pointer.h"
+#endif
 
 extern "C" {
 extern int g_ModeEasyParts[2];
@@ -241,6 +244,9 @@ void ModeSelect_Update(ModeSelect *modeSelect)
         break;
     case 11: {
         int moved = 0;
+#ifdef CCC_PORT
+        MenuPointer_ReportList(modeSelect, modeSelect->difficulty, 3, modeSelect->difficulty, 3);
+#endif
         if (IsPressed(PAD_CIRCLE)) {
             Save_SetDifficulty(modeSelect->difficulty);
             Mob_Play(modeSelect->mob, -1, 0, 0);

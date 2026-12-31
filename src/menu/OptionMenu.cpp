@@ -46,6 +46,9 @@
 #include "game/text_globals.h"
 #include "game/vec_copy.h"
 #include "game/vfpu_funcs.h"
+#ifdef CCC_PORT
+#include "menu_pointer.h"
+#endif
 
 extern "C" {
 extern StateOf<OptionMenuParams> *OptionMenuState_Ctor(StateOf<OptionMenuParams> *s);
@@ -576,6 +579,10 @@ void OptionMenu_UpdateMain(OptionMenu *optionMenu)
             OptionMenu_ApplyVolume(optionMenu, &c);
         }
     } else {
+#ifdef CCC_PORT
+        if (optionMenu->cursor != 7)
+            MenuPointer_ReportSides(240.0f, 352.0f);
+#endif
         int old = optionMenu->cursor;
         if (MenuInput_SelectUpDown(&optionMenu->cursor, 7, 0, 1) && old != optionMenu->cursor)
             optionMenu->helpChars = 0;

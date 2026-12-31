@@ -63,6 +63,9 @@
 #include "game/text_globals.h"
 #include "game/vec.h"
 #include "game/vec_copy.h"
+#ifdef CCC_PORT
+#include "menu_pointer.h"
+#endif
 
 extern "C" {
 extern int g_MainMenuMotionCount;
@@ -1141,6 +1144,10 @@ void MainMenu_UpdateMain(MainMenu *menu)
             Se_Play(SE_CANCEL);
         } else {
             int selection = menu->selection;
+#ifdef CCC_PORT
+            // The chosen word is larger instead of having a symbol.
+            MenuPointer_ReportMark(20.0f, 22.0f + selection * 23.0f);
+#endif
             int direction = MenuInput_SelectUpDownWrap((Selection *)&selection, 4, 0);
             PlaySelectionMotion(menu, selection, direction);
         }

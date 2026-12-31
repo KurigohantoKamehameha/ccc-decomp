@@ -75,6 +75,9 @@
 #include "game/vec.h"
 #include "game/vec_copy.h"
 #include "game/vfpu_funcs.h"
+#ifdef CCC_PORT
+#include "menu_pointer.h"
+#endif
 
 extern "C" {
 extern int g_BattleListFlags;
@@ -288,6 +291,9 @@ void BattleHud_UpdateListCursor(void *s, int *cur, int *top)
     int supportCount = BattleHud_CountSupport((int)s);
     int rows = Min(supportCount, 6);
     if (supportCount > 0) {
+#ifdef CCC_PORT
+        MenuPointer_ReportList(cur, *cur, supportCount, *top, rows);
+#endif
         int old = *cur;
         if (!Held(&g_Pad, PAD_UP) && !Held(&g_Pad, PAD_DOWN))
             g_BattleListFlags &= ~1;

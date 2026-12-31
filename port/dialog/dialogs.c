@@ -19,6 +19,11 @@
 #define ROW_HEIGHT 30
 #define LIST_TOP 34
 #define LIST_WIDTH 254
+#define MESSAGE_TOP 96
+#define YES_LEFT 150
+#define NO_LEFT 250
+#define ANSWER_WIDTH 80
+#define ANSWER_HEIGHT 20
 #define REPEAT_AFTER 24
 #define REPEAT_EVERY 5
 
@@ -202,10 +207,26 @@ static unsigned int ReadPresses(void)
     return pressed;
 }
 
+static int IsClicked(const PlatformPointer *pointer, unsigned int pressed)
+{
+    return pointer->isPressed && pressed & PAD_CIRCLE;
+}
+
+// Returns whether the mouse was moved or clicked. What it points at counts only then, so that the keys work as well.
+static int ReadPointer(PlatformPointer *pointer, unsigned int pressed)
+{
+    static PlatformPointer last;
+    int isUsed;
+    Platform_GetPointer(pointer);
+    isUsed = pointer->isThere && ((last.isThere && (pointer->x != last.x || pointer->y != last.y)) || IsClicked(pointer, pressed));
+    last = *pointer;
+    return isUsed;
+}
+
 static void DrawMessage(void)
 {
     const int size = 14;
-    const int top = 96;
+    const int top = MESSAGE_TOP;
     char lines[sizeof(s_GameMessage)];
     char *line = lines;
     int y = top + 16;
@@ -225,8 +246,8 @@ static void DrawMessage(void)
         int i;
         for (i = 0; i < 2; i++) {
             const char *text = GetText(i ? TEXT_NO : TEXT_YES);
-            const int x = i ? 250 : 150;
-            Overlay_Fill(x, top + 54, 80, 20, i == s_IsNoChosen ? COLOR_ROW_CHOSEN : COLOR_ROW);
+            const int x = i ? NO_LEFT : YES_LEFT;
+            Overlay_Fill(x, top + 54, ANSWER_WIDTH, ANSWER_HEIGHT, i == s_IsNoChosen ? COLOR_ROW_CHOSEN : COLOR_ROW);
             Overlay_Text(x + (80 - Overlay_GetTextWidth(size, text)) / 2, top + 57, 80, 20, size, COLOR_TEXT, text);
         }
     }
@@ -312,6 +333,14 @@ static void RunSave(void)
 static void UpdateList(unsigned int pressed)
 {
     int to = s_Chosen;
+    PlatformPointer pointer;
+    if (ReadPointer(&pointer, pressed)) {
+        const int row = pointer.y < LIST_TOP ? ROWS : (int)(pointer.y - LIST_TOP) / ROW_HEIGHT;
+        if (pointer.x < 8 + LIST_WIDTH && row < ROWS && s_Top + row < s_SlotCount)
+            s_Chosen = to = s_Top + row;
+        else if (IsClicked(&pointer, pressed))
+            pressed &= ~PAD_CIRCLE;
+    }
     if (pressed & PAD_CROSS) {
         CloseSave(RESULT_CANCELLED);
         return;
@@ -340,6 +369,16 @@ static void UpdateList(unsigned int pressed)
 // Returns the button that ends the message, or 0.
 static int UpdateMessage(unsigned int pressed, int canCancel)
 {
+    PlatformPointer pointer;
+    if (ReadPointer(&pointer, pressed) && s_HasNo) {
+        const int isInside = pointer.y >= MESSAGE_TOP + 54 && pointer.y < MESSAGE_TOP + 54 + ANSWER_HEIGHT;
+        if (isInside && pointer.x >= YES_LEFT && pointer.x < YES_LEFT + ANSWER_WIDTH)
+            s_IsNoChosen = 0;
+        else if (isInside && pointer.x >= NO_LEFT && pointer.x < NO_LEFT + ANSWER_WIDTH)
+            s_IsNoChosen = 1;
+        else if (IsClicked(&pointer, pressed))
+            pressed &= ~PAD_CIRCLE;
+    }
     if (s_HasNo && pressed & (PAD_LEFT | PAD_RIGHT))
         s_IsNoChosen = !s_IsNoChosen;
     if (pressed & PAD_CIRCLE)

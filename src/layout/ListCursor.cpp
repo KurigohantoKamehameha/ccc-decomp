@@ -5,6 +5,9 @@
 #include "game/pad_funcs.h"
 #include "game/se_funcs.h"
 #include "game/se_ids.h"
+#ifdef CCC_PORT
+#include "menu_pointer.h"
+#endif
 
 void *ListCursor_Ctor(void *cursor)
 {
@@ -40,6 +43,9 @@ int ListCursor_Update(ListCursor *cursor, int count, int rows, unsigned char *wr
     rows = Min3(count, rows);
     int moved = 0;
     if (count > 0) {
+#ifdef CCC_PORT
+        MenuPointer_ReportList(cursor, cursor->index, count, cursor->row, rows);
+#endif
         int oldIndex = cursor->index;
         if (!Held(&g_Pad, 2) && !Held(&g_Pad, 4))
             cursor->repeat = 0;

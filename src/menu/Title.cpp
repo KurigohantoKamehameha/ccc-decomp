@@ -58,6 +58,9 @@
 #include "game/title_state_funcs.h"
 #include "game/vec.h"
 #include "game/vec_copy.h"
+#ifdef CCC_PORT
+#include "menu_pointer.h"
+#endif
 
 extern "C" {
 extern int g_TitleInstallSizeText;
@@ -468,6 +471,11 @@ void Title_UpdateMenu(Title *title)
     case 20: {
         int moved = 0;
         int oldCursor = title->cursor;
+#ifdef CCC_PORT
+        // The chosen row is marked by a bar and not by a symbol.
+        MenuPointer_ReportMark(20.0f, 108.0f + title->cursor * 23.5f);
+        MenuPointer_ReportList(title, title->cursor, 3, title->cursor, 3);
+#endif
         if (IsPressed(PAD_CIRCLE) || IsPressed(PAD_START)) {
             switch (oldCursor) {
             case 0: {

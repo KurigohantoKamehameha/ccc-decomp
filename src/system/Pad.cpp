@@ -4,6 +4,9 @@
 #include "game/pad_repeat.h"
 #include "game/vec3_funcs.h"
 #include "game/vfpu_funcs.h"
+#ifdef CCC_PORT
+#include "menu_pointer.h"
+#endif
 
 extern "C" {
 extern int sceCtrlSetSamplingMode(int);
@@ -251,6 +254,9 @@ void Pad_Update(Pad *padArg)
                 pad->repeat[i].time = 0;
             }
         }
+#ifdef CCC_PORT
+        MenuPointer_Update((PadRepeat *)pad);
+#endif
     }
 }
 

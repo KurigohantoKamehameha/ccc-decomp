@@ -45,6 +45,8 @@ static int s_IsTyping;
 static int s_CheckedRate;
 // --fast FROM:TO holds the button for fast-forward.
 static int s_FastFrom, s_FastTo;
+// --point FRAME:X:Y,FRAME:X:Y:1 moves the mouse there; with 1 it also clicks.
+static const char *s_Points = "";
 
 int main(int argc, char **argv)
 {
@@ -67,6 +69,8 @@ int Platform_Init(int argc, char **argv)
             s_PictureStep = atoi(argv[i + 1]);
         else if (!strcmp(argv[i], "--stick"))
             sscanf(argv[i + 1], "%d:%d:%d", &s_StickFrom, &s_StickX, &s_StickY);
+        else if (!strcmp(argv[i], "--point"))
+            s_Points = argv[i + 1];
         else if (!strcmp(argv[i], "--fast"))
             sscanf(argv[i + 1], "%d:%d", &s_FastFrom, &s_FastTo);
         else if (!strcmp(argv[i], "--check"))
@@ -141,6 +145,24 @@ void Platform_Vibrate(float strength, int milliseconds)
 {
     (void)strength;
     (void)milliseconds;
+}
+
+void Platform_GetPointer(PlatformPointer *pointer)
+{
+    const char *next = s_Points;
+    memset(pointer, 0, sizeof(*pointer));
+    while (*next) {
+        int frame, isClick = 0;
+        float x, y;
+        if (sscanf(next, "%d:%f:%f:%d", &frame, &x, &y, &isClick) < 3 || s_Frame < frame)
+            return;
+        pointer->x = x;
+        pointer->y = y;
+        pointer->isThere = 1;
+        pointer->isPressed = isClick && s_Frame < frame + PRESS_LENGTH;
+        next += strcspn(next, ",");
+        next += *next == ',';
+    }
 }
 
 int Platform_WantsFast(void)
@@ -244,6 +266,7 @@ static uint32_t ChooseButton(int turn)
 // --press 1500:2000,1600:40 holds the button 2000 (hexadecimal, as in sceCtrlReadBufferPositive) at frame 1500, then 40.
 void Platform_ReadPad(PlatformPad *pad)
 {
+    PlatformPointer pointer;
     const char *at = s_Presses;
     pad->buttons = 0;
     if (s_RepeatStep && !Jump_IsWalking() && s_Frame >= s_RepeatFrom && (!s_RepeatEnd || s_Frame < s_RepeatEnd) &&
@@ -261,6 +284,9 @@ void Platform_ReadPad(PlatformPad *pad)
     }
     pad->stickX = s_StickFrom && s_Frame >= s_StickFrom ? s_StickX : 128;
     pad->stickY = s_StickFrom && s_Frame >= s_StickFrom ? s_StickY : 128;
+    Platform_GetPointer(&pointer);
+    if (pointer.isPressed)
+        pad->buttons |= BUTTON_CIRCLE;
 }
 
 PlatformDevice Platform_GetDevice(void)

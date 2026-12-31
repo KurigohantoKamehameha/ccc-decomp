@@ -20,6 +20,9 @@
 #include "game/system_dialog_globals.h"
 #include "game/vec_copy.h"
 #include "game/pad_buttons.h"
+#ifdef CCC_PORT
+#include "menu_pointer.h"
+#endif
 
 extern "C" {
 extern const char s_csr_01[UNSIZED];
@@ -137,6 +140,9 @@ void GameOverMenu_UpdateMain(GameOver *gameOver)
         int oldChoice = gameOver->choice;
         Pad *pad = &g_Pad;
 
+#ifdef CCC_PORT
+        MenuPointer_ReportList(gameOver, gameOver->choice, 2, gameOver->choice, 2);
+#endif
         if (pad->Hit()) {
             switch (oldChoice) {
             case 0:
@@ -217,6 +223,10 @@ void GameOverMenu_Draw(GameOver *gameOver)
         if (part2 != -1)
             GetPos(gameOver->mob, result, part2);
         Mob_Draw(gameOver->loadMob->layout, pos.x, pos.y + gameOver->choice * 20, 0);
+#ifdef CCC_PORT
+        // The place is the upper left corner of the symbol, which is 16 wide and high.
+        MenuPointer_ReportMark(pos.x + 8, pos.y + gameOver->choice * 20 + 8);
+#endif
     }
     if (gameOver->state >= 1 && gameOver->state == 2)
         PopupDialog_Draw(&gameOver->dialog);

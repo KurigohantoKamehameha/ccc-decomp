@@ -19,6 +19,9 @@
 #include "game/se_ids.h"
 #include "game/selection_parts.h"
 #include "game/vec_copy.h"
+#ifdef CCC_PORT
+#include "menu_pointer.h"
+#endif
 
 extern "C" {
 extern const char s_shar_32x32_00_2[UNSIZED], s_shar_32x32_01_2[UNSIZED], s_shar_32x32_02_2[UNSIZED],
@@ -274,6 +277,9 @@ void PopupDialog_Update(SvtSelect *svtSelect)
             break;
         case 2:
             if (view->mode == 3 || view->mode == 4 || view->mode == 5 || view->mode == 6) {
+#ifdef CCC_PORT
+                MenuPointer_ReportList(&view->choice, view->choice, 2, view->choice, 2);
+#endif
                 if (MenuInput_IsUpDownPressed())
                     view->choice = view->choice == 0;
                 else if (MenuInput_IsCrossPressed(1))

@@ -3,6 +3,9 @@
 #include "game/pad_funcs.h"
 #include "game/se_funcs.h"
 #include "game/se_ids.h"
+#ifdef CCC_PORT
+#include "menu_pointer.h"
+#endif
 
 static inline unsigned char IsPressed(Pad *pad, int i)
 {
@@ -60,6 +63,9 @@ int MenuInput_SelectUpDown(int *value, int max, int min, bool wrap)
     int moved = 0;
     if (max <= 0)
         return moved;
+#ifdef CCC_PORT
+    MenuPointer_ReportList(value, *value, max + 1, *value, max + 1);
+#endif
     int old = *value;
     Pad *pad = &g_Pad;
     unsigned char next = IsPressed(pad, PAD_DOWN);
@@ -111,6 +117,9 @@ int MenuInput_SelectLeftRightRepeat(int *value, int max, int min, bool sound)
 int MenuInput_SelectUpDownWrap(Selection *position, int max, int min)
 {
     int result = 0;
+#ifdef CCC_PORT
+    MenuPointer_ReportList(position, *(int *)position, max + 1, *(int *)position, max + 1);
+#endif
     int old = *((int *)position);
     int next = Pad_IsMenuRepeat((PadRepeat *)&g_Pad, PAD_DOWN);
     int prev = Pad_IsMenuRepeat((PadRepeat *)&g_Pad, PAD_UP);
@@ -137,6 +146,9 @@ int MenuInput_ScrollList(int *top, int *cursor, int count, int rows)
     int result = 0;
     if (count <= 0 || rows <= 0)
         return result;
+#ifdef CCC_PORT
+    MenuPointer_ReportList(cursor, *top + *cursor, count, *cursor, rows);
+#endif
     Pad *pad = &g_Pad;
     unsigned char up = IsPressed(pad, PAD_UP);
     unsigned char upRepeat = Pad_IsFastRepeat((PadRepeat *)pad, PAD_UP);

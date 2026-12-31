@@ -43,6 +43,13 @@ typedef struct PlatformPad {
 void Platform_ReadPad(PlatformPad *pad);
 // Shakes the gamepad, if that is what the player uses. The strength goes from 0 to 1; a new call replaces the one before.
 void Platform_Vibrate(float strength, int milliseconds);
+// The mouse, in points of the PSP's screen. Its left button is a button of the pad as well.
+typedef struct PlatformPointer {
+    float x, y;
+    int isThere;
+    int isPressed;
+} PlatformPointer;
+void Platform_GetPointer(PlatformPointer *pointer);
 // Whether the player holds the button for fast-forward.
 int Platform_WantsFast(void);
 
