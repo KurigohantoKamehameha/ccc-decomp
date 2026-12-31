@@ -307,7 +307,8 @@ static int ReadList(void)
     free(list);
     if (s_PictureCount && !hasHash)
         Platform_Log("texture pack: its way of naming pictures is not known");
-    qsort(s_Pictures, s_PictureCount, sizeof(Picture), ComparePictures);
+    if (s_PictureCount)
+        qsort(s_Pictures, s_PictureCount, sizeof(Picture), ComparePictures);
     return s_PictureCount && hasHash;
 }
 

@@ -117,6 +117,9 @@ build/port/linux-x86-test/ccc --press 1500:8,1700:2000        # Start at frame 1
 - `python3 port/tools/check_calls.py build/port/linux-x86-test` finds calls that only work with the PSP's argument registers. Run it after
   changing declarations. What it still lists is harmless.
 - `python3 port/tools/check_portable.py build/port/linux-x86-test` compiles the port's own code for 64 bit. It has to report 0 places.
+- `cmake --preset linux-x86-test -DCCC_SANITIZE=ON` builds the port's own code with the compiler's sanitizers, which report every wrong use of memory.
+  Start it with `ASAN_OPTIONS=detect_leaks=0`. With `--check 60` it also plays the pictures of the graphics card renderer, at 60 per second, on a
+  stand-in that draws nothing and logs what no real card could do.
 - `python3 port/tools/check_returns.py` finds functions that are declared with a struct result in one file and without in another.
 - The build folder contains the game's own data (`generated/data.s`). Never commit or share it, or a program built from it.
 

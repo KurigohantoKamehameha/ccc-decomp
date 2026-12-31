@@ -2,6 +2,7 @@
 // Its clock only moves when the game waits, so a run is the same every time and as fast as the machine allows.
 #include "../platform.h"
 #include "../graphics.h"
+#include "checker.h"
 #include "jump.h"
 #ifdef _WIN32
 #include "../sdl/graphics_sdl.h"
@@ -41,6 +42,7 @@ static uint32_t s_RepeatButton;
 static int s_TypeFrom;
 static const char *s_Type = "";
 static int s_IsTyping;
+static int s_CheckedRate;
 
 int main(int argc, char **argv)
 {
@@ -63,6 +65,8 @@ int Platform_Init(int argc, char **argv)
             s_PictureStep = atoi(argv[i + 1]);
         else if (!strcmp(argv[i], "--stick"))
             sscanf(argv[i + 1], "%d:%d:%d", &s_StickFrom, &s_StickX, &s_StickY);
+        else if (!strcmp(argv[i], "--check"))
+            s_CheckedRate = atoi(argv[i + 1]);
         else if (!strcmp(argv[i], "--type")) {
             s_TypeFrom = atoi(argv[i + 1]);
             s_Type = strchr(argv[i + 1], ':') ? strchr(argv[i + 1], ':') + 1 : "";
@@ -82,8 +86,15 @@ int Platform_Init(int argc, char **argv)
     return 1;
 }
 
+// --check N plays the pictures on a card that only checks them, with N of them per second.
 const GraphicsDevice *Platform_GetGraphics(GraphicsOptions *options)
 {
+    if (s_CheckedRate) {
+        options->scale = 1;
+        options->rate = s_CheckedRate;
+        options->isTest = 1;
+        return Checker_Open();
+    }
 #ifdef _WIN32
     if (SDL_Init(SDL_INIT_VIDEO))
         return GraphicsSdl_Open(0, options);

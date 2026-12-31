@@ -42,7 +42,7 @@ Still to do:
 - [ ] Folders where each system expects them, names in UTF-8 and in the exact case, and a portable mode with everything next to the program
 - [ ] Every action possible with a gamepad alone, with the keyboard alone, and later with touch
 - [ ] Texts, buttons and margins that also fit small screens and televisions
-- [ ] Runs with the sanitizers of the compiler, which find mistakes that only show on other machines
+- [x] Runs with the sanitizers of the compiler, which find mistakes that only show on other machines
 - [ ] Automatic builds for each system of everything that needs no game data
 
 ## Order

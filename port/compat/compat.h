@@ -14,6 +14,9 @@
 // The game's heaps have to lie where graphics commands can reach them (port/psp/memory.c).
 #define memalign Psp_Memalign
 
+// The game also shortens a text in place, which only works when the copy runs forwards as on the PSP.
+#define strcpy Port_CopyText
+
 #define __builtin_allegrex_abs_s(x) __builtin_fabsf(x)
 #define __builtin_allegrex_sqrt_s(x) __builtin_sqrtf(x)
 #define __builtin_allegrex_min(a, b) ((a) < (b) ? (a) : (b))

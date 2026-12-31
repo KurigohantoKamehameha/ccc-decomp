@@ -16,6 +16,14 @@ int rand(void)
     return s_RandState & 0x7FFFFFFF;
 }
 
+char *Port_CopyText(char *to, const char *from)
+{
+    char *at = to;
+    while ((*at++ = *from++)) {
+    }
+    return to;
+}
+
 void bzero(void *to, unsigned int size)
 {
     __builtin_memset(to, 0, size);
