@@ -7,6 +7,10 @@
 #define WINDOW_START_WIDTH 960
 #define WINDOW_START_HEIGHT 544
 
+// The small picture in its title bar and on the taskbar, a square with red in the lowest byte. A new window gets it too.
+void Window_SetIcon(SDL_Window *window, const void *pixels, int size);
+// The one that tools/make_icon.py draws
+void Window_SetOwnIcon(SDL_Window *window);
 // Called for every picture; does something only after a change of the settings. The window can also be a new one.
 void Window_Update(SDL_Window *window);
 // Changes between the window and the full screen that was used last.

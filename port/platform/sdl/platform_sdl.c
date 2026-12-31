@@ -166,6 +166,7 @@ int Platform_Restart(void)
 int Platform_Init(int argc, char **argv)
 {
     int i;
+    System_StartLog();
     s_ArgumentCount = argc;
     s_Arguments = argv;
     for (i = 1; i + 1 < argc; i++) {
@@ -185,6 +186,7 @@ int Platform_Init(int argc, char **argv)
         Platform_Log(SDL_GetError());
         return 0;
     }
+    Window_SetOwnIcon(s_Window);
     OpenSound();
     return 1;
 }
@@ -198,6 +200,11 @@ void Platform_Shutdown(void)
     SDL_Quit();
     if (s_StartsAgain)
         StartAgain();
+}
+
+void Platform_SetIcon(const uint32_t *pixels, int size)
+{
+    Window_SetIcon(s_Window, pixels, size);
 }
 
 void Platform_Log(const char *text)

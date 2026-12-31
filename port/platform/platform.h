@@ -82,6 +82,8 @@ void Platform_ReadLook(PlatformLook *look);
 void Platform_PeekLook(PlatformLook *look);
 // Shakes the gamepad, if that is what the player uses. The strength goes from 0 to 1; a new call replaces the one before.
 void Platform_Vibrate(float strength, int milliseconds);
+// The icon of the window: a square with rows from the top, red in the lowest byte. Before that it has the program's own.
+void Platform_SetIcon(const uint32_t *pixels, int size);
 // The colour of the light some gamepads have, as 0xRRGGBB.
 void Platform_SetLight(int color);
 // The mouse, in points of the PSP's screen. Its left button is a button of the pad as well.

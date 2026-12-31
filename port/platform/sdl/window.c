@@ -4,8 +4,10 @@
 
 #include "../../settings.h"
 #include "../platform.h"
+#include "icon_pixels.h"
 
 #define MOST_MODES 64
+#define SMALLEST_ICON 16
 
 typedef struct Wish {
     SDL_Window *window;
@@ -15,7 +17,40 @@ typedef struct Wish {
 } Wish;
 
 static Wish s_Now;
+static SDL_Surface *s_IconInUse;
 static int s_LastFull = WINDOW_BORDERLESS;
+
+// Halving a picture again and again keeps it smooth, which one big step does not.
+static void AddSmallerIcons(SDL_Surface *icon)
+{
+    SDL_Surface *last = icon;
+    while (last && last->w > SMALLEST_ICON && last->h > SMALLEST_ICON) {
+        SDL_Surface *half = SDL_ScaleSurface(last, last->w / 2, last->h / 2, SDL_SCALEMODE_LINEAR);
+        if (half)
+            SDL_AddSurfaceAlternateImage(icon, half);
+        // The icon keeps it from now on.
+        SDL_DestroySurface(half);
+        last = half;
+    }
+}
+
+void Window_SetIcon(SDL_Window *window, const void *pixels, int size)
+{
+    SDL_Surface *given = SDL_CreateSurfaceFrom(size, size, SDL_PIXELFORMAT_RGBA32, (void *)pixels, size * 4);
+    SDL_DestroySurface(s_IconInUse);
+    s_IconInUse = SDL_DuplicateSurface(given);
+    SDL_DestroySurface(given);
+    if (s_IconInUse) {
+        AddSmallerIcons(s_IconInUse);
+        // Some systems have no icons, which is no harm.
+        SDL_SetWindowIcon(window, s_IconInUse);
+    }
+}
+
+void Window_SetOwnIcon(SDL_Window *window)
+{
+    Window_SetIcon(window, s_Icon, ICON_SIZE);
+}
 
 // The one with the given number, or the first when it is not connected any more.
 static SDL_DisplayID GetMonitor(int number)
@@ -75,6 +110,8 @@ void Window_Update(SDL_Window *window)
     wish.size = Settings_Get(SETTING_SIZE);
     if (wish.window == s_Now.window && wish.kind == s_Now.kind && wish.monitor == s_Now.monitor && wish.size == s_Now.size)
         return;
+    if (window != s_Now.window && s_IconInUse)
+        SDL_SetWindowIcon(window, s_IconInUse);
     if (wish.kind != WINDOW_NORMAL)
         s_LastFull = wish.kind;
     if (wish.monitor != s_Now.monitor) {

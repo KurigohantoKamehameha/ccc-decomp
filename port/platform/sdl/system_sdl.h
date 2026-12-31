@@ -7,4 +7,7 @@
 void System_GetPath(char *out, size_t size, PlatformFolder folder, const char *path);
 void System_MakeParentFolder(const char *path);
 
+// Where the messages of the program go: to the terminal it was started from, or to log.txt in the folder of the saves when there is none.
+void System_StartLog(void);
+
 #endif

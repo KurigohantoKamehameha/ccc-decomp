@@ -409,6 +409,12 @@ int Platform_TakeDropped(char *path, int size)
     return 0;
 }
 
+void Platform_SetIcon(const uint32_t *pixels, int size)
+{
+    (void)pixels;
+    (void)size;
+}
+
 int Platform_HasShortcuts(void)
 {
     return 1;

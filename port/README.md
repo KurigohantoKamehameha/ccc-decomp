@@ -166,6 +166,9 @@ The pictures of the game show the buttons of the device that was used last; PC S
 (`psp/symbol_places.h`, made by `tools/find_symbols.py`) and painted over by `psp/symbols.c`. Test builds choose them with `--labels N`.
 Dialogues that name a button follow as well (`compat/button_names.cpp`).
 
+The icon of the window is a letter of the title picture in the installed data (`modding/game_icon.c`). Before the installation, and for the
+program file, it is an own one that `tools/make_icon.py` draws.
+
 Mods replace files of the game without changing the installed data. Every folder and every ZIP file in `mods` is one mod and holds files under
 the names the game uses, such as `mods/My music/sound/bgm/M01.wav`. A folder named like a pack replaces single files in that pack, such as
 `mods/My texts/pack/title.pak/interface/title/msg.bin`. If two mods have the same file, the later one in the alphabet counts.

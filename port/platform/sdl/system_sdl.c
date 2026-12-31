@@ -2,6 +2,10 @@
 #include "system_sdl.h"
 
 #include <SDL3/SDL.h>
+#include <stdio.h>
+#ifdef _WIN32
+#include <windows.h>
+#endif
 
 struct PlatformFile {
     SDL_IOStream *stream;
@@ -67,6 +71,31 @@ void System_MakeParentFolder(const char *path)
         return;
     *slash = 0;
     SDL_CreateDirectory(parent);
+}
+
+static void SDLCALL WriteLog(void *data, int category, SDL_LogPriority priority, const char *text)
+{
+    (void)data;
+    (void)category;
+    (void)priority;
+    fprintf(stderr, "%s\n", text);
+    fflush(stderr);
+}
+
+void System_StartLog(void)
+{
+#ifdef _WIN32
+    const HANDLE terminal = GetStdHandle(STD_ERROR_HANDLE);
+    if (!terminal || terminal == INVALID_HANDLE_VALUE) {
+        char path[1024];
+        WCHAR name[1024];
+        System_GetPath(path, sizeof(path), PLATFORM_FOLDER_SAVE, "log.txt");
+        System_MakeParentFolder(path);
+        if (MultiByteToWideChar(CP_UTF8, 0, path, -1, name, 1024))
+            _wfreopen(name, L"w", stderr);
+    }
+#endif
+    SDL_SetLogOutputFunction(WriteLog, 0);
 }
 
 PlatformFile *Platform_Open(PlatformFolder folder, const char *path, int forWriting)

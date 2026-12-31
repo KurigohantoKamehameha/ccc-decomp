@@ -1,6 +1,7 @@
 #include "install/english_patch.h"
 #include "install/install.h"
 #include "language.h"
+#include "modding/game_icon.h"
 #include "modding/unpack.h"
 #include "platform/platform.h"
 #include "psp/game_data.h"
@@ -11,6 +12,7 @@
 #include "settings.h"
 #include "setup/setup.h"
 
+#include <stdlib.h>
 #include <string.h>
 
 int Game_Main(int argc, void *argv);
@@ -59,6 +61,14 @@ static int LoadGame(void)
     }
     Language_Set(language);
     return 1;
+}
+
+static void UseGameIcon(void)
+{
+    uint32_t *icon = GameIcon_Load();
+    if (icon)
+        Platform_SetIcon(icon, GAME_ICON_SIZE);
+    free(icon);
 }
 
 static void Report(const char *problem)
@@ -119,6 +129,7 @@ int Port_Main(int argc, char **argv)
     if (!LoadGame())
         Platform_Fatal("the game's executable in the data folder is damaged. To replace it, drop your decrypted EBOOT.BIN on the program.");
     Mods_Start(Language_Get() == LANGUAGE_ENGLISH ? ENGLISH_FOLDER : 0);
+    UseGameIcon();
     AskForShape();
     graphics = Platform_GetGraphics(&options);
     if (Hardware_Start(graphics, &options) && (pack || Settings_Get(SETTING_TEXTURE_PACK)) && !Pack_Open(pack) && pack)
