@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/new_size.h"
 #include "game/shadow.h"
@@ -295,7 +296,7 @@ void Shadow_RenderModel(Shadow *shadow, ShadowView *actor, unsigned int color)
 
 typedef struct Cell {
     int n;
-    int *idx;
+    REF(int) idx;
 } Cell;
 
 typedef struct Off {

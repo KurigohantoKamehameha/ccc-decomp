@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/field_obj.h"
 #include "game/field_scene.h"
@@ -58,13 +59,13 @@
 using namespace vec_ops;
 
 extern "C" {
-extern const char *g_TrapNamePrefix;
-extern const char *g_DoorNamePrefix1;
-extern const char *g_DoorNamePrefix2;
-extern const char *g_EnemyFlagNamePrefix;
-extern const char *g_WallNamePrefix1;
-extern const char *g_WallNamePrefix2;
-extern const char *g_WallNamePrefix3;
+extern REF(const char) g_TrapNamePrefix;
+extern REF(const char) g_DoorNamePrefix1;
+extern REF(const char) g_DoorNamePrefix2;
+extern REF(const char) g_EnemyFlagNamePrefix;
+extern REF(const char) g_WallNamePrefix1;
+extern REF(const char) g_WallNamePrefix2;
+extern REF(const char) g_WallNamePrefix3;
 extern int g_FieldObjDarkenColor;
 extern int __vec_delete(void *, int, int, void *, int, int);
 extern char D_08A29668[];
@@ -122,13 +123,13 @@ FieldObj *FieldObj_FindById(int id)
 
 FieldObj *FieldObj_FindByName(const char *name, int id)
 {
-    char **listPtr;
+    REF(char) * listPtr;
     int i;
     FieldObjNode *node;
     FieldObj *fieldObj;
 
     i = 0;
-    listPtr = (char **)g_FieldObjLists;
+    listPtr = (REF(char) *)g_FieldObjLists;
     do {
         node = ((FieldObjNode *)(*listPtr + 0x230))->next;
         if (node != (FieldObjNode *)(*listPtr + 0x230)) {
@@ -288,9 +289,10 @@ void FieldObj_SetDisabled(const char *name, int id, int on)
 {
     int i;
     for (i = 0; i < 4; i++) {
-        FieldObjNode *head = (FieldObjNode *)(((char **)g_FieldObjLists)[i] + 0x230);
+        FieldObjNode *head = (FieldObjNode *)(((REF(char) *)g_FieldObjLists)[i] + 0x230);
         FieldObjNode *node;
-        for (node = head->next; node != (FieldObjNode *)(((char **)g_FieldObjLists)[i] + 0x230); node = node->next) {
+        for (node = head->next; node != (FieldObjNode *)(((REF(char) *)g_FieldObjLists)[i] + 0x230);
+            node = node->next) {
             FieldObj *fieldObj = node->obj;
             if (strcmp(fieldObj->name, name) == 0 && id == fieldObj->id) {
                 if (on == 1)
@@ -309,8 +311,8 @@ void FieldObj_SetDoor(int id, int on)
     int i;
     for (i = 0; i < 4; i++) {
         FieldObjNode *node;
-        for (node = ((FieldObjNode *)(((char **)g_FieldObjLists)[i] + 0x230))->next;
-            node != (FieldObjNode *)(((char **)g_FieldObjLists)[i] + 0x230); node = node->next) {
+        for (node = ((FieldObjNode *)(((REF(char) *)g_FieldObjLists)[i] + 0x230))->next;
+            node != (FieldObjNode *)(((REF(char) *)g_FieldObjLists)[i] + 0x230); node = node->next) {
             FieldObj *fieldObj = node->obj;
             if ((strcmp(fieldObj->name, "door_00") == 0 || strcmp(fieldObj->name, "switchdoor_b_00") == 0 ||
                     strcmp(fieldObj->name, "switchdoor_r_00") == 0 || strcmp(fieldObj->name, "switchdoor_y_00") == 0 ||
@@ -331,8 +333,8 @@ void FieldObj_SetDoor(int id, int on)
     }
     for (i = 0; i < 4; i++) {
         FieldObjNode *node;
-        for (node = ((FieldObjNode *)(((char **)g_FieldObjLists)[i] + 0x230))->next;
-            node != (FieldObjNode *)(((char **)g_FieldObjLists)[i] + 0x230); node = node->next) {
+        for (node = ((FieldObjNode *)(((REF(char) *)g_FieldObjLists)[i] + 0x230))->next;
+            node != (FieldObjNode *)(((REF(char) *)g_FieldObjLists)[i] + 0x230); node = node->next) {
             FieldObj *fieldObj = node->obj;
             if ((strcmp(fieldObj->name, "door_01") == 0 || strcmp(fieldObj->name, "switchdoor_b_01") == 0 ||
                     strcmp(fieldObj->name, "switchdoor_r_01") == 0 || strcmp(fieldObj->name, "switchdoor_y_01") == 0 ||
@@ -351,9 +353,10 @@ void FieldObj_ToggleShieldLv1(int id, int on)
 {
     int i;
     for (i = 0; i < 4; i++) {
-        FieldObjNode *head = (FieldObjNode *)(((char **)g_FieldObjLists)[i] + 0x230);
+        FieldObjNode *head = (FieldObjNode *)(((REF(char) *)g_FieldObjLists)[i] + 0x230);
         FieldObjNode *node;
-        for (node = head->next; node != (FieldObjNode *)(((char **)g_FieldObjLists)[i] + 0x230); node = node->next) {
+        for (node = head->next; node != (FieldObjNode *)(((REF(char) *)g_FieldObjLists)[i] + 0x230);
+            node = node->next) {
             FieldObj *fieldObj = node->obj;
             if (strcmp(fieldObj->name, "shield_lv1") == 0 && id == fieldObj->id) {
                 if (on) {
@@ -372,9 +375,10 @@ void FieldObj_ToggleShieldLv2(int id, int on)
 {
     int i;
     for (i = 0; i < 4; i++) {
-        FieldObjNode *head = (FieldObjNode *)(((char **)g_FieldObjLists)[i] + 0x230);
+        FieldObjNode *head = (FieldObjNode *)(((REF(char) *)g_FieldObjLists)[i] + 0x230);
         FieldObjNode *node;
-        for (node = head->next; node != (FieldObjNode *)(((char **)g_FieldObjLists)[i] + 0x230); node = node->next) {
+        for (node = head->next; node != (FieldObjNode *)(((REF(char) *)g_FieldObjLists)[i] + 0x230);
+            node = node->next) {
             FieldObj *fieldObj = node->obj;
             if (strcmp(fieldObj->name, "shield_lv2") == 0 && id == fieldObj->id) {
                 if (on) {
@@ -393,9 +397,10 @@ void FieldObj_ToggleShieldLv3(int id, int on)
 {
     int i;
     for (i = 0; i < 4; i++) {
-        FieldObjNode *head = (FieldObjNode *)(((char **)g_FieldObjLists)[i] + 0x230);
+        FieldObjNode *head = (FieldObjNode *)(((REF(char) *)g_FieldObjLists)[i] + 0x230);
         FieldObjNode *node;
-        for (node = head->next; node != (FieldObjNode *)(((char **)g_FieldObjLists)[i] + 0x230); node = node->next) {
+        for (node = head->next; node != (FieldObjNode *)(((REF(char) *)g_FieldObjLists)[i] + 0x230);
+            node = node->next) {
             FieldObj *fieldObj = node->obj;
             if (strcmp(fieldObj->name, "shield_lv3") == 0 && id == fieldObj->id) {
                 if (on) {
@@ -414,9 +419,10 @@ void FieldObj_ToggleShield(int id, int on)
 {
     int i;
     for (i = 0; i < 4; i++) {
-        FieldObjNode *head = (FieldObjNode *)(((char **)g_FieldObjLists)[i] + 0x230);
+        FieldObjNode *head = (FieldObjNode *)(((REF(char) *)g_FieldObjLists)[i] + 0x230);
         FieldObjNode *node;
-        for (node = head->next; node != (FieldObjNode *)(((char **)g_FieldObjLists)[i] + 0x230); node = node->next) {
+        for (node = head->next; node != (FieldObjNode *)(((REF(char) *)g_FieldObjLists)[i] + 0x230);
+            node = node->next) {
             FieldObj *fieldObj = node->obj;
             if (strcmp(fieldObj->name, "shield") == 0 && id == fieldObj->id) {
                 if (on) {
@@ -437,8 +443,9 @@ void FieldObj_ToggleRaniDoor(int id, int on)
     FieldObj *fieldObj = 0;
     int i;
     for (i = 0; i < 4; i++) {
-        node = (FieldObjNode *)(((char **)g_FieldObjLists)[i] + 0x230);
-        for (node = node->next; node != (FieldObjNode *)(((char **)g_FieldObjLists)[i] + 0x230); node = node->next) {
+        node = (FieldObjNode *)(((REF(char) *)g_FieldObjLists)[i] + 0x230);
+        for (node = node->next; node != (FieldObjNode *)(((REF(char) *)g_FieldObjLists)[i] + 0x230);
+            node = node->next) {
             fieldObj = node->obj;
             if (strcmp(fieldObj->name, "door_rani") == 0 && id == fieldObj->id) {
                 if (on) {
@@ -459,8 +466,9 @@ void FieldObj_ToggleJinakoDoor(int id, int on)
     FieldObj *fieldObj = 0;
     int i;
     for (i = 0; i < 4; i++) {
-        head = (FieldObjNode *)(((char **)g_FieldObjLists)[i] + 0x230);
-        for (head = head->next; head != (FieldObjNode *)(((char **)g_FieldObjLists)[i] + 0x230); head = head->next) {
+        head = (FieldObjNode *)(((REF(char) *)g_FieldObjLists)[i] + 0x230);
+        for (head = head->next; head != (FieldObjNode *)(((REF(char) *)g_FieldObjLists)[i] + 0x230);
+            head = head->next) {
             fieldObj = head->obj;
             if (strcmp(fieldObj->name, "door_jinako") == 0 && id == fieldObj->id) {
                 if (on) {
@@ -481,8 +489,9 @@ void FieldObj_SetCheckpointActive(int unused, int on)
     FieldObj *fieldObj = 0;
     int i;
     for (i = 0; i < 4; i++) {
-        node = (FieldObjNode *)(((char **)g_FieldObjLists)[i] + 0x230);
-        for (node = node->next; node != (FieldObjNode *)(((char **)g_FieldObjLists)[i] + 0x230); node = node->next) {
+        node = (FieldObjNode *)(((REF(char) *)g_FieldObjLists)[i] + 0x230);
+        for (node = node->next; node != (FieldObjNode *)(((REF(char) *)g_FieldObjLists)[i] + 0x230);
+            node = node->next) {
             fieldObj = node->obj;
             if (strcmp(fieldObj->name, ("checkpoint")) == 0) {
                 if (on)
@@ -547,9 +556,10 @@ void FieldObj_SetSwitch(int id, int on)
 {
     int i;
     for (i = 0; i < 4; i++) {
-        FieldObjNode *head = (FieldObjNode *)(((char **)g_FieldObjLists)[i] + 0x230);
+        FieldObjNode *head = (FieldObjNode *)(((REF(char) *)g_FieldObjLists)[i] + 0x230);
         FieldObjNode *node;
-        for (node = head->next; node != (FieldObjNode *)(((char **)g_FieldObjLists)[i] + 0x230); node = node->next) {
+        for (node = head->next; node != (FieldObjNode *)(((REF(char) *)g_FieldObjLists)[i] + 0x230);
+            node = node->next) {
             FieldObj *fieldObj = node->obj;
             if ((strcmp(fieldObj->name, ("switch")) == 0 || strcmp(fieldObj->name, "switch_r") == 0 ||
                     strcmp(fieldObj->name, "switch_y") == 0 || strcmp(fieldObj->name, "switch_b") == 0) &&
@@ -604,8 +614,8 @@ void FieldObj_UpdateManual(void)
 }
 
 struct ANode {
-    struct Actor *a;
-    struct ANode *next;
+    REF(struct Actor) a;
+    REF(struct ANode) next;
 };
 
 struct L {
@@ -640,8 +650,8 @@ void FieldObj_CollideActors(void)
                 FieldObjNode *node;
                 if (i == j)
                     continue;
-                for (node = ((FieldObjNode *)(((char **)g_FieldObjLists)[j] + 0x230))->next;
-                    node != (FieldObjNode *)(((char **)g_FieldObjLists)[j] + 0x230); node = node->next) {
+                for (node = ((FieldObjNode *)(((REF(char) *)g_FieldObjLists)[j] + 0x230))->next;
+                    node != (FieldObjNode *)(((REF(char) *)g_FieldObjLists)[j] + 0x230); node = node->next) {
                     FieldObj *fieldObj = node->obj;
                     if (fieldObj->flags & (FIELD_OBJ_HAS_HIT | FIELD_OBJ_DISABLED))
                         continue;
@@ -671,8 +681,8 @@ void FieldObj_CollideActors(void)
 }
 
 struct Node {
-    FieldObj *val;
-    Node *next;
+    REF(FieldObj) val;
+    REF(Node) next;
 
     Node *begin() { return next; }
 
@@ -720,8 +730,8 @@ void FieldObj_CollidePairs(void)
         return;
     }
     for (int i = 0; i < 4; i++) {
-        for (Node *it1 = ((FieldList **)g_FieldObjLists)[i]->list.begin();
-            it1 != ((FieldList **)g_FieldObjLists)[i]->list.end(); it1 = it1->next) {
+        for (Node *it1 = ((REF(FieldList) *)g_FieldObjLists)[i]->list.begin();
+            it1 != ((REF(FieldList) *)g_FieldObjLists)[i]->list.end(); it1 = it1->next) {
             FieldObj *first = it1->val;
             if ((first->flags & (FIELD_OBJ_HAS_HIT | FIELD_OBJ_DISABLED | FIELD_OBJ_HITS_PLAYER_ONLY)) ||
                 !(first->flags & FIELD_OBJ_HITS)) {
@@ -731,8 +741,8 @@ void FieldObj_CollidePairs(void)
                 if (i == j) {
                     continue;
                 }
-                for (Node *it2 = ((FieldList **)g_FieldObjLists)[j]->list.begin();
-                    it2 != ((FieldList **)g_FieldObjLists)[j]->list.end(); it2 = it2->next) {
+                for (Node *it2 = ((REF(FieldList) *)g_FieldObjLists)[j]->list.begin();
+                    it2 != ((REF(FieldList) *)g_FieldObjLists)[j]->list.end(); it2 = it2->next) {
                     FieldObj *second = it2->val;
                     if ((second->flags & (FIELD_OBJ_HAS_HIT | FIELD_OBJ_DISABLED | FIELD_OBJ_HITS_PLAYER_ONLY)) ||
                         !(second->flags & FIELD_OBJ_HITS)) {
@@ -784,9 +794,9 @@ void FieldObj_DrawFirst(void)
         }
     }
     for (j = 0; j < 4; j++) {
-        struct FieldObjNode *head = (struct FieldObjNode *)(((char **)g_FieldObjLists)[j] + 0x230);
+        struct FieldObjNode *head = (struct FieldObjNode *)(((REF(char) *)g_FieldObjLists)[j] + 0x230);
         struct FieldObjNode *node;
-        for (node = head->next; node != (struct FieldObjNode *)(((char **)g_FieldObjLists)[j] + 0x230);
+        for (node = head->next; node != (struct FieldObjNode *)(((REF(char) *)g_FieldObjLists)[j] + 0x230);
             node = node->next) {
             struct FieldObj *fieldObj = node->obj;
             if ((fieldObj->flags & FIELD_OBJ_DISABLED) == 0) {
@@ -823,9 +833,9 @@ void FieldObj_DrawNormal(void)
         }
     }
     for (j = 0; j < 4; j++) {
-        struct FieldObjNode *head = (struct FieldObjNode *)(((char **)g_FieldObjLists)[j] + 0x230);
+        struct FieldObjNode *head = (struct FieldObjNode *)(((REF(char) *)g_FieldObjLists)[j] + 0x230);
         struct FieldObjNode *node;
-        for (node = head->next; node != (struct FieldObjNode *)(((char **)g_FieldObjLists)[j] + 0x230);
+        for (node = head->next; node != (struct FieldObjNode *)(((REF(char) *)g_FieldObjLists)[j] + 0x230);
             node = node->next) {
             struct FieldObj *fieldObj = node->obj;
             if ((fieldObj->flags & FIELD_OBJ_DISABLED) == 0) {
@@ -925,9 +935,10 @@ int FieldObj_RayCast(Pos3W *from, Pos3W *to, Pos3W *outHit, Pos3W *outNormal)
 {
     int i;
     for (i = 0; i < 4; i++) {
-        FieldObjNode *head = (FieldObjNode *)(((char **)g_FieldObjLists)[i] + 0x230);
+        FieldObjNode *head = (FieldObjNode *)(((REF(char) *)g_FieldObjLists)[i] + 0x230);
         FieldObjNode *node;
-        for (node = head->next; node != (FieldObjNode *)(((char **)g_FieldObjLists)[i] + 0x230); node = node->next) {
+        for (node = head->next; node != (FieldObjNode *)(((REF(char) *)g_FieldObjLists)[i] + 0x230);
+            node = node->next) {
             FieldObj *fieldObj = node->obj;
             if (fieldObj && !(fieldObj->flags & (FIELD_OBJ_NO_COLLISION | FIELD_OBJ_DISABLED)) &&
                 fieldObj->collisionData && fieldObj->collision &&
@@ -943,9 +954,10 @@ int FieldObj_IsReliefId(int id)
 {
     int i;
     for (i = 0; i < 4; i++) {
-        FieldObjNode *head = (FieldObjNode *)(((char **)g_FieldObjLists)[i] + 0x230);
+        FieldObjNode *head = (FieldObjNode *)(((REF(char) *)g_FieldObjLists)[i] + 0x230);
         FieldObjNode *node;
-        for (node = head->next; node != (FieldObjNode *)(((char **)g_FieldObjLists)[i] + 0x230); node = node->next) {
+        for (node = head->next; node != (FieldObjNode *)(((REF(char) *)g_FieldObjLists)[i] + 0x230);
+            node = node->next) {
             FieldObj *fieldObj = node->obj;
             if (id == fieldObj->id && strstr(fieldObj->name, "relief"))
                 return 1;
@@ -973,7 +985,7 @@ int FieldObj_IsShinjiWallOrRoadblock(int id)
 
 int FieldObj_IsEnabledId(int id)
 {
-    FieldObjList **area;
+    REF(FieldObjList) * area;
     int i;
     for (i = 0, area = g_FieldObjLists; i < 4; ++i, ++area) {
         FieldObjNode *head = &(*area)->head;
@@ -1193,9 +1205,9 @@ void FieldObj_UpdateFade(FieldObj *fieldObj)
     step = (fieldObj->alphaTo - alphaFrom) / (float)fieldObj->fadeFrames;
     fieldObj->fadeFrame++;
     fieldObj->alpha = alphaFrom + step * (float)fieldObj->fadeFrame;
-    if (!((struct Model **)fieldObj->vars))
+    if (!((REF(struct Model) *)fieldObj->vars))
         return;
-    model = *((struct Model **)fieldObj->vars);
+    model = *((REF(struct Model) *)fieldObj->vars);
     if (!model)
         return;
     alpha255 = fieldObj->alpha * 255.0f;
@@ -1594,10 +1606,10 @@ FieldObj *FieldObj_New(FieldObjList *list, int scriptId, int kind, const Vec3WA 
             fieldObj->subScripts[i].drawCode = 0;
             fieldObj->subScripts[i].speed = 0x100;
         }
-        Model **vars = (Model **)(subs + 2);
+        REF(Model) *vars = (REF(Model) *)(subs + 2);
         fieldObj->varCount = 8;
         fieldObj->vars = vars;
-        Script_PrepareSub((Script *)fieldObj, (Addr)((void **)(fieldObj->scriptBase + 0xC))[kind]);
+        Script_PrepareSub((Script *)fieldObj, (Addr)((REF(void) *)(fieldObj->scriptBase + 0xC))[kind]);
         if (!(flags & FIELD_OBJ_UNLISTED)) {
             fieldObj->node.data = fieldObj;
             DList_InsertBefore((DListNode *)&list->head, &fieldObj->node);
@@ -1780,9 +1792,10 @@ void FieldObj_ToggleChocolate(int id, int on)
 {
     int i;
     for (i = 0; i < 4; i++) {
-        FieldObjNode *head = (FieldObjNode *)(((char **)g_FieldObjLists)[i] + 0x230);
+        FieldObjNode *head = (FieldObjNode *)(((REF(char) *)g_FieldObjLists)[i] + 0x230);
         FieldObjNode *node;
-        for (node = head->next; node != (FieldObjNode *)(((char **)g_FieldObjLists)[i] + 0x230); node = node->next) {
+        for (node = head->next; node != (FieldObjNode *)(((REF(char) *)g_FieldObjLists)[i] + 0x230);
+            node = node->next) {
             FieldObj *fieldObj = node->obj;
             if (strcmp(fieldObj->name, "chocolat_00") == 0 && id == fieldObj->id) {
                 if (on) {

@@ -1,10 +1,12 @@
+#include "game/ref.h"
+
 struct Path { unsigned short f0; int f4, f8, fC; };
-struct Node { char *name; int next, value; };
-struct Dec { int f0, f4, f8, fC, f10, f14, f18; void *f1C; int f20, f24; short f28, f2A; struct Path f2C; struct Node f3C; };
+struct Node { REF(char) name; int next, value; };
+struct Dec { int f0, f4, f8, fC, f10, f14, f18; REF(void) f1C; int f20, f24; short f28, f2A; struct Path f2C; struct Node f3C; };
 struct Pos { int f0, f4, f8; };
-struct Out { char *f0, *f4; int f8; unsigned fC, f10; int f14; };
-struct Res { struct Out *f0; int f4, f8; };
-struct In { int f0; char *f4; int f8; struct Out *fC; int f10; };
+struct Out { REF(char) f0; REF(char) f4; int f8; unsigned fC, f10; int f14; };
+struct Res { REF(struct Out) f0; int f4, f8; };
+struct In { int f0; REF(char) f4; int f8; REF(struct Out) fC; int f10; };
 extern int D_08AF2550;
 extern int func_08982A80(struct Dec *, char *, int *, int *);
 extern int func_08982CB4(struct Dec *, struct Node *, int);

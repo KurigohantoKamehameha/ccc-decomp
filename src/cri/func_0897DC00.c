@@ -1,5 +1,6 @@
+#include "game/ref.h"
 #include "game/unsized.h"
-struct Config { int path; char *name; int f08, f0C, f10, f14; void (*start)(void); int f1C; void (*stop)(void); int f24; };
+struct Config { int path; REF(char) name; int f08, f0C, f10, f14; REF_FUNCTION(void, start, (void)); int f1C; REF_FUNCTION(void, stop, (void)); int f24; };
 extern const char D_08A24034[UNSIZED], D_08A24060[UNSIZED], D_08A2406C[UNSIZED], D_08A24074[UNSIZED], D_08A240B4[UNSIZED], D_08A240B8[UNSIZED], D_08A24088[UNSIZED], D_08A240D4[UNSIZED];
 extern int func_0897DDDC(int);
 extern int func_0897DBF8(void);

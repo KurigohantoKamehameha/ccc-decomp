@@ -1,6 +1,8 @@
 #ifndef GAME_BATTLE_HUD_GLOBALS_H
 #define GAME_BATTLE_HUD_GLOBALS_H
 
+#include "game/ref.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -12,7 +14,7 @@ extern int g_BattleHelpValue;
 extern unsigned char g_BattleHelpVisible;
 extern int g_BattleHudCmdParts[5];
 extern unsigned char g_ResultHasMoney;
-extern const char *g_ResultPartNames[36];
+extern REF(const char) g_ResultPartNames[36];
 extern int g_ResultParts[36];
 extern int g_ResultPhase;
 extern int g_ResultSe;

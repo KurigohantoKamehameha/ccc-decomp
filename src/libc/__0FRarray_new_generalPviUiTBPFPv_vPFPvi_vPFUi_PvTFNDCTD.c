@@ -1,24 +1,26 @@
+#include "game/ref.h"
+
 typedef void (*Ctor)(void *, void *);
 typedef void (*DefaultCtor)(void *, int, int, int, int, int, int, int, int);
 typedef void (*Dtor)(void *, int);
 typedef void *(*New)(unsigned);
 typedef void (*Release)(void *);
 struct ArrayGuard {
-    char *array;
+    REF(char) array;
     int count;
     unsigned width;
     int done, constructing, release;
-    Dtor dtor;
-    Release release_fn;
+    REF_OF(Dtor) dtor;
+    REF_OF(Release) release_fn;
     int sized;
 };
 struct GuardLink {
-    struct GuardLink *next;
+    REF(struct GuardLink) next;
     char kind;
-    struct ArrayGuard *guard;
+    REF(struct ArrayGuard) guard;
     int saved[25];
 };
-extern struct GuardLink *D_08A2B96C;
+extern REF(struct GuardLink) D_08A2B96C;
 extern void EhStack_PushArrayAlloc(struct GuardLink *, struct ArrayGuard *, int);
 extern void *Mem_NewArray(unsigned);
 

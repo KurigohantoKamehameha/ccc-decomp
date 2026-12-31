@@ -1,6 +1,7 @@
 #ifndef GAME_TASK_INTERNAL_H
 #define GAME_TASK_INTERNAL_H
 
+#include "game/ref.h"
 #include "game/bool.h"
 #include "game/dispatch.h"
 #include "game/mem_funcs.h"
@@ -19,10 +20,10 @@ typedef struct TaskSlot {
 
 struct Task {
     int magic;
-    List<Task *> children;
-    List<Task *>::iterator iter1;
-    List<Task *>::iterator iter2;
-    Task *parent;
+    List<REF(Task)> children;
+    List<REF(Task)>::iterator iter1;
+    List<REF(Task)>::iterator iter2;
+    REF(Task) parent;
     TaskFlag flags[8];
     TaskSlot slots[2];
     unsigned char done;
@@ -30,7 +31,7 @@ struct Task {
     int owner;
     int f3C;
     int f40;
-    void *vt;
+    REF(void) vt;
 };
 
 // Task as a class: the vtable pointer follows the data.

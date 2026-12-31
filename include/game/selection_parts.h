@@ -1,6 +1,7 @@
 #ifndef GAME_SELECTION_PARTS_H
 #define GAME_SELECTION_PARTS_H
 
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/layout_funcs.h"
 
@@ -9,7 +10,7 @@ extern int g_ShopBgParts[3], g_ShopMenuFontParts[3];
 typedef struct Selection { int current; } Selection;
 typedef struct SelectScreen {
     char pad0[0x48];
-    void * f48;
+    REF(void) f48;
     char pad4C[0x70];
     int fBC;
     char padC0[0x8];

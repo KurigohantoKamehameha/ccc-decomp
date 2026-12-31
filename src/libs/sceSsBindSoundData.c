@@ -1,9 +1,10 @@
+#include "game/ref.h"
 #include "game/addr.h"
 
-struct Sound { void *data; void *size; };
+struct Sound { REF(void) data; REF(void) size; };
 struct Track { int f0, f4, f8, fC; };
 extern int D_08A2C490;
-extern struct Sound *D_08AF4878[0x80];
+extern REF(struct Sound) D_08AF4878[0x80];
 extern struct Track D_08AF4A9C[32];
 
 int sceSsBindSoundData(struct Sound *sound, void *data, void *size)

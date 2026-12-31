@@ -1,6 +1,7 @@
 #ifndef GAME_STAFF_ROLL_H
 #define GAME_STAFF_ROLL_H
 
+#include "game/ref.h"
 #include "game/bool.h"
 #include "game/byte_flag.h"
 #include "game/layout.h"
@@ -19,7 +20,7 @@ typedef struct StaffRoll {
     char pad0[0x34];
     unsigned char done;
     char pad35[0xF];
-    void *vtable;
+    REF(void) vtable;
     char pad48[0x8];
     Layout layout;
     Layout layoutB0;
@@ -28,7 +29,7 @@ typedef struct StaffRoll {
     char pad126[0x2];
     int page;
     int frame;
-    void * effects[7];
+    REF(void) effects[7];
     int effectCount;
 } StaffRoll;
 

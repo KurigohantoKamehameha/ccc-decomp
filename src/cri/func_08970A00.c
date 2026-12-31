@@ -1,8 +1,9 @@
+#include "game/ref.h"
 #include "game/addr.h"
 
 typedef struct { int f0; int f4; int f8; int fC; long long f10; int f18, f1C, f20; int f24[4]; int f34; } H;
-typedef struct { char a[0x20]; char f20[0x1CC]; int f1EC; H *f1F0; } K;
-typedef struct { char a[0x1C]; int f1C; char b[0x18]; void *f38; K *f3C; } B;
+typedef struct { char a[0x20]; char f20[0x1CC]; int f1EC; REF(H) f1F0; } K;
+typedef struct { char a[0x1C]; int f1C; char b[0x18]; REF(void) f38; REF(K) f3C; } B;
 extern void *memset(void *, int, UAddr);
 extern char *func_0897063C(int, int, H *, char *);
 extern int criFsBinder_BindCpk(int, int, int, char *, int, int *, int);

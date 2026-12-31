@@ -1,6 +1,7 @@
 #ifndef GAME_ITEM_MENU_H
 #define GAME_ITEM_MENU_H
 
+#include "game/ref.h"
 #include "game/bool.h"
 #include "game/byte_flag.h"
 #include "game/layout.h"
@@ -40,7 +41,7 @@ typedef struct ItemMenu {
     char pad0[0x34];
     unsigned char done;
     char pad35[0xF];
-    void *vtable;
+    REF(void) vtable;
     char pad48[0x8];
     Layout layout;
     ItemMenuRow rows[6];

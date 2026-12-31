@@ -1,4 +1,6 @@
-struct File { int fd; int f04; int device; const char *path; int flags; int mode; long long size; long long requested; long long received; int pad30[2]; int isBroken; int isClosed; };
+#include "game/ref.h"
+
+struct File { int fd; int f04; int device; REF(const char) path; int flags; int mode; long long size; long long requested; long long received; int pad30[2]; int isBroken; int isClosed; };
 typedef int (*DecryptOpen)(int, const char *);
 typedef int (*AuthOpen)(int, const char *, int, int);
 extern void func_089848EC(int, const char *);

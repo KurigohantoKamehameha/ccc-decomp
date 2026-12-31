@@ -62,8 +62,8 @@ float KeyAnim_GetRatio(KeyAnim *keyAnim, void *keys, unsigned char stride)
     return ratio;
 }
 
-void KeyAnim_GetSplineKeys(Addr keyAnim, UAddr keys, unsigned char stride, unsigned int *out0, unsigned int *out1,
-    unsigned int *out2, unsigned int *out3)
+void KeyAnim_GetSplineKeys(
+    Addr keyAnim, UAddr keys, unsigned char stride, UAddr *out0, UAddr *out1, UAddr *out2, UAddr *out3)
 {
     UAddr uVar1;
 

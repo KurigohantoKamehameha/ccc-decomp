@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/unsized.h"
 #include "game/dispatch.h"
@@ -57,28 +58,28 @@ extern "C" {
 extern StateOf<OptionMenuParams> *OptionMenuState_Ctor(StateOf<OptionMenuParams> *s);
 extern int g_OptionStageImages[UNSIZED];
 extern int g_OptionDifficultyImages[UNSIZED];
-extern const char *g_OptionBgParts[8];
-extern const char *g_OptionMenuShar32x3201Part;
+extern REF(const char) g_OptionBgParts[8];
+extern REF(const char) g_OptionMenuShar32x3201Part;
 extern int g_OptionDigitImages[UNSIZED];
-extern const char *g_OptionMenuSharNo0101Part;
-extern const char *g_OptionMenuSharNo0100Part;
-extern const char *g_OptionMenuSharNo0103Part;
-extern const char *g_OptionMenuSharNo0102Part;
-extern const char *g_OptionMenuOptCgr00Part;
-extern const char *g_OptionMenuOptStg00Part;
-extern const char *g_OptionMenuOptCgr01Part;
-extern const char *g_OptionMenuOptStg03Part;
-extern const char *g_OptionMenuOptCgr02Part;
-extern const char *g_OptionMenuOptStg01Part;
-extern const char *g_OptionMenuOptCgr03Part;
-extern const char *g_OptionMenuOptStg02Part;
-extern const char *g_OptionMenuOptCgr04Part;
-extern const char *g_OptionMenuOptStg05Part;
-extern const char *g_OptionMenuOptCgr05Part;
-extern const char *g_OptionMenuOptStg06Part;
-extern const char *g_OptionMenuOptCgr07Part;
-extern const char *g_OptionMenuOptStg07Part;
-extern const char *g_OptionMenuOptCgr06Part;
+extern REF(const char) g_OptionMenuSharNo0101Part;
+extern REF(const char) g_OptionMenuSharNo0100Part;
+extern REF(const char) g_OptionMenuSharNo0103Part;
+extern REF(const char) g_OptionMenuSharNo0102Part;
+extern REF(const char) g_OptionMenuOptCgr00Part;
+extern REF(const char) g_OptionMenuOptStg00Part;
+extern REF(const char) g_OptionMenuOptCgr01Part;
+extern REF(const char) g_OptionMenuOptStg03Part;
+extern REF(const char) g_OptionMenuOptCgr02Part;
+extern REF(const char) g_OptionMenuOptStg01Part;
+extern REF(const char) g_OptionMenuOptCgr03Part;
+extern REF(const char) g_OptionMenuOptStg02Part;
+extern REF(const char) g_OptionMenuOptCgr04Part;
+extern REF(const char) g_OptionMenuOptStg05Part;
+extern REF(const char) g_OptionMenuOptCgr05Part;
+extern REF(const char) g_OptionMenuOptStg06Part;
+extern REF(const char) g_OptionMenuOptCgr07Part;
+extern REF(const char) g_OptionMenuOptStg07Part;
+extern REF(const char) g_OptionMenuOptCgr06Part;
 extern ScreenStateFunc OptionMenu_NoState_method;
 extern const ScreenStateFunc OptionMenu_UpdateOpen_method, OptionMenu_LoadPack_method, OptionMenu_LoadAssets_method,
     OptionMenu_Unload_method, OptionMenu_ReleasePack_method, OptionMenu_Finish_method, OptionMenu_UpdateMain_method,
@@ -328,8 +329,9 @@ void OptionMenu_UpdateOpen(OptionMenu *menu)
         PartId names[3] = {{s_shar_32x32_00_4, 0x134000C}, {s_shar_32x32_01_3, 0x134000C}, {s_shar_icon_00, 0x1340011}};
         for (unsigned int i = 0; i < 3; i++)
             Layout_SetPart(layout, Layout_FindPart(layout, names[i].name), names[i].id);
-        const char *hide[8] = {s_shar_csr_00_3, s_shar_no_01_00_2, s_shar_no_01_01, s_shar_no_01_02, s_shar_no_01_03,
-            s_opt_csr_l, g_OptionMenuOptCsr01Part, g_OptionMenuOptCsr02Part};
+        REF(const char)
+        hide[8] = {s_shar_csr_00_3, s_shar_no_01_00_2, s_shar_no_01_01, s_shar_no_01_02, s_shar_no_01_03, s_opt_csr_l,
+            g_OptionMenuOptCsr01Part, g_OptionMenuOptCsr02Part};
         for (unsigned int i = 0; i < 8; i++)
             Layout_ShowPartImageNamed(layout, hide[i], 0);
 #ifdef CCC_PORT

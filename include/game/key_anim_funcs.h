@@ -15,7 +15,7 @@ void KeyAnim_CheckKeys(KeyAnim *keyAnim, Addr keys, unsigned char stride);
 void KeyAnim_Clear(KeyAnim *keyAnim);
 Addr KeyAnim_GetKey(Addr keys, int stride, int index);
 float KeyAnim_GetRatio(KeyAnim *keyAnim, void *keys, unsigned char stride);
-void KeyAnim_GetSplineKeys(Addr keyAnim, UAddr keys, unsigned char stride, unsigned int *out0, unsigned int *out1, unsigned int *out2, unsigned int *out3);
+void KeyAnim_GetSplineKeys(Addr keyAnim, UAddr keys, unsigned char stride, UAddr *out0, UAddr *out1, UAddr *out2, UAddr *out3);
 int KeyAnim_IsActive(KeyAnim *keyAnim);
 int KeyAnim_IsConstant(KeyAnim *keyAnim);
 int KeyAnim_IsNewKey(KeyAnim *keyAnim);

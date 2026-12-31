@@ -1,8 +1,10 @@
+#include "game/ref.h"
+
 extern int D_08A2B7F8;
 struct In { char pad[16]; unsigned char d[1]; };
 struct H { char p[0x20]; int f20; char p2[0x34]; unsigned f58; char p3[0x40]; int f9C; };
 extern int func_08980B88(struct In *), func_0898625C(int), func_08986D70(int, struct In *, int);
-struct R { int f0, f4; struct H *f8; };
+struct R { int f0, f4; REF(struct H) f8; };
 int func_08980EF8(struct R *r, struct In *in, struct H *h, int p)
 {
     unsigned n = h->f20 - 16; int k; unsigned char *d;

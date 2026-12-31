@@ -22,10 +22,8 @@ enum {
 };
 
 typedef struct GeCallbacks {
-    void (*signal)(int, void *, void *);
-    void *signalArgument;
-    void (*finish)(int, void *, void *);
-    void *finishArgument;
+    uint32_t signal, signalArgument;
+    uint32_t finish, finishArgument;
 } GeCallbacks;
 
 typedef struct GeList {
@@ -85,7 +83,7 @@ static void HandleSignal(GeList *list, uint32_t signal, uint32_t end)
     case SIGNAL_CONTINUE:
     case SIGNAL_PAUSE:
         if (list->hasCallbacks && s_Callbacks.signal)
-            Kernel_RunInterrupt(s_Callbacks.signal, signal & 0xFFFF, s_Callbacks.signalArgument, Address_Get(list->at));
+            Kernel_RunInterrupt((InterruptHandler)Address_GetFunction(s_Callbacks.signal), signal & 0xFFFF, Address_Get(s_Callbacks.signalArgument), Address_Get(list->at));
         break;
     case SIGNAL_JUMP:
         list->at = target;
@@ -147,7 +145,7 @@ static void RunList(GeList *list)
                 list->done = 1;
                 if (list->hasCallbacks && s_Callbacks.finish)
                     Kernel_RunInterrupt(
-                        s_Callbacks.finish, previous & 0xFFFF, s_Callbacks.finishArgument, Address_Get(list->at));
+                        (InterruptHandler)Address_GetFunction(s_Callbacks.finish), previous & 0xFFFF, Address_Get(s_Callbacks.finishArgument), Address_Get(list->at));
             }
             break;
         case GE_PRIMITIVE:

@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/unsized.h"
 typedef struct S S;
@@ -9,7 +10,7 @@ int func_08985054(void *);
 void func_089848EC(int, const char *);
 struct S
 {
-  void *f0;
+  REF(void) f0;
   int f4;
   int f8;
 };

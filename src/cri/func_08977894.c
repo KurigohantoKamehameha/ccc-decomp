@@ -1,6 +1,8 @@
+#include "game/ref.h"
+
 struct Info { int f00; int binder; int start; int end; int flags; int f14; };
 struct Cursor { int binder; int size; int next; };
-struct Group { char pad[0x234]; int count; int f238; struct Info *infos; int f240; int index; int f248[4]; int single; };
+struct Group { char pad[0x234]; int count; int f238; REF(struct Info) infos; int f240; int index; int f248[4]; int single; };
 
 void func_08977894(struct Group *group, struct Cursor *cursor)
 {

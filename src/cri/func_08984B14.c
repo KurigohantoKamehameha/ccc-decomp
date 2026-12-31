@@ -1,6 +1,8 @@
+#include "game/ref.h"
+
 struct ErrorText {
     int code;
-    const char *text;
+    REF(const char) text;
 };
 
 extern const struct ErrorText D_08A25400[];

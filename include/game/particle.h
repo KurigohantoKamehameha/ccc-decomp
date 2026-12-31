@@ -1,6 +1,7 @@
 #ifndef GAME_PARTICLE_H
 #define GAME_PARTICLE_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 enum ParticleState {
@@ -67,7 +68,7 @@ typedef struct Particle {
     char pad18C[0x4];
     char offsetAnim[8];
     Vec3 offset;
-    void *model;
+    REF(void) model;
     int motionId;
     float time;
     float timeScale;
@@ -97,7 +98,7 @@ typedef struct Particle {
 } Particle;
 
 typedef struct ParticlePool {
-    Particle *items;
+    REF(Particle) items;
     int capacity;
     int count;
     int last;

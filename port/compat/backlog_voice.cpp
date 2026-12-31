@@ -42,7 +42,7 @@ static int s_RowCount;
 static const Line *s_Chosen;
 static int s_Played = NO_VOICE;
 
-void BacklogVoice_NoteVoice(int channel, int voice)
+void BacklogVoice_NoteVoice(int channel, Addr voice)
 {
     if (channel != CHANNEL_VOICE)
         return;

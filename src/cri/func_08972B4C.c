@@ -1,5 +1,7 @@
+#include "game/ref.h"
+
 struct Info { int f0, f4, f8, fC, f10, f14; };
-struct Request { struct Info *file; const char *path; int id, mode; struct Info info; int f28[11]; int f54; int f58[2]; };
+struct Request { REF(struct Info) file; REF(const char) path; int id, mode; struct Info info; int f28[11]; int f54; int f58[2]; };
 extern int func_0896FE88(const char *, int *);
 extern int func_08972850(int, struct Request *, int, int);
 extern void func_08972B10(struct Info *, void *);

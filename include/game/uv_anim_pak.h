@@ -1,17 +1,18 @@
 #ifndef GAME_UV_ANIM_PAK_H
 #define GAME_UV_ANIM_PAK_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 typedef struct UvAnimPakEntry {
     char pad0[0x1C];
-    void *data;
+    REF(void) data;
     int id;
 } UvAnimPakEntry;
 
 typedef struct UvAnimPak {
-    void *file;
-    UvAnimPakEntry *anims;
+    REF(void) file;
+    REF(UvAnimPakEntry) anims;
     int count;
     int refCount;
 } UvAnimPak;

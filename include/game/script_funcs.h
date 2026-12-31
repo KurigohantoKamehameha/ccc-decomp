@@ -1,6 +1,7 @@
 #ifndef GAME_SCRIPT_FUNCS_H
 #define GAME_SCRIPT_FUNCS_H
 
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/script_globals.h"
 

@@ -1,6 +1,7 @@
 #ifndef GAME_BATTLE_UNIT_FUNCS_H
 #define GAME_BATTLE_UNIT_FUNCS_H
 
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/bool.h"
 
@@ -58,7 +59,7 @@ void BattleUnit_GetForward(BattleUnit *battleUnit, Vec3 *out);
 float BattleUnit_GetMagicAttackMod(BattleUnit *actor);
 float BattleUnit_GetMagicDefenseMod(BattleUnit *actor);
 void *BattleUnit_GetMasterOrServant(BattleUnit *unit, int wantsServant);
-void BattleUnit_GetTargets(BattleUnit *unit, int kind, BattleUnit **out);
+void BattleUnit_GetTargets(BattleUnit *unit, int kind, REF(BattleUnit) *out);
 int BattleUnit_GetTurnTargetPos(BattleUnit *unit, int kind, void *out);
 int BattleUnit_HasAtk(BattleUnit *unit, int slot);
 int BattleUnit_HasShadow(int state, int hidden);

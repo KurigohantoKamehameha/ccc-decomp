@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/dispatch.h"
 #include "game/sg_list_funcs.h"
@@ -27,13 +28,13 @@ struct Surf {
 
 struct DungeonHud {
     char pad00[0x48];
-    void *statusMob;
+    REF(void) statusMob;
     char pad4C[0x14];
     Surf items[3];
 };
 
 extern "C" {
-extern const char *g_DungeonHudSgIconPart;
+extern REF(const char) g_DungeonHudSgIconPart;
 }
 
 extern "C" void DungeonHud_DrawSgIcons(DungeonHud *dungeonHud)

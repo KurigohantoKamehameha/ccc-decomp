@@ -1,6 +1,8 @@
 #ifndef GAME_LOAD_SCREEN_H
 #define GAME_LOAD_SCREEN_H
 
+#include "game/ref.h"
+
 
 // By default the icon only appears after LOAD_SCREEN_DELAY frames of loading.
 enum LoadScreenMode {
@@ -24,8 +26,8 @@ typedef struct LoadScreen {
     char pad0[0x34];
     unsigned char done;
     char pad35[0xF];
-    void *vtable;
-    Mob *mob;
+    REF(void) vtable;
+    REF(Mob) mob;
     int flags;
     int ticks;
 } LoadScreen;

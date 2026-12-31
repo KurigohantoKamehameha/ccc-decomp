@@ -12,9 +12,9 @@ extern "C" {
 extern int g_TaskDtorDepth;
 }
 
-typedef TNode<Task *> Node;
+typedef TNode<REF(Task)> Node;
 
-typedef List<Task *>::iterator Iter;
+typedef List<REF(Task)>::iterator Iter;
 
 struct HeapTag {
     HeapTag() {}
@@ -28,7 +28,7 @@ static inline Node *NewNode(const HeapTag &tag = HeapTag())
     return node;
 }
 
-static inline void Clear(List<Task *> *list, const HeapTag &tag = HeapTag())
+static inline void Clear(List<REF(Task)> *list, const HeapTag &tag = HeapTag())
 {
     list->head = 0;
     list->head = NewNode();
@@ -114,7 +114,7 @@ void Task_Dtor(Task *task, int flags)
         g_TaskDtorDepth++;
         Task_DeleteChildren(task);
         if (task->parent) {
-            List<Task *>::iterator iter;
+            List<REF(Task)>::iterator iter;
             iter = task->parent->children.begin();
             while (iter != task->parent->children.end()) {
                 if (*iter == task) {
@@ -162,7 +162,7 @@ void Task_DeleteChildren(Task *task)
 {
     int i;
     while (task->children.size()) {
-        List<Task *>::iterator it = task->children.end();
+        List<REF(Task)>::iterator it = task->children.end();
         --it;
         if (*it)
             ((Obj *)*it)->v0(3);
@@ -173,7 +173,7 @@ void Task_DeleteChildren(Task *task)
 
 Addr Task_GetChild(Task *task, int index)
 {
-    List<Task *>::iterator iter = task->children.begin();
+    List<REF(Task)>::iterator iter = task->children.begin();
     for (int i = 0; i < index; i++)
         ++iter;
     return (Addr)*iter;
@@ -223,10 +223,10 @@ void Task_SendEvent(Task *task, int event)
 {
     ((TaskObject *)task)->OnEvent(event);
     if (task->children.size()) {
-        List<Task *>::iterator &cur = task->iter2;
+        List<REF(Task)>::iterator &cur = task->iter2;
         cur = task->children.begin();
         while (cur != task->children.end()) {
-            List<Task *>::iterator start = cur;
+            List<REF(Task)>::iterator start = cur;
             ((TaskObject *)*cur)->SendEvent(event);
             if (!task->children.size())
                 break;
@@ -263,10 +263,10 @@ void Task_RunPriority(Task *task, int slot, int priority)
             }
         }
         if (task->children.size()) {
-            List<Task *>::iterator &cur = task->iter1;
+            List<REF(Task)>::iterator &cur = task->iter1;
             cur = task->children.begin();
             while (cur != task->children.end()) {
-                List<Task *>::iterator start = cur;
+                List<REF(Task)>::iterator start = cur;
                 Task *child = *cur;
                 if (IsEnabled(child, slot, priority))
                     Task_RunPriority(child, slot, priority);

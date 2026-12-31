@@ -1,3 +1,5 @@
+#include "game/ref.h"
+
 typedef int s32;
 typedef signed char s8;
 typedef s32 M2C_UNK;
@@ -20,13 +22,13 @@ s32 func_089730A8(void *arg0, void *arg1)
     {
       *((s32 *) (((s8 *) new_var) + 0)) = (s32) (*((s32 *) (((s8 *) arg0) + 0x18)));
       criCs_Enter(D_08AF0D54);
-      var_a0 = *((void **) (((s8 *) arg0) + 8));
+      var_a0 = *((REF(void) *) (((s8 *) arg0) + 8));
       var_v0 = var_a0 != 0;
       if (var_v0)
       {
         do
         {
-          var_a0 = *((void **) (((s8 *) var_a0) + 4));
+          var_a0 = *((REF(void) *) (((s8 *) var_a0) + 4));
           var_s1 += 1;
         }
         while (var_a0 != 0);

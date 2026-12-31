@@ -1,6 +1,7 @@
 #ifndef GAME_PALETTE_H
 #define GAME_PALETTE_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 // What Palette_GetKind returns; -1 is unknown.
@@ -24,7 +25,7 @@ typedef struct Palette {
     unsigned short count;
     int size;
     int f8;
-    void *colors;
+    REF(void) colors;
 } Palette;
 
 #endif

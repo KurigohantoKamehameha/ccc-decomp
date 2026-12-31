@@ -1,8 +1,10 @@
+#include "game/ref.h"
+
 typedef unsigned long long u64;
 #define BE32(p) (((p)[0] << 24) | ((p)[1] << 16) | ((p)[2] << 8) | (p)[3])
 #define BE64(p) (((u64)(p)[0] << 56) | ((u64)(p)[1] << 48) | ((u64)(p)[2] << 40) | ((u64)(p)[3] << 32) | ((u64)(p)[4] << 24) | ((u64)(p)[5] << 16) | ((u64)(p)[6] << 8) | (u64)(p)[7])
-struct T { char p[0x1C]; char* f1C; char* f20; };
-struct V { unsigned char type; char pad[7]; union { unsigned char b; unsigned short h; unsigned int w; u64 l; struct { char* ptr; unsigned int size; } d; struct { u64 a, b; } q; float f; double dd; } v; };
+struct T { char p[0x1C]; REF(char) f1C; REF(char) f20; };
+struct V { unsigned char type; char pad[7]; union { unsigned char b; unsigned short h; unsigned int w; u64 l; struct { REF(char) ptr; unsigned int size; } d; struct { u64 a, b; } q; float f; double dd; } v; };
 void func_08986900(struct T* t, const unsigned char* p, int type, struct V* out){
  unsigned int off;
  out->type = type;

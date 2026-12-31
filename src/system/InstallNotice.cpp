@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/install_notice.h"
 #include "game/game_funcs.h"
@@ -14,7 +15,7 @@
 
 typedef struct O {
     char pad[0x44];
-    void *vt;
+    REF(void) vt;
     char p48[8];
     Vec2W surface;
     char p60[0x10];

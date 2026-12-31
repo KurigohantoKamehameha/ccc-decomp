@@ -1,11 +1,13 @@
+#include "game/ref.h"
+
 typedef struct {
     char unk0[0xA];
     unsigned short division;
-    unsigned char *data;
+    REF(unsigned char) data;
     int unk10;
     int unk14;
     unsigned int trackSize;
-    unsigned char *cursor;
+    REF(unsigned char) cursor;
 } MidiFile;
 
 static inline unsigned int ReadId(const unsigned char *p)

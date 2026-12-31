@@ -1,6 +1,7 @@
 #ifndef GAME_EVENT_H
 #define GAME_EVENT_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 #include "game/event_res.h"
@@ -35,7 +36,7 @@ typedef struct Event {
     unsigned char replaceNextPak;
     char padDD[0x3];
     Script script;
-    EventRes *res;
+    REF(EventRes) res;
     unsigned char skip;
     char pad1C5[0x3];
 } Event;

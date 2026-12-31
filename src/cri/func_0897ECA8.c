@@ -1,5 +1,7 @@
+#include "game/ref.h"
+
 typedef long long ll; typedef unsigned u32;
-typedef struct File { int f0, f4; ll f8; char *f10; u32 f14; u32 f18; u32 f1C; ll f20; } F;
+typedef struct File { int f0, f4; ll f8; REF(char) f10; u32 f14; u32 f18; u32 f1C; ll f20; } F;
 extern ll func_0897EA68(F *); extern int func_0897EC10(F *, ll, ll, char *, ll);
 extern int func_08984614(char *, int, char *, int);
 ll func_0897ECA8(F *s, ll want, char *buf, ll cap)

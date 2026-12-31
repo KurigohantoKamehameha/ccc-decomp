@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/dispatch.h"
 #include "game/event.h"
@@ -817,7 +818,7 @@ struct CtorView {
     unsigned char replaceNextPak;
     char pDD[3];
     char script[0xE0];
-    X *res;
+    REF(X) res;
     unsigned char skip;
 };
 

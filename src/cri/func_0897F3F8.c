@@ -1,8 +1,10 @@
+#include "game/ref.h"
+
 struct Stdio
 {
-  void *pool;
+  REF(void) pool;
   char pad04[0x84];
-  void *writer;
+  REF(void) writer;
   char pad8C[0x1F];
   signed char open;
 };

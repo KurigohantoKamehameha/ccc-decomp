@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/vec_copy.h"
 #include "game/effect_funcs.h"

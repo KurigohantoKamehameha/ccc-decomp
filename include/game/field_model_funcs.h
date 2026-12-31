@@ -1,6 +1,8 @@
 #ifndef GAME_FIELD_MODEL_FUNCS_H
 #define GAME_FIELD_MODEL_FUNCS_H
 
+#include "game/ref.h"
+
 typedef struct FieldModel FieldModel;
 typedef struct Model Model;
 
@@ -10,7 +12,7 @@ extern "C" {
 Model *FieldModel_AcquireInstance(FieldModel *fieldModel);
 void FieldModel_Delete(FieldModel *fieldModel);
 char *FieldModel_New(char *name, int instanceCount, short loadFlags, unsigned int modelFlags, float scale);
-void *FieldModel_NewInstance(int **fieldModel);
+void *FieldModel_NewInstance(REF(int) *fieldModel);
 void FieldModel_PlayAnim(int *fieldModel, int modelIndex, int motionIndex);
 void FieldModel_ReleaseInstance(FieldModel *fieldModel, Model *instance);
 void FieldModel_SetLoop(FieldModel *model, int loop);

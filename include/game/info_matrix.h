@@ -1,6 +1,7 @@
 #ifndef GAME_INFO_MATRIX_H
 #define GAME_INFO_MATRIX_H
 
+#include "game/ref.h"
 #include "game/bool.h"
 #include "game/byte_flag.h"
 #include "game/layout.h"
@@ -33,7 +34,7 @@ typedef struct InfoMatrix {
     char pad0[0x34];
     unsigned char done;
     char pad35[0xF];
-    void *vtable;
+    REF(void) vtable;
     char pad48[0x8];
     Layout layout;
     Layout tabLayout;
@@ -64,7 +65,7 @@ typedef struct InfoMatrix {
     char lines[10][128];
     signed char f1904[5];
     char pad1909[0x3];
-    InfoMatrixText *texts[8];
+    REF(InfoMatrixText) texts[8];
     MenuGroups current;
     MenuGroups groups[8];
     char pad61BC[0x4];

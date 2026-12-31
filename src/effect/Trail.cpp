@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/trail.h"
 #include "game/color.h"
@@ -53,7 +54,7 @@ int Trail_BuildVertices(Trail *trail, TrailView *out, Rgba *rgba, int arg3)
 }
 
 template <class Trail> struct R {
-    Trail *p;
+    REF(Trail) p;
 
     R() {}
 

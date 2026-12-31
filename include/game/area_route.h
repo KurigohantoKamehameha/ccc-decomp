@@ -1,6 +1,7 @@
 #ifndef GAME_AREA_ROUTE_H
 #define GAME_AREA_ROUTE_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 enum AreaRouteState {
@@ -22,8 +23,8 @@ typedef struct AreaRoute {
     char pad0[0x34];
     unsigned char done;
     char pad35[0xF];
-    void *vtable;
-    Mob *mob;
+    REF(void) vtable;
+    REF(Mob) mob;
     int state;
     int step;
 } AreaRoute;

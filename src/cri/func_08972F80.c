@@ -1,7 +1,8 @@
+#include "game/ref.h"
 #include "game/addr.h"
 
-struct Settings { int enabled; char *path; char *path2; char buffer[0x100]; char buffer2[0x100]; };
-extern void *D_08AF0D5C;
+struct Settings { int enabled; REF(char) path; REF(char) path2; char buffer[0x100]; char buffer2[0x100]; };
+extern REF(void) D_08AF0D5C;
 extern struct Settings D_08AF0D64;
 extern const char D_08A22108[];
 extern void criCs_Enter(void *);

@@ -1,4 +1,6 @@
-struct Table { int f0; void *utf; int f8; unsigned count; };
+#include "game/ref.h"
+
+struct Table { int f0; REF(void) utf; int f8; unsigned count; };
 extern int func_089866D0(void *, unsigned, int);
 extern int func_089865BC(void *, unsigned, int);
 extern int func_0898118C(void *, void *, int);

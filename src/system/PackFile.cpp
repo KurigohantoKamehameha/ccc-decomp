@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/file_funcs.h"
 #include "game/heap3_funcs.h"
@@ -6,7 +7,7 @@
 #include "game/pack_file_funcs.h"
 
 struct H {
-    void *p;
+    REF(void) p;
 
     H() : p(0) {}
 
@@ -34,11 +35,11 @@ void *PackFile_Load(const char *path, int flags, void *outSize, int heap, void *
 
 unsigned int PackFile_GetCount(ObjFilePack *objFilePack)
 {
-    unsigned int **pp = (unsigned int **)objFilePack;
+    REF(unsigned int) *pp = (REF(unsigned int) *)objFilePack;
     return **pp & 0x7FFFFFFF;
 }
 
-int PackFile_HasNames(unsigned int **pp)
+int PackFile_HasNames(REF(unsigned int) * pp)
 {
     if (**pp & 0x80000000)
         return 1;
@@ -47,19 +48,19 @@ int PackFile_HasNames(unsigned int **pp)
 
 unsigned int *PackFile_GetSizes(ResTableEntry *resTableEntry)
 {
-    unsigned int **pp = (unsigned int **)resTableEntry;
+    REF(unsigned int) *pp = (REF(unsigned int) *)resTableEntry;
     return *pp + 1;
 }
 
 unsigned int PackFile_GetSize(ObjFilePack *objFilePack, int index)
 {
-    unsigned int **pp = (unsigned int **)objFilePack;
+    REF(unsigned int) *pp = (REF(unsigned int) *)objFilePack;
     return (*pp)[index + 1];
 }
 
 char *PackFile_GetData(ObjFilePack *objFilePack, int index)
 {
-    unsigned int **pp = (unsigned int **)objFilePack;
+    REF(unsigned int) *pp = (REF(unsigned int) *)objFilePack;
     int j;
     unsigned int *hdr;
     int count;
@@ -86,7 +87,7 @@ char *PackFile_GetData(ObjFilePack *objFilePack, int index)
 
 char *PackFile_GetName(ObjFilePack *objFilePack, int index)
 {
-    unsigned int **pp = (unsigned int **)objFilePack;
+    REF(unsigned int) *pp = (REF(unsigned int) *)objFilePack;
     unsigned int *hdr = *pp;
     int j;
     int count;

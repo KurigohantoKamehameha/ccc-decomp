@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/unsized.h"
 #include "game/layout.h"
@@ -45,7 +46,7 @@ Addr ReizyuLeo_IsOpen(void)
 }
 
 struct R {
-    ReizyuLeo *p;
+    REF(ReizyuLeo) p;
 
     R(ReizyuLeo *q) : p(q) {}
 };
@@ -71,7 +72,7 @@ Addr ReizyuLeo_LoadAssets(Addr reizyu)
 
     Task_Ctor((Task *)reizyu, 0);
     layout = reizyu + 0x50;
-    *(unsigned char **)(reizyu + 0x44) = (unsigned char *)&ReizyuLeo_vtable;
+    *(REF(unsigned char) *)(reizyu + 0x44) = (unsigned char *)&ReizyuLeo_vtable;
     Layout_Init((Layout *)layout);
     loaded = (Addr)LayoutRes_Load(s_interface_reizyu_leo_rei_10_dat, 0x447, (int)1);
     if (((loaded != 0) && (loaded = (Addr)ResTable_Add(s_interface_reizyu_leo_rei_10_mot_mob, 0x446), loaded != 0)) &&

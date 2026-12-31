@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/dispatch.h"
 #include "game/types.h"
 #include "game/libc_funcs.h"
@@ -75,7 +76,7 @@ struct AnimatedBone {
     Mat4 local;
     int parent;
     int fA4;
-    Vec3 *pivot;
+    REF(Vec3) pivot;
     Vec3 position;
     char padB8[8];
     Vec4 rotation;
@@ -87,7 +88,7 @@ struct AnimatedBone {
 
 struct AnimatedSkeleton {
     int count;
-    AnimatedBone *bones;
+    REF(AnimatedBone) bones;
 };
 
 struct BoneListener {
@@ -102,10 +103,10 @@ struct ModelListener {
 
 struct AnimatedModel {
     unsigned flags;
-    AnimatedSkeleton *skeleton;
+    REF(AnimatedSkeleton) skeleton;
     char pad08[0x78];
-    Motion *motion;
-    Motion *nextMotion;
+    REF(Motion) motion;
+    REF(Motion) nextMotion;
     char pad88[0x84];
     float time;
     char pad110[0x10];
@@ -114,16 +115,16 @@ struct AnimatedModel {
     float nextTime;
     float blendTime;
     char pad130[8];
-    AnimatedModel *target;
+    REF(AnimatedModel) target;
     unsigned char attached;
     char pad13D[0x87];
     int rootMode;
     char pad1C8[8];
     Vec3 rootScale;
     char pad1DC[8];
-    BoneListener *boneListener;
+    REF(BoneListener) boneListener;
     int f1E8;
-    ModelListener *modelListener;
+    REF(ModelListener) modelListener;
 };
 
 extern "C" int Model_FindBone(AnimatedModel *, int);

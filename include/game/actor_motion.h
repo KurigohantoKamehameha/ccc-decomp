@@ -1,6 +1,7 @@
 #ifndef GAME_ACTOR_MOTION_H
 #define GAME_ACTOR_MOTION_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 // MotionAxis::ease
@@ -60,9 +61,9 @@ enum LookAtBone {
 
 // Angles are in degrees. headAngles is the pose of the current motion, before the head is turned.
 typedef struct ActorMotion {
-    void *vtable;
-    struct Model *model;
-    struct Actor *actor;
+    REF(void) vtable;
+    REF(struct Model) model;
+    REF(struct Actor) actor;
     MotionAxis pitch, yaw, body;
     char pad9C[4];
     Vec4 ownerPos, ownerRot, fC0;

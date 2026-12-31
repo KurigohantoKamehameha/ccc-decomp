@@ -1,6 +1,7 @@
 #ifndef GAME_LAYOUT_RES_H
 #define GAME_LAYOUT_RES_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 typedef struct LayoutResEntry {
@@ -8,7 +9,7 @@ typedef struct LayoutResEntry {
     int count;
     int used;
     int scripts;
-    char *partNames;
+    REF(char) partNames;
     int vars;
 } LayoutResEntry;
 

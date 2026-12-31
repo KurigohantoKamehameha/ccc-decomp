@@ -173,6 +173,9 @@ void Platform_DeleteSignal(PlatformSignal *signal);
 
 // Memory at a fixed address, filled with zeros. Graphics commands hold 28-bit addresses. Returns 0 when the place is taken.
 void *Platform_ReserveMemory(uint32_t address, uint32_t size);
+// Memory whose address the game can keep in 4 bytes, also on 64-bit systems. Starts empty.
+void *Platform_NewLowMemory(size_t size);
+void Platform_DeleteLowMemory(void *memory, size_t size);
 
 #ifdef __cplusplus
 }

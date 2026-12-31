@@ -1,6 +1,7 @@
 #ifndef GAME_SAVE_MENU_H
 #define GAME_SAVE_MENU_H
 
+#include "game/ref.h"
 #include "game/bool.h"
 #include "game/byte_flag.h"
 #include "game/layout.h"
@@ -24,7 +25,7 @@ typedef struct SaveMenu {
     char pad0[0x34];
     unsigned char done;
     char pad35[0xF];
-    void *vtable;
+    REF(void) vtable;
     char pad48[0x8];
     Layout layout;
     Layout indicator;
@@ -37,7 +38,7 @@ typedef struct SaveMenu {
     int mode;
     int view;
     int entryCount;
-    void (*finishCallback)(void);
+    REF_FUNCTION(void, finishCallback, (void));
     int resumeArea;
     int resumeEntry;
     unsigned char finished;

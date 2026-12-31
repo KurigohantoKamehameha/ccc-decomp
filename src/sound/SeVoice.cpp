@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/heap_funcs.h"
 #include "game/mem_funcs.h"
@@ -21,7 +22,7 @@ int func_0899B9CC(int, int);
 int func_0899B6F8(int);
 extern void sceKernelWaitThreadEnd(int, void *);
 extern void sceKernelDeleteThread(int);
-extern SeVoices *g_SeVoices;
+extern REF(SeVoices) g_SeVoices;
 #ifndef CCC_PORT
 static SeVoices *g_SeVoices;
 #endif
@@ -88,7 +89,7 @@ int SeVoice_Shutdown(void)
     int b = func_0899ADCC();
     if (b < 0)
         return b;
-    void **bufferPtr = g_SeVoiceBuffers;
+    REF(void) *bufferPtr = g_SeVoiceBuffers;
     if (g_SeVoices) {
         Mem_Free(g_SeVoices);
         g_SeVoices = 0;

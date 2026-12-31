@@ -1,6 +1,7 @@
 #ifndef GAME_SAVE_DIALOG_H
 #define GAME_SAVE_DIALOG_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 // LOAD_EXTRA reads the first game's save for its clear bonus.
@@ -13,7 +14,7 @@ enum SaveDialogMode {
 };
 
 typedef struct SaveDialog {
-    void *info;
+    REF(void) info;
     int mode;
     unsigned char active;
     unsigned char done;
@@ -24,15 +25,15 @@ typedef struct SaveDialog {
     char pad2C[0x5AC];
     int cancelResult;
     char pad5DC[0x30];
-    void *icon0Buffer;
+    REF(void) icon0Buffer;
     int icon0Size;
-    void *icon1Buffer;
+    REF(void) icon1Buffer;
     int icon1Size;
-    void *pictureBuffer;
+    REF(void) pictureBuffer;
     int pictureSize;
-    void *soundBuffer;
+    REF(void) soundBuffer;
     int soundSize;
-    void *dataBuffer;
+    REF(void) dataBuffer;
     int dataBufferSize;
     int dataFileSize;
     int pad638;

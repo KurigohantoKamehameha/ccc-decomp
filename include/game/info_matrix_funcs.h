@@ -1,6 +1,7 @@
 #ifndef GAME_INFO_MATRIX_FUNCS_H
 #define GAME_INFO_MATRIX_FUNCS_H
 
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/bool.h"
 #include "game/screen_state.h"

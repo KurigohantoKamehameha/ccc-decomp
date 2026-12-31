@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/dispatch.h"
 #include "game/poem_task.h"
@@ -57,7 +58,7 @@ Addr PoemTask_Ctor(PoemTask *poemTask)
 {
     Task_Ctor((Task *)poemTask, 0);
     poemTask->vtable = PoemTask_vtable;
-    ((void **)poemTask)[18] = PoemTask_ifaceVtable;
+    ((REF(void) *)poemTask)[18] = PoemTask_ifaceVtable;
     Layout_Init(&poemTask->layout);
     ScreenState *state = (ScreenState *)poemTask->state;
     PoemTaskState_Ctor(state);

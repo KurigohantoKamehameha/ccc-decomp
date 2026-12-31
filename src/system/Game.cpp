@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/new_size.h"
 #include "game/unsized.h"
@@ -165,7 +166,7 @@ unsigned int Game_OnPowerEvent(unsigned int arg, unsigned int flags)
 
 static inline int IsInList(void *name, const char *list, unsigned char count)
 {
-    return Str_InList((const char *)name, (const char **)list, count);
+    return Str_InList((const char *)name, (REF(const char) *)list, count);
 }
 
 int Game_PickFileHeap(void *name)

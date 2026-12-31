@@ -1,3 +1,5 @@
+#include "game/ref.h"
+
 typedef struct S S;
 struct S;
 typedef void (*F)(int, struct S *);
@@ -6,7 +8,7 @@ struct S
   char p[0xD2];
   char fD2;
   char q[9];
-  F fDC;
+  REF_OF(F) fDC;
   int fE0;
 };
 void func_0897AF5C(struct S *s)

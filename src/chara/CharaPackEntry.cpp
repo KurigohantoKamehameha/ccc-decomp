@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/actor_flags.h"
 #include "game/chara_pack_entry.h"
@@ -130,7 +131,7 @@ void CharaPackEntry_SaveTransform(CharaPackInfo *info)
 
 typedef struct Link {
     char p[0xC];
-    Actor *actor;
+    REF(Actor) actor;
 } Link;
 
 void CharaPackEntry_SetupNpc(CharaPackInfo *info)

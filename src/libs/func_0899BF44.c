@@ -1,3 +1,5 @@
+#include "game/ref.h"
+
 struct Tone
 {
   int wave;
@@ -29,7 +31,7 @@ struct Wave
 };
 struct Sound
 {
-  void *header;
+  REF(void) header;
   int data;
 };
 struct Source
@@ -54,7 +56,7 @@ struct Source
   int exclusive;
   unsigned priority;
 };
-extern struct Sound *D_08AF4878[0x80];
+extern REF(struct Sound) D_08AF4878[0x80];
 extern int _sceSsSdphd_getToneParam(void *, int, struct Tone **);
 extern int func_0899C18C(void *, int, struct Wave **);
 int func_0899BF44(int bank, int index, struct Source *source)

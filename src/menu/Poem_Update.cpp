@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/unsized.h"
 #include "game/layout.h"
@@ -19,7 +20,7 @@ typedef struct Step {
 } Step;
 
 typedef struct Seq {
-    Step *steps;
+    REF(Step) steps;
     int f04;
     int delay;
 } Seq;

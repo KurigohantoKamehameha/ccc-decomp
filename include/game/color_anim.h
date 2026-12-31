@@ -1,6 +1,7 @@
 #ifndef GAME_COLOR_ANIM_H
 #define GAME_COLOR_ANIM_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 typedef struct ColorAnimKey {
@@ -18,18 +19,18 @@ typedef struct ColorAnimTrack {
     unsigned char hasColor;
     unsigned char hasAlpha;
     char pad2A[0x2];
-    ColorAnimKey *keys;
+    REF(ColorAnimKey) keys;
 } ColorAnimTrack;
 
 typedef struct ColorAnimData {
     int f0;
     float rate;
     int trackCount;
-    ColorAnimTrack *tracks;
+    REF(ColorAnimTrack) tracks;
 } ColorAnimData;
 
 typedef struct ColorAnim {
-    void *data;
+    REF(void) data;
 } ColorAnim;
 
 #endif

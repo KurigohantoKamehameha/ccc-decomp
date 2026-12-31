@@ -1,6 +1,8 @@
 #ifndef GAME_SAVE_DATA_PARAMS_H
 #define GAME_SAVE_DATA_PARAMS_H
 
+#include "game/ref.h"
+
 // Values of the PSP's save data dialog
 enum SaveDataMode {
     SAVE_DATA_LIST_LOAD = 4,
@@ -10,7 +12,7 @@ enum SaveDataMode {
 };
 
 typedef struct SaveDataFile {
-    void *buffer;
+    REF(void) buffer;
     int bufferSize;
     int size;
     int unused;
@@ -31,9 +33,9 @@ typedef struct SaveDataParams {
     int overwriteMode;
     char gameName[0x10];
     char saveName[0x14];
-    const void *saveNameList;
+    REF(const void) saveNameList;
     char fileName[0x10];
-    void *dataBuf;
+    REF(void) dataBuf;
     unsigned int dataBufSize;
     unsigned int dataSize;
     char title[0x80];
@@ -45,7 +47,7 @@ typedef struct SaveDataParams {
     SaveDataFile icon1;
     SaveDataFile picture;
     SaveDataFile sound;
-    SaveDataFile *newData;
+    REF(SaveDataFile) newData;
     int focus;
     char pad5CC[0x10];
     unsigned char key[0x10];

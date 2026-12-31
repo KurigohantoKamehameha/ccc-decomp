@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/unsized.h"
 #include "game/dispatch.h"
@@ -52,11 +53,11 @@ extern "C" {
 extern int g_DungeonSelectFloorParts[7];
 extern int g_DungeonSelectOpenImages[7];
 extern int g_DungeonSelectLockedImages[7];
-extern const char *g_DungeonSelectChapterParts[7];
-extern const char *g_DungeonSelectCursorPart;
-extern const char *g_DungeonSelectStartPart;
-extern const char *g_DungeonSelectGoalPart;
-extern const char *g_DungeonSelectGoalParts[3];
+extern REF(const char) g_DungeonSelectChapterParts[7];
+extern REF(const char) g_DungeonSelectCursorPart;
+extern REF(const char) g_DungeonSelectStartPart;
+extern REF(const char) g_DungeonSelectGoalPart;
+extern REF(const char) g_DungeonSelectGoalParts[3];
 extern const ScreenStateFunc DungeonSelect_LoadPack_method, DungeonSelect_ReleasePack_method,
     DungeonSelect_CommitSelection_method, DungeonSelect_LoadAssets_method, DungeonSelect_UpdateIntro_method,
     DungeonSelect_UpdateSelect_method, DungeonSelect_UpdateOpen_method;
@@ -839,7 +840,7 @@ typedef struct Rect {
 
 typedef struct Select {
     char pad00[0x4C];
-    Mob *mob;
+    REF(Mob) mob;
     char indicator[0x24];
     int partCount;
     char pad78[0x18];

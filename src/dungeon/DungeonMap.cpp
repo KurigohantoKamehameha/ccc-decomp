@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/file_buffer.h"
 #include "game/dungeon_map.h"
@@ -45,11 +46,11 @@ typedef struct Cell {
 
 typedef struct Grid {
     int f0;
-    CollisionMesh *map;
+    REF(CollisionMesh) map;
     int pad8[3];
     int count;
     int pad18[2];
-    Cell *cells;
+    REF(Cell) cells;
 } Grid;
 
 #define CELL(p)                                                                                                        \

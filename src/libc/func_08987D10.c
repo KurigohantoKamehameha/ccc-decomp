@@ -1,12 +1,13 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/unsized.h"
 struct Heap { int f00, f04, f08; };
 struct Column { char pad00[0xA]; short f0A; char pad0C[0x1C]; };
 struct Cache { int index, row; };
-struct Object { struct Heap *heap; struct Heap copy; int arg; char *data; int size; char *rows, *strings, *f24, *binary; unsigned short columnCount, rowLength; int rowCount; struct Column *columns; struct Cache cache[4]; void *work, *columnWork; };
+struct Object { REF(struct Heap) heap; struct Heap copy; int arg; REF(char) data; int size; REF(char) rows; REF(char) strings; REF(char) f24; REF(char) binary; unsigned short columnCount, rowLength; int rowCount; REF(struct Column) columns; struct Cache cache[4]; REF(void) work; REF(void) columnWork; };
 struct Header { short f00; unsigned short f02; int f04, f08, f0C; unsigned short columnCount, rowLength; int rowCount; };
 struct Iff { int magic; unsigned size; };
-extern const char *D_08AF2A84;
+extern REF(const char) D_08AF2A84;
 extern const char D_08A25D2C[UNSIZED], D_08A25D88[UNSIZED], D_08A25DBC[UNSIZED], D_08A25DC8[UNSIZED];
 extern void *memset(void *, int, UAddr);
 extern void func_08984A78(int, const char *, int);

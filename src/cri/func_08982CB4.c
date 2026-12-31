@@ -1,6 +1,7 @@
+#include "game/ref.h"
 #include "game/addr.h"
 
-struct Node { char *name; int next, value; };
+struct Node { REF(char) name; int next, value; };
 int func_08982978(void *a, struct Node *n, int i); int func_08982C4C(const char *path, int *pos, int *len); int func_08980C78(const char *a, int alen, const char *b, int blen); unsigned strlen(const char *);
 int func_08982CB4(void *table, struct Node *node, const char *path)
 {

@@ -1,6 +1,7 @@
 #ifndef GAME_MOVIE_GLOBALS_H
 #define GAME_MOVIE_GLOBALS_H
 
+#include "game/ref.h"
 #include "game/movie_playback.h"
 
 enum MovieInitFlag {
@@ -13,9 +14,9 @@ enum MovieInitFlag {
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern void *g_MovieAccessUnits;
-extern void *g_MovieAtracEsBuffer;
-extern void *g_MovieAvcEsBuffer;
+extern REF(void) g_MovieAccessUnits;
+extern REF(void) g_MovieAtracEsBuffer;
+extern REF(void) g_MovieAvcEsBuffer;
 extern int g_MovieDecodeTarget;
 extern int g_MovieFile;
 extern int g_MovieFrameTicks;
@@ -24,11 +25,11 @@ extern int g_MovieInitFlags;
 extern int g_MovieMissedFrames;
 extern int g_MovieMpeg;
 extern int g_MovieMpegRing;
-extern void *g_MovieMpegWork;
+extern REF(void) g_MovieMpegWork;
 extern MoviePlayback g_MoviePlayback;
 extern int g_MovieReadThread;
 extern int g_MovieShownFrames;
-extern void *g_MovieStreams[2];
+extern REF(void) g_MovieStreams[2];
 extern int g_MovieBuffered;
 #ifdef __cplusplus
 }

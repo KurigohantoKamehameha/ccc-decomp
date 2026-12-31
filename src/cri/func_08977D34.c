@@ -1,6 +1,8 @@
-struct Node { struct Node *next; unsigned short count; unsigned short index; int used; void *handle; };
-struct Entry { int pad0[2]; unsigned size; unsigned char *data; unsigned flags; int pad14; };
-struct Work { void *binder; int pad4[136]; int failed; int broken; int pad22C[4]; struct Entry *entries; int done; int pad244[7]; struct Node *nodes; };
+#include "game/ref.h"
+
+struct Node { REF(struct Node) next; unsigned short count; unsigned short index; int used; REF(void) handle; };
+struct Entry { int pad0[2]; unsigned size; REF(unsigned char) data; unsigned flags; int pad14; };
+struct Work { REF(void) binder; int pad4[136]; int failed; int broken; int pad22C[4]; REF(struct Entry) entries; int done; int pad244[7]; REF(struct Node) nodes; };
 extern int func_08977B2C(struct Work *);
 extern void func_0897C300(void *, int *);
 extern int func_08977D14(void *);

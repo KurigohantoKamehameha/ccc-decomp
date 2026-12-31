@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/collision.h"
 #include "game/collision_data_funcs.h"
@@ -22,7 +23,7 @@ struct Hp {
     char p[2];
     int f10;
     int f14;
-    void *vt;
+    REF(void) vt;
     ORIGINAL_CTOR(Hp, (), (void *), (self), FileBuffer_Ctor);
     ORIGINAL_DTOR(Hp, FileBuffer_Dtor, 2);
 };

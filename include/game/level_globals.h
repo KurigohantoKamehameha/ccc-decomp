@@ -1,6 +1,7 @@
 #ifndef GAME_LEVEL_GLOBALS_H
 #define GAME_LEVEL_GLOBALS_H
 
+#include "game/ref.h"
 #include "game/field_file.h"
 #include "game/sound_bank_list.h"
 
@@ -8,7 +9,7 @@
 extern "C" {
 #endif
 extern FieldPackList g_LevelEffects;
-extern FieldFileList *g_LevelFile;
+extern REF(FieldFileList) g_LevelFile;
 extern unsigned char g_LevelRequested;
 extern SoundBankList g_LevelSoundBanks;
 #ifdef __cplusplus

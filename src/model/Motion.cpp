@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/motion.h"
 #include "game/motion_data.h"
 #include "game/motion_funcs.h"
@@ -13,7 +14,7 @@ struct FindPartMotionData {
     int frames;
     volatile int partCount;
     float step;
-    MotionPart *parts;
+    REF(MotionPart) parts;
 };
 
 int Motion_FindPart(Motion *motion, int id)

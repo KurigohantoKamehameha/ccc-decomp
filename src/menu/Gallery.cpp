@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/unsized.h"
 #include "game/dispatch.h"
@@ -531,14 +532,19 @@ int Gallery_GetPageTable(GalleryScreen *gallery, int kind, GalleryPart **list, i
 Addr Gallery_GetEntry(Addr gallery, unsigned int kind, int index)
 {
     int pageTable;
-    int table[2];
-    table[0] = 0;
-    table[1] = 0;
-    pageTable = Gallery_GetPageTable((GalleryScreen *)gallery, kind, (GalleryPart **)table, table + 1);
-    if (pageTable == 0 || index < 0 || table[1] <= index) {
+
+    struct {
+        GalleryPart *list;
+        int count;
+    } table;
+
+    table.list = 0;
+    table.count = 0;
+    pageTable = Gallery_GetPageTable((GalleryScreen *)gallery, kind, &table.list, &table.count);
+    if (pageTable == 0 || index < 0 || table.count <= index) {
         return 0;
     }
-    return table[0] + index * 20;
+    return (Addr)table.list + index * 20;
 }
 
 int Gallery_GetEntryMovie(Addr gallery, int kind, int index)
@@ -592,13 +598,13 @@ struct Ent {
     int flag;
     int image;
     int tex;
-    const char *path;
+    REF(const char) path;
     unsigned char kind;
 };
 
 struct Rec {
     int f0, f4;
-    Ent *list;
+    REF(Ent) list;
     int count;
 };
 

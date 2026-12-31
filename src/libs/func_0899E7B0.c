@@ -1,3 +1,5 @@
+#include "game/ref.h"
+
 struct Voice {
     unsigned char index;
     char pad01[3];
@@ -6,7 +8,7 @@ struct Voice {
     unsigned priority;
 };
 
-int func_0899E7B0(struct Voice **voices, int count, unsigned priority, unsigned mask)
+int func_0899E7B0(REF(struct Voice) *voices, int count, unsigned priority, unsigned mask)
 {
     struct Voice *best = 0;
     unsigned age = ~0u;

@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/dispatch.h"
 #include "game/event_model_funcs.h"
@@ -15,7 +16,7 @@ struct W {
 };
 
 struct S {
-    W *w;
+    REF(W) w;
     int v;
     int x;
 };

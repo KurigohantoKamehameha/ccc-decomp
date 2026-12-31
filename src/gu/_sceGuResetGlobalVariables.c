@@ -1,9 +1,11 @@
+#include "game/ref.h"
+
 
 typedef struct GuCtx
 {
     int f0;
-    unsigned int *stall;
-    unsigned int *current;
+    REF(unsigned int) stall;
+    REF(unsigned int) current;
     int fC;
     int f10;
     char pad0[128];
@@ -54,13 +56,13 @@ typedef struct GuState
     int f3C;
     int f40;
     unsigned int states;
-    struct GuCtx *ctx;
+    REF(struct GuCtx) ctx;
     GuCtx contexts[5];
 } GuState;
 extern GuState D_08AF2C84;
 typedef struct 
 {
-    void (*cb)(int, void *);
+    REF_FUNCTION(void, cb, (int, void *));
     int f4;
     unsigned short arr[16];
     int idx;

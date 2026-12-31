@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/unsized.h"
 struct Voice {
     unsigned char index;
@@ -18,7 +19,7 @@ struct Voice {
 extern int D_08A2C494;
 extern unsigned D_08AF4EC0;
 extern struct Voice D_08AF4ED4[];
-extern struct Voice *D_08AF5CF8[];
+extern REF(struct Voice) D_08AF5CF8[];
 extern unsigned D_08AF4ECC;
 extern unsigned D_08AF5BD4;
 extern int D_08AF5BD8[UNSIZED];

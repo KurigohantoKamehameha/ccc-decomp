@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/types.h"
 #include "game/psp_funcs.h"
 #include "game/render_queue_funcs.h"
@@ -13,7 +14,7 @@ struct MaterialUpdate {
 
 struct ModelTransform {
     unsigned flags;
-    struct Skeleton *skeleton;
+    REF(struct Skeleton) skeleton;
     char pad08[8];
     Vec4 position;
     Vec4 rotation;
@@ -21,18 +22,18 @@ struct ModelTransform {
     char pad34[0xC];
     Mat4 world;
     char pad80[0xB0];
-    Mat4 *matrices;
-    Mat4 *boneTransforms;
+    REF(Mat4) matrices;
+    REF(Mat4) boneTransforms;
     char pad138[0xC];
     unsigned char alpha;
     char pad145[0xAF];
-    struct MatrixPatch *patches;
+    REF(struct MatrixPatch) patches;
     int patchCount;
-    void *commands;
+    REF(void) commands;
     unsigned commandBytes;
     char pad204[0xC];
-    struct MaterialUpdate *updates;
-    void *materialData;
+    REF(struct MaterialUpdate) updates;
+    REF(void) materialData;
     unsigned materialBytes;
 };
 
@@ -62,28 +63,28 @@ static inline void MultiplyAttachment(Mat4 *out, const Mat4 *local, const Mat4 *
 struct DrawRange {
     signed char strip;
     int count;
-    void *vertices;
+    REF(void) vertices;
 };
 
 struct MeshBatch {
     int count, type, format, parameter;
-    DrawRange *ranges;
+    REF(DrawRange) ranges;
 };
 
 struct MeshGroup {
     int f0, material, count;
-    MeshBatch *batches;
+    REF(MeshBatch) batches;
 };
 
 struct Mesh {
     char pad00[0x20];
     int count, bone;
-    MeshGroup *groups;
+    REF(MeshGroup) groups;
     unsigned flags;
     char pad30[8];
 };
 
-extern "C" int **g_RenderQueue;
+extern "C" REF(REF(int)) g_RenderQueue;
 extern "C" int Model_EmitMaterial(ModelTransform *, int);
 extern "C" void Model_SetBoneMatrices(ModelTransform *, int, int, int);
 extern "C" int Model_GetVertexFormat(ModelTransform *, int, int);

@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 
 struct Info
@@ -30,7 +31,7 @@ struct Group
   char pad08[0x22C];
   int count;
   int f238;
-  struct Info *infos;
+  REF(struct Info) infos;
   int f240;
   int index;
   struct Cursor cursor;

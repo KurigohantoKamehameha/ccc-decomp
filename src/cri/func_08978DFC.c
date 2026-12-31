@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 
 struct File
@@ -5,7 +6,7 @@ struct File
   int fd;
   int f04;
   int device;
-  const char *path;
+  REF(const char) path;
   int flags;
   int mode;
   long long size;
@@ -54,7 +55,7 @@ extern const char D_08A232AC[];
 extern const char D_08A23240[];
 extern const char D_08A23264[];
 extern const char D_08A23288[];
-int func_08978DFC(const char *path, unsigned mode, int access, struct File **result)
+int func_08978DFC(const char *path, unsigned mode, int access, REF(struct File) *result)
 {
   struct File *file;
   unsigned size;

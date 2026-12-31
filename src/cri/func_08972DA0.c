@@ -1,6 +1,7 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/unsized.h"
-struct Binder { char pad00[0x18]; int kind; char pad1C[0xC]; const char *dir; };
+struct Binder { char pad00[0x18]; int kind; char pad1C[0xC]; REF(const char) dir; };
 struct Info { int f[5]; int size; int f18; int found; };
 extern const char D_08A22000[UNSIZED];
 extern void *memset(void *, int, UAddr);

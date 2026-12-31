@@ -1,6 +1,7 @@
 #ifndef GAME_COLLISION_H
 #define GAME_COLLISION_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 #include "game/dlist.h"
 
@@ -23,10 +24,10 @@ enum SphereHit {
 };
 
 typedef struct Collision {
-    void *data;
+    REF(void) data;
     unsigned int flags;
     char pad8[0x4];
-    void *useGrid;
+    REF(void) useGrid;
     Mat4 matrix;
     DListNode node;
     char pad5C[0x4];
@@ -35,12 +36,12 @@ typedef struct Collision {
 typedef struct CollisionGroupEntry {
     int f0;
     int count;
-    int *attrs;
+    REF(int) attrs;
 } CollisionGroupEntry;
 
 typedef struct CollisionCell {
     int count;
-    int *tris;
+    REF(int) tris;
 } CollisionCell;
 
 typedef struct CollisionMesh {
@@ -48,11 +49,11 @@ typedef struct CollisionMesh {
     int cellCount;
     int triCount;
     int vertexCount;
-    CollisionGroupEntry *groups;
-    CollisionCell *cells;
-    void *triangles;
-    Vec3WA *vertices;
-    Vec3WA *normals;
+    REF(CollisionGroupEntry) groups;
+    REF(CollisionCell) cells;
+    REF(void) triangles;
+    REF(Vec3WA) vertices;
+    REF(Vec3WA) normals;
     short width;
     short depth;
     float originX;

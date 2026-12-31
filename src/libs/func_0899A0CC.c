@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 
 enum { VOICES = 8, BLOCKS = 16, BLOCK_SAMPLES = 28, ADPCM_BLOCK = 16, MONO_BLOCK = 0x38, STEREO_BLOCK = 0x70 };
@@ -8,7 +9,7 @@ enum {
 enum { BLOCK_LOOP_END = 3, BLOCK_LOOP_START = 6 };
 typedef struct { short history[2]; } AdpcmState;
 typedef struct {
-    signed char *data;
+    REF(signed char) data;
     int size;
     int volL, volR;
     int loopStart, loopEnd;
@@ -23,8 +24,8 @@ typedef struct {
 extern volatile int D_08AF35D0;
 extern short D_08AF3654[2][BLOCKS][BLOCK_SAMPLES * 2];
 extern Voice D_08AF4454[VOICES], D_08AF4654[VOICES];
-extern signed char *D_08AF4860;
-extern short *D_08AF4864;
+extern REF(signed char) D_08AF4860;
+extern REF(short) D_08AF4864;
 extern int D_08AF4868;
 extern void *sceKernelMemset(void *, int, unsigned);
 extern void *sceKernelMemcpy(void *, const void *, unsigned);

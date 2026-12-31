@@ -1,6 +1,7 @@
 #ifndef GAME_CHARACTER_DATA_H
 #define GAME_CHARACTER_DATA_H
 
+#include "game/ref.h"
 #include "game/model_funcs.h"
 
 typedef struct CharacterData CharacterData;
@@ -19,11 +20,12 @@ struct CharacterData {
     int id, group;
     unsigned flags;
     int variant, costume;
-    void *file;
+    REF(void) file;
     int f18, effectPack;
     char resource[0x230];
-    void *motionPaks[8];
-    void *uvAnimPak, *texBank;
+    REF(void) motionPaks[8];
+    REF(void) uvAnimPak;
+    REF(void) texBank;
     DListNode node;
     char pad284[0xC];
 

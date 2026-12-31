@@ -1,5 +1,7 @@
-struct Needed { struct Needed *next; void *object; void *function; };
-extern struct Needed *D_08AF2A88;
+#include "game/ref.h"
+
+struct Needed { REF(struct Needed) next; REF(void) object; REF(void) function; };
+extern REF(struct Needed) D_08AF2A88;
 extern void __already_marked_for_destruction(void);
 
 void __record_needed_destruction(struct Needed *entry)

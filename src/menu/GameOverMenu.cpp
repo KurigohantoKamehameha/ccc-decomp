@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/unsized.h"
 #include "game/system_dialog.h"
@@ -51,10 +52,10 @@ void GameOverMenu_Update(GameOver *over)
     }
     }
     Mob_Update(over->mob);
-    Mob_UpdateParts((MobLayout *)((*(Mob **)&over->mob)->layout), 0, 0, 0);
+    Mob_UpdateParts((MobLayout *)((*(REF(Mob) *)&over->mob)->layout), 0, 0, 0);
     if (over->step == 10) {
         Mob_Update(over->loadMob);
-        Mob_UpdateParts((MobLayout *)((*(Mob **)&over->loadMob)->layout), 0, 0, 0);
+        Mob_UpdateParts((MobLayout *)((*(REF(Mob) *)&over->loadMob)->layout), 0, 0, 0);
     }
 }
 

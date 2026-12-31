@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/tex_bank.h"
 #include "game/edram_funcs.h"
@@ -254,7 +255,7 @@ void TexBank_Destroy(TexBankEntry *entry)
 {
     TexBank_DestroyStub();
     __vec_delete(entry->textures, -1, sizeof(TexRef), 0, 1, 0);
-    void **file = (void **)entry->file;
+    REF(void) *file = (REF(void) *)entry->file;
     if (file) {
         File_Free(*file);
         Mem_Free(entry->file);

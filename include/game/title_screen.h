@@ -1,6 +1,7 @@
 #ifndef GAME_TITLE_SCREEN_H
 #define GAME_TITLE_SCREEN_H
 
+#include "game/ref.h"
 #include "game/file_ref.h"
 #include "game/mob.h"
 #include "game/effect.h"
@@ -9,18 +10,18 @@ typedef struct Title {
     char pad0[0x34];
     unsigned char done;
     char pad35[0xF];
-    void *vtable;
+    REF(void) vtable;
     int state;
     int step;
     int installState;
     int flags;
     int idleTimer;
     int bgm;
-    Mob *mob;
-    Mob *menuMob;
+    REF(Mob) mob;
+    REF(Mob) menuMob;
     FileRef text;
-    Effect *effects[6];
-    Effect *startEffect;
+    REF(Effect) effects[6];
+    REF(Effect) startEffect;
     int cursor;
     int stateFrame;
     int fadeFrame;

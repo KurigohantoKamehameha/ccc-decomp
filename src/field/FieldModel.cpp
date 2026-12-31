@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/field_model.h"
 #include "game/color_anim_funcs.h"
@@ -76,7 +77,7 @@ struct T {
     T() { Model_Ctor(this); }
 };
 
-void *FieldModel_NewInstance(int **fieldModel)
+void *FieldModel_NewInstance(REF(int) * fieldModel)
 {
     T *instance = new (Heap_NewOrFail(
         Heap_Get(HEAP_GAME), 0x230, 0x23, 0x10, "p:/Game2/Fate/Fate//IePSPlib/System/IePSPMemory.h", 0x9D)) T;
@@ -144,7 +145,7 @@ struct PaletteAnimInit {
 };
 
 struct FieldModelInit {
-    FieldModelInstance *models;
+    REF(FieldModelInstance) models;
     char name[32];
     UvAnimDataInit uvAnim;
     ColorAnimInit colorAnim;

@@ -1,3 +1,5 @@
+#include "game/ref.h"
+
 struct Level { unsigned char volume[4]; int addPitch; };
 struct Param {
     int group, bank, sustain;
@@ -31,12 +33,14 @@ struct Voice {
 extern int D_08A2C494;
 extern int D_08AF4EC0;
 extern struct Voice D_08AF4ED4[];
-extern struct Voice *D_08AF5CF8[], *D_08AF5C78[], *D_08AF5D78[];
+extern REF(struct Voice) D_08AF5CF8[];
+extern REF(struct Voice) D_08AF5C78[];
+extern REF(struct Voice) D_08AF5D78[];
 extern int D_08AF4EC8, D_08AF4ECC, D_08AF4ED0;
 extern unsigned D_08AF5BD4;
 extern unsigned sceSasGetEndFlag(void);
 extern void func_0899E288(struct Voice *);
-extern int func_0899E7B0(struct Voice **, int, unsigned, unsigned);
+extern int func_0899E7B0(REF(struct Voice) *, int, unsigned, unsigned);
 
 int _sceSsVoice_allocVoice(unsigned priority, unsigned paused)
 {

@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/render_task.h"
 #include "game/dungeon_hud.h"
@@ -52,8 +53,8 @@
 #endif
 
 extern "C" {
-extern const char *g_DungeonHudFloorDigitPart;
-extern const char *g_DungeonHudFloorPart;
+extern REF(const char) g_DungeonHudFloorDigitPart;
+extern REF(const char) g_DungeonHudFloorPart;
 extern const int g_DungeonFloorDigits[10];
 }
 
@@ -148,12 +149,12 @@ struct S4;
 
 struct S2 {
     char pad0[0x4];
-    S3 *layout;
+    REF(S3) layout;
 };
 
 struct S3 {
     char pad0[0x88];
-    S4 *parts;
+    REF(S4) parts;
 };
 
 struct S4 {
@@ -310,7 +311,7 @@ void DungeonHud_DrawNumberAt(float range, Vec4 *pos, unsigned int damage, unsign
 
 struct Obj {
     char pad0[0x44];
-    void *vptr;
+    REF(void) vptr;
     char pad48[8];
     int f50;
     char pad54[0xC];
@@ -427,12 +428,12 @@ struct MapData {
 
 struct Map {
     char pad0[0x88];
-    MapData *data;
+    REF(MapData) data;
 };
 
 struct Holder {
     int f0;
-    Map *map;
+    REF(Map) map;
 };
 
 static inline bool IsSelectPressed()

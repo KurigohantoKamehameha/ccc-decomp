@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/color_anim.h"
 #include "game/anim_timing.h"

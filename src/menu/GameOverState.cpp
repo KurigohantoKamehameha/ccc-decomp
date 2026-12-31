@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/field_state_funcs.h"
 #include "game/flow_state_globals.h"
 #include "game/game_over_funcs.h"
@@ -10,14 +11,14 @@ extern "C" {
 extern int GameOverState_vtable;
 }
 
-int **GameOverState_Ctor(int **state)
+REF(int) * GameOverState_Ctor(REF(int) * state)
 {
     *state = &GameOverState_vtable;
     return state;
 }
 
 template <class T> struct R {
-    T *p;
+    REF(T) p;
 
     R(T *q) : p(q) {}
 };
@@ -33,7 +34,7 @@ inline void P2::operator delete(void *p)
 }
 
 struct T {
-    void *vt;
+    REF(void) vt;
 
     static void operator delete(void *p) { Heap_FreeOrFail(Heap_Get(3), p); }
 };
@@ -92,7 +93,7 @@ inline void *operator new(NewSize, void *p)
 }
 
 struct A {
-    A() { TitleState_Ctor((int **)this); }
+    A() { TitleState_Ctor((REF(int) *)this); }
 
     int x[1];
 };
@@ -104,7 +105,7 @@ struct B {
 };
 
 template <class T> struct NewNextStateR {
-    T *p;
+    REF(T) p;
 
     NewNextStateR() {}
 

@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/by_language.h"
 #include "game/unsized.h"
@@ -114,9 +115,10 @@ void SaveData_FormatDetail(void *self, char *out, Save *save)
     const char *full = BY_LANGUAGE(D_08A1D0A8, English_GetText(0x08A29EA4));
     const char *mid = BY_LANGUAGE(D_08A1D0E8, English_GetText(0x08A29F28));
     const char *brief = BY_LANGUAGE(D_08A1D110, English_GetText(0x08A29F60));
-    const char *sexes[2] = {
+    REF(const char)
+    sexes[2] = {
         BY_LANGUAGE(D_08A1D12C, English_GetText(0x08A29EEC)), BY_LANGUAGE(D_08A1D130, English_GetText(0x08A29EF4))};
-    const char *names[5] = {D_08A1D134, D_08A1D140, D_08A1D14C, D_08A1D158, D_08A1D168};
+    REF(const char) names[5] = {D_08A1D134, D_08A1D140, D_08A1D14C, D_08A1D158, D_08A1D168};
     char text[1024];
     char conv[1024];
     int len;
@@ -186,7 +188,7 @@ void SaveData_FormatDetail(void *self, char *out, Save *save)
 
 typedef struct Pair {
     int id;
-    const char *name;
+    REF(const char) name;
 } Pair;
 
 extern "C" {
@@ -197,7 +199,7 @@ extern const Pair D_08A1C588[86];
 void SaveData_FormatTitle(Addr unused, char *out, void *save)
 {
     const char *fc, *fa, *fb, *fd;
-    const char *names[9];
+    REF(const char) names[9];
     char buf[0x80];
     char conv[0x80];
     int len;

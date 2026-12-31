@@ -1,6 +1,7 @@
 #ifndef GAME_SOUND_H
 #define GAME_SOUND_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 #include "game/atrac.h"
 
@@ -50,7 +51,7 @@ typedef struct SoundFade {
 } SoundFade;
 
 typedef struct Sound {
-    void *bankList;
+    REF(void) bankList;
     Atrac channels[SOUND_CHANNEL_COUNT];
     SoundFade fades[SOUND_CHANNEL_COUNT];
     int banks[SOUND_BANK_COUNT];
@@ -69,14 +70,14 @@ typedef struct Sound {
     int queuedFade;
     int queuedVolume;
     int queuedPan;
-    void *vtable;
+    REF(void) vtable;
 } Sound;
 
 typedef struct SoundBankEntry {
     int f0;
     int f4;
-    void *header;
-    void *body;
+    REF(void) header;
+    REF(void) body;
     int id;
 } SoundBankEntry;
 

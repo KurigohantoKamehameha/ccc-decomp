@@ -291,7 +291,7 @@ int Effect_Setup(Effect *effect, Addr data, Addr list, Addr id, int flag)
 void Effect_Update(Effect *effect, float dt)
 {
     if (effect->updateCallback && !(effect->callbackFlags & EFFECT_CALLBACK_AFTER_UPDATE)) {
-        if (!(*(int (**)(Effect *, void *))&effect->updateCallback)(effect, effect->updateArg))
+        if (!((int (*)(Effect *, void *))effect->updateCallback)(effect, effect->updateArg))
             return;
     }
     if (effect->trackCount && !(effect->flags & EFFECT_PAUSED)) {
@@ -326,7 +326,7 @@ void Effect_Update(Effect *effect, float dt)
         effect->time += dt;
     }
     if (effect->updateCallback && (effect->callbackFlags & EFFECT_CALLBACK_AFTER_UPDATE)) {
-        (*(int (**)(Effect *, void *))&effect->updateCallback)(effect, effect->updateArg);
+        ((int (*)(Effect *, void *))effect->updateCallback)(effect, effect->updateArg);
     }
 }
 
@@ -334,7 +334,7 @@ void Effect_Draw(Effect *effect)
 {
     int ok = 1;
     if (effect->drawCallback)
-        ok = (*(int (**)(Effect *, int))&effect->drawCallback)(effect, effect->drawArg);
+        ok = ((int (*)(Effect *, int))effect->drawCallback)(effect, effect->drawArg);
     if (ok && (effect->flags & EFFECT_VISIBLE) && effect->trackCount) {
         int i = 0;
         Addr status = (Addr)sceGuGetAllStatus();

@@ -1,6 +1,7 @@
 #ifndef GAME_GFX_CMD_H
 #define GAME_GFX_CMD_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 enum GfxCmdType {
@@ -49,7 +50,7 @@ enum GfxTextureId {
 
 typedef struct GfxCmd {
     int type;
-    struct GfxCmd *next;
+    REF(struct GfxCmd) next;
     int value;
     int fC;
     int f10;
@@ -57,12 +58,12 @@ typedef struct GfxCmd {
 
 typedef struct GfxCmdLink {
     int type;
-    GfxCmd *next;
+    REF(GfxCmd) next;
 } GfxCmdLink;
 
 typedef struct GfxCmdList {
-    GfxCmdLink *heads;
-    GfxCmdLink **tails;
+    REF(GfxCmdLink) heads;
+    REF(REF(GfxCmdLink)) tails;
 } GfxCmdList;
 
 #endif

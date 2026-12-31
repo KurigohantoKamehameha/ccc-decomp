@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/event_res.h"
 #include "game/actor.h"
@@ -119,7 +120,7 @@ void EventModel_Update(EventModel *eventModel)
 
 struct B {
     int x;
-    void *p;
+    REF(void) p;
 };
 
 void EventModel_Draw(EventModel *eventModel)
@@ -608,7 +609,7 @@ void EventRes_AddTexture(EventRes *eventRes, const char *path, int id)
 }
 
 struct E {
-    void *data;
+    REF(void) data;
     int id;
     int pad8;
 };

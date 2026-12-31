@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/unsized.h"
 #include "game/motion_set.h"
@@ -66,8 +67,8 @@
 using namespace vec_ops;
 
 extern "C" {
-extern const char *g_AnkleShapeName[UNSIZED];
-extern const char *g_AnkleShapeNames[2];
+extern REF(const char) g_AnkleShapeName[UNSIZED];
+extern REF(const char) g_AnkleShapeNames[2];
 extern const double g_PathTurnEpsilon;
 }
 
@@ -149,7 +150,7 @@ Actor *Actor_Ctor(Actor *actor)
     actor->skillTable = 0;
     actor->freeSkills = 0;
     actor->fx = 0;
-    __vec_new(actor->effects, 8, sizeof(ActorEffect *), ActorRef_Ctor);
+    __vec_new(actor->effects, 8, sizeof(REF(ActorEffect)), ActorRef_Ctor);
     DList_Init((DListNode *)&actor->node);
     actor->node.actor = actor;
     DList_Init((DListNode *)&actor->link);
@@ -717,7 +718,7 @@ void Actor_UpdateAnimPaks(Actor *actor)
 int Actor_SelectAnkle(Actor *actor, int selection)
 {
     int kind = actor->id;
-    const char **names;
+    REF(const char) * names;
     int count;
     if (kind >= 0 && kind < 2) {
         names = g_AnkleShapeName;
@@ -730,7 +731,7 @@ int Actor_SelectAnkle(Actor *actor, int selection)
         return 0;
     int i = 0;
     if (i < count) {
-        const char **cursor = names;
+        REF(const char) *cursor = names;
         do {
             Model_ShowMesh(&actor->model, names[i], 0);
             ++i;
@@ -830,7 +831,7 @@ void Actor_DeleteStepEffects(Actor *actor)
 }
 
 struct EffectRef {
-    ActorEffect *effect;
+    REF(ActorEffect) effect;
 
     EffectRef() : effect(0) {}
 };
@@ -1358,7 +1359,7 @@ void Actor_ApplyFieldEffect(Action *action)
 {
     Actor *player = Actor_FindByKind(ACTOR_KIND_PLAYER);
     Actor *partner = Actor_FindByKind(ACTOR_KIND_SERVANT);
-    Actor *targets[2];
+    REF(Actor) targets[2];
     int targetKind, target, i;
     targets[0] = targets[1] = 0;
     Action_GetTargets(action->source, &targetKind, &target);
@@ -1796,7 +1797,7 @@ void Actor_UpdateGround(Actor *actor)
 }
 
 struct R {
-    void *effect;
+    REF(void) effect;
 };
 
 void *ActorRef_Ctor(void *rArg)

@@ -1,4 +1,5 @@
 #define State Title
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/new_size.h"
 #include "game/unsized.h"
@@ -623,14 +624,14 @@ void Title_CheckInstall(Title *title)
     }
 }
 
-int **TitleState_Ctor(int **state)
+REF(int) * TitleState_Ctor(REF(int) * state)
 {
     *state = &TitleState_vtable;
     return state;
 }
 
 template <class T> struct R {
-    T *p;
+    REF(T) p;
 
     R(T *q) : p(q) {}
 };
@@ -646,7 +647,7 @@ inline void P2::operator delete(void *p)
 }
 
 struct T {
-    void *vt;
+    REF(void) vt;
 
     static void operator delete(void *p) { Heap_FreeOrFail(Heap_Get(3), p); }
 };
@@ -711,7 +712,7 @@ struct A {
 };
 
 struct NewR {
-    A *p;
+    REF(A) p;
 
     NewR(A *q) : p(q) {}
 };

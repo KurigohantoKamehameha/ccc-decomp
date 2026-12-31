@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/demo_state_funcs.h"
 #include "game/field_scene_funcs.h"
 #include "game/field_state_funcs.h"
@@ -14,7 +15,7 @@ extern int FieldState_vtable;
 }
 
 struct FieldState {
-    void *vt;
+    REF(void) vt;
     unsigned char skipNext;
 
     static void operator delete(void *p) { Heap_FreeOrFail(Heap_Get(HEAP_GAME), p); }
@@ -28,7 +29,7 @@ void *FieldState_Ctor(void *state, int skipNext)
 }
 
 template <class T> struct R {
-    T *p;
+    REF(T) p;
 
     R(T *q) : p(q) {}
 };
@@ -85,25 +86,25 @@ inline void *operator new(NewSize, void *p)
 }
 
 struct A {
-    A() { GameOverState_Ctor((int **)this); }
+    A() { GameOverState_Ctor((REF(int) *)this); }
 
     int x[1];
 };
 
 struct B {
-    B() { DemoState_Ctor((int **)this); }
+    B() { DemoState_Ctor((REF(int) *)this); }
 
     int x[1];
 };
 
 struct C {
-    C() { TitleState_Ctor((int **)this); }
+    C() { TitleState_Ctor((REF(int) *)this); }
 
     int x[1];
 };
 
 template <class T> struct NewNextStateR {
-    T *p;
+    REF(T) p;
 
     NewNextStateR() {}
 };

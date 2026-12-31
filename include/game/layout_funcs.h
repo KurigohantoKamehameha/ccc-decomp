@@ -1,6 +1,7 @@
 #ifndef GAME_LAYOUT_FUNCS_H
 #define GAME_LAYOUT_FUNCS_H
 
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/bool.h"
 #include "game/layout.h"
@@ -13,10 +14,10 @@ typedef struct RenderTask RenderTask;
 typedef struct LayoutRes {
     int id;
     int count;
-    int *used;
-    Script *scripts;
-    void *f10;
-    int *vars;
+    REF(int) used;
+    REF(Script) scripts;
+    REF(void) f10;
+    REF(int) vars;
 } LayoutRes;
 
 #ifdef __cplusplus

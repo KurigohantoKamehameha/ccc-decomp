@@ -1,5 +1,7 @@
+#include "game/ref.h"
+
 struct S; typedef void (*CB)(int, struct S*, int, int, long long, int);
-struct S { int f0; int f4; char p0[4]; int fC; char p1[4]; int f14; char p2[8]; int f20; char p3[0x58 - 0x24]; int f58; char p4[0x64 - 0x5C]; signed char f64, f65, f66, f67, f68, f69, f6A, f6B; char p5[0x74 - 0x6C]; CB f74; int f78; };
+struct S { int f0; int f4; char p0[4]; int fC; char p1[4]; int f14; char p2[8]; int f20; char p3[0x58 - 0x24]; int f58; char p4[0x64 - 0x5C]; signed char f64, f65, f66, f67, f68, f69, f6A, f6B; char p5[0x74 - 0x6C]; REF_OF(CB) f74; int f78; };
 extern int D_08AF1504; void func_089789C0(int, int); int func_0897D18C(struct S*);
 int func_0897CEE0(struct S* s){
  int doit = 0;

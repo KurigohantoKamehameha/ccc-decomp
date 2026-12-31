@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/types.h"
 #include "game/vfpu_funcs.h"
 
@@ -10,7 +11,7 @@ struct Attachment {
 
 struct Model {
     char pad00[0x8CC];
-    Attachment *attachment;
+    REF(Attachment) attachment;
 };
 
 extern "C" void Actor_GetWorldMatrix(Mat4 *, Model *);

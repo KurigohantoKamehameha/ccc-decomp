@@ -35,8 +35,7 @@ void OffsetAnim_Interpolate(void *anim, float *out, void *keys, unsigned char st
         Vfpu_Vec3Lerp((Vec3 *)out, &((VecKey *)key)[0].value, &((VecKey *)key)[1].value, ratio);
     } else if (curve == KEY_CURVE_SPLINE) {
         VecKey *k0, *k1, *k2, *k3;
-        KeyAnim_GetSplineKeys((Addr)anim, (UAddr)keys, stride, (unsigned int *)&k0, (unsigned int *)&k1,
-            (unsigned int *)&k2, (unsigned int *)&k3);
+        KeyAnim_GetSplineKeys((Addr)anim, (UAddr)keys, stride, (UAddr *)&k0, (UAddr *)&k1, (UAddr *)&k2, (UAddr *)&k3);
         sceVfpuVector3Hermite((void *)out, &k0->value, &k1->value, &k2->value, &k3->value, ratio);
     }
 }

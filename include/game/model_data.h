@@ -1,6 +1,7 @@
 #ifndef GAME_MODEL_DATA_H
 #define GAME_MODEL_DATA_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 enum ModelDataFlag {
@@ -30,7 +31,7 @@ typedef struct DrawRange {
     signed char strip;
     char pad1[0x3];
     int count;
-    void *vertices;
+    REF(void) vertices;
 } DrawRange;
 
 typedef struct MeshBatch {
@@ -38,21 +39,21 @@ typedef struct MeshBatch {
     int type;
     int format;
     int parameter;
-    DrawRange *ranges;
+    REF(DrawRange) ranges;
 } MeshBatch;
 
 typedef struct MeshGroup {
     int f0;
     int material;
     int count;
-    MeshBatch *batches;
+    REF(MeshBatch) batches;
 } MeshGroup;
 
 typedef struct ModelMesh {
     char name[32];
     int count;
     int bone;
-    MeshGroup *groups;
+    REF(MeshGroup) groups;
     unsigned int flags;
     char pad30[0x8];
 } ModelMesh;
@@ -77,7 +78,7 @@ typedef struct ModelBone {
 
 typedef struct ModelTexture {
     char name[32];
-    void *texture;
+    REF(void) texture;
     char pad24[0xC];
 } ModelTexture;
 
@@ -93,38 +94,38 @@ typedef struct ModelMaterial {
 
 typedef struct ModelData {
     int boneCount;
-    ModelBone *bones;
+    REF(ModelBone) bones;
     int textureCount;
-    ModelTexture *textures;
+    REF(ModelTexture) textures;
     int materialCount;
-    ModelMaterial *materials;
+    REF(ModelMaterial) materials;
     int meshCount;
-    ModelMesh *meshes;
+    REF(ModelMesh) meshes;
     Vec3 boundsMin;
     Vec3 boundsMax;
     Vec3 center;
     float radius;
     int flags;
-    struct ModelDrawPack *drawPack;
-    void **textureResources;
+    REF(struct ModelDrawPack) drawPack;
+    REF(REF(void)) textureResources;
 } ModelData;
 
 typedef struct ModelBoneSet {
     int count;
-    int *bones;
+    REF(int) bones;
 } ModelBoneSet;
 
 typedef struct ModelMatCmdList {
-    unsigned int *cmds;
+    REF(unsigned int) cmds;
     int f4;
 } ModelMatCmdList;
 
 typedef struct ModelDrawPack {
-    ModelBoneSet *sets;
+    REF(ModelBoneSet) sets;
     int numSets;
     int size;
-    unsigned int ****prims;
-    ModelMatCmdList *mats;
+    REF(REF(REF(REF(unsigned int)))) prims;
+    REF(ModelMatCmdList) mats;
 } ModelDrawPack;
 
 #endif

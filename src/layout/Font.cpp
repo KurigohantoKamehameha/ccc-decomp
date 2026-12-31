@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/by_language.h"
 #include "game/file_funcs.h"
 #include "game/font_funcs.h"
@@ -8,7 +9,7 @@
 
 struct H {
     int a, b;
-    void *h;
+    REF(void) h;
 };
 
 void Font_LoadGlyphMap(void *mapArg, const char *name)

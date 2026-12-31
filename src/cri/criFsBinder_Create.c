@@ -1,3 +1,5 @@
+#include "game/ref.h"
+
 struct Binder {
     char pad00[0xC];
     int f0C;
@@ -9,7 +11,7 @@ struct Binder {
 extern int D_08AF0D3C;
 extern int D_08AF0D44;
 extern int D_08AF0D4C;
-extern void *D_08AF0D30;
+extern REF(void) D_08AF0D30;
 extern const char D_08A219B0[];
 extern const char D_08A21A04[];
 extern struct Binder *func_0896EBD0(void *);

@@ -1,12 +1,13 @@
 #ifndef GAME_LAYOUT_GLOBALS_H
 #define GAME_LAYOUT_GLOBALS_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern void *g_LayoutCamera;
+extern REF(void) g_LayoutCamera;
 extern Mat44A g_LayoutCameraMatrix;
 extern unsigned int g_LayoutFadeActive;
 extern unsigned int g_LayoutFadedOut;

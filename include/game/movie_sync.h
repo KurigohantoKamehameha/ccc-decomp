@@ -1,6 +1,7 @@
 #ifndef GAME_MOVIE_SYNC_H
 #define GAME_MOVIE_SYNC_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 enum MovieFlag {
@@ -17,7 +18,7 @@ enum MovieFlag {
 
 typedef struct MovieSync {
     int eventFlag;
-    void *flags;
+    REF(void) flags;
 } MovieSync;
 
 #endif

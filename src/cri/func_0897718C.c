@@ -1,6 +1,8 @@
-struct Entry { int (*check)(int); int arg; int data; };
-struct Elem { char pad00[8]; struct Entry *entry; };
-struct Owner { char pad00[0x5C]; void *list; };
+#include "game/ref.h"
+
+struct Entry { REF_FUNCTION(int, check, (int)); int arg; int data; };
+struct Elem { char pad00[8]; REF(struct Entry) entry; };
+struct Owner { char pad00[0x5C]; REF(void) list; };
 extern struct Elem *func_089773E0(void *);
 extern void func_08977460(void *, void *, int);
 

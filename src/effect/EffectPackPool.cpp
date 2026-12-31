@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/effect_pack.h"
 #include "game/effect_pack_funcs.h"
@@ -30,7 +31,7 @@ struct EffectPackView : EffectPack {
 };
 
 struct List {
-    EffectPackView *e;
+    REF(EffectPackView) e;
     int n;
 };
 

@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/bg_field.h"
 #include "game/bg_field_funcs.h"
@@ -11,7 +12,7 @@ inline void *operator new(NewSize, void *place)
 }
 
 struct Part {
-    FieldModel *model;
+    REF(FieldModel) model;
     int index, flags;
     float alpha, rotationY;
     char pad14[0xC];
@@ -25,7 +26,7 @@ struct Part {
 };
 
 struct AnimPart {
-    FieldModel *model;
+    REF(FieldModel) model;
     int index, flags;
     float alpha, rotationY;
     char pad14[0xC];
@@ -116,7 +117,9 @@ inline void InsertGrow(BgAnimPartList *list, AnimPart *pos, const AnimPart &valu
 }
 
 template <class T> struct PartVector {
-    T *start, *finish, *limit;
+    REF(T) start;
+    REF(T) finish;
+    REF(T) limit;
 
     unsigned int size() const { return finish - start; }
 
@@ -174,14 +177,14 @@ void BgPartList_InsertGrow(BgPartList *list, Part *pos, const Part &value, const
     const unsigned int newLimit = old + Max(old, n);
     Part *items = NewItems<Part>(newLimit);
     Part *newFinish = items;
-    newFinish = CopyRange(list->start, pos, items);
+    newFinish = CopyRange<Part>(list->start, pos, items);
     if (n == 1) {
         new (newFinish) Part(value);
         ++newFinish;
     } else
         newFinish = FillRange(newFinish, n, value);
     if (!atEnd)
-        newFinish = CopyRange(pos, list->finish, newFinish);
+        newFinish = CopyRange<Part>(pos, list->finish, newFinish);
     Part *last = list->finish, *first = list->start;
     DestroyRange(first, last);
     if (first)
@@ -196,14 +199,14 @@ void BgAnimPartList_InsertGrow(
     const unsigned int newLimit = old + Max(old, n);
     AnimPart *items = NewItems<AnimPart>(newLimit);
     AnimPart *newFinish = items;
-    newFinish = CopyRange(list->start, pos, items);
+    newFinish = CopyRange<AnimPart>(list->start, pos, items);
     if (n == 1) {
         new (newFinish) AnimPart(value);
         ++newFinish;
     } else
         newFinish = FillRange(newFinish, n, value);
     if (!atEnd)
-        newFinish = CopyRange(pos, list->finish, newFinish);
+        newFinish = CopyRange<AnimPart>(pos, list->finish, newFinish);
     AnimPart *last = list->finish, *first = list->start;
     DestroyRange(first, last);
     if (list->start)

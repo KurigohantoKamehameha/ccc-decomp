@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/save_dialog.h"
 #include "game/file_funcs.h"
@@ -39,7 +40,7 @@ SaveDialog *SaveDialog_Ctor(SaveDialog *saveDialog)
 
 struct Holder {
     int flags;
-    SaveDialog *self;
+    REF(SaveDialog) self;
 
     Holder(SaveDialog *s, int f)
     {

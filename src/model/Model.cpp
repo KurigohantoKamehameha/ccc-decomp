@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/dispatch.h"
 #include "game/model.h"
@@ -677,7 +678,7 @@ void Model_RebuildBoneTreeSkipping(void *m, int root, int *list, int n, unsigned
 }
 
 typedef struct BoneHit {
-    ModelBone *bone;
+    REF(ModelBone) bone;
     int index;
 } BoneHit;
 
@@ -997,20 +998,20 @@ void Model_SetPartVisible(Model *model, int i, unsigned char on)
 void Model_RelocateMorph(Model *model)
 {
     ModelDrawPack *pack = ((ModelData *)model->data)->drawPack;
-    unsigned int ****prims;
+    REF(REF(REF(unsigned int))) * prims;
     int i, j, k, x;
     REL(ModelBoneSet *, pack->sets);
     REL(ModelMatCmdList *, pack->mats);
-    REL(unsigned int ****, pack->prims);
+    REL(REF(REF(REF(unsigned int))) *, pack->prims);
     for (i = 0; (int)pack->numSets > i; i++)
         REL(int *, pack->sets[i].bones);
     prims = pack->prims;
     for (i = 0; i < ((ModelData *)model->data)->meshCount; i++) {
         ModelMesh *mesh = &((ModelData *)model->data)->meshes[i];
-        REL(unsigned int ***, prims[i]);
+        REL(REF(REF(unsigned int)) *, prims[i]);
         for (j = 0; (int)j < mesh->count; j++) {
             MeshGroup *group = &mesh->groups[j];
-            REL(unsigned int **, prims[i][j]);
+            REL(REF(unsigned int) *, prims[i][j]);
             for (k = 0; k < group->count; k++) {
                 DrawRange *range;
                 MeshBatch *batch = &group->batches[k];
@@ -1041,7 +1042,7 @@ void Model_RelocateMorph(Model *model)
         REL(unsigned int *, pack->mats[i].cmds);
 }
 
-float *Model_GetRotation(char **p, void *outArg)
+float *Model_GetRotation(REF(char) * p, void *outArg)
 {
     float *out = (float *)outArg;
     float m[16];

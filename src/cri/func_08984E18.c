@@ -1,4 +1,6 @@
-struct Pool { int unit, count, used, peak; char *items; char *flags; };
+#include "game/ref.h"
+
+struct Pool { int unit, count, used, peak; REF(char) items; REF(char) flags; };
 extern void func_0898464C(void *, int, int);
 
 void *func_08984E18(struct Pool *pool, int *size)

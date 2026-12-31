@@ -1,6 +1,7 @@
 #ifndef GAME_MOB_PART_H
 #define GAME_MOB_PART_H
 
+#include "game/ref.h"
 #include "game/mob.h"
 
 typedef struct MobPart {
@@ -11,7 +12,7 @@ typedef struct MobPart {
     int priority;
     int parent;
     int f18;
-    int *images;
+    REF(int) images;
     int type;
     int childOffsetY;
     int imageIndex;

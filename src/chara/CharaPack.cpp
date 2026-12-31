@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/unsized.h"
 #include "game/array_funcs.h"
@@ -334,7 +335,7 @@ typedef struct SetAliasByIdE SetAliasByIdE;
 
 struct SetAliasByIdE {
     int used;
-    void *obj;
+    REF(void) obj;
     char p0[0x50 - 8];
     struct Vec3W v;
     char p1[0x78 - 0x60];

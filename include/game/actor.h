@@ -1,6 +1,7 @@
 #ifndef GAME_ACTOR_H
 #define GAME_ACTOR_H
 
+#include "game/ref.h"
 #include "game/bool.h"
 #include "game/vec.h"
 #include "game/script_state.h"
@@ -18,8 +19,9 @@
 struct CostumePalettes;
 
 typedef struct ActorLink {
-    struct Actor *actor;
-    struct ActorLink *next, *prev;
+    REF(struct Actor) actor;
+    REF(struct ActorLink) next;
+    REF(struct ActorLink) prev;
 } ActorLink;
 
 typedef union ActorColor {
@@ -38,12 +40,12 @@ typedef struct ActorFade {
 typedef struct ActorTextures {
     int id;
     int count;
-    void *textures;
+    REF(void) textures;
     int fC;
     int current;
     int part1;
     int part2;
-    void *mode;
+    REF(void) mode;
 } ActorTextures;
 
 typedef struct ActorEffect {
@@ -174,33 +176,33 @@ typedef struct Actor {
     char rotations[0x10];
     ActorMotion motion;
     ActorCallback materialAnimCallback;
-    LookPose *lookPose;
+    REF(LookPose) lookPose;
     CharaAnimPaks animPaks;
-    MotionSet *motionSet;
-    void *textureSet;
-    void *attachment;
-    void *textures;
+    REF(MotionSet) motionSet;
+    REF(void) textureSet;
+    REF(void) attachment;
+    REF(void) textures;
     int hiShape;
     int hiAgain;
     int hiMode;
     int hiStep;
     int hiWait;
     int blinkApplied;
-    void *partFades;
+    REF(void) partFades;
     int partFadeCount;
-    void *effect;
+    REF(void) effect;
     ActorLink node;
     ActorLink link;
-    void *owner;
-    struct Actor *nearestTarget;
-    struct Actor *leader;
-    struct Actor *partner;
-    int *actions;
+    REF(void) owner;
+    REF(struct Actor) nearestTarget;
+    REF(struct Actor) leader;
+    REF(struct Actor) partner;
+    REF(int) actions;
     int aiStates;
-    ActorRule *rules;
-    ActorRule *altRules;
-    ActorSettings *settings;
-    ActorAiParams *aiParams;
+    REF(ActorRule) rules;
+    REF(ActorRule) altRules;
+    REF(ActorSettings) settings;
+    REF(ActorAiParams) aiParams;
     int floorScript;
     int aiScript;
     int footprintDelay;
@@ -216,7 +218,7 @@ typedef struct Actor {
     int file;
     ActorTextures eyeTextures;
     ActorTextures mouthTextures;
-    struct CostumePalettes *costumePack;
+    REF(struct CostumePalettes) costumePack;
     ActorTextures costumeTextures;
     int glassColorId;
     int legColorId;
@@ -257,13 +259,13 @@ typedef struct Actor {
     int fieldEffectGroup;
     int usedSkill;
     int skillCost;
-    void *data;
+    REF(void) data;
     int charaId;
-    short *skillTable;
+    REF(short) skillTable;
     unsigned char freeSkills;
     char pad1B99[0x3];
     int timer;
-    struct Actor *targetActor;
+    REF(struct Actor) targetActor;
     int f1BA4;
     int overlayState;
     int overlayMode;
@@ -271,7 +273,7 @@ typedef struct Actor {
     int overlayTo;
     float overlayTime;
     float overlayLength;
-    struct Effect *fx;
+    REF(struct Effect) fx;
     int battleEnemyId;
     int scriptMarker;
     int scriptEntry;
@@ -282,8 +284,8 @@ typedef struct Actor {
     unsigned short cooldown;
     bool async;
     char pad1BE3[0x1];
-    ActorEffect *effects[8];
-    void *vtable;
+    REF(ActorEffect) effects[8];
+    REF(void) vtable;
     char pad1C08[0x8];
 } Actor;
 

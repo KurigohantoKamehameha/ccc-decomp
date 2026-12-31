@@ -1,7 +1,8 @@
+#include "game/ref.h"
 #include "game/addr.h"
 
-struct Entry { unsigned k; void *v; };
-extern struct Entry *D_08AF0F70; extern int D_08AF0F74, D_08AF0D34; extern unsigned D_08A2B668; extern char D_08A22400[];
+struct Entry { unsigned k; REF(void) v; };
+extern REF(struct Entry) D_08AF0F70; extern int D_08AF0F74, D_08AF0D34; extern unsigned D_08A2B668; extern char D_08A22400[];
 extern struct Entry *func_08974394(UAddr); extern void func_08973F74(void); extern int func_089848EC(int, char *); extern struct Entry *func_08973F9C(int);
 struct Obj { char p[0x14]; unsigned f14; };
 static inline int find(unsigned key)

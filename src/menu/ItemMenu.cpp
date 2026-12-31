@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/unsized.h"
 #include "game/dispatch.h"
@@ -56,25 +57,25 @@
 
 extern "C" {
 extern const PartId g_ItemMenuParts[7];
-extern const char *g_ItemMenuOpenParts[4];
-extern const char *g_ItemMenuShar32x32CsrPart;
-extern const char *g_ItemMenuItemTab00Part;
-extern const char *g_ItemMenuItemTtl02Part;
-extern const char *g_ItemMenuFont00Part;
-extern const char *g_ItemMenuListSharCsr00Part;
-extern const char *g_ItemMenuSharX00Part;
-extern const char *g_ItemMenuSharNo01Part;
-extern const char *g_ItemMenuItemIcon00Part;
+extern REF(const char) g_ItemMenuOpenParts[4];
+extern REF(const char) g_ItemMenuShar32x32CsrPart;
+extern REF(const char) g_ItemMenuItemTab00Part;
+extern REF(const char) g_ItemMenuItemTtl02Part;
+extern REF(const char) g_ItemMenuFont00Part;
+extern REF(const char) g_ItemMenuListSharCsr00Part;
+extern REF(const char) g_ItemMenuSharX00Part;
+extern REF(const char) g_ItemMenuSharNo01Part;
+extern REF(const char) g_ItemMenuItemIcon00Part;
 extern const char g_ItemDigitImages[UNSIZED];
-extern const char *g_ItemMenuFont01Part;
-extern const char *g_ItemMenuFont02Part;
-extern const char *g_ItemMenuMpNoPart;
-extern const char *g_ItemMenuItemHelp00Part;
+extern REF(const char) g_ItemMenuFont01Part;
+extern REF(const char) g_ItemMenuFont02Part;
+extern REF(const char) g_ItemMenuMpNoPart;
+extern REF(const char) g_ItemMenuItemHelp00Part;
 extern char g_ItemDetailMpText[0x40];
-extern const char *g_ItemMenuSharCsr00Part;
-extern const char *g_ItemMenuCodeIcon01Part;
-extern const char *g_ItemMenuSharColonPart;
-extern const char *g_ItemMenuShar32x3206Part;
+extern REF(const char) g_ItemMenuSharCsr00Part;
+extern REF(const char) g_ItemMenuCodeIcon01Part;
+extern REF(const char) g_ItemMenuSharColonPart;
+extern REF(const char) g_ItemMenuShar32x3206Part;
 extern ScreenStateFunc ItemMenu_NoState_method;
 extern const ScreenStateFunc ItemMenu_UpdateOpen_method, ItemMenu_LoadAssets_method, ItemMenu_Unload_method,
     ItemMenu_ReleasePack_method, ItemMenu_Finish_method, ItemMenu_UpdateMain_method, ItemMenu_UpdateClose_method;
@@ -859,7 +860,7 @@ void ItemMenu_DrawDetail(ItemMenu *itemMenu)
             if (itemMenu->helpTab == 0) {
                 const char *text = (const char *)Command_FormatBoostMp((EquipParam *)entry);
                 const char *effect = 0;
-                int line1 = 0, line2 = 0;
+                Addr line1 = 0, line2 = 0;
                 Equip_FormatEffectText(
                     (EquipParam *)entry, (char **)&effect, (const char **)&line1, (const char **)&line2);
                 Layout_DrawTextNamed(&itemMenu->layout, g_ItemMenuFont01Part, &g_LayoutTextScale, text,

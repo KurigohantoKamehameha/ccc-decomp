@@ -1,6 +1,7 @@
 #ifndef GAME_OSIOKI_H
 #define GAME_OSIOKI_H
 
+#include "game/ref.h"
 #include "game/layout.h"
 #include "game/mob_part.h"
 #include "game/state_prop.h"
@@ -28,7 +29,7 @@ typedef struct Osioki {
     char pad0[0x34];
     unsigned char done;
     char pad35[0xF];
-    void *vtable;
+    REF(void) vtable;
     char pad48[0x8];
     Layout startLayout;
     Layout selectLayout;
@@ -51,10 +52,10 @@ typedef struct Osioki {
     int hp;
     int damage;
     OsiokiHeart hearts[3];
-    void *effectPack;
+    REF(void) effectPack;
     int firstEffect;
     int secondEffect;
-    void *effect;
+    REF(void) effect;
     unsigned char openedEffects;
     char pad931[0xF];
 } Osioki;

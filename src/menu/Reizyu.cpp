@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/unsized.h"
 #include "game/reizyu.h"
@@ -42,7 +43,7 @@ Addr Reizyu_IsOpen(void)
 }
 
 struct R {
-    Reizyu *p;
+    REF(Reizyu) p;
 
     R(Reizyu *q) : p(q) {}
 };

@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/effect_pack.h"
 #include "game/effect_heap_funcs.h"
@@ -104,7 +105,7 @@ Addr EffectPack_FindEffect(EffectPack *effectPack, const char *name)
 }
 
 typedef struct TextureBindCache {
-    EffectPack *pack;
+    REF(EffectPack) pack;
     int id;
     int wrap;
 } TextureBindCache;
@@ -202,7 +203,8 @@ int EffectPack_Load(EffectPack *effectPack, void *data, unsigned int b1, unsigne
         if (EffectPack_IsValid((Addr)effectPack, (Chunk *)chunk)) {
             effectPack->name = D_08A1FA28;
             if (((EffectPackHeader *)chunk)->textureCount > 0) {
-                effectPack->textures = (EffectTexture **)EffectHeap_New(((EffectPackHeader *)chunk)->textureCount * 4);
+                effectPack->textures =
+                    (REF(EffectTexture) *)EffectHeap_New(((EffectPackHeader *)chunk)->textureCount * 4);
                 sceVfpuMemset((unsigned char *)effectPack->textures, 0, ((EffectPackHeader *)chunk)->textureCount * 4);
             }
             if (((EffectPackHeader *)chunk)->effectCount > 0) {
@@ -211,7 +213,7 @@ int EffectPack_Load(EffectPack *effectPack, void *data, unsigned int b1, unsigne
                 sceVfpuMemset((unsigned char *)effectPack->effects, 0, ((EffectPackHeader *)chunk)->effectCount * 4);
             }
             if (((EffectPackHeader *)chunk)->modelCount > 0) {
-                effectPack->models = (EffectModel **)EffectHeap_New(((EffectPackHeader *)chunk)->modelCount * 4);
+                effectPack->models = (REF(EffectModel) *)EffectHeap_New(((EffectPackHeader *)chunk)->modelCount * 4);
                 sceVfpuMemset((unsigned char *)effectPack->models, 0, ((EffectPackHeader *)chunk)->modelCount * 4);
             }
             chunk = (EffectPackChunk *)((char *)data + 0x10);

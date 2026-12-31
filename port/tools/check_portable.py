@@ -42,6 +42,9 @@ def check(path, folder, command, flags):
             next(words, None)
         elif word not in WITHOUT:
             arguments.append(word)
+    # The 64-bit builds compile the game as C++17 (GAME_CXX_STANDARD in CMakeLists.txt).
+    if compiler == "g++":
+        flags = flags + ["-std=gnu++17"]
     run = subprocess.run(["/usr/bin/" + compiler] + arguments + flags, cwd=folder, capture_output=True, text=True)
     return re.findall(r"^(\S+?):(\d+):\d+: (?:fatal )?(?:error|warning): (.*)$", run.stderr, re.M)
 

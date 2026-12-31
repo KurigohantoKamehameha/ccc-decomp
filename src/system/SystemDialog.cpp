@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/system_dialog.h"
 #include "game/mem_funcs.h"
@@ -77,7 +78,7 @@ typedef struct Data {
 typedef struct Req {
     unsigned char a, b;
     Data d;
-    char *vt;
+    REF(char) vt;
 } Req;
 
 typedef struct Src {

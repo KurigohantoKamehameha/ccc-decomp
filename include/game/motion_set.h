@@ -1,6 +1,7 @@
 #ifndef GAME_MOTION_SET_H
 #define GAME_MOTION_SET_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 #define MOTION_SET_LOOP 0x1
@@ -10,9 +11,9 @@
 typedef struct MotionSet {
     int flags;
     int count;
-    void **paks;
-    void *uvAnims;
-    void *model;
+    REF(REF(void)) paks;
+    REF(void) uvAnims;
+    REF(void) model;
 } MotionSet;
 
 #endif

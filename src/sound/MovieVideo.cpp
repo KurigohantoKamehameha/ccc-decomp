@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/movie_video.h"
 #include "game/gfx_funcs.h"
 #include "game/heap_funcs.h"
@@ -61,9 +62,9 @@ struct Holder {
     }
 };
 
-inline void *&At(void **t, int off)
+inline REF(void) & At(REF(void) * t, int off)
 {
-    return *(void **)((char *)t + off);
+    return *(REF(void) *)((char *)t + off);
 }
 
 int MovieVideo_Release(MovieVideo *movieVideo)
@@ -71,15 +72,15 @@ int MovieVideo_Release(MovieVideo *movieVideo)
     int i, off;
     sceKernelDeleteSema(movieVideo->sema);
     sceKernelDeleteEventFlag(movieVideo->event);
-    if (((void **)movieVideo->frames)) {
+    if (((REF(void) *)movieVideo->frames)) {
         i = 0;
         if (i < movieVideo->frameCount) {
             off = 0;
             do {
-                if (At(((void **)movieVideo->frames), off)) {
+                if (At(((REF(void) *)movieVideo->frames), off)) {
                     Holder h(off, i);
-                    Heap_FreeOrFail(Heap_Get(HEAP_GAME), At(((void **)movieVideo->frames), h.off));
-                    void **frames = ((void **)movieVideo->frames);
+                    Heap_FreeOrFail(Heap_Get(HEAP_GAME), At(((REF(void) *)movieVideo->frames), h.off));
+                    REF(void) *frames = ((REF(void) *)movieVideo->frames);
                     int offset = h.off;
                     i = h.i;
                     At(frames, offset) = 0;
@@ -89,7 +90,7 @@ int MovieVideo_Release(MovieVideo *movieVideo)
                 off += 4;
             } while (i < movieVideo->frameCount);
         }
-        Heap_FreeOrFail(Heap_Get(HEAP_GAME), ((void **)movieVideo->frames));
+        Heap_FreeOrFail(Heap_Get(HEAP_GAME), ((REF(void) *)movieVideo->frames));
         movieVideo->frames = (void *)0;
     }
     if (((void *)movieVideo->times)) {
@@ -220,7 +221,7 @@ int MovieVideo_IsPaused(MovieVideo *movieVideo)
     return paused;
 }
 
-int MovieVideo_ThreadMain(unsigned int argc, MovieTime **argv)
+int MovieVideo_ThreadMain(unsigned int argc, REF(MovieTime) * argv)
 {
     MovieTime *movieTime = *argv;
     MovieVideo *movieVideo = (MovieVideo *)movieTime->video;

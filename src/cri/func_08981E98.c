@@ -1,4 +1,6 @@
-struct Table { void *first; void *second; int pad8[3]; unsigned start; int step; long long *firstOffsets; long long *secondOffsets; };
+#include "game/ref.h"
+
+struct Table { REF(void) first; REF(void) second; int pad8[3]; unsigned start; int step; REF(long long) firstOffsets; REF(long long) secondOffsets; };
 extern int func_08981AB4(int, int) __attribute__((const));
 extern unsigned func_089864D0(void *, int, int);
 extern unsigned func_089865BC(void *, int, int);

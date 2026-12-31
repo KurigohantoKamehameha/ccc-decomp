@@ -1,5 +1,7 @@
+#include "game/ref.h"
+
 struct Column { char pad00[8]; unsigned char hasDefault, hasRows; unsigned short offset; char pad0C[0xC]; unsigned long long value; char pad20[8]; };
-struct Table { char pad00[0x24]; unsigned char *rows; char pad28[6]; unsigned short rowSize; unsigned rowCount; struct Column *columns; };
+struct Table { char pad00[0x24]; REF(unsigned char) rows; char pad28[6]; unsigned short rowSize; unsigned rowCount; REF(struct Column) columns; };
 
 unsigned long long func_089866EC(struct Table *table, unsigned row, int index)
 {

@@ -1,6 +1,8 @@
 #ifndef GAME_CAM_TRACK_H
 #define GAME_CAM_TRACK_H
 
+#include "game/ref.h"
+
 
 // With angles the camera is aimed by rotation, otherwise by a target point.
 enum CamAnimFlag {
@@ -16,7 +18,7 @@ typedef struct CamKey {
 typedef struct CamTrack {
     int end;
     int count;
-    CamKey *keys;
+    REF(CamKey) keys;
 } CamTrack;
 
 typedef struct CamAnim {
@@ -30,7 +32,7 @@ typedef struct CamAnim {
 } CamAnim;
 
 typedef struct CamBankEntry {
-    void *anim;
+    REF(void) anim;
     int id;
 } CamBankEntry;
 

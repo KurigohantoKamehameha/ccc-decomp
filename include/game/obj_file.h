@@ -1,29 +1,31 @@
 #ifndef GAME_OBJ_FILE_H
 #define GAME_OBJ_FILE_H
 
+#include "game/ref.h"
+
 typedef struct ObjFilePack {
-    void *data;
+    REF(void) data;
     int count;
 } ObjFilePack;
 
 typedef struct ObjFileEntry {
-    struct ObjFileEntry *prev;
-    struct ObjFileEntry *next;
+    REF(struct ObjFileEntry) prev;
+    REF(struct ObjFileEntry) next;
     unsigned int flags;
     int refs;
-    union { void *data; int address; } source;
+    union { REF(void) data; int address; } source;
     union { int size; } info;
     char name[0x40];
-    int *packRefs;
+    REF(int) packRefs;
     ObjFilePack pack;
     int heap;
-    void *(*newFn)(int, int);
-    void (*freeFn)(void *);
+    REF_FUNCTION(void *, newFn, (int, int));
+    REF_FUNCTION(void, freeFn, (void *));
 } ObjFileEntry;
 
 typedef struct ObjFileList {
     int f0;
-    ObjFileEntry *first;
+    REF(ObjFileEntry) first;
 } ObjFileList;
 
 #endif

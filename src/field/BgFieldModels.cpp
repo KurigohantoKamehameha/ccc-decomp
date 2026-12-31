@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/actor.h"
 #include "game/actor_funcs.h"
@@ -595,10 +596,10 @@ void BgField_DeleteGroundEffect(BgField *bgField)
 
 void BgField_DrawFrontModels(BgField *bgField)
 {
-    BgFieldModel **it = (BgFieldModel **)bgField->frontModels;
-    BgFieldModel **end = (BgFieldModel **)bgField->frontModelsEnd;
+    REF(BgFieldModel) *it = (REF(BgFieldModel) *)bgField->frontModels;
+    REF(BgFieldModel) *end = (REF(BgFieldModel) *)bgField->frontModelsEnd;
     while (it != end) {
-        BgFieldModel **next = it + 1;
+        REF(BgFieldModel) *next = it + 1;
         if (!((*it)->flags & BG_MODEL_SHOWN) || (*it)->flags & BG_MODEL_HIDDEN) {
             it = next;
             continue;
@@ -618,7 +619,7 @@ void BgField_UpdateDungeonModels(BgField *bgField)
     FieldAsset_UpdatePropColors();
     if (bgField->map) {
         int count = DesignData_GetModelCount((DesignData *)bgField->map->design);
-        FieldModel **models = (FieldModel **)bgField->map->models;
+        REF(FieldModel) *models = (REF(FieldModel) *)bgField->map->models;
         int j;
         for (j = 0; j < count; j++) {
             FieldModel *model = models[j];
@@ -678,13 +679,13 @@ void BgField_UpdateModels(BgField *bgField)
 
 void BgField_DrawModels(BgField *bgField)
 {
-    BgFieldModel **it;
-    BgFieldModel **end;
+    REF(BgFieldModel) * it;
+    REF(BgFieldModel) * end;
     BgField_ApplyFog(bgField);
-    it = (BgFieldModel **)bgField->mainModels;
-    end = (BgFieldModel **)bgField->mainModelsEnd;
+    it = (REF(BgFieldModel) *)bgField->mainModels;
+    end = (REF(BgFieldModel) *)bgField->mainModelsEnd;
     while (it != end) {
-        BgFieldModel **next = it + 1;
+        REF(BgFieldModel) *next = it + 1;
         if (!((*it)->flags & BG_MODEL_SHOWN) || (*it)->flags & BG_MODEL_HIDDEN) {
             it = next;
             continue;
@@ -771,13 +772,15 @@ template <class T> inline void Des2(T *f, T *l, const TagC &)
 }
 
 template <class T> struct Vec {
-    T *s, *f, *e;
+    REF(T) s;
+    REF(T) f;
+    REF(T) e;
 
     unsigned int size() const { return f - s; }
 
     T *erase(T *a, T *b)
     {
-        T *i = Cpy2(b, f, a, TagA(), TagB());
+        T *i = Cpy2(b, (T *)f, a, TagA(), TagB());
         Des2(i, f, TagC());
         f = i;
         return a;
@@ -786,7 +789,7 @@ template <class T> struct Vec {
     void clear()
     {
         T *l = f;
-        T *i = Cpy2(l, l, s, TagA(), TagB());
+        T *i = Cpy2(l, l, (T *)s, TagA(), TagB());
         T *z = f;
         Des2(i, z, TagC());
         f = i;
@@ -898,13 +901,14 @@ void BgField_DrawDungeon(BgField *bgField)
     GameCamera_ApplyViewport((GameCamera *)g_Camera, 0);
     BgField_ApplyFog(bgField);
     if (BgField_IsDrawStep()) {
-        BgFieldModel **it = (BgFieldModel **)bgField->mainModels, **end = (BgFieldModel **)bgField->mainModelsEnd;
+        REF(BgFieldModel) *it = (REF(BgFieldModel) *)bgField->mainModels;
+        REF(BgFieldModel) *end = (REF(BgFieldModel) *)bgField->mainModelsEnd;
         int flags = 0;
         ModelData *data = 0;
         BgFieldModel *bgModel = 0;
         Model *model = 0;
         while (it != end) {
-            BgFieldModel **next;
+            REF(BgFieldModel) * next;
             bgModel = *it;
             next = it + 1;
             flags = bgModel->flags;
@@ -928,10 +932,10 @@ void BgField_DrawDungeon(BgField *bgField)
         }
         if (bgField->map) {
             int count, i;
-            FieldModel **models;
+            REF(FieldModel) * models;
             FieldAsset_ApplyPropColors(bgField->map);
             count = DesignData_GetModelCount((DesignData *)bgField->map->design);
-            models = (FieldModel **)bgField->map->models;
+            models = (REF(FieldModel) *)bgField->map->models;
             for (i = 0; i < count; i++)
                 if (On(models[i]))
                     PaletteAnim_Apply(&models[i]->paletteAnim);
@@ -1140,7 +1144,7 @@ void BgField_UpdatePartFades(BgField *bgField, Vec3WA *pos, float cellSize)
 }
 
 struct PartEntryInit {
-    FieldModel *model;
+    REF(FieldModel) model;
     int index, flags;
     float alpha, rotationY;
     int p14[3];
@@ -1179,7 +1183,7 @@ void BgField_AddAnimPart(BgField *, const AnimPartEntryInit &);
 }
 
 FORCE_INLINE void DescribePart(
-    FieldModel **p, DesignPart *partRef, DungeonPartEntry *entry, int id, PartEntryInit &part)
+    REF(FieldModel) * p, DesignPart *partRef, DungeonPartEntry *entry, int id, PartEntryInit &part)
 {
     part.model = *p;
     part.index = id;
@@ -1259,7 +1263,7 @@ void BgField_CollectParts(BgField *bgField, Vec3WA *pos, float cellSize)
             void *design = map->design;
             if (far1)
                 dist = 30.0f;
-            FieldModel **models = ((FieldModel **)map->models);
+            REF(FieldModel) *models = ((REF(FieldModel) *)map->models);
             int partCount = DesignData_GetPartCount((DesignData *)design);
             BgField_ClearParts((BgFieldView *)bgField);
             if (partCount < 11) {
@@ -1278,7 +1282,7 @@ void BgField_CollectParts(BgField *bgField, Vec3WA *pos, float cellSize)
                             entry->on = one;
                             DesignPart *partRef = entry->part;
                             if (partRef) {
-                                FieldModel **p = &models[partRef->modelIndex];
+                                REF(FieldModel) *p = &models[partRef->modelIndex];
                                 Sub(t, partRef->pos, *pos);
                                 delta = t;
                                 delta.y = zero;

@@ -1,6 +1,7 @@
 #ifndef GAME_DUNGEON_HUD_H
 #define GAME_DUNGEON_HUD_H
 
+#include "game/ref.h"
 #include "game/file_ref.h"
 #include "game/panel_surface.h"
 #include "game/vec.h"
@@ -18,9 +19,9 @@ enum DungeonHudFlag {
 
 typedef struct DungeonHud {
     char pad0[0x44];
-    void *vtable;
-    Mob *statusMob;
-    Mob *logMob;
+    REF(void) vtable;
+    REF(Mob) statusMob;
+    REF(Mob) logMob;
     int f50;
     char pad54[0xC];
     Surface items[3];

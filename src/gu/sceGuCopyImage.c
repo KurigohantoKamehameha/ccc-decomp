@@ -1,13 +1,14 @@
+#include "game/ref.h"
 #include "game/addr.h"
 
 typedef struct GuCtx {
-    unsigned int *start;
-    unsigned int *stall;
-    unsigned int *current;
+    REF(unsigned int) start;
+    REF(unsigned int) stall;
+    REF(unsigned int) current;
 } GuCtx;
 typedef struct GuState {
     char pad0[0x48];
-    GuCtx *ctx;
+    REF(GuCtx) ctx;
 } GuState;
 extern GuState D_08AF2C84;
 

@@ -1,10 +1,11 @@
+#include "game/ref.h"
 #include "game/effect_heap.h"
 #include "game/effect_heap_funcs.h"
 #include "game/effect_heap_globals.h"
 #include "game/libc_funcs.h"
 
 extern "C" {
-extern char *g_EffectHeapBuffer;
+extern REF(char) g_EffectHeapBuffer;
 extern int g_EffectHeapSize;
 }
 

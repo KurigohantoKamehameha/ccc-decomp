@@ -1,12 +1,14 @@
 #ifndef GAME_TASK_GLOBALS_H
 #define GAME_TASK_GLOBALS_H
 
+#include "game/ref.h"
+
 typedef struct Task Task;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern Task *g_RootTask;
+extern REF(Task) g_RootTask;
 extern char Task_vtable[];
 #ifdef __cplusplus
 }

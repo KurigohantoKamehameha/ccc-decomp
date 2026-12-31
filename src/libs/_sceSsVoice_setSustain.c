@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/unsized.h"
 struct Voice
 {
@@ -19,15 +20,15 @@ struct Voice
 extern int D_08A2C494;
 extern unsigned D_08AF4EC0;
 extern struct Voice D_08AF4ED4[];
-extern struct Voice *D_08AF5CF8[];
-extern struct Voice *D_08AF5C78[];
-extern struct Voice *D_08AF5D78[];
+extern REF(struct Voice) D_08AF5CF8[];
+extern REF(struct Voice) D_08AF5C78[];
+extern REF(struct Voice) D_08AF5D78[];
 extern unsigned D_08AF4EC8;
 extern unsigned D_08AF4ECC;
 extern unsigned D_08AF4ED0;
 extern unsigned D_08AF5BD4;
 extern int D_08AF5BD8[UNSIZED];
-extern struct Voice *func_0899E318(unsigned *, struct Voice **, unsigned *, struct Voice **, int);
+extern struct Voice *func_0899E318(unsigned *, REF(struct Voice) *, unsigned *, REF(struct Voice) *, int);
 extern int sceSasSetKeyOff(int);
 extern int sceKernelLockLwMutex(void *, int, void *);
 extern int sceKernelUnlockLwMutex(void *, int);

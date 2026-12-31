@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/new_size.h"
 #include "game/unsized.h"
@@ -703,7 +704,7 @@ FORCE_INLINE void ClearBattleUnit(FieldScene *fieldScene, int slot)
     fieldScene->battle.costumes[slot] = -1;
 }
 
-FORCE_INLINE void SetLinkedUnit(FieldScene *fieldScene, int slot, Actor *&actor)
+FORCE_INLINE void SetLinkedUnit(FieldScene *fieldScene, int slot, REF(Actor) & actor)
 {
     fieldScene->battle.unitParams[slot] = (*(int *)&actor->data);
     fieldScene->battle.paramIds[slot] = actor->charaId;
@@ -824,13 +825,13 @@ void FieldScene_Open(FieldScene *fieldScene)
 typedef unsigned int u32;
 
 typedef struct Node {
-    struct Node *next;
+    REF(struct Node) next;
     int f4;
-    void *obj;
+    REF(void) obj;
 } Node;
 
 struct Iter {
-    Node *n;
+    REF(Node) n;
 
     Iter() : n(0) {}
 

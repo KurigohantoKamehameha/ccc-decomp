@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/script_context.h"
 #include "game/angle_funcs.h"
@@ -1405,7 +1406,7 @@ FORCE_INLINE void ReplaceActor(Script *script, int *pc)
         int level = Chara_GetLevel(actor);
         unsigned char async = actor->async;
         Pos3W position, rotation;
-        Effect *effects[36];
+        REF(Effect) effects[36];
         int effectCount;
         int i;
         unsigned char hasAltData;

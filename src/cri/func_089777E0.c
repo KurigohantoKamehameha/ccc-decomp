@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 
 typedef struct G G;
@@ -7,7 +8,7 @@ struct G
   int p[3];
   int fC;
 };
-extern struct G *D_08AF1440;
+extern REF(struct G) D_08AF1440;
 struct T
 {
   int f0;

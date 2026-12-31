@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/game_camera.h"
 #include "game/dlist.h"
 #include "game/actor.h"

@@ -1,11 +1,13 @@
+#include "game/ref.h"
+
 typedef long long ll; typedef unsigned u32;
-struct Entry { char *dir, *name; int size, extract; ll offset; int id, user, crc, pad[3]; };
-struct Dec { int f0, f4, f8, fC, f10, f14, f18; void *f1C; int f20, f24, f28; int f2C, f30, f34; };
+struct Entry { REF(char) dir; REF(char) name; int size, extract; ll offset; int id, user, crc, pad[3]; };
+struct Dec { int f0, f4, f8, fC, f10, f14, f18; REF(void) f1C; int f20, f24, f28; int f2C, f30, f34; };
 struct Pos { int f0, f4, f8; };
-struct Out { char *f0, *f4; int f8; u32 fC, f10; int f14; };
-struct Res { struct Out *f0; int f4; int f8; };
-struct Find { char *f0, *f4; char *f8; };
-struct In { int f0, f4; char *f8; int fC, f10; int f14; unsigned short f18; };
+struct Out { REF(char) f0; REF(char) f4; int f8; u32 fC, f10; int f14; };
+struct Res { REF(struct Out) f0; int f4; int f8; };
+struct Find { REF(char) f0; REF(char) f4; REF(char) f8; };
+struct In { int f0, f4; REF(char) f8; int fC, f10; int f14; unsigned short f18; };
 extern int func_0898118C(void *, struct Entry *, int);
 extern int func_08982BB4(struct Dec *, int *, int *, int);
 extern int func_08980DCC(char *, char *, char *);

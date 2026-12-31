@@ -1,5 +1,6 @@
 // ATRAC3 music and voices. The original decoder plays from a small ring of memory that the game keeps filling. Here the file
 // grows in memory as the game loads it, so loops and jumps need no reloading. Mods can use WAV files instead.
+#include "../platform/platform.h"
 #include "../codec/codec.h"
 #include "kernel.h"
 
@@ -154,7 +155,7 @@ static int ReadHeader(Sound *sound, const uint8_t *data, unsigned int size)
 static void FreeSound(Sound *sound)
 {
     Codec_Close(sound->codec);
-    free(sound->file);
+    Platform_DeleteLowMemory(sound->file, sound->size + CODEC_PADDING);
     free(sound);
 }
 
@@ -172,7 +173,7 @@ int sceAtracSetDataAndGetID(const void *data, unsigned int size)
         return ERROR_UNKNOWN_FORMAT;
     }
     sound->loaded = size < sound->size ? size : sound->size;
-    sound->file = calloc(1, sound->size + CODEC_PADDING);
+    sound->file = Platform_NewLowMemory(sound->size + CODEC_PADDING);
     memcpy(sound->file, data, sound->loaded);
     sound->decodedBlock = -1;
     s_Sounds[id] = sound;

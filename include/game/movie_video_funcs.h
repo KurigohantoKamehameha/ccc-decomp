@@ -1,6 +1,8 @@
 #ifndef GAME_MOVIE_VIDEO_FUNCS_H
 #define GAME_MOVIE_VIDEO_FUNCS_H
 
+#include "game/ref.h"
+
 typedef struct MovieTime MovieTime;
 typedef struct MovieVideo MovieVideo;
 typedef struct MovieAu MovieAu;
@@ -27,7 +29,7 @@ int MovieStreamPair_Init(MovieStreamPair *streams, void *videoStream, MovieAu *v
 int MovieVideo_SetTime(MovieVideo *movieVideo, int time);
 int MovieVideo_SetFrameSize(MovieVideo *movieVideo, int width, int height);
 int MovieVideo_ShowFrame(MovieVideo *movieVideo);
-int MovieVideo_ThreadMain(unsigned int argc, MovieTime **argv);
+int MovieVideo_ThreadMain(unsigned int argc, REF(MovieTime) *argv);
 #ifdef __cplusplus
 }
 #endif

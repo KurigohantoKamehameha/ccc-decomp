@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/unsized.h"
 #include "game/dispatch.h"
@@ -61,8 +62,8 @@
 
 extern "C" {
 extern StateOf<SaveMenuParams> *SaveMenuState_Ctor(StateOf<SaveMenuParams> *s);
-extern const char *const g_SaveMenuSelectedParts[5];
-extern const char *const g_SaveMenuParts[5];
+extern REF(const char) const g_SaveMenuSelectedParts[5];
+extern REF(const char) const g_SaveMenuParts[5];
 extern const PartId g_SaveMenuTwoEntryParts[4];
 extern const PartId g_SaveMenuPartImages[3];
 extern ScreenStateFunc SaveMenu_NoState_method;
@@ -200,9 +201,9 @@ void SaveMenu_LoadPack(SaveMenu *menu)
 }
 
 typedef struct MenuFiles {
-    const char *layout;
-    const char *motion;
-    const char *textures;
+    REF(const char) layout;
+    REF(const char) motion;
+    REF(const char) textures;
 } MenuFiles;
 
 extern "C" {

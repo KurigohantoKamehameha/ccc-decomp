@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/screen_break.h"
 #include "game/effect_camera_funcs.h"
@@ -181,7 +182,7 @@ typedef struct Snap {
     };
 
     char p5[3];
-    void *data;
+    REF(void) data;
     char pC[2];
     signed char frame, kind, totalFrames;
 } Snap;

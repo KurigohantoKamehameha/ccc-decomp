@@ -1,6 +1,7 @@
+#include "game/ref.h"
 #include "game/unsized.h"
 struct Header { int f00, f04; unsigned base; char pad0C[0x68]; unsigned short version; };
-struct Toc { int table, count; struct Header *header; };
+struct Toc { int table, count; REF(struct Header) header; };
 struct Entry { int dir, name, size, extract; long long offset; int id, user, crc; };
 extern const char D_08A24978[UNSIZED], D_08A249A4[UNSIZED], D_08A2499C[UNSIZED], D_08A249F0[UNSIZED], D_08A249FC[UNSIZED], D_08A24A08[UNSIZED], D_08A24A14[UNSIZED], D_08A24A20[UNSIZED], D_08A24A24[UNSIZED], D_08A24A30[UNSIZED];
 extern int D_08A2B7F8;

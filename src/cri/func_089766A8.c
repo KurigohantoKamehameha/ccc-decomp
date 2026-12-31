@@ -1,6 +1,7 @@
+#include "game/ref.h"
 #include "game/addr.h"
 
-typedef struct { int f0; void *f4; void *f8; int fC, f10, f14, f18, f1C, f20, f24; } Cfg;
+typedef struct { int f0; REF(void) f4; REF(void) f8; int fC, f10, f14, f18, f1C, f20, f24; } Cfg;
 
 extern void *memset(void *, int, UAddr);
 extern void func_08976B34(void);

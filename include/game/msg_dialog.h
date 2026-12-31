@@ -1,6 +1,7 @@
 #ifndef GAME_MSG_DIALOG_H
 #define GAME_MSG_DIALOG_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 enum MsgButtons {
@@ -58,7 +59,7 @@ typedef struct MsgDialog {
     char params[576];
     int pressedButton;
     char pad248[0x80];
-    void *vtable;
+    REF(void) vtable;
 } MsgDialog;
 
 #endif

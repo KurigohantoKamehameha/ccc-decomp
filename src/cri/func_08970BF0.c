@@ -1,9 +1,10 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/unsized.h"
 struct Loader;
 struct Item { int status, f04; int path[6]; int f20, binder; int f28, f2C, f30, f34; };
-struct Work { int f00; char pad04[0x1C]; int list[0x70]; int f1E0, f1E4, f1E8, flags; struct Item *item; };
-struct Binder { char pad00[0x1C]; int status, f20; char pad24[0x18]; struct Work *work; };
+struct Work { int f00; char pad04[0x1C]; int list[0x70]; int f1E0, f1E4, f1E8, flags; REF(struct Item) item; };
+struct Binder { char pad00[0x1C]; int status, f20; char pad24[0x18]; REF(struct Work) work; };
 extern int D_08AF0D54;
 extern const char D_08A21D90[UNSIZED], D_08A21D48[UNSIZED];
 extern struct Binder *func_08974404(Addr);

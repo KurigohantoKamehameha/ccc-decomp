@@ -1,6 +1,7 @@
 #ifndef GAME_EVENT_FILE_H
 #define GAME_EVENT_FILE_H
 
+#include "game/ref.h"
 #include "game/panel_surface.h"
 #include "game/vec.h"
 
@@ -32,13 +33,13 @@ typedef struct EventPicture {
 
 typedef struct EventEffectFile {
     int pak;
-    void *data;
+    REF(void) data;
     int id;
 } EventEffectFile;
 
 typedef struct EventModelEntry {
     int f0;
-    void *model;
+    REF(void) model;
     int id;
 } EventModelEntry;
 

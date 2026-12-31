@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/battle_prop.h"
 #include "game/battle_prop_funcs.h"
@@ -92,7 +93,7 @@ void BattleProp_SetMotionFlag(BattleProp *prop, unsigned char paused)
         SetPaused((Model *)prop->model->models, paused);
 }
 
-void BattleProp_ResetMotion(BattleProp **battleProp)
+void BattleProp_ResetMotion(REF(BattleProp) * battleProp)
 {
     struct BattleProp *prop = *battleProp;
     if (prop) {
@@ -130,7 +131,7 @@ struct Item {
 };
 
 struct List {
-    Item *items;
+    REF(Item) items;
     char p[0x490];
     int count;
 
@@ -150,7 +151,7 @@ void BattleProp_SetMatrix(BattleProp *prop, Mat src)
 }
 
 typedef struct Info {
-    char *items;
+    REF(char) items;
     char pad[0x490];
     int count;
 } Info;
@@ -173,7 +174,7 @@ void BattleProp_Update(BattleProp *prop)
             prop->motionIndex = next;
             if (next >= count) {
                 prop->motionIndex = -1;
-                BattleProp_ResetMotion((BattleProp **)prop);
+                BattleProp_ResetMotion((REF(BattleProp) *)prop);
             } else
                 BattleProp_PlayNextMotion(prop, prop->motionIndex, 0);
         }

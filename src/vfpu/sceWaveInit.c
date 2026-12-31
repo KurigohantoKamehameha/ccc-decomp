@@ -1,8 +1,10 @@
+#include "game/ref.h"
 #include "game/unsized.h"
 struct Output { int f00, channel; };
 extern int D_08AF35CC, D_08AF486C[3];
 extern char D_08AF35D4[UNSIZED], D_08AF3644[UNSIZED], D_08AF4454[0x200], D_08AF4654[0x200];
-extern char *D_08AF4860, *D_08AF4864;
+extern REF(char) D_08AF4860;
+extern REF(char) D_08AF4864;
 extern struct Output D_08AF4854;
 extern void *sceKernelMemset(void *, int, unsigned);
 extern int sceAudioChReserve(int, int, int);

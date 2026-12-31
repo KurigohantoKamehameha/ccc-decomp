@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/unsized.h"
 #include "game/render_task.h"
@@ -46,7 +47,7 @@ void Text_Draw(
     float, float, float, float, int, int, const char *, int, unsigned int, int, unsigned int, int, int, Addr, Addr);
 void Text_DrawTwoColor(float, float, float, float, int, int, const char *, int, unsigned int, unsigned int, int,
     unsigned int, int, int, Addr, Addr);
-extern int (*g_RenderTaskDrawers[1])(MobLayout *, RenderTask *);
+extern REF_FUNCTION(int, g_RenderTaskDrawers[1], (MobLayout *, RenderTask *));
 }
 
 void RenderTask_Clear(void *renderTask)

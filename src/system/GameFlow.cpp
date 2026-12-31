@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/load_wait_state_funcs.h"
 #include "game/new_size.h"
@@ -105,11 +106,11 @@ struct Scene {
 };
 
 struct SceneMgr {
-    Scene *scene;
+    REF(Scene) scene;
     int phase;
-    void (*onClose)(void);
-    void (*onOpened)(void);
-    Scene *loadScene;
+    REF_FUNCTION(void, onClose, (void));
+    REF_FUNCTION(void, onOpened, (void));
+    REF(Scene) loadScene;
     int loadPhase;
 };
 
@@ -198,13 +199,13 @@ inline void *operator new(NewSize, void *p)
 }
 
 struct A {
-    A() { TitleState_Ctor((int **)this); }
+    A() { TitleState_Ctor((REF(int) *)this); }
 
     int x[4];
 };
 
 struct R {
-    A *p;
+    REF(A) p;
 
     R(A *q) : p(q) {}
 };

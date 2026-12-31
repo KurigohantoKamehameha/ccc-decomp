@@ -1,6 +1,7 @@
 #ifndef GAME_MODEL_H
 #define GAME_MODEL_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 // With either ONE_LIST flag the whole model is one draw list with one matrix.
@@ -27,7 +28,7 @@ enum ModelFlag {
 
 typedef struct Model {
     unsigned int flags;
-    void *data;
+    REF(void) data;
     unsigned char tagged8;
     unsigned char f9;
     char padA[0x6];
@@ -36,10 +37,10 @@ typedef struct Model {
     float scale;
     char pad34[0xC];
     Mat4 matrix;
-    struct Motion *motion;
-    void *nextMotion;
+    REF(struct Motion) motion;
+    REF(void) nextMotion;
     int motionCount;
-    void *motions[32];
+    REF(void) motions[32];
     float frame;
     float speed;
     float rangeStart;
@@ -49,25 +50,25 @@ typedef struct Model {
     float blendStep;
     float blendTime;
     float nextFrame;
-    Mat4 *skinMatrices;
-    Mat4 *boneMatrices;
-    struct Model *baseModel;
+    REF(Mat4) skinMatrices;
+    REF(Mat4) boneMatrices;
+    REF(struct Model) baseModel;
     unsigned char useBoneOffsets;
     char pad13D[0x3];
-    void *textures;
+    REF(void) textures;
     unsigned char alpha;
     unsigned char loop;
     char pad146[0x2];
-    void *uvAnim;
+    REF(void) uvAnim;
     float uvTime;
     float uvSpeed;
     float uvSpeedScale;
     char pad158[0x48];
-    void *colorAnim;
+    REF(void) colorAnim;
     float colorTime;
     float colorSpeed;
     float colorSpeedScale;
-    void *materialAnim;
+    REF(void) materialAnim;
     float materialTime;
     float materialSpeed;
     float materialSpeedScale;
@@ -85,19 +86,19 @@ typedef struct Model {
         int color;
         unsigned char colorBytes[4];
     };
-    void *rotations;
+    REF(void) rotations;
     int f1E8;
-    void *shapeMotion;
-    void *boneListener;
-    void *bones;
+    REF(void) shapeMotion;
+    REF(void) boneListener;
+    REF(void) bones;
     int boneCount;
-    void *boneBuffer;
+    REF(void) boneBuffer;
     int boneBufferSize;
-    void *parts;
-    void *partBuffer;
+    REF(void) parts;
+    REF(void) partBuffer;
     int partBufferSize;
-    void *materials;
-    void *materialBuffer;
+    REF(void) materials;
+    REF(void) materialBuffer;
     int materialBufferSize;
     float fogNear;
     float fogFar;

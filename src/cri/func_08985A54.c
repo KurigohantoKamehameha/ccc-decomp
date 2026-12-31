@@ -1,5 +1,7 @@
+#include "game/ref.h"
+
 typedef void (*Callback)(void);
-struct Callbacks { Callback current[8]; int changed; Callback next[8]; };
+struct Callbacks { REF_OF(Callback) current[8]; int changed; REF_OF(Callback) next[8]; };
 extern struct Callbacks D_08AF28BC;
 extern int D_08AF2970;
 extern int func_08985944(void);

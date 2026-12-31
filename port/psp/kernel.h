@@ -67,7 +67,8 @@ int Kernel_WaitFor(const void *object, uint64_t deadline, int runCallbacks);
 void Kernel_Wake(const void *object);
 uint64_t Kernel_GetDeadline(const unsigned int *timeout);
 void Kernel_Notify(int callback, int argument);
-void Kernel_RunInterrupt(void (*handler)(int, void *, void *), int id, void *argument, void *extra);
+typedef void (*InterruptHandler)(int, void *, void *);
+void Kernel_RunInterrupt(InterruptHandler handler, int id, void *argument, void *extra);
 
 int Kernel_GetVblankCount(void);
 // Renderers count each new picture; the other one gives those of the last second.

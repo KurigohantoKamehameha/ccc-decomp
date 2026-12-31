@@ -1,6 +1,7 @@
 #ifndef GAME_INFO_MAT_POP_H
 #define GAME_INFO_MAT_POP_H
 
+#include "game/ref.h"
 #include "game/layout.h"
 #include "game/state_prop.h"
 #include "game/panel_surface.h"
@@ -10,7 +11,7 @@ typedef struct InfoMatPop {
     char pad0[0x34];
     unsigned char done;
     char pad35[0xF];
-    void *vtable;
+    REF(void) vtable;
     char pad48[0x8];
     Layout layout;
     Surface icons[4];

@@ -1,6 +1,7 @@
 #ifndef GAME_MOTION_DATA_H
 #define GAME_MOTION_DATA_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 enum MotionDataFlag {
@@ -22,7 +23,7 @@ typedef struct MotionData {
     int frames;
     int partCount;
     float step;
-    MotionPart *parts;
+    REF(MotionPart) parts;
     unsigned int flags;
     float length;
 } MotionData;

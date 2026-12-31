@@ -1,10 +1,11 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/unsized.h"
 struct S1;
 struct S2;
 struct S3;
 struct S1 { char pad0[0x1C]; int f1C; };
-struct S2 { char pad0[0x1F0]; S3* f1F0; };
+struct S2 { char pad0[0x1F0]; REF(S3) f1F0; };
 struct S3 { int f0; char pad4[0x30]; int f34; };
 extern "C" char D_08A21D9C[UNSIZED];
 extern "C" S1* func_08974404(Addr);

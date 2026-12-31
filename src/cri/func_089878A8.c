@@ -1,4 +1,6 @@
-struct Val { unsigned char type; char pad[7]; union { unsigned char uc; signed char sc; unsigned short us; short ss; unsigned u; int i; long long ll; float f; double d; char *s; int w[4]; } u; char pad2[8]; };
+#include "game/ref.h"
+
+struct Val { unsigned char type; char pad[7]; union { unsigned char uc; signed char sc; unsigned short us; short ss; unsigned u; int i; long long ll; float f; double d; REF(char) s; int w[4]; } u; char pad2[8]; };
 extern int D_08AF2A7C, D_08AF2A80;
 extern void func_08986264(int, int, int, struct Val *);
 extern char *func_0898681C(int, int, int);

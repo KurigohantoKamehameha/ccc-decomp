@@ -1,10 +1,12 @@
 #ifndef GAME_SERVANT_PARAM_GLOBALS_H
 #define GAME_SERVANT_PARAM_GLOBALS_H
 
+#include "game/ref.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern char *g_ServantParamTbl;
+extern REF(char) g_ServantParamTbl;
 #ifdef __cplusplus
 }
 #endif

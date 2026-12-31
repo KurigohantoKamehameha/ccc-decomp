@@ -1,6 +1,7 @@
 #ifndef GAME_FIELD_OBJ_GLOBALS_H
 #define GAME_FIELD_OBJ_GLOBALS_H
 
+#include "game/ref.h"
 #include "game/script_state.h"
 
 typedef struct FieldObjList FieldObjList;
@@ -8,7 +9,7 @@ typedef struct FieldObjList FieldObjList;
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern FieldObjList *g_FieldObjLists[4];
+extern REF(FieldObjList) g_FieldObjLists[4];
 extern int g_FieldObjPool;
 extern Script g_FieldObjScripts[0x20];
 extern char D_089BDA78[];

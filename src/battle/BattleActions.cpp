@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/unsized.h"
 #include "game/battle_param.h"
@@ -236,7 +237,7 @@ void Battle_StartActions(Battle *battle)
     battle->betweenActions = 1;
 }
 
-inline BattleUnit *At(BattleUnit **u, int i)
+inline BattleUnit *At(REF(BattleUnit) * u, int i)
 {
     if (i < 0 || i >= 4)
         return 0;
@@ -324,7 +325,7 @@ int Battle_UpdateSupportAction(Battle *battle)
     int r = 0;
     int n = 0;
     int i = 0;
-    BattleUnit **units = battle->units;
+    REF(BattleUnit) *units = battle->units;
     for (; i < 4; i++) {
         int has = At(units, i) != 0;
         if (has) {
@@ -372,7 +373,7 @@ int Battle_IsHouguFieldOver(Battle *battle)
 }
 
 struct BattleReference {
-    Battle *pointer;
+    REF(Battle) pointer;
 
     BattleReference(Battle *value) : pointer(value) {}
 };
@@ -399,7 +400,7 @@ void Battle_StartHouguFieldEnd(Battle *battle)
     }
 }
 
-inline BattleUnit **SideUnits(Battle *battle)
+inline REF(BattleUnit) * SideUnits(Battle *battle)
 {
     return battle->units;
 }
@@ -436,7 +437,7 @@ int Battle_HasRevive(Battle *battle)
 
 void Battle_StartRevive(Battle *battle)
 {
-    BattleUnit **units = battle->units;
+    REF(BattleUnit) *units = battle->units;
     if (battle->revived[0] && battle->revived[1]) {
         for (int i = 0; i < 2; i++) {
             BattleUnit *unit = At(units, i);
@@ -525,7 +526,7 @@ int Battle_HasFoeSkill10(void *unused)
 void Battle_StartFoeSkill10(Battle *battle)
 {
     g_FoeSkill10Used = 1;
-    BattleUnit **units = battle->units;
+    REF(BattleUnit) *units = battle->units;
     int id = Chara_GetSkill(units[1]->actor, 10, 1, 0);
     if (id != -1) {
         Battle_StartSkill(g_Battle, 1, id);
@@ -545,7 +546,7 @@ void Battle_StartFoeSkill10(Battle *battle)
 int Battle_UpdateFoeSkill10(Battle *battle)
 {
     int result = 0;
-    void **units = (void **)battle->units;
+    REF(void) *units = (REF(void) *)battle->units;
     if (BattleUnit_IsActionDone((BattleUnit *)units[1]) && !Battle_CheckDown(battle, 0)) {
         BattleHud_SetHelpText(battle->hud, 0, 0);
         battle->stateFlags &= ~BATTLE_STEP_FOE_SKILL;
@@ -580,7 +581,7 @@ void Battle_StartExtraSkill(Battle *battle)
 {
     int skillId = 0x161;
     StartShownSkill(battle, skillId, 1);
-    BattleUnit **units = battle->units;
+    REF(BattleUnit) *units = battle->units;
     BattleUnit_StartAction(units[0], 0);
     BattleUnit *unit = units[1];
     unit->stunTurns = 0;
@@ -622,7 +623,7 @@ void Battle_StartExtraSkill(Battle *battle)
 
 int Battle_UpdateExtraSkill(Battle *battle)
 {
-    BattleUnit **units = battle->units;
+    REF(BattleUnit) *units = battle->units;
     int r = 0;
     if (BattleUnit_IsActionDone(units[1]) && !Battle_CheckDown(battle, 0)) {
         BattleHud_SetHelpText(battle->hud, 0, 0);
@@ -687,7 +688,7 @@ inline bool HasBit(unsigned int flags, unsigned int bit)
 }
 
 struct Hv {
-    ResolveActionBattleHudView *v[256];
+    REF(ResolveActionBattleHudView) v[256];
 };
 
 inline void SetTurnLog(Battle *battle, int i, int id)
@@ -762,12 +763,12 @@ inline void LogBlocked(Battle *battle, bool *done, int i, int id)
     PlayCommonSe(0x72);
 }
 
-inline BattleUnit *RawUnit(BattleUnit **u, int i)
+inline BattleUnit *RawUnit(REF(BattleUnit) * u, int i)
 {
     return u[i];
 }
 
-inline BattleUnit *CheckedUnit(BattleUnit **u, int i)
+inline BattleUnit *CheckedUnit(REF(BattleUnit) * u, int i)
 {
     if (i < 0 || i >= 4)
         return 0;
@@ -1018,7 +1019,7 @@ void Battle_ResolveAction(Battle *battle)
                         actionResult = 1;
                         id = battle->side[i].action;
                     } else {
-                        void *cmds[2];
+                        REF(void) cmds[2];
                         cmds[i] = (void *)battle->side[i].cmd[battle->actionIdx];
                         cmds[other] = 0;
                         unsigned char clash = 0;
@@ -1082,7 +1083,7 @@ void Battle_ResolveAction(Battle *battle)
         int result = battle->judgeResult;
         if (bothUp) {
             if (result == -1) {
-                void *cmds[2];
+                REF(void) cmds[2];
                 cmds[0] = (void *)battle->side[0].cmd[battle->actionIdx];
                 cmds[1] = (void *)battle->side[1].cmd[battle->actionIdx];
                 unsigned char clash = 0;
@@ -1810,7 +1811,7 @@ void Battle_RunSkillHits(Battle *battle)
 {
     int i = 0;
     int valid = 1;
-    BattleUnit **units = battle->units;
+    REF(BattleUnit) *units = battle->units;
     do {
         BattleUnit *unit = (i < 0 || !valid) ? 0 : units[i];
         if (unit && BattleUnit_TakeSkillHit(unit))
@@ -1822,7 +1823,7 @@ void Battle_RunSkillHits(Battle *battle)
 
 struct R {
     int frame;
-    BattleUnit *source;
+    REF(BattleUnit) source;
     int sound, bone, effect, addsEffect, action;
     Pos3W v;
     unsigned char applies, mode;
@@ -1884,7 +1885,7 @@ inline void BattleUnit_ApplySupport(BattleUnit *unit, BattleUnit *target, const 
 }
 #endif
 
-inline bool Has(BattleUnit **u, int i)
+inline bool Has(REF(BattleUnit) * u, int i)
 {
     bool r = At(u, i) != 0;
     return r;
@@ -2119,7 +2120,7 @@ int Battle_GetActionIdx(void)
 
 int Battle_IsPlayerHouguDone(Battle *battle)
 {
-    BattleUnit **units = battle->units;
+    REF(BattleUnit) *units = battle->units;
     int r = 0;
     if (units[0]->state == 0x1F)
         g_PlayerHouguStarted = 1;
@@ -2134,7 +2135,7 @@ unsigned char Battle_PlayerCanUseHougu(Battle *battle)
     g_PlayerHouguStarted = 0;
     r = 0;
     if (battle->flags & BATTLE_UNLOCKS_HOUGU) {
-        BattleUnit **units = battle->units;
+        REF(BattleUnit) *units = battle->units;
         if (Chara_GetSkill(units[0]->actor, 10, 1, 0) != -1)
             r = 1;
     }
@@ -2143,7 +2144,7 @@ unsigned char Battle_PlayerCanUseHougu(Battle *battle)
 
 int Battle_UpdateFoeAction(Battle *battle)
 {
-    BattleUnit **units = battle->units;
+    REF(BattleUnit) *units = battle->units;
     int r = 0;
     if (BattleUnit_IsActionDone(units[1])) {
         r = 1;
@@ -2163,7 +2164,7 @@ struct MovingUnit {
 
 void Battle_StartApproach(Battle *battle)
 {
-    BattleUnit **units = battle->units;
+    REF(BattleUnit) *units = battle->units;
     BattleUnit_Show(units[0], 0, 3, 0);
     BattleUnit_Show(units[0], 1, 2, 0);
     MovingUnit *first = (MovingUnit *)units[0];
@@ -2196,7 +2197,7 @@ void Battle_StartApproach(Battle *battle)
 
 void Battle_FinishApproach(Battle *battle)
 {
-    BattleUnit **units = battle->units;
+    REF(BattleUnit) *units = battle->units;
     BattleUnit_SetState(units[0], 0, 0);
     BattleUnit_SetState(units[1], 0, 0);
     Vec3W *base = (Vec3W *)g_BattleBasePositions;
@@ -2229,7 +2230,7 @@ struct TimerView {
 int Battle_UpdateReturn(Battle *battle)
 {
     int i = 0;
-    BattleUnit **units = battle->units;
+    REF(BattleUnit) *units = battle->units;
     UAddr cursor = (UAddr)battle;
     do {
         int timer = ((TimerView *)cursor)->timer;
@@ -2263,7 +2264,7 @@ inline void SetHelpBar(BattleHud *battleHud, int i, int p)
 
 void Battle_StartFoeHougu(Battle *battle)
 {
-    BattleUnit **units = battle->units;
+    REF(BattleUnit) *units = battle->units;
     int skillId = Chara_GetSkill(units[1]->actor, 10, 1, 0);
     if (skillId != -1) {
         Battle_StartSkill(g_Battle, 1, skillId);

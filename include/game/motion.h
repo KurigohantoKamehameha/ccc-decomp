@@ -1,10 +1,11 @@
 #ifndef GAME_MOTION_H
 #define GAME_MOTION_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 typedef struct Motion {
-    void *data;
+    REF(void) data;
     int id;
 } Motion;
 

@@ -1,6 +1,8 @@
 #ifndef GAME_BACKLOG_BUFFER_H
 #define GAME_BACKLOG_BUFFER_H
 
+#include "game/ref.h"
+
 
 typedef struct BacklogBuffer {
     int head;
@@ -8,7 +10,7 @@ typedef struct BacklogBuffer {
     int count;
     int fC;
     int font;
-    const char *lines[1];
+    REF(const char) lines[1];
 } BacklogBuffer;
 
 #endif

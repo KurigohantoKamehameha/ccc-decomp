@@ -1,6 +1,7 @@
 #ifndef GAME_GALLERY_FUNCS_H
 #define GAME_GALLERY_FUNCS_H
 
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/bool.h"
 #include "game/screen_state.h"

@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/effect_model.h"
 #include "game/effect_heap_funcs.h"
@@ -24,7 +25,7 @@ struct Mat4V {
 
 struct ModelBase {
     unsigned flags;
-    void *data;
+    REF(void) data;
     char pad08[0x228];
 
     ModelBase() { Model_Ctor(this); }
@@ -125,7 +126,7 @@ void EffectModel_Delete(EffectModel *effectModel)
 struct Anim;
 
 struct Anim {
-    void *data;
+    REF(void) data;
     int index;
     int f08, f0C;
 
@@ -133,7 +134,7 @@ struct Anim {
 };
 
 template <class T> struct R {
-    T *p;
+    REF(T) p;
 
     R() {}
 
@@ -176,7 +177,7 @@ struct T {
 };
 
 template <class X> struct AddTexAnimR {
-    X *p;
+    REF(X) p;
 
     AddTexAnimR() {}
 
@@ -229,7 +230,7 @@ struct CloneModel : ModelBase {
 };
 
 struct CloneAnim {
-    void *data;
+    REF(void) data;
     int index;
     int p[2];
 
@@ -238,7 +239,7 @@ struct CloneAnim {
 
 struct Mot {
     char p0[0x1C];
-    void *data;
+    REF(void) data;
     int index;
     char p24[0xC];
 

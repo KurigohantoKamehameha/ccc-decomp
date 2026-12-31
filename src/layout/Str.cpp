@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/libc_funcs.h"
 #include "game/str_funcs.h"
 
@@ -17,7 +18,7 @@ char *Str_FindLastChar(const char *text, char wanted)
     return 0;
 }
 
-int Str_InList(const char *text, const char **list, int count)
+int Str_InList(const char *text, REF(const char) * list, int count)
 {
     int i;
     for (i = 0; i < count; i++) {

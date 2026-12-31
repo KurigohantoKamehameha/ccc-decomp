@@ -1,5 +1,7 @@
+#include "game/ref.h"
+
 struct Entry { int key, value; };
-extern struct Entry *D_08AF0F70;
+extern REF(struct Entry) D_08AF0F70;
 extern int D_08AF0F74;
 
 void func_08974094(struct Entry *entry)

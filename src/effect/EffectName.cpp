@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/unsized.h"
 #include "game/effect_name_funcs.h"
@@ -5,7 +6,7 @@
 
 struct EffectNamePrefix {
     int used;
-    const char *name;
+    REF(const char) name;
     int f8;
     int fC;
 };

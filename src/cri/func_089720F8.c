@@ -1,14 +1,15 @@
+#include "game/ref.h"
 #include "game/addr.h"
 
 typedef long long ll; typedef unsigned u32;
 typedef struct { int f0, f4; ll f8; int f10, f14, f18, f1C; } A;
 typedef struct { int f0, f4; union { ll l; int i[2]; } w; } Q;
 typedef struct { int f0, f4, f8, fC, f10, f14, f18, f1C, f20, f24, f28, f2C, f30, f34; } W;
-typedef struct { A a; char f20[0x1D0]; W *f1F0; } K;
-typedef struct { int f0; int f4; A f8; const char *f28; int f2C; int f30, f34; } E;
-typedef struct { int n; E *e; int p[6]; int f20; } L;
-typedef struct N { int f0, f4, f8, fC, f10, f14; unsigned f18; int f1C, f20; const char *f24, *f28; int f2C, f30, f34, f38; void *f3C; } N;
-typedef struct { A *f0; const char *f4; int f8, fC; int f10, f14; ll f18; int f20, f24, f28; struct { N *n; int c; } pr[5]; int f54; } R;
+typedef struct { A a; char f20[0x1D0]; REF(W) f1F0; } K;
+typedef struct { int f0; int f4; A f8; REF(const char) f28; int f2C; int f30, f34; } E;
+typedef struct { int n; REF(E) e; int p[6]; int f20; } L;
+typedef struct N { int f0, f4, f8, fC, f10, f14; unsigned f18; int f1C, f20; REF(const char) f24; REF(const char) f28; int f2C, f30, f34, f38; REF(void) f3C; } N;
+typedef struct { REF(A) f0; REF(const char) f4; int f8, fC; int f10, f14; ll f18; int f20, f24, f28; struct { REF(N) n; int c; } pr[5]; int f54; } R;
 extern const char D_08A21FC0[];
 extern void *memset(void *, int, UAddr); extern unsigned strlen(const char *);
 extern void func_0897D7B0(char *, unsigned, const char *, const char *); extern int func_0897D740(const char *);
@@ -25,7 +26,7 @@ N *func_089720F8(N *s, R *q)
     if (q->f4 == 0 && s->f18 != 4) return 0; if (q->f4 != 0) { func_0897D7B0(p, 0x100, s->f28, q->f4); r = func_0897D740(p); }
     switch (s->f18) {
     case 4: {
-        K *k = s->f3C; int st;
+        K *k = (K *)s->f3C; int st;
         o.f0 = 0; o.f4 = 0; o.w.i[0] = 0; o.w.i[1] = 0;
         st = s->f1C; r = 0;
         if (st == 3) {

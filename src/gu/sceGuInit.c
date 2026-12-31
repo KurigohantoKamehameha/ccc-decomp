@@ -1,9 +1,10 @@
+#include "game/ref.h"
 #include "game/unsized.h"
 typedef struct GuCtx
 {
-  unsigned int *start;
-  unsigned int *stall;
-  unsigned int *current;
+  REF(unsigned int) start;
+  REF(unsigned int) stall;
+  REF(unsigned int) current;
   int fC;
   int f10;
   char pad0[128];
@@ -54,7 +55,7 @@ typedef struct GuState
   int f3C;
   int f40;
   unsigned int states;
-  struct GuCtx *ctx;
+  REF(struct GuCtx) ctx;
   GuCtx contexts[5];
 } GuState;
 extern GuState D_08AF2C84;
@@ -71,7 +72,7 @@ inline static void sendCommandf(int cmd, float argument)
 
 typedef struct
 {
-  void (*cb)(int, void *);
+  REF_FUNCTION(void, cb, (int, void *));
   int f4;
   unsigned short arr[16];
   int idx;
@@ -80,10 +81,10 @@ typedef struct
 extern S D_08AF2C54;
 typedef struct
 {
-  void (*signal_func)(int, void *);
-  void *signal_arg;
-  void (*finish_func)(int, void *);
-  void *finish_arg;
+  REF_FUNCTION(void, signal_func, (int, void *));
+  REF(void) signal_arg;
+  REF_FUNCTION(void, finish_func, (int, void *));
+  REF(void) finish_arg;
 } GeCb;
 unsigned int sceGeEdramGetAddr(void);
 void _sceGuResetGlobalVariables(void);

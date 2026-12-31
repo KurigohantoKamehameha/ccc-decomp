@@ -2,6 +2,8 @@
 #define _GNU_SOURCE
 #include "../platform.h"
 
+#include <stdlib.h>
+
 #ifdef _WIN32
 #define STRINGIFY_VALUE(value) #value
 #define STRINGIFY(value) STRINGIFY_VALUE(value)
@@ -44,5 +46,42 @@ void *Platform_ReserveMemory(uint32_t address, uint32_t size)
         return wanted;
     got = mmap(wanted, size, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED_NOREPLACE, -1, 0);
     return got == wanted ? got : 0;
+}
+#endif
+
+#if defined(_WIN32) || __SIZEOF_POINTER__ == 4
+// A 64-bit program for Windows is built for low addresses only.
+void *Platform_NewLowMemory(size_t size)
+{
+    return calloc(1, size);
+}
+
+void Platform_DeleteLowMemory(void *memory, size_t size)
+{
+    (void)size;
+    free(memory);
+}
+#else
+#define LOW_START 0x10000000u
+#define LOW_END 0x40000000u
+#define LOW_STEP 0x10000u
+
+void *Platform_NewLowMemory(size_t size)
+{
+    uintptr_t at;
+    for (at = LOW_START; at + size <= LOW_END; at += LOW_STEP) {
+        void *got = mmap((void *)at, size, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED_NOREPLACE, -1, 0);
+        if (got == (void *)at)
+            return got;
+        if (got != MAP_FAILED)
+            munmap(got, size);
+    }
+    return 0;
+}
+
+void Platform_DeleteLowMemory(void *memory, size_t size)
+{
+    if (memory)
+        munmap(memory, size);
 }
 #endif

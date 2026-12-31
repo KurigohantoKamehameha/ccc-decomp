@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/unsized.h"
 typedef struct N N;
@@ -9,9 +10,9 @@ struct N
 {
   int f0;
   int f4;
-  char *f8;
-  void *fC;
-  char *f10;
+  REF(char) f8;
+  REF(void) fC;
+  REF(char) f10;
 };
 struct N *criCheap_Create(void *mem, int size, int mode)
 {

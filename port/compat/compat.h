@@ -20,6 +20,11 @@ void *operator new(__SIZE_TYPE__) __asm__("Game_New");
 void *operator new[](__SIZE_TYPE__) __asm__("Game_NewArray");
 #endif
 
+// Before the C files, which are compiled inside extern "C" on 64-bit systems
+#ifndef __ASSEMBLER__
+#include "game/ref.h"
+#endif
+
 // The game's heaps have to lie where graphics commands can reach them (port/psp/memory.c).
 #define memalign Psp_Memalign
 

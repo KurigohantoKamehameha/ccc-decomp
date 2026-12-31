@@ -1,6 +1,7 @@
 #ifndef GAME_CHARA_PACK_ENTRY_H
 #define GAME_CHARA_PACK_ENTRY_H
 
+#include "game/ref.h"
 #include "game/bool.h"
 
 typedef struct CharaPackVector {
@@ -13,8 +14,8 @@ typedef struct CharaPackBlock {
 } CharaPackBlock;
 
 typedef struct CharaPackInfo {
-    void *data;
-    struct Actor *obj;
+    REF(void) data;
+    REF(struct Actor) obj;
     char name[32];
     char alias[32];
     int role;
@@ -53,6 +54,6 @@ typedef union CharaPackEntry {
     CharaPackBlock blocks[24];
 } CharaPackEntry;
 
-extern CharaPackEntry *g_CharaPackEntries;
+extern REF(CharaPackEntry) g_CharaPackEntries;
 
 #endif

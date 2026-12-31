@@ -1,11 +1,12 @@
 #ifndef GAME_CHARA_VIEWER_H
 #define GAME_CHARA_VIEWER_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 typedef struct CharaViewer {
     char pad0[0x44];
-    void *vtable;
+    REF(void) vtable;
     char pad48[0x8];
     float scaleX;
     float scaleY;

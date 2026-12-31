@@ -1,4 +1,6 @@
-struct Work { char pad00[0x170]; void *cheap; char pad174[0x24]; void *heap; };
+#include "game/ref.h"
+
+struct Work { char pad00[0x170]; REF(void) cheap; char pad174[0x24]; REF(void) heap; };
 extern const char D_08A224D4[];
 extern void *criCheap_Allocate(void *, int, int);
 extern void *func_08985340(void *, int);

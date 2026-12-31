@@ -1,8 +1,9 @@
+#include "game/ref.h"
 #include "game/unsized.h"
 void func_089874CC(void);
 extern int D_08AF279C;
 extern char D_08A252BC[UNSIZED];
-extern char *D_08AF28B0;
+extern REF(char) D_08AF28B0;
 void func_089848B0(int a)
 {
   char *new_var;

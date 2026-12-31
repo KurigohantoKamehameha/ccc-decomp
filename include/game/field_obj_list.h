@@ -1,13 +1,14 @@
 #ifndef GAME_FIELD_OBJ_LIST_H
 #define GAME_FIELD_OBJ_LIST_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 #include "game/field_obj.h"
 
 typedef struct FieldObjNode {
-    FieldObj *obj;
-    struct FieldObjNode *next;
+    REF(FieldObj) obj;
+    REF(struct FieldObjNode) next;
 } FieldObjNode;
 
 typedef struct FieldObjList {

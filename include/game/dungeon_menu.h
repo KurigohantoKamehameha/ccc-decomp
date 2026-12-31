@@ -1,6 +1,7 @@
 #ifndef GAME_DUNGEON_MENU_H
 #define GAME_DUNGEON_MENU_H
 
+#include "game/ref.h"
 #include "game/layout.h"
 #include "game/scroll_bar.h"
 
@@ -10,8 +11,8 @@ typedef struct Mob Mob;
 
 typedef struct DungeonMenu {
     char pad0[0x44];
-    void *vtable;
-    Mob *mob;
+    REF(void) vtable;
+    REF(Mob) mob;
     char pad4C[0x4];
     Layout indicator;
     int scrollFlags;

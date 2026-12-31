@@ -1,6 +1,7 @@
 #ifndef GAME_BG_FIELD_H
 #define GAME_BG_FIELD_H
 
+#include "game/ref.h"
 #include "game/model.h"
 #include "game/vec.h"
 
@@ -29,7 +30,7 @@ struct FieldModel;
 struct PartCollision;
 
 typedef struct BgFieldPalette {
-    void *entries;
+    REF(void) entries;
     int count;
 } BgFieldPalette;
 
@@ -46,15 +47,15 @@ typedef struct BgLight {
 typedef struct BgField {
     int id;
     unsigned int flags;
-    struct BgFieldModel *models;
-    struct DungeonMap *map;
-    struct PartCollision *partCollisions;
-    void *collision;
-    void *shadowCollision;
-    int *shadowSeen;
+    REF(struct BgFieldModel) models;
+    REF(struct DungeonMap) map;
+    REF(struct PartCollision) partCollisions;
+    REF(void) collision;
+    REF(void) shadowCollision;
+    REF(int) shadowSeen;
     char collisionList[0x60];
-    void *design;
-    void *navigation;
+    REF(void) design;
+    REF(void) navigation;
     int fogEnabled;
     unsigned int fogColor;
     float fogNear;
@@ -68,11 +69,11 @@ typedef struct BgField {
     char padF4[0x10];
     Vec3 poisonRate;
     BgFieldPalette palettes[5];
-    void *mainModels;
-    void *mainModelsEnd;
+    REF(void) mainModels;
+    REF(void) mainModelsEnd;
     char pad140[0x4];
-    void *frontModels;
-    void *frontModelsEnd;
+    REF(void) frontModels;
+    REF(void) frontModelsEnd;
     char pad14C[0x4];
     int partList;
     int partListEnd;
@@ -100,12 +101,12 @@ typedef struct BgField {
     char pad1B0[0x4];
     int trapEnterSub;
     int trapLeaveSub;
-    void *scriptCode;
+    REF(void) scriptCode;
     char pakPath[0x40];
 } BgField;
 
 typedef struct BgPartEntry {
-    struct FieldModel *model;
+    REF(struct FieldModel) model;
     int index;
     unsigned int flags;
     float alpha;
@@ -116,7 +117,7 @@ typedef struct BgPartEntry {
 } BgPartEntry;
 
 typedef struct BgAnimPartEntry {
-    struct FieldModel *model;
+    REF(struct FieldModel) model;
     int index;
     unsigned int flags;
     float alpha;

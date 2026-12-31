@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/mem_funcs.h"
 #include "game/render_queue_funcs.h"
@@ -15,11 +16,11 @@
 
 struct TrailTask {
     char pad0[0x44];
-    void *vt;
+    REF(void) vt;
     char pad48[0x8];
     TrailStrip strip;
     char pad250[0x270 - 0x50 - sizeof(TrailStrip)];
-    Vec3W *target;
+    REF(Vec3W) target;
     int f274;
 };
 

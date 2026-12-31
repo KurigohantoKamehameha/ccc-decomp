@@ -1,13 +1,14 @@
 #ifndef GAME_RES_TABLE_H
 #define GAME_RES_TABLE_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 typedef struct ResTableEntry {
-    void *data;
+    REF(void) data;
     int id;
     int count;
-    void *resource;
+    REF(void) resource;
 } ResTableEntry;
 
 #endif

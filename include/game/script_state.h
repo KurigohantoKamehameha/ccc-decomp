@@ -1,6 +1,8 @@
 #ifndef GAME_SCRIPT_STATE_H
 #define GAME_SCRIPT_STATE_H
 
+#include "game/ref.h"
+
 typedef struct RenderTask RenderTask;
 typedef struct Script Script;
 
@@ -25,31 +27,31 @@ struct Script {
     unsigned int flags;
     int speed;
     union {
-        int *pc;
-        char *str;
+        REF(int) pc;
+        REF(char) str;
     };
-    int *exitCode;
-    int *drawCode;
-    int *frameCode;
+    REF(int) exitCode;
+    REF(int) drawCode;
+    REF(int) frameCode;
     int depth;
-    int *stack[10];
-    char *base;
+    REF(int) stack[10];
+    REF(char) base;
     int varCount;
-    int *vars;
+    REF(int) vars;
     int regs[6];
     int wait;
     int timer;
     int res;
     int res2;
     int subCount;
-    Script *subs;
-    void *file;
+    REF(Script) subs;
+    REF(void) file;
     int taskCount;
-    RenderTask *tasks;
+    REF(RenderTask) tasks;
     char pad8C[0x4];
     float mtx[16];
     int layer;
-    Script *owner;
+    REF(Script) owner;
     char padD8[0x8];
 };
 

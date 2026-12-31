@@ -1,11 +1,13 @@
+#include "game/ref.h"
+
 extern int D_08A2C490;
 extern int D_08AF4A7C[];
 extern int sceKernelLockLwMutex(void *, int, void *);
 extern int sceKernelUnlockLwMutex(void *, int);
-struct Sound { void *header; int size; };
+struct Sound { REF(void) header; int size; };
 struct Program { unsigned count; char pad04[0xC]; int tones[1]; };
 struct Tone { char pad00[0x10]; unsigned keyLow, keyHigh; };
-extern struct Sound *D_08AF4878[0x80];
+extern REF(struct Sound) D_08AF4878[0x80];
 extern int func_0899C2AC(void *, int, struct Program **);
 extern int _sceSsSdphd_getToneParam(void *, int, struct Tone **);
 extern int func_0899BADC(int, int, int, unsigned, int, int, int, int);

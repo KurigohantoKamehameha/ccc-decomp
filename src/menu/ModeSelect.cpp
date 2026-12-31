@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/unsized.h"
 #include "game/mode_select.h"
@@ -63,7 +64,7 @@ int ModeSelect_IsOpen(void)
 Addr ModeSelect_Ctor(Addr menu)
 {
     Task_Ctor((Task *)menu, 0);
-    *(unsigned char **)(menu + 0x44) = (unsigned char *)&ModeSelect_vtable;
+    *(REF(unsigned char) *)(menu + 0x44) = (unsigned char *)&ModeSelect_vtable;
     Layout_Ctor((Layout *)(menu + 0x50));
     FileBuf_Ctor((FileRef *)(unsigned int *)(menu + 0xb0));
     PopupDialog_CtorEx((PopupDialog *)(menu + 0xc0), 2, 1);

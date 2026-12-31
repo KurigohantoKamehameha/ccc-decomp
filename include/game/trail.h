@@ -1,6 +1,7 @@
 #ifndef GAME_TRAIL_H
 #define GAME_TRAIL_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 enum TrailFlag {
@@ -26,7 +27,7 @@ typedef struct TrailVertex {
 } TrailVertex;
 
 typedef struct Trail {
-    TrailSegment *segments;
+    REF(TrailSegment) segments;
     int count;
     float length;
     signed char flags;

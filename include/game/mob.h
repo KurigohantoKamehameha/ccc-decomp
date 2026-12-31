@@ -1,6 +1,7 @@
 #ifndef GAME_MOB_H
 #define GAME_MOB_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 typedef union LayoutColor {
@@ -45,13 +46,13 @@ enum MobFlag {
 
 typedef struct Mob {
     unsigned int flags;
-    struct Script *layout;
-    MobKey *keys;
-    void *anim;
+    REF(struct Script) layout;
+    REF(MobKey) keys;
+    REF(void) anim;
     int packIndex;
     int animIndex;
     int packCount;
-    int *packs;
+    REF(int) packs;
     int time;
     int step;
     float scale;
@@ -60,7 +61,7 @@ typedef struct Mob {
     char pad34[0xC];
     Mat4 matrix;
     Mat4 rootMatrix;
-    void *trackEnabled;
+    REF(void) trackEnabled;
     char padC4[0xC];
 } Mob;
 

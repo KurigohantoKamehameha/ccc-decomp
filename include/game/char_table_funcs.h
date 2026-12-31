@@ -1,6 +1,7 @@
 #ifndef GAME_CHAR_TABLE_FUNCS_H
 #define GAME_CHAR_TABLE_FUNCS_H
 
+#include "game/ref.h"
 #include "game/addr.h"
 
 typedef struct CharTable CharTable;

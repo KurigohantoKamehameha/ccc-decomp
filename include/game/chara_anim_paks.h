@@ -1,15 +1,17 @@
 #ifndef GAME_CHARA_ANIM_PAKS_H
 #define GAME_CHARA_ANIM_PAKS_H
 
+#include "game/ref.h"
+
 typedef struct CharaAnim {
-    void *data;
+    REF(void) data;
     int f4;
     int flags;
 } CharaAnim;
 
 typedef struct CharaAnimPaks {
-    void *file;
-    CharaAnim *anims;
+    REF(void) file;
+    REF(CharaAnim) anims;
     int count;
 } CharaAnimPaks;
 

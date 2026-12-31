@@ -1,6 +1,7 @@
 #ifndef GAME_EMITTER_H
 #define GAME_EMITTER_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 #include "game/key_anim.h"
@@ -110,20 +111,20 @@ enum EffectBlend {
 };
 
 typedef struct Emitter {
-    Vec4 *depthFade;
+    REF(Vec4) depthFade;
     int positionKeys;
     int shapeKeys;
     int directionKeys;
     int rateKeys;
-    void *textureKeys;
-    void *uvKeys;
-    void *uvKeys2;
-    void *scaleKeys;
-    void *speedKeys;
-    void *colorKeys;
-    void *rotationKeys;
-    void *forceKeys;
-    void *offsetKeys;
+    REF(void) textureKeys;
+    REF(void) uvKeys;
+    REF(void) uvKeys2;
+    REF(void) scaleKeys;
+    REF(void) speedKeys;
+    REF(void) colorKeys;
+    REF(void) rotationKeys;
+    REF(void) forceKeys;
+    REF(void) offsetKeys;
     Vec3 lastPosition;
     PosKeyAnim position;
     ShapeKeyAnim shape;
@@ -176,7 +177,7 @@ typedef struct Emitter {
     unsigned char timeScaleRandom;
     char padDF[0x1];
     ParticleList particles;
-    void *quads;
+    REF(void) quads;
     unsigned short quadCount;
     char padF2[0x2];
     int textureWrap;
@@ -184,7 +185,7 @@ typedef struct Emitter {
 } Emitter;
 
 typedef struct EmitterPool {
-    Emitter *items;
+    REF(Emitter) items;
     int capacity;
     int count;
     int last;

@@ -1,6 +1,7 @@
 #ifndef GAME_STL_H
 #define GAME_STL_H
 
+#include "game/ref.h"
 #include "game/bool.h"
 #include "game/mem_funcs.h"
 #include "game/new_size.h"
@@ -12,8 +13,8 @@ struct forward_iterator_tag : input_iterator_tag {};
 struct bidirectional_iterator_tag : forward_iterator_tag {};
 
 struct LNode {
-    LNode *next;
-    LNode *prev;
+    REF(LNode) next;
+    REF(LNode) prev;
 };
 
 template<class T> struct TNode : LNode {
@@ -22,7 +23,7 @@ template<class T> struct TNode : LNode {
 
 struct LIterBase {
     typedef bidirectional_iterator_tag iterator_category;
-    LNode *node;
+    REF(LNode) node;
     LIterBase(LNode *x) : node(x) {}
     LIterBase() {}
     void incr() { node = node->next; }
@@ -65,11 +66,11 @@ template<class I> inline int distance(const I &first, const I &last)
 template<class T> struct List {
     typedef LIter<T, NonConstTraits<T> > iterator;
     typedef LIter<T, ConstTraits<T> > const_iterator;
-    TNode<T> *head;
+    REF(TNode<T>) head;
     iterator begin() { return iterator((TNode<T> *)head->next); }
     const_iterator begin() const { return const_iterator((TNode<T> *)head->next); }
-    iterator end() { return head; }
-    const_iterator end() const { return head; }
+    iterator end() { return iterator(head); }
+    const_iterator end() const { return const_iterator(head); }
     unsigned int size() const
     {
         unsigned int r = distance(begin(), end());

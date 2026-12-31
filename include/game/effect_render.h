@@ -1,13 +1,15 @@
 #ifndef GAME_EFFECT_RENDER_H
 #define GAME_EFFECT_RENDER_H
 
+#include "game/ref.h"
+
 
 typedef struct EffectPack EffectPack;
 typedef struct Emitter Emitter;
 
 typedef struct EffectRenderContext {
-    Emitter *emitter;
-    EffectPack *pack;
+    REF(Emitter) emitter;
+    REF(EffectPack) pack;
     int mode;
     int kind;
     int space;
@@ -17,7 +19,7 @@ typedef struct EffectRenderContext {
     int ofsScale;
     int onScreen;
     int needsMatrix;
-    void *color;
+    REF(void) color;
 } EffectRenderContext;
 
 #endif

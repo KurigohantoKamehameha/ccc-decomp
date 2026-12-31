@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/unsized.h"
 #include "game/dispatch.h"
@@ -73,7 +74,7 @@ struct S {
     char rules[0xE4];
     char text[10][0x80];
     char p1904[8];
-    Pic *pics[8];
+    REF(Pic) pics[8];
     char current[0x810];
 };
 
@@ -82,10 +83,19 @@ extern const ScreenStateFunc InfoMatrix_UpdateOpen_method;
 extern const ScreenStateFunc InfoMatrix_UpdateMain_method;
 extern const ScreenStateFunc InfoMatrix_UpdateClose_method;
 extern const char s_mtx_a03[UNSIZED], s_mtx_a04[UNSIZED], s_mtx_a05[UNSIZED], s_mtx_a01[UNSIZED], s_mtx_a02[UNSIZED];
-extern const char *g_InfoMatrixFont07Part, *g_InfoMatrixFont08Part, *g_InfoMatrixFont09Part, *g_InfoMatrixFont10Part,
-    *g_InfoMatrixFont11Part, *g_InfoMatrixFont12Part, *g_InfoMatrixFont00Part, *g_InfoMatrixFont01Part,
-    *g_InfoMatrixMtxWiseup08Part, *g_InfoMatrixMtxWiseup09Part, *g_InfoMatrixMtxWiseup10Part,
-    *g_InfoMatrixMtxWiseup11Part, *g_InfoMatrixMtxWiseup12Part;
+extern REF(const char) g_InfoMatrixFont07Part;
+extern REF(const char) g_InfoMatrixFont08Part;
+extern REF(const char) g_InfoMatrixFont09Part;
+extern REF(const char) g_InfoMatrixFont10Part;
+extern REF(const char) g_InfoMatrixFont11Part;
+extern REF(const char) g_InfoMatrixFont12Part;
+extern REF(const char) g_InfoMatrixFont00Part;
+extern REF(const char) g_InfoMatrixFont01Part;
+extern REF(const char) g_InfoMatrixMtxWiseup08Part;
+extern REF(const char) g_InfoMatrixMtxWiseup09Part;
+extern REF(const char) g_InfoMatrixMtxWiseup10Part;
+extern REF(const char) g_InfoMatrixMtxWiseup11Part;
+extern REF(const char) g_InfoMatrixMtxWiseup12Part;
 bool InfoMatrix_IsState(void *, ScreenStateFunc);
 int InfoMatrix_CheckRule(void *, int, Addr);
 void InfoMatrix_DrawEntry(S *, char *, char *, const char *, const char *, const char *, const Pos2 &, const Pos2 &,

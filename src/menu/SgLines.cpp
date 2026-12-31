@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/array_funcs.h"
 #include "game/sg.h"
 #include "game/sg_line_funcs.h"

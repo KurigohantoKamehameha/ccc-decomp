@@ -1,6 +1,7 @@
+#include "game/ref.h"
 #include "game/addr.h"
 
-struct Info { const char *path; char pad04[0x18]; int binder; };
+struct Info { REF(const char) path; char pad04[0x18]; int binder; };
 struct Binder { char pad00[0x18]; unsigned kind; };
 extern struct Binder *func_08974404(Addr);
 extern void func_0897C424(void *, int);

@@ -1,6 +1,7 @@
 #ifndef GAME_EFFECT_PACK_H
 #define GAME_EFFECT_PACK_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 enum EffectPackFlag {
@@ -20,8 +21,8 @@ typedef struct EffectTexture EffectTexture;
 typedef struct EffectModel EffectModel;
 
 typedef struct EffectPackEntry {
-    const char *name;
-    void *data;
+    REF(const char) name;
+    REF(void) data;
 } EffectPackEntry;
 
 typedef struct EffectPackHeader {
@@ -44,10 +45,10 @@ typedef struct EffectPackChunk {
 
 typedef struct EffectPack {
     int id;
-    const char *name;
-    EffectPackEntry *effects;
-    EffectTexture **textures;
-    EffectModel **models;
+    REF(const char) name;
+    REF(EffectPackEntry) effects;
+    REF(REF(EffectTexture)) textures;
+    REF(REF(EffectModel)) models;
     int f14;
     int flags;
     unsigned short refCount;
@@ -58,7 +59,7 @@ typedef struct EffectPack {
 } EffectPack;
 
 typedef struct EffectPackPool {
-    EffectPack *items;
+    REF(EffectPack) items;
     int capacity;
     int count;
 } EffectPackPool;

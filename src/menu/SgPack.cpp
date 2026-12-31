@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/sg_pack.h"
 #include "game/asset_selection.h"
@@ -12,7 +13,7 @@
 #include "game/sg_list_funcs.h"
 
 extern "C" {
-extern const char *g_SgPackPakExt;
+extern REF(const char) g_SgPackPakExt;
 }
 
 bool SgPack_Create(void)

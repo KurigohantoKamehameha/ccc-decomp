@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/gfx_cmd_funcs.h"
 #include "game/actor_flags.h"
@@ -35,7 +36,7 @@ struct Cell {
 
 struct Tile {
     char p0[0x18];
-    struct Part *part;
+    REF(struct Part) part;
 };
 
 struct Part {
@@ -53,8 +54,8 @@ struct File {
 
 struct Marks {
     int n;
-    MinimapMark *e;
-    struct Arr *ofs;
+    REF(MinimapMark) e;
+    REF(struct Arr) ofs;
 };
 
 extern const int g_MinimapKind0Images[2], g_MinimapKind1Images[2], g_MinimapKind4Images[2], g_MinimapDoorImages[2],
@@ -135,7 +136,7 @@ static inline void DrawActorMark(int priority, int markedId, Actor *actor, int c
 }
 
 static inline void DrawTilePart(
-    int priority, int seenColor, int unseenColor, File **files, float dx, float dy, Part *part, int seen)
+    int priority, int seenColor, int unseenColor, REF(File) * files, float dx, float dy, Part *part, int seen)
 {
     File *file = files[part->file];
     float angle = -part->angle;
@@ -181,7 +182,7 @@ void Minimap_Draw(Minimap *map, Marks *marks, float screenX, float screenY, Vec3
     if (mode == 0)
         tileSize = 8;
     Tile *tiles = ((Tile *)map->tiles);
-    File **files = ((File **)map->files);
+    REF(File) *files = ((REF(File) *)map->files);
     int flags = FieldStatus_GetFlags();
     TexColorVertex seenQuad[4], unseenQuad[4];
     memset(seenQuad, 0, sizeof(seenQuad));

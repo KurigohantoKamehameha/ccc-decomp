@@ -1,12 +1,13 @@
 #ifndef GAME_FIELD_MAP_H
 #define GAME_FIELD_MAP_H
 
+#include "game/ref.h"
 #include "game/bg_field_model.h"
 #include "game/script_state.h"
 
 typedef struct FieldMap {
-    BgFieldModel *models;
-    Script *script;
+    REF(BgFieldModel) models;
+    REF(Script) script;
     unsigned char hideEffects;
     char pad9[0x3];
     char bgParams[0x38];
@@ -17,9 +18,9 @@ typedef struct FieldMap {
     int fadeFrom;
     int fadeTo;
     int color;
-    void *extraFile;
+    REF(void) extraFile;
     int mapId;
-    void *vtable;
+    REF(void) vtable;
 } FieldMap;
 
 #endif

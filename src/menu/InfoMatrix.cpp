@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/by_language.h"
 #include "game/unsized.h"
@@ -61,13 +62,13 @@
 
 extern "C" {
 extern StateOf<InfoMatrixParams> *InfoMatrixState_Ctor(StateOf<InfoMatrixParams> *s);
-extern const char *g_InfoMatrixPanelParts[2];
-extern const char *g_InfoMatrixPanelLevelParts[4];
+extern REF(const char) g_InfoMatrixPanelParts[2];
+extern REF(const char) g_InfoMatrixPanelLevelParts[4];
 extern int g_InfoMatrixMtxTab00Part;
 extern int g_InfoMatrixMtxCgr00Part;
-extern const char *g_InfoMatrixDataPaths[8];
-extern const char *g_InfoMatrixTextPaths[8];
-extern const char *g_InfoMatrixTexPaths[8];
+extern REF(const char) g_InfoMatrixDataPaths[8];
+extern REF(const char) g_InfoMatrixTextPaths[8];
+extern REF(const char) g_InfoMatrixTexPaths[8];
 extern int g_InfoMatrixEntryScaleReady;
 extern int g_InfoMatrixEntrySmallScaleReady;
 extern int g_InfoMatrixEntryTextSizeReady;
@@ -78,7 +79,7 @@ extern Pos2 g_InfoMatrixEntrySmallScale;
 extern Pos2 g_InfoMatrixEntryTextSize;
 extern Pos2 g_InfoMatrixEntryTextSize2;
 extern Pos2 g_InfoMatrixEntryTextSize3;
-extern char *g_InfoMatrixTabParts[6];
+extern REF(char) g_InfoMatrixTabParts[6];
 extern const int g_InfoMatrixRuleIds[27];
 extern const int g_InfoMatrixTabGroups1[6];
 extern const int g_InfoMatrixTabGroups2[6];
@@ -97,30 +98,30 @@ extern const PartId g_InfoMatrixParts[1];
 extern const PartId g_InfoMatrixTabBarParts[4];
 extern const PartId g_InfoMatrixMainParts[1];
 extern const PartId g_InfoMatrix170Parts[16];
-extern const char *g_InfoMatrixOpenParts[6];
+extern REF(const char) g_InfoMatrixOpenParts[6];
 extern const int g_InfoMatrixNumberImages[8];
 extern int g_InfoMatrixDetailTextSizeReady;
 extern int g_InfoMatrixDetailTextSize2Ready;
 extern Pos2 g_InfoMatrixDetailTextSize;
 extern Pos2 g_InfoMatrixDetailTextSize2;
-extern const char *g_InfoMatrixDetailSharCsr01Part;
-extern const char *g_InfoMatrixDetailSharCsr02Part;
+extern REF(const char) g_InfoMatrixDetailSharCsr01Part;
+extern REF(const char) g_InfoMatrixDetailSharCsr02Part;
 extern const int g_InfoMatrixCharaImages[8];
-extern const char *g_InfoMatrixSharCsr01Part;
-extern const char *g_InfoMatrixShar32x3201Part;
-extern const char *g_InfoMatrixSharCsr02Part;
-extern const char *g_InfoMatrixShar32x3202Part;
-extern const char *g_InfoMatrixMtxWiseup00Part;
-extern const char *g_InfoMatrixFont01Part2;
-extern const char *g_InfoMatrixFont02Part;
-extern const char *g_InfoMatrixFont06Part;
-extern const char *g_InfoMatrixFont03Part;
-extern const char *g_InfoMatrixFont04Part;
-extern const char *g_InfoMatrixFont05Part;
-extern const char *g_InfoMatrixMtxRank00Part;
-extern const char *g_InfoMatrixMtxCls00Part;
-extern const char *g_InfoMatrixMtxWiseup01Part;
-extern const char *g_InfoMatrixMtxSkill00Part;
+extern REF(const char) g_InfoMatrixSharCsr01Part;
+extern REF(const char) g_InfoMatrixShar32x3201Part;
+extern REF(const char) g_InfoMatrixSharCsr02Part;
+extern REF(const char) g_InfoMatrixShar32x3202Part;
+extern REF(const char) g_InfoMatrixMtxWiseup00Part;
+extern REF(const char) g_InfoMatrixFont01Part2;
+extern REF(const char) g_InfoMatrixFont02Part;
+extern REF(const char) g_InfoMatrixFont06Part;
+extern REF(const char) g_InfoMatrixFont03Part;
+extern REF(const char) g_InfoMatrixFont04Part;
+extern REF(const char) g_InfoMatrixFont05Part;
+extern REF(const char) g_InfoMatrixMtxRank00Part;
+extern REF(const char) g_InfoMatrixMtxCls00Part;
+extern REF(const char) g_InfoMatrixMtxWiseup01Part;
+extern REF(const char) g_InfoMatrixMtxSkill00Part;
 extern ScreenStateFunc InfoMatrix_NoState_method;
 extern const ScreenStateFunc InfoMatrix_LoadPack_method, InfoMatrix_LoadAssets_method, InfoMatrix_Unload_method,
     InfoMatrix_ReleasePack_method, InfoMatrix_Finish_method, InfoMatrix_UpdateOpen_method,
@@ -756,7 +757,7 @@ void InfoMatrix_UpdatePulse(void *groupsArg)
 
 struct HH {
     int sub, id;
-    InfoMatrix *s;
+    REF(InfoMatrix) s;
 
     HH(InfoMatrix *a, int b, int c) : sub(c), id(b), s(a) {}
 };
@@ -1179,7 +1180,7 @@ void InfoMatrix_GetTabNames(
         }
     switch (kind) {
     case 0: {
-        char *names[3] = {g_InfoMatrixTabParts[3], g_InfoMatrixTabParts[4], g_InfoMatrixTabParts[5]};
+        REF(char) names[3] = {g_InfoMatrixTabParts[3], g_InfoMatrixTabParts[4], g_InfoMatrixTabParts[5]};
         *name0 = names[0];
         *lit0 = hasTab1;
         *name1 = names[1];
@@ -1189,7 +1190,7 @@ void InfoMatrix_GetTabNames(
         break;
     }
     case 1: {
-        char *names[3] = {g_InfoMatrixTabParts[0], g_InfoMatrixTabParts[4], g_InfoMatrixTabParts[5]};
+        REF(char) names[3] = {g_InfoMatrixTabParts[0], g_InfoMatrixTabParts[4], g_InfoMatrixTabParts[5]};
         *lit0 = hasTab0;
         *name0 = names[0];
         *lit1 = hasTab2;
@@ -1199,7 +1200,7 @@ void InfoMatrix_GetTabNames(
         break;
     }
     case 2: {
-        char *names[3] = {g_InfoMatrixTabParts[0], g_InfoMatrixTabParts[1], g_InfoMatrixTabParts[5]};
+        REF(char) names[3] = {g_InfoMatrixTabParts[0], g_InfoMatrixTabParts[1], g_InfoMatrixTabParts[5]};
         *lit0 = hasTab0;
         *name0 = names[0];
         *lit1 = hasTab1;
@@ -1209,7 +1210,7 @@ void InfoMatrix_GetTabNames(
         break;
     }
     case 3: {
-        char *names[3] = {g_InfoMatrixTabParts[0], g_InfoMatrixTabParts[1], g_InfoMatrixTabParts[2]};
+        REF(char) names[3] = {g_InfoMatrixTabParts[0], g_InfoMatrixTabParts[1], g_InfoMatrixTabParts[2]};
         *lit0 = hasTab0;
         *name0 = names[0];
         *lit1 = hasTab1;
@@ -1849,7 +1850,7 @@ char *InfoMatrix_GetText(InfoMatrix *matrix, int chara, int tab, int slot)
 {
     switch (tab) {
     case 1: {
-        InfoMatrixText **texts = matrix->texts;
+        REF(InfoMatrixText) *texts = matrix->texts;
         if (!texts)
             return 0;
         if (slot == 0) {
@@ -1868,7 +1869,7 @@ char *InfoMatrix_GetText(InfoMatrix *matrix, int chara, int tab, int slot)
         return 0;
     }
     case 2: {
-        InfoMatrixText **texts = matrix->texts;
+        REF(InfoMatrixText) *texts = matrix->texts;
         if (!texts)
             return 0;
         int id = Id(&matrix->params);
@@ -1899,7 +1900,7 @@ char *InfoMatrix_GetText(InfoMatrix *matrix, int chara, int tab, int slot)
         return 0;
     }
     case 3: {
-        InfoMatrixText **texts = matrix->texts;
+        REF(InfoMatrixText) *texts = matrix->texts;
         if (!texts)
             return 0;
         int id = Id(&matrix->params);

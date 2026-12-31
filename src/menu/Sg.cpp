@@ -1,6 +1,7 @@
 #ifdef CCC_PORT
 #include "subtitles.h"
 #endif
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/by_language.h"
 #include "game/unsized.h"
@@ -67,20 +68,20 @@
 extern "C" {
 extern char g_SgDatPath[];
 extern char g_SgTxbPath[];
-extern const char *g_SgSelect00Part;
-extern const char *g_SgCursol00Part;
-extern const char *g_SgFont00Part;
-extern const char *g_SgFrameParts[9];
-extern const char *g_SgProfileParts[10];
-extern const char *g_SgProfileFontParts[11];
-extern const char *g_SgProfileUnderParts[11];
-extern const char *g_SgProfileTitleParts[11];
+extern REF(const char) g_SgSelect00Part;
+extern REF(const char) g_SgCursol00Part;
+extern REF(const char) g_SgFont00Part;
+extern REF(const char) g_SgFrameParts[9];
+extern REF(const char) g_SgProfileParts[10];
+extern REF(const char) g_SgProfileFontParts[11];
+extern REF(const char) g_SgProfileUnderParts[11];
+extern REF(const char) g_SgProfileTitleParts[11];
 extern int g_SgProfileScaleReady;
 extern int g_SgProfileTextSizeReady;
 extern Pos2W g_SgProfileScale;
 extern Pos2W g_SgProfileTextSize;
 extern Vec2 g_SgTextSize;
-extern const char *g_SgPakExt;
+extern REF(const char) g_SgPakExt;
 extern const char s_sg_unknown_name[UNSIZED], s_chr_bg00_00[UNSIZED], s_select[UNSIZED], s_font_00_7[UNSIZED],
     s_font_01_2[UNSIZED], s_interface_sg_sgselect_dat[UNSIZED], s_interface_sg_sg_prof_dat[UNSIZED],
     s_interface_sg_sg_details_dat[UNSIZED], s_interface_sg_sg_cursol_dat[UNSIZED], s_interface_sg_sgselect_mob[UNSIZED],
@@ -307,7 +308,7 @@ void Sg_Finish(Sg *sg)
 }
 
 struct Entry {
-    const char *name;
+    REF(const char) name;
     int x;
 };
 
@@ -761,7 +762,7 @@ int Sg_GetVoiceGroup(Addr unused, int kind)
 
 struct VG {
     int group;
-    const int *voices;
+    REF(const int) voices;
 
     int Group() const { return group; }
 

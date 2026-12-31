@@ -1,9 +1,10 @@
+#include "game/ref.h"
 #include "game/flow_state_funcs.h"
 #include "game/flow_state_globals.h"
 #include "game/mem_funcs.h"
 
 struct T {
-    void *vt;
+    REF(void) vt;
 };
 
 void FlowState_Dtor(void *stateArg, int flags)

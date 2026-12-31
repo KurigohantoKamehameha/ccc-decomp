@@ -1,4 +1,6 @@
-struct Node { struct Node *prev, *next; int f08; int f0C[6]; char *buffer; int f28[6]; };
+#include "game/ref.h"
+
+struct Node { REF(struct Node) prev; REF(struct Node) next; int f08; int f0C[6]; REF(char) buffer; int f28[6]; };
 extern void func_0896EB90(struct Node *);
 
 int func_0896EE4C(struct Node *head, int count, int size)

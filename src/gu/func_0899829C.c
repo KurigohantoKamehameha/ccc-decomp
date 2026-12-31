@@ -1,4 +1,6 @@
-struct Context { int f00; int f04; unsigned *current; };
+#include "game/ref.h"
+
+struct Context { int f00; int f04; REF(unsigned) current; };
 static inline void sendCommandi(struct Context *context, int command, int argument) { *(context->current++) = (command << 24) | (argument & 0xFFFFFF); }
 
 void func_0899829C(struct Context *context, int index, int mode, int value)

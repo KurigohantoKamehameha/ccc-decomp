@@ -1,6 +1,7 @@
 #ifndef GAME_TEX_REF_H
 #define GAME_TEX_REF_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 // Where the pixels of a TexRef come from.
@@ -19,7 +20,7 @@ typedef struct TexRef {
     int height;
     int halfWidth;
     int halfHeight;
-    Texture *texture;
+    REF(Texture) texture;
 } TexRef;
 
 #endif

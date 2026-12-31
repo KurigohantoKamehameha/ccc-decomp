@@ -1,12 +1,14 @@
+#include "game/ref.h"
+
 struct Channel { unsigned char program, volume, expression, pan, velocity; unsigned char pad05[3]; int group, bend; };
 struct Sequence {
     unsigned char state, f1, f2, leftVolume, leftPan, rightVolume, rightPan, status;
     signed char bank;
     unsigned char needDelta;
     unsigned short division;
-    char *start;
+    REF(char) start;
     int tempo, tempoOffset, f18;
-    unsigned char *cursor;
+    REF(unsigned char) cursor;
     int f20;
     unsigned channelMask;
     unsigned wait;

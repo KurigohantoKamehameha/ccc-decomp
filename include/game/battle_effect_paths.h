@@ -1,6 +1,8 @@
 #ifndef GAME_BATTLE_EFFECT_PATHS_H
 #define GAME_BATTLE_EFFECT_PATHS_H
 
+#include "game/ref.h"
+
 typedef struct BattleEffectPath {
     char name[0x40];
     char path[0x40];
@@ -21,7 +23,7 @@ typedef struct BattleEffectLoader {
     char pad6C[0x20];
     BattleEffectPaths paths;
     int state;
-    struct FieldMap *fields[3];
+    REF(struct FieldMap) fields[3];
     int fieldSlot;
     int baseFieldSlot;
     int houguFieldIds[2];

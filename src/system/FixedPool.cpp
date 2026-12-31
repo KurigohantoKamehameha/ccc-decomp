@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/d_list_funcs.h"
 #include "game/dlist.h"
@@ -8,7 +9,7 @@ struct FixedPool {
     int count;
     unsigned int elem_size;
     int listHead;
-    DListNode *first;
+    REF(DListNode) first;
     int listTail;
 };
 
@@ -25,7 +26,7 @@ FixedPool *FixedPool_New(int elem_size, int count)
     cursor = (char *)fixedPool + 0x14;
     for (i = 0; i < count; i++) {
         char *data = cursor + 0xC;
-        *(void **)cursor = data;
+        *(REF(void) *)cursor = data;
         DList_InsertBefore((DListNode *)&fixedPool->listHead, (DListNode *)cursor);
         cursor = (char *)(elem_size + (Addr)cursor + 0xC);
     }

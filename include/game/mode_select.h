@@ -1,6 +1,7 @@
 #ifndef GAME_MODE_SELECT_H
 #define GAME_MODE_SELECT_H
 
+#include "game/ref.h"
 #include "game/layout.h"
 #include "game/popup_dialog.h"
 
@@ -10,8 +11,8 @@ typedef struct ModeSelect {
     char pad0[0x34];
     unsigned char done;
     char pad35[0xF];
-    void *vtable;
-    Mob *mob;
+    REF(void) vtable;
+    REF(Mob) mob;
     int f4C;
     Layout indicator;
     FileRef text;

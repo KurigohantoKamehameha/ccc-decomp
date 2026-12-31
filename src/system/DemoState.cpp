@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/demo_scene_funcs.h"
 #include "game/demo_state_funcs.h"
 #include "game/field_state_funcs.h"
@@ -10,20 +11,20 @@ extern "C" {
 extern int DemoState_vtable;
 }
 
-int **DemoState_Ctor(int **state)
+REF(int) * DemoState_Ctor(REF(int) * state)
 {
     *state = &DemoState_vtable;
     return state;
 }
 
 template <class T> struct R {
-    T *p;
+    REF(T) p;
 
     R(T *q) : p(q) {}
 };
 
 struct T {
-    void *vt;
+    REF(void) vt;
 
     static void operator delete(void *p) { Heap_FreeOrFail(Heap_Get(HEAP_GAME), p); }
 };
@@ -88,7 +89,7 @@ struct A {
 };
 
 struct NewR {
-    A *p;
+    REF(A) p;
 
     NewR(A *q) : p(q) {}
 };

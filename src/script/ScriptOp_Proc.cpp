@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/actor_actions.h"
 #include "game/actor_funcs.h"

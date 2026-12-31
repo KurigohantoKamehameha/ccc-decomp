@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/dispatch.h"
 #include "game/install_task.h"
@@ -73,7 +74,7 @@ Addr InstallTask_Ctor(Addr task, UAddr param_2, unsigned int param_3, UAddr para
 {
     Addr install;
     Task_Ctor((Task *)task, 0);
-    *((unsigned char **)(task + 0x44)) = (unsigned char *)&InstallTask_vtable;
+    *((REF(unsigned char) *)(task + 0x44)) = (unsigned char *)&InstallTask_vtable;
     install = task + 0x48;
     Install_Init((unsigned int *)install, (unsigned char *)param_2, param_3);
     Task_AddChild((Task *)g_RootTask, (Task *)task);

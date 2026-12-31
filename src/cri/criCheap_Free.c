@@ -1,8 +1,10 @@
+#include "game/ref.h"
+
 struct CriCheap
 {
   int f0;
-  struct CriCheap *next;
-  char *top;
+  REF(struct CriCheap) next;
+  REF(char) top;
   int fC;
   int f10;
   char data[4];

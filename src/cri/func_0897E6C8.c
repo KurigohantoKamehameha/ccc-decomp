@@ -1,3 +1,5 @@
+#include "game/ref.h"
+
 struct Holder { int loader, f04; long long size; };
 extern int D_08AF2534;
 extern int func_0897E590(struct Holder **);

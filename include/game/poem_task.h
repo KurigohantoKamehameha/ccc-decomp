@@ -1,6 +1,7 @@
 #ifndef GAME_POEM_TASK_H
 #define GAME_POEM_TASK_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 #include "game/layout.h"
@@ -13,7 +14,7 @@ typedef struct PoemTask {
     char pad14[0x20];
     unsigned char done;
     char pad35[0xF];
-    void *vtable;
+    REF(void) vtable;
     PoemLightSource lightSource;
     Layout layout;
     char state[0x10];

@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/day_end.h"
 #include "game/day_end_funcs.h"
 #include "game/mem_funcs.h"
@@ -5,7 +6,8 @@
 struct P2 {
     int a, b;
 };
-extern "C" struct DayEnd *g_DayEnd;
+
+extern "C" REF(struct DayEnd) g_DayEnd;
 extern "C" struct P2 g_DayEndPos;
 
 bool DayEnd_Open(void)

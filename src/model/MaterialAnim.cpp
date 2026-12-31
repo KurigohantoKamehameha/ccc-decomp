@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/material_anim.h"
 #include "game/file_funcs.h"
@@ -84,7 +85,7 @@ void MaterialAnim_FindKey(MaterialAnim *materialAnim, int i, float t, MaterialKe
 unsigned int MaterialAnim_GetValue(ModelTexture *anim, ModelTexture *name, UAddr *outValue, float time)
 {
     int trackIndex;
-    int key;
+    Addr key;
 
     if ((*((int *)anim) != 0) && (*(int *)(*((int *)anim) + 0x10) != 0)) {
         key = 0;
@@ -141,7 +142,7 @@ int MaterialAnim_HasFlag(MaterialAnim *materialAnim, UAddr mask)
 
 void MaterialAnim_Relocate(MaterialAnim *anim)
 {
-    MaterialAnimData **header = (MaterialAnimData **)&anim->data;
+    REF(MaterialAnimData) *header = (REF(MaterialAnimData) *)&anim->data;
     if (!((*header)->flags & ANIM_TIMING_RELOCATED)) {
         ModelTexture *textures;
         MaterialTrack *tracks;

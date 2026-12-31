@@ -1,6 +1,7 @@
 #ifndef GAME_HUNTING_GET_H
 #define GAME_HUNTING_GET_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 enum HuntingGetFlag {
@@ -13,8 +14,8 @@ typedef struct HuntingGet {
     char pad0[0x34];
     unsigned char done;
     char pad35[0xF];
-    void *vtable;
-    Mob *mob;
+    REF(void) vtable;
+    REF(Mob) mob;
     unsigned int flags;
     int state;
     int phase;

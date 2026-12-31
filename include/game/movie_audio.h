@@ -1,12 +1,13 @@
 #ifndef GAME_MOVIE_AUDIO_H
 #define GAME_MOVIE_AUDIO_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 typedef struct MovieAudio {
     int sema;
-    void *buffers;
-    void *times;
+    REF(void) buffers;
+    REF(void) times;
     int writeIndex;
     int readIndex;
     int filledCount;

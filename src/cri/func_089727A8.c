@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 
 struct Source {
@@ -12,7 +13,7 @@ struct Node {
     char pad00[0x1C];
     int kind;
     char pad20[0x1C];
-    struct Source *source;
+    REF(struct Source) source;
 };
 struct Info {
     int f0;
@@ -20,7 +21,7 @@ struct Info {
     int f18;
 };
 struct Out {
-    struct Info *info;
+    REF(struct Info) info;
     char pad04[0xC];
     int f10;
     char pad14[0x10];

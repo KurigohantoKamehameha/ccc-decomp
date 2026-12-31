@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/motion_pak_funcs.h"
 #include "game/chara_data_flags.h"
@@ -53,10 +54,10 @@ void CharaData_Free(CharacterData *data)
     File_Free(data->file);
     Model_Unload((Model *)&data->resource);
     if (data->f18)
-        File_Free((*(void **)&data->f18));
+        File_Free((*(REF(void) *)&data->f18));
     for (i = 0; i < 8; i++)
-        if (((void **)&data->motionPaks)[i])
-            MotionPak_Release((MotionPak *)(((void **)&data->motionPaks)[i]));
+        if (((REF(void) *)&data->motionPaks)[i])
+            MotionPak_Release((MotionPak *)(((REF(void) *)&data->motionPaks)[i]));
     if (data->uvAnimPak)
         UvAnimPak_Release((UvAnimPak *)data->uvAnimPak);
     if (!(data->flags & CHARA_DATA_SHARES_PAKS)) {
@@ -70,7 +71,7 @@ void CharaData_Free(CharacterData *data)
         }
     }
     if (data->flags & CHARA_DATA_PORTRAIT_LOADED)
-        Portrait_Free((*(void **)&data->id));
+        Portrait_Free((*(REF(void) *)&data->id));
     DList_Remove(&data->node);
     if (data) {
         Model_Dtor((Model *)&data->resource, 2);

@@ -1,6 +1,7 @@
 #ifndef GAME_SHOP_H
 #define GAME_SHOP_H
 
+#include "game/ref.h"
 #include "game/shop_slot.h"
 #include "game/byte_flag.h"
 #include "game/layout.h"
@@ -36,8 +37,8 @@ typedef struct Shop {
     char pad0[0x34];
     unsigned char done;
     char pad35[0xF];
-    void *vtable;
-    Mob *mob;
+    REF(void) vtable;
+    REF(Mob) mob;
     char pad4C[0x4];
     Layout indicator;
     FadeRect fade;
@@ -60,7 +61,7 @@ typedef struct Shop {
     ShopParams params;
     FileRef text;
     ScrollBar scrollBar;
-    const char *cursorPart;
+    REF(const char) cursorPart;
     int shopkeeper;
     int fDC8;
     int helpTab;

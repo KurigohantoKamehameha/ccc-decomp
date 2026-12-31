@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/effect_list.h"
 #include "game/effect.h"
@@ -73,9 +74,9 @@ void EffectList_Update(EffectList *effectList, float dt)
 }
 
 struct EffectFlagView {
-    void *data;
-    void *list;
-    void *pack;
+    REF(void) data;
+    REF(void) list;
+    REF(void) pack;
     char pad[0x90 - 12];
     unsigned short lo : 14;
     unsigned short drawnBack : 1;
@@ -147,7 +148,7 @@ static inline int Effect_IsActive(EffectContainsEntry *effect)
 }
 
 struct EffectListView {
-    EffectContainsEntry *tab;
+    REF(EffectContainsEntry) tab;
     int n;
 };
 
@@ -194,10 +195,10 @@ Effect *EffectList_New(EffectList *effectList, Addr data, Addr list, Addr pack, 
     return 0;
 }
 
-template <class T> struct Ref {
-    T *target;
+template <class T> struct HeldPointer {
+    REF(T) target;
 
-    Ref(T *t) : target(t) {}
+    HeldPointer(T *t) : target(t) {}
 };
 
 void EffectList_Delete(EffectList *effectList, Effect *effect)
@@ -207,7 +208,7 @@ void EffectList_Delete(EffectList *effectList, Effect *effect)
         return;
     for (i = 0; i < effectList->count; i++) {
         if (&effectList->effects[i] == effect) {
-            Ref<EffectList> list(effectList);
+            HeldPointer<EffectList> list(effectList);
             Effect_Release(&effectList->effects[i]);
             int zero = 0;
             int used = list.target->used - 1;

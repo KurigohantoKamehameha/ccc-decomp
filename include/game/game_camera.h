@@ -1,6 +1,7 @@
 #ifndef GAME_GAME_CAMERA_H
 #define GAME_GAME_CAMERA_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 #include "game/camera.h"
@@ -92,7 +93,7 @@ enum CameraUnitPoint {
 
 typedef struct GameCamera {
     char pad0[0x44];
-    void *vtable;
+    REF(void) vtable;
     unsigned int flags;
     char pad4C[0x4];
     Camera camera;

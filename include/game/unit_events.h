@@ -1,6 +1,7 @@
 #ifndef GAME_UNIT_EVENTS_H
 #define GAME_UNIT_EVENTS_H
 
+#include "game/ref.h"
 #include "game/stl.h"
 
 struct BattleUnit;
@@ -209,7 +210,7 @@ struct UnitPropShowEvent {
 
 struct PendingEntry {
     int frame;
-    BattleUnit *owner;
+    REF(BattleUnit) owner;
     int sounds[2];
     int bones[2];
     int effects[2];
@@ -252,11 +253,11 @@ struct UnitPattern {
 };
 
 struct UnitEffectHandle {
-    struct Effect *effect;
+    REF(struct Effect) effect;
     int flags;
     int sound;
     int bone;
-    BattleUnit *owner;
+    REF(BattleUnit) owner;
 
     UnitEffectHandle()
     {
@@ -279,7 +280,7 @@ struct UnitMessage {
     unsigned char applies, mode;
 };
 
-typedef struct BattleFile *BattleFilePtr;
+typedef REF(struct BattleFile) BattleFilePtr;
 
 #define UNIT_LIST(type, name) List<type> name
 

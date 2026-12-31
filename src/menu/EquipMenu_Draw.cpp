@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/layout_part_pos.h"
 #include "game/equip_menu.h"
 #include "game/panel_surface.h"
@@ -30,9 +31,17 @@
 
 extern "C" {
 extern const ScreenStateFunc EquipMenu_UpdateMain_method;
-extern const char *g_EquipMenuFont00Part, *g_EquipMenuEquioIcon00Part, *g_EquipMenuFont03Part, *g_EquipMenuSharX00Part2,
-    *g_EquipMenuSharNo0100Part, *g_EquipMenuEquipIcon03Part, *g_EquipEmptyText, *g_EquipMenuFont01Part,
-    *g_EquipMenuFont02Part, *g_EquipMenuSharNo0600Part, *g_EquipMenuSharNo0601Part;
+extern REF(const char) g_EquipMenuFont00Part;
+extern REF(const char) g_EquipMenuEquioIcon00Part;
+extern REF(const char) g_EquipMenuFont03Part;
+extern REF(const char) g_EquipMenuSharX00Part2;
+extern REF(const char) g_EquipMenuSharNo0100Part;
+extern REF(const char) g_EquipMenuEquipIcon03Part;
+extern REF(const char) g_EquipEmptyText;
+extern REF(const char) g_EquipMenuFont01Part;
+extern REF(const char) g_EquipMenuFont02Part;
+extern REF(const char) g_EquipMenuSharNo0600Part;
+extern REF(const char) g_EquipMenuSharNo0601Part;
 }
 
 inline void SetColor(Surface *surface, int color)

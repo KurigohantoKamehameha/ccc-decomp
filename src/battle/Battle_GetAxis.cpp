@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/actor.h"
 #include "game/vec_ops.h"
 #include "game/battle_funcs.h"
@@ -43,17 +44,17 @@ struct __attribute__((aligned(16))) Mtx {
 struct Mtx;
 
 struct Unit {
-    Actor *actor;
+    REF(Actor) actor;
     char p[0x14];
     int kind;
 };
 
 struct Ls {
-    Unit *u[4];
+    REF(Unit) u[4];
 
     Unit *Raw(int i) const { return u[i]; }
 
-    Unit *&operator[](int i) { return u[i]; }
+    REF(Unit) &operator[](int i) { return u[i]; }
 
     const Unit *Cr(int i) const { return u[i]; }
 };
@@ -102,7 +103,7 @@ inline void ReadBonePos(Pos3W &pos, Unit *unit, Mtx &matrix)
     Copy(pos, matrix.pos);
 }
 
-inline Unit *UnitAt(Unit **units, int index)
+inline Unit *UnitAt(REF(Unit) * units, int index)
 {
     return units[index];
 }

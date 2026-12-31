@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/new_size.h"
 #include "game/unsized.h"
@@ -17,13 +18,13 @@ inline void *operator new(NewSize, void *p)
 }
 
 struct A {
-    A() { LoadWaitState_Ctor((int **)this); }
+    A() { LoadWaitState_Ctor((REF(int) *)this); }
 
     int x[4];
 };
 
 struct R {
-    A *p;
+    REF(A) p;
 
     R(A *q) : p(q) {}
 };
@@ -40,7 +41,7 @@ void *LoadWaitState_New(void)
     return state;
 }
 
-int **LoadWaitState_Ctor(int **state)
+REF(int) * LoadWaitState_Ctor(REF(int) * state)
 {
     *state = (int *)&LoadWaitState_vtable;
     if (LoadWait_Create((int *)&LoadWaitState_vtable) != 0) {

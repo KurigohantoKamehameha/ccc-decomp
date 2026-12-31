@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/unsized.h"
 #include "game/frame_funcs.h"
@@ -760,26 +761,26 @@ int Movie_InitFrameBuffer(MovieVideo *movieVideo, void *mpeg, int count, int for
     movieVideo->sync = sync;
     movieVideo->sema = sceKernelCreateSema("lockSema", 0, 1, 1, 0);
     movieVideo->event = sceKernelCreateEventFlag("display_delay_flag", 0x200, 0, 0);
-    movieVideo->frames =
-        (void *)((void **)Heap_NewOrFail(Heap_Get(HEAP_GAME), movieVideo->frameCount * 4, 2, 0x10, HEAP_FILE, 0x9D));
-    if (!((void **)movieVideo->frames)) {
+    movieVideo->frames = (void *)((REF(void) *)Heap_NewOrFail(
+        Heap_Get(HEAP_GAME), movieVideo->frameCount * 4, 2, 0x10, HEAP_FILE, 0x9D));
+    if (!((REF(void) *)movieVideo->frames)) {
         ret = -1;
         goto fail;
     }
     for (i = 0; i < movieVideo->frameCount; i++)
-        ((void **)movieVideo->frames)[i] = 0;
+        ((REF(void) *)movieVideo->frames)[i] = 0;
     ret = sceMpegAvcQueryYCbCrSize(((void *)movieVideo->mpeg), 1, 480, 272, &size);
     if (ret)
         goto fail;
     for (i = 0; i < movieVideo->frameCount; i++) {
-        ((void **)movieVideo->frames)[i] = Heap_NewOrFail(Heap_Get(HEAP_GAME), size, 2, 0x40, HEAP_FILE, 0x9D);
-        if (!((void **)movieVideo->frames)[i]) {
+        ((REF(void) *)movieVideo->frames)[i] = Heap_NewOrFail(Heap_Get(HEAP_GAME), size, 2, 0x40, HEAP_FILE, 0x9D);
+        if (!((REF(void) *)movieVideo->frames)[i]) {
             ret = -1;
             goto fail;
         }
     }
     for (i = 0; i < movieVideo->frameCount; i++) {
-        ret = sceMpegAvcInitYCbCr(((void *)movieVideo->mpeg), 1, 480, 272, ((void **)movieVideo->frames)[i]);
+        ret = sceMpegAvcInitYCbCr(((void *)movieVideo->mpeg), 1, 480, 272, ((REF(void) *)movieVideo->frames)[i]);
         if (ret)
             goto fail;
     }
@@ -802,14 +803,14 @@ int Movie_InitFrameBuffer(MovieVideo *movieVideo, void *mpeg, int count, int for
     movieVideo->frameBuffer = (void *)base;
     goto end;
 fail:
-    if (((void **)movieVideo->frames)) {
+    if (((REF(void) *)movieVideo->frames)) {
         for (i = 0; i < movieVideo->frameCount; i++) {
-            if (((void **)movieVideo->frames)[i]) {
-                Heap_FreeOrFail(Heap_Get(HEAP_GAME), ((void **)movieVideo->frames)[i]);
-                ((void **)movieVideo->frames)[i] = 0;
+            if (((REF(void) *)movieVideo->frames)[i]) {
+                Heap_FreeOrFail(Heap_Get(HEAP_GAME), ((REF(void) *)movieVideo->frames)[i]);
+                ((REF(void) *)movieVideo->frames)[i] = 0;
             }
         }
-        Heap_FreeOrFail(Heap_Get(HEAP_GAME), ((void **)movieVideo->frames));
+        Heap_FreeOrFail(Heap_Get(HEAP_GAME), ((REF(void) *)movieVideo->frames));
         movieVideo->frames = (void *)0;
     }
     if (((void *)movieVideo->times)) {
@@ -829,7 +830,7 @@ typedef struct Packet {
     char data[0x800];
 } Packet;
 
-int Movie_FillRing(int argc, MovieRing **argp)
+int Movie_FillRing(int argc, REF(MovieRing) * argp)
 {
     int size = 0;
     MovieRing *movieRing = *argp;

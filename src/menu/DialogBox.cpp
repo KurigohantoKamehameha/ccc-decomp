@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/by_language.h"
 #include "game/dialog_box_funcs.h"
 #include "game/dialog_globals.h"
@@ -37,9 +38,9 @@ int DialogBox_GetTextLayer(void)
 
 typedef struct Item {
     char pad0[0x1C];
-    char *text;
+    REF(char) text;
     char pad20[4];
-    TextScroll *scroll;
+    REF(TextScroll) scroll;
     char pad28[0x38 - 0x28];
     float x;
     char pad3C[0x58 - 0x3C];
@@ -122,7 +123,7 @@ struct Sub1 {
     char pad14[0x8];
     int data;
     char pad20[0x4];
-    struct TextScroll *scroll;
+    REF(struct TextScroll) scroll;
     char pad28[0x10];
     float baseX;
     char pad3C[0x1C];

@@ -1,8 +1,12 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/unsized.h"
-struct Object { void (**table)(void *); };
-extern struct Object *D_08AF113C[UNSIZED], *D_08AF1140[UNSIZED], *D_08AF1144[UNSIZED];
-extern void *D_08AF1138[UNSIZED];
+typedef void (*Method)(void *);
+struct Object { REF(REF_OF(Method)) table; };
+extern REF(struct Object) D_08AF113C[UNSIZED];
+extern REF(struct Object) D_08AF1140[UNSIZED];
+extern REF(struct Object) D_08AF1144[UNSIZED];
+extern REF(void) D_08AF1138[UNSIZED];
 extern char D_08AF1168[0xFC];
 extern int D_08AF1134;
 extern void func_08977070(void *);

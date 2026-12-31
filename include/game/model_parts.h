@@ -1,6 +1,7 @@
 #ifndef GAME_MODEL_PARTS_H
 #define GAME_MODEL_PARTS_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 enum MaterialCmdsFlag {
@@ -27,7 +28,7 @@ enum ModelTweenMode {
 
 typedef struct ModelBoneCmds {
     int type;
-    unsigned int *commands;
+    REF(unsigned int) commands;
 } ModelBoneCmds;
 
 typedef struct BoneTween {
@@ -50,10 +51,10 @@ typedef struct BoneTweens {
 } BoneTweens;
 
 typedef struct ModelPartCmds {
-    unsigned int *commands;
-    unsigned int *end;
+    REF(unsigned int) commands;
+    REF(unsigned int) end;
     unsigned int flags;
-    BoneTweens *tweens;
+    REF(BoneTweens) tweens;
 } ModelPartCmds;
 
 typedef struct UvTween {
@@ -95,9 +96,9 @@ typedef struct MaterialTween {
 } MaterialTween;
 
 typedef struct ModelMaterialCmds {
-    unsigned int *commands;
+    REF(unsigned int) commands;
     unsigned int flags;
-    MaterialTween *tween;
+    REF(MaterialTween) tween;
     unsigned char alpha;
     char padD[0x3];
 } ModelMaterialCmds;

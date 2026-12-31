@@ -1,3 +1,5 @@
+#include "game/ref.h"
+
 struct Level { unsigned char volume[4]; int addPitch; };
 struct Param {
     int group, bank, sustain;
@@ -31,11 +33,13 @@ struct Voice {
 extern int D_08A2C494;
 extern unsigned D_08AF4EC0;
 extern struct Voice D_08AF4ED4[];
-extern struct Voice *D_08AF5CF8[], *D_08AF5C78[], *D_08AF5D78[];
+extern REF(struct Voice) D_08AF5CF8[];
+extern REF(struct Voice) D_08AF5C78[];
+extern REF(struct Voice) D_08AF5D78[];
 extern unsigned D_08AF4EC8, D_08AF4ECC, D_08AF4ED0;
 extern unsigned D_08AF5BD4;
 extern int D_08AF5BD8[];
-extern struct Voice *func_0899E318(unsigned *, struct Voice **, unsigned *, struct Voice **, int);
+extern struct Voice *func_0899E318(unsigned *, REF(struct Voice) *, unsigned *, REF(struct Voice) *, int);
 extern int sceSasSetKeyOff(int);
 extern int sceKernelLockLwMutex(void *, int, void *);
 extern int sceKernelUnlockLwMutex(void *, int);

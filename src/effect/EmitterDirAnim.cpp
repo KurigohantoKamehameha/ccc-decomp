@@ -51,8 +51,7 @@ void EmitterDirAnim_Interpolate(void *anim, void *out, void *keys, unsigned char
         Vfpu_Vec3Lerp((Vec3 *)out, (Vec3 *)(&((K *)current)->a), (Vec3 *)(&((K *)current)->b), ratio);
     } else if (isSpline == KEY_CURVE_SPLINE) {
         E *e0, *e1, *e2, *e3;
-        KeyAnim_GetSplineKeys((Addr)anim, (UAddr)keys, stride, (unsigned int *)&e0, (unsigned int *)&e1,
-            (unsigned int *)&e2, (unsigned int *)&e3);
+        KeyAnim_GetSplineKeys((Addr)anim, (UAddr)keys, stride, (UAddr *)&e0, (UAddr *)&e1, (UAddr *)&e2, (UAddr *)&e3);
         sceVfpuVector3Hermite(out, &e0->v, &e1->v, &e2->v, &e3->v, ratio);
     }
 }

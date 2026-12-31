@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/unsized.h"
 #include "game/types.h"
 #include "game/camera_funcs.h"
@@ -23,17 +24,17 @@ struct Bone {
 
 struct Skeleton {
     int count;
-    Bone *bones;
+    REF(Bone) bones;
     char pad08[8];
     int materialCount;
     int f14;
     int meshCount;
-    struct Mesh *meshes;
+    REF(struct Mesh) meshes;
     char pad20[0x18];
     Vec3 center;
     float radius;
     int f48;
-    struct MatrixTable *matrixTable;
+    REF(struct MatrixTable) matrixTable;
 };
 
 struct MaterialUpdate {
@@ -45,7 +46,7 @@ struct MaterialUpdate {
 
 struct ModelTransform {
     unsigned flags;
-    struct Skeleton *skeleton;
+    REF(struct Skeleton) skeleton;
     char pad08[8];
     Vec4 position;
     Vec4 rotation;
@@ -53,18 +54,18 @@ struct ModelTransform {
     char pad34[0xC];
     Mat4 world;
     char pad80[0xB0];
-    Mat4 *matrices;
-    Mat4 *boneTransforms;
+    REF(Mat4) matrices;
+    REF(Mat4) boneTransforms;
     char pad138[0xC];
     unsigned char alpha;
     char pad145[0xAF];
-    struct MatrixPatch *patches;
+    REF(struct MatrixPatch) patches;
     int patchCount;
-    void *commands;
+    REF(void) commands;
     unsigned commandBytes;
     char pad204[0xC];
-    struct MaterialUpdate *updates;
-    void *materialData;
+    REF(struct MaterialUpdate) updates;
+    REF(void) materialData;
     unsigned materialBytes;
 };
 
@@ -89,23 +90,23 @@ static inline void TranslateMatrix(Mat4 *out, Mat4 *matrix, Vec4 *position)
 struct DrawRange {
     signed char strip;
     int count;
-    void *vertices;
+    REF(void) vertices;
 };
 
 struct MeshBatch {
     int count, type, format, parameter;
-    DrawRange *ranges;
+    REF(DrawRange) ranges;
 };
 
 struct MeshGroup {
     int f0, material, count;
-    MeshBatch *batches;
+    REF(MeshBatch) batches;
 };
 
 struct Mesh {
     char pad00[0x20];
     int count, bone;
-    MeshGroup *groups;
+    REF(MeshGroup) groups;
     unsigned flags;
     char pad30[8];
 };
@@ -116,7 +117,7 @@ struct ClipPlane {
     char pad14[12];
 };
 
-extern "C" char *g_Camera;
+extern "C" REF(char) g_Camera;
 extern "C" ClipPlane g_ClipPlanes[UNSIZED];
 extern "C" void ModelClip_TransformPlane(ClipPlane *, const ClipPlane *, const Mat4 *);
 extern "C" float sqrtf(float);

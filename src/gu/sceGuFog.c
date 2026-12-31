@@ -1,5 +1,7 @@
-typedef struct GuCtx { unsigned int *start, *stall, *current; int tail[60]; } GuCtx;
-extern GuCtx *D_08AF2CCC;
+#include "game/ref.h"
+
+typedef struct GuCtx { REF(unsigned int) start; REF(unsigned int) stall; REF(unsigned int) current; int tail[60]; } GuCtx;
+extern REF(GuCtx) D_08AF2CCC;
 static inline void sendCommandi(GuCtx *gu, int cmd, int argument) { *(gu->current++) = (cmd << 24) | argument; }
 static inline void sendCommandf(GuCtx *gu, int cmd, float argument) { union { float f; unsigned int i; } t; t.f = argument; sendCommandi(gu, cmd, t.i >> 8); }
 

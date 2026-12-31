@@ -1,4 +1,6 @@
-struct Work { char pad00[0x28]; char header[0x17C]; int status; void *loader; };
+#include "game/ref.h"
+
+struct Work { char pad00[0x28]; char header[0x17C]; int status; REF(void) loader; };
 extern const char D_08A229B0[], D_08A229E0[];
 extern void func_0897C300(void *, int *);
 extern int func_0897577C(struct Work *);

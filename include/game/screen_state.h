@@ -1,6 +1,7 @@
 #ifndef GAME_SCREEN_STATE_H
 #define GAME_SCREEN_STATE_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 #if defined(__cplusplus) && defined(CCC_PORT)
@@ -8,7 +9,7 @@
 struct ScreenStateFunc {
     short delta;
     short index;
-    void *func;
+    REF(void) func;
 
     bool operator==(const ScreenStateFunc &other) const
     {
@@ -24,7 +25,7 @@ typedef void (ScreenObject::*ScreenStateFunc)();
 typedef struct ScreenStateFunc {
     short delta;
     short index;
-    void *func;
+    REF(void) func;
 } ScreenStateFunc;
 #endif
 

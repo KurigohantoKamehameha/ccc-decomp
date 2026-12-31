@@ -1,7 +1,8 @@
+#include "game/ref.h"
 #include "game/unsized.h"
 typedef struct W W;
 extern int D_08AF2544;
-extern void *D_08AF2548;
+extern REF(void) D_08AF2548;
 extern int D_08AF254C;
 extern char D_08A24438[UNSIZED];
 extern char D_08A24444[UNSIZED];
@@ -14,8 +15,8 @@ int func_0897FE64(void *);
 int func_0897F3F8(void *);
 struct W
 {
-  void *f0;
-  void *f4;
+  REF(void) f0;
+  REF(void) f4;
   int f8;
   char p0[0x28 - 0xC];
   char f28[0x88 - 0x28];
@@ -25,7 +26,7 @@ struct W
   char p2[0xC8 - 0xAC];
   char fC8[4];
 };
-int criFsWriter_Create(struct W **out)
+int criFsWriter_Create(REF(struct W) *out)
 {
   struct W *s;
   char *new_var;

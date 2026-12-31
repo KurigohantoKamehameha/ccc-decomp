@@ -1,6 +1,7 @@
 #ifndef GAME_DUNGEON_SELECT_H
 #define GAME_DUNGEON_SELECT_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 #include "game/layout.h"
@@ -27,7 +28,7 @@ typedef struct DungeonSelect {
     char pad14[0x20];
     unsigned char done;
     char pad35[0xF];
-    void *vtable;
+    REF(void) vtable;
     char pad48[0x8];
     Layout background;
     Layout main;
@@ -45,8 +46,8 @@ typedef struct DungeonSelect {
     float scrollX;
     float scrollY;
     char pad2F8[0x8];
-    void *data;
-    DungeonFloor *entries;
+    REF(void) data;
+    REF(DungeonFloor) entries;
     int entryCount;
     int requestArea;
     int requestEntry;

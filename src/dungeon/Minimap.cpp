@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/treasure.h"
 #include "game/array_funcs.h"
@@ -54,7 +55,7 @@ typedef struct RoomObj {
 
 typedef struct Room {
     char pad0[0x18];
-    RoomObj *obj;
+    REF(RoomObj) obj;
 } Room;
 
 typedef struct Cell {

@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/unsized.h"
 #include "game/dispatch.h"
@@ -87,13 +88,13 @@ void IfModel_RequestPack(int index)
 
 void IfModel_ReleaseAllPacks(void)
 {
-    unsigned char **namePtr;
+    REF(unsigned char) * namePtr;
     int index;
     char *fmt;
     unsigned char buf[256];
     index = 0;
     fmt = s_pack_s_pak;
-    namePtr = (unsigned char **)&g_IfModelNames;
+    namePtr = (REF(unsigned char) *)&g_IfModelNames;
     do {
         sprintf((char *)buf, fmt, *namePtr);
         Pak_ReleaseByName((Addr)buf);
@@ -212,7 +213,7 @@ void IfModel_Draw(IfModel *model)
 
 struct IfModel2 {
     char pad[0x48];
-    Mob *mob;
+    REF(Mob) mob;
     char pad4C[4];
     int bank;
     int layoutId;

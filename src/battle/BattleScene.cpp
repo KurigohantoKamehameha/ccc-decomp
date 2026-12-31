@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/unsized.h"
 #include "game/game_camera.h"
@@ -47,7 +48,7 @@
 using namespace vec_ops;
 
 extern "C" {
-extern char *g_BattleVoiceBases[UNSIZED];
+extern REF(char) g_BattleVoiceBases[UNSIZED];
 extern int g_BattleStartVoices[UNSIZED][2];
 }
 
@@ -75,7 +76,7 @@ void Battle_DrawTask(Battle *battle)
     Battle_EndResume(battle);
 }
 
-static inline int HasUnit(BattleUnit **units, int i)
+static inline int HasUnit(REF(BattleUnit) * units, int i)
 {
     if (i < 0 || i >= 4)
         return 0;
@@ -84,7 +85,7 @@ static inline int HasUnit(BattleUnit **units, int i)
 
 void Battle_PlaceForTurn(Battle *battle)
 {
-    BattleUnit **units = battle->units;
+    REF(BattleUnit) *units = battle->units;
     BattleUnit *first = units[0];
     if (first) {
         BattleUnit_SetState(first, 0, 0);
@@ -244,7 +245,7 @@ int Battle_GetPairVoice(Battle *battle, int unused)
 {
     int result = -1;
     int kind[2], character[2];
-    BattleUnit **units = battle->units;
+    REF(BattleUnit) *units = battle->units;
     for (int i = 0; i < 2; ++i) {
         if (HasUnit(units, i)) {
             BattleUnit *unit = Battle_UnitAt(units, i);
@@ -312,7 +313,7 @@ void Battle_GetBasePositions(Battle *battle, int mode, UnitPosition *left, UnitP
     *left = zero;
     ClearPosition(zero);
     *right = zero;
-    BattleUnit **units = battle->units;
+    REF(BattleUnit) *units = battle->units;
     switch (mode) {
     case 0:
         left->x = -1.0f;
@@ -396,7 +397,7 @@ void Battle_StartBgm(Battle *battle)
     Atrac *stream = (Atrac *)&g_Sound->channels;
     battle->savedTrack = stream->voiceId;
 
-    BattleUnit **units = battle->units;
+    REF(BattleUnit) *units = battle->units;
     BattleUnit *secondUnit = units[1];
     int second = -1;
     if (secondUnit) {
@@ -478,7 +479,7 @@ static inline bool HasEffect(BattleUnit *unit, unsigned flag)
     return count > 0;
 }
 
-inline BattleUnit *At(BattleUnit **u, int i)
+inline BattleUnit *At(REF(BattleUnit) * u, int i)
 {
     if (i < 0 || i >= 4)
         return 0;
@@ -518,8 +519,8 @@ int Battle_CheckUnitDown(Battle *battle, int i, unsigned char onlyChecks)
 }
 
 typedef struct UnitStep {
-    BattleUnit *unit;
-    BattleUnit **slots;
+    REF(BattleUnit) unit;
+    REF(REF(BattleUnit)) slots;
     int index;
 } UnitStep;
 
@@ -527,7 +528,7 @@ void Battle_RunUnitEvents(Battle *battle)
 {
     int index = 0;
     unsigned short inRange = 1;
-    BattleUnit **slots = battle->units;
+    REF(BattleUnit) *slots = battle->units;
     do {
         BattleUnit *unit = (index < 0 || !inRange) ? 0 : *slots;
         if (unit) {
@@ -635,15 +636,15 @@ struct Un {
 };
 
 struct Ut {
-    In *actor;
+    REF(In) actor;
     char pad4[0x4];
-    Un *master;
+    REF(Un) master;
     char padC[0xC];
     int kind;
 };
 
 struct Ls {
-    Ut *u[4];
+    REF(Ut) u[4];
 
     Ut *At(int i) const
     {
@@ -722,7 +723,7 @@ int Battle_GetStoryVoice(Battle *battle)
     return voice;
 }
 
-inline bool Has(BattleUnit **u, int i)
+inline bool Has(REF(BattleUnit) * u, int i)
 {
     bool r = At(u, i) != 0;
     return r;
@@ -773,7 +774,7 @@ void Battle_PlayStartVoice(Battle *battle, int side)
             }
         }
         int isServant = IsMainServant(sides.kind[0]);
-        BattleUnit **units = battle->units;
+        REF(BattleUnit) *units = battle->units;
         Rng rng;
         if (isServant || sides.kind[0] == CHARA_ELIZABETH_PARTNER || sides.kind[0] == CHARA_GAWAIN ||
             sides.kind[0] == CHARA_GAWAIN_2) {

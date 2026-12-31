@@ -1,6 +1,8 @@
 #ifndef GAME_ITEM_FUNCS_H
 #define GAME_ITEM_FUNCS_H
 
+#include "game/ref.h"
+
 typedef struct ItemParam ItemParam;
 
 #ifdef __cplusplus

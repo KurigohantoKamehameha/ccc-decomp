@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/battle_effect_paths.h"
 #include "game/battle_effect_funcs.h"
@@ -221,7 +222,7 @@ struct Owner {
     Config config;
     char state[0x300];
     int current;
-    Item *items[3];
+    REF(Item) items[3];
     int count, step;
     int indices[2];
     unsigned char active, ready;

@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/new_size.h"
 #include "game/unsized.h"
@@ -377,7 +378,7 @@ struct A {
     char p[0x14];
     int slot;
     char q[0x8DC - 0x18];
-    unsigned int *model;
+    REF(unsigned int) model;
 };
 
 void BattleUnit_PlayMotion(BattleUnit *unit, int id, int mode)
@@ -492,7 +493,7 @@ struct Anim {
 struct IsStateDoneCamera {
     char p[0x558];
     float time;
-    Anim *anim;
+    REF(Anim) anim;
 
     bool Late() { return (float)anim->length <= time; }
 
@@ -1301,7 +1302,7 @@ inline bool HasEffect18(BattleUnit *unit)
 {
     int count = 0;
     for (int i = 0; i < 7; i++)
-        if (HasEffectBit((const int (*)[3])(unit->effects), i, 0x18))
+        if (HasEffectBit((const int ( *) [ 3 ] )(unit->effects), i, 0x18))
             count++;
     return count > 0;
 }
@@ -1979,7 +1980,7 @@ inline bool HasEffect18(BattleUnit *unit, int f)
 {
     int n = 0;
     for (int i = 0; i < 7; i++)
-        if (HasEffectBit((const int (*)[3])(&unit->effects), i, f))
+        if (HasEffectBit((const int ( *) [ 3 ] )(&unit->effects), i, f))
             n++;
     return n > 0;
 }
@@ -2401,7 +2402,7 @@ template <void (*Clear)(ListHead *), class T> inline void DestroyList(List<T> *l
     if (list) {
         Clear((ListHead *)list);
         if (list->head)
-            Mem_Free(GetHead(list->head));
+            Mem_Free(GetHead<TNode<T> >(list->head));
     }
 }
 

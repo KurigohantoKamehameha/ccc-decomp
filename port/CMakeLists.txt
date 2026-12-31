@@ -8,11 +8,6 @@ option(CCC_SANITIZE "Build the port's own code with the address and undefined be
 option(CCC_SANITIZE_GAME "With CCC_SANITIZE: look for memory errors in the game's code too" OFF)
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 
-if(NOT CMAKE_SIZEOF_VOID_P EQUAL 4)
-    message(FATAL_ERROR "The game code still keeps pointers in int, so the target has to be 32-bit. "
-                        "Use a preset (cmake --list-presets) or a file in port/cmake.")
-endif()
-
 set(GEN ${CMAKE_CURRENT_BINARY_DIR}/generated)
 file(MAKE_DIRECTORY ${GEN})
 
@@ -56,13 +51,38 @@ add_custom_command(OUTPUT ${GEN}/data.s ${GEN}/pointed_functions.c
     DEPENDS tools/pointed_functions.txt ${CCC_ROOT}/symbols/symbol_addrs.txt ${CCC_ROOT}/symbols/matches.tsv tools/gen_data.py
             ${NAMING_SOURCES} VERBATIM)
 
+# On 64-bit systems pointers in the game's memory are a small class (compat/ref64.h), so its C files are compiled as C++ there.
+set(GAME_CXX_STANDARD 98)
+if(NOT CMAKE_SIZEOF_VOID_P EQUAL 4)
+    set(GAME_CXX_STANDARD 17)
+    set(ALL_SOURCES ${GAME_SOURCES})
+    set(GAME_SOURCES)
+    foreach(source ${ALL_SOURCES})
+        if(source MATCHES "\\.c$")
+            get_filename_component(name ${source} NAME_WE)
+            file(CONFIGURE OUTPUT ${GEN}/c/${name}.cpp CONTENT "#define PORT_C_FILE\nextern \"C\" {\n#include \"${source}\"\n}\n" @ONLY)
+            set_property(SOURCE ${GEN}/c/${name}.cpp APPEND PROPERTY OBJECT_DEPENDS ${source})
+            list(APPEND GAME_SOURCES ${GEN}/c/${name}.cpp)
+        else()
+            list(APPEND GAME_SOURCES ${source})
+        endif()
+    endforeach()
+endif()
+
+# C functions may end without a value; as C++ the compiler would leave out everything that leads there.
+if(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+    set(C_AS_CXX -fno-strict-return)
+else()
+    set(C_AS_CXX -fsanitize=unreachable -fsanitize-trap=unreachable)
+endif()
+
 add_library(ccc_game OBJECT ${GAME_SOURCES} ${GEN}/data.s ${GEN}/pointed_functions.c compat/english.cpp compat/game_text.cpp compat/gu_matrix.c compat/label_text.cpp compat/libc.c compat/menu_pointer.cpp compat/mod_files.cpp
     compat/name_typing.cpp compat/pc_settings.cpp compat/backlog_voice.cpp compat/button_names.cpp compat/fast_forward.cpp compat/free_camera.cpp compat/gamepad_light.cpp compat/photo_mode.cpp compat/quick_save.cpp compat/reading.cpp compat/subtitles.cpp compat/text_lines.cpp compat/vector.cpp compat/vibration.cpp
     compat/wide.cpp)
 target_include_directories(ccc_game PRIVATE ${CCC_ROOT}/include compat)
 file(GLOB OWN_SOURCES compat/*.cpp)
 set_source_files_properties(${OWN_SOURCES} PROPERTIES COMPILE_DEFINITIONS PORT_OWN_CODE)
-set_target_properties(ccc_game PROPERTIES C_STANDARD 11 CXX_STANDARD 98 CXX_EXTENSIONS ON C_EXTENSIONS ON
+set_target_properties(ccc_game PROPERTIES C_STANDARD 11 CXX_STANDARD ${GAME_CXX_STANDARD} CXX_EXTENSIONS ON C_EXTENSIONS ON
     POSITION_INDEPENDENT_CODE OFF)
 target_compile_options(ccc_game PRIVATE
     $<$<COMPILE_LANGUAGE:C,CXX>:-include ${CMAKE_CURRENT_SOURCE_DIR}/compat/compat.h>
@@ -77,6 +97,7 @@ target_compile_options(ccc_game PRIVATE
     $<$<COMPILE_LANGUAGE:C>:-fcommon>
     # `new` may return null in this game, and the code after it expects that.
     $<$<COMPILE_LANGUAGE:CXX>:-fcheck-new>
+    $<$<AND:$<COMPILE_LANGUAGE:CXX>,$<NOT:$<EQUAL:${CMAKE_SIZEOF_VOID_P},4>>>:${C_AS_CXX}>
     # Files have private classes and inline helpers with the same name. Without this the linker would keep only one of them.
     # Clang has no such option: compat.h makes helpers private, and tests/names.py looks for classes.
     $<$<COMPILE_LANG_AND_ID:CXX,GNU>:-fno-weak>

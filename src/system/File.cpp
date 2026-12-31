@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/binder_funcs.h"
 #include "game/chunk_funcs.h"
@@ -17,7 +18,7 @@
 #include "game/psp_funcs.h"
 
 extern "C" {
-extern void *g_FileSysWork;
+extern REF(void) g_FileSysWork;
 extern int g_PowerCallbackId;
 int sceUmdCheckMedium(void);
 int sceUmdWaitDriveStatCB(int, int);
@@ -255,14 +256,14 @@ void File_WaitClose(Addr loader)
     }
 }
 
-typedef int (*Fn)(int);
+typedef int (*Fn)(Addr);
 
 int File_PickHeap(int heap, Addr path)
 {
     if (heap == -1) {
         heap = HEAP_GAME;
-        if ((*(Fn *)&g_FileHeapPicker))
-            heap = (*(Fn *)&g_FileHeapPicker)(path);
+        if (g_FileHeapPicker)
+            heap = ((Fn)g_FileHeapPicker)(path);
     }
     return heap;
 }

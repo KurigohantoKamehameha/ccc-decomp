@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/particle.h"
 #include "game/bone_funcs.h"
@@ -823,7 +824,7 @@ FORCE_INLINE void PauseModel(Particle *particle)
 
 FORCE_INLINE void AddBonePos(Effect *effect, Vec3 &pos, Vec4A &t)
 {
-    Bone_LoadPositionOrZero((Vec4 *)&t, (Model **)effect->skeleton, g_EffectRenderContext.kind - ATTACH_BONE_FIRST);
+    Bone_LoadPositionOrZero((Vec4 *)&t, (REF(Model) *)effect->skeleton, g_EffectRenderContext.kind - ATTACH_BONE_FIRST);
     Vfpu_Vec3Add(&pos, (Vec3 *)&t, &pos);
 }
 
@@ -954,14 +955,14 @@ FORCE_INLINE Mat44A *TurnByCamera(Vec3 &pos, Mat44A *a, Mat44A &t)
 
 FORCE_INLINE Mat44A *TurnByModel(Effect *effect, Vec3 &pos, Mat44A *a, Mat44A &t)
 {
-    Model_GetRotation((char **)effect->skeleton, &t);
+    Model_GetRotation((REF(char) *)effect->skeleton, &t);
     Mat4_TransformPoint((float *)&pos, (float *)&pos, (float *)&t);
     return UseMatrix(a, &t);
 }
 
 FORCE_INLINE Mat44A *TurnByBone(Effect *effect, Vec3 &pos, Mat44A *a, Mat44A &t)
 {
-    Bone_LoadRotation((float *)&t, (Model **)effect->skeleton, g_EffectRenderContext.kind - ATTACH_BONE_FIRST);
+    Bone_LoadRotation((float *)&t, (REF(Model) *)effect->skeleton, g_EffectRenderContext.kind - ATTACH_BONE_FIRST);
     Mat4_TransformPoint((float *)&pos, (float *)&pos, (float *)&t);
     return UseMatrix(a, &t);
 }
@@ -1080,7 +1081,7 @@ float Particle_BuildMatrix(Particle *particle, Mat44A *out, int arg2)
                         AddModelPosXz(effect, pos, t);
                     } else if (g_EffectRenderContext.follow == FOLLOW_ROTATION) {
                         Mat44A t;
-                        Model_GetRotation((char **)effect->skeleton, &t);
+                        Model_GetRotation((REF(char) *)effect->skeleton, &t);
                         Vfpu_Mat4Copy(&a, &t);
                         par = &a;
                         a.m[3][1] = 0.0f;
@@ -1843,7 +1844,7 @@ void Particle_GetAttachPos(Particle *particle, Vec3 *out, Emitter *emitter, Addr
                 Vfpu_Vec3Add(&pos, &tmp, &pos);
             } else if (mode == FOLLOW_ROTATION) {
                 Mat4A tmp;
-                Model_GetRotation((char **)skeleton, &tmp);
+                Model_GetRotation((REF(char) *)skeleton, &tmp);
                 Mat4_TransformPoint((float *)&pos, (const float *)&pos, (const float *)&tmp);
             }
         }
@@ -1854,11 +1855,11 @@ void Particle_GetAttachPos(Particle *particle, Vec3 *out, Emitter *emitter, Addr
             if (skeleton) {
                 if (mode == FOLLOW_POSITION) {
                     Vec3A tmp;
-                    Bone_LoadPositionOrZero((Vec4 *)&tmp, (Model **)skeleton, attachKind - ATTACH_BONE_FIRST);
+                    Bone_LoadPositionOrZero((Vec4 *)&tmp, (REF(Model) *)skeleton, attachKind - ATTACH_BONE_FIRST);
                     Vfpu_Vec3Add(&pos, (Vec3 *)&tmp, &pos);
                 } else if (mode == FOLLOW_ROTATION) {
                     Mat4A tmp;
-                    Bone_LoadRotation((float *)&tmp, (Model **)skeleton, attachKind - ATTACH_BONE_FIRST);
+                    Bone_LoadRotation((float *)&tmp, (REF(Model) *)skeleton, attachKind - ATTACH_BONE_FIRST);
                     Mat4_TransformPoint((float *)&pos, (const float *)&pos, (const float *)&tmp);
                 }
             }

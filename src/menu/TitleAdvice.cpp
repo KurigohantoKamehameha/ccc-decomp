@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/mob.h"
 #include "game/title_advice.h"
@@ -63,7 +64,7 @@ void TitleAdvice_Start(TitleAdvice *advice)
 
 struct B {
     int x;
-    void *p;
+    REF(void) p;
 };
 
 void TitleAdvice_Draw(TitleAdvice *advice)
@@ -74,7 +75,7 @@ void TitleAdvice_Draw(TitleAdvice *advice)
 
 struct Animation {
     unsigned int flags;
-    void *layout;
+    REF(void) layout;
 };
 
 static inline bool IsCirclePressed()

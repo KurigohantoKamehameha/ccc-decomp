@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/string_list.h"
 #include "game/file_funcs.h"
@@ -30,7 +31,7 @@ struct E {
 
 struct L {
     int n;
-    struct E *e;
+    REF(struct E) e;
 };
 
 const char *StringList_Find(void *list, int key)

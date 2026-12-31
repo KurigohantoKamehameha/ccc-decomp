@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/unsized.h"
 #include "game/dispatch.h"
@@ -72,7 +73,7 @@
 extern "C" {
 extern int g_MainMenuMotionCount;
 extern int g_MainMenuSubMotionCount;
-extern const char *const g_MainMenuGaugeImages[3];
+extern REF(const char) const g_MainMenuGaugeImages[3];
 extern const PartId g_MainMenuParts[11];
 extern const int g_Round1Triggers[2];
 extern const int g_Round2Triggers[2];
@@ -81,28 +82,28 @@ extern const int g_Round4Triggers[2];
 extern const int g_Round5Triggers[2];
 extern const int g_Round6Triggers[2];
 extern const int g_Round7Triggers[2];
-extern const char *g_MainMenuMainServantImgPart;
-extern const char *g_MainMenuSharNo0001Part;
-extern const char *g_MainMenuMainMasterImgPart;
-extern const char *g_MainMenuSharNo0002Part;
-extern const char *g_MainMenuSharNo0100Part;
-extern const char *g_MainMenuMainMoneyPart;
-extern const char *g_MainMenuFont00Part;
-extern const char *g_MainMenuSharNo0000Part;
-extern const char *g_MainMenuMainHpGatePart;
-extern const char *g_MainMenuSharNo0001Part2;
-extern const char *g_MainMenuMainMpGage00Part;
-extern const char *g_MainMenuSharNo0002Part2;
-extern const char *g_MainMenuMainMpGage01Part;
+extern REF(const char) g_MainMenuMainServantImgPart;
+extern REF(const char) g_MainMenuSharNo0001Part;
+extern REF(const char) g_MainMenuMainMasterImgPart;
+extern REF(const char) g_MainMenuSharNo0002Part;
+extern REF(const char) g_MainMenuSharNo0100Part;
+extern REF(const char) g_MainMenuMainMoneyPart;
+extern REF(const char) g_MainMenuFont00Part;
+extern REF(const char) g_MainMenuSharNo0000Part;
+extern REF(const char) g_MainMenuMainHpGatePart;
+extern REF(const char) g_MainMenuSharNo0001Part2;
+extern REF(const char) g_MainMenuMainMpGage00Part;
+extern REF(const char) g_MainMenuSharNo0002Part2;
+extern REF(const char) g_MainMenuMainMpGage01Part;
 extern int g_MainMenuDigits[UNSIZED];
 extern int g_MainMenuSmallDigits[UNSIZED];
-extern const char *g_MainMenuTriggerParts[4];
+extern REF(const char) g_MainMenuTriggerParts[4];
 extern char g_MainMenuDtorNode[];
 extern int __record_needed_destruction(void *);
 extern char g_MainMenuSgPakName[UNSIZED];
 extern char g_MainMenuSgTxbPath[UNSIZED];
 extern StateOf<MainMenuParams> *MainMenuState_Ctor(StateOf<MainMenuParams> *s);
-extern const char *g_MainMenuDigitImages[10];
+extern REF(const char) g_MainMenuDigitImages[10];
 extern ScreenStateFunc MainMenu_NoState_method;
 extern char s_interface_mainmenu_0000_dat[UNSIZED], s_interface_mainmenu_0001_dat[UNSIZED],
     s_interface_mainmenu_i_cur_dat[UNSIZED], s_interface_mainmenu_i_back_dat[UNSIZED],
@@ -283,13 +284,14 @@ void MainMenu_SetupLayouts(MainMenu *menu)
     memcpy(parts, g_MainMenuParts, sizeof(parts));
     for (unsigned int i = 0; i < 11; i++)
         Layout_SetPartNamed(&menu->mainLayout, parts[i].name, parts[i].id);
-    const char *hide[4] = {s_shar_no_01_00, s_shar_no_00_00, s_shar_no_00_02, s_shar_no_00_01};
+    REF(const char) hide[4] = {s_shar_no_01_00, s_shar_no_00_00, s_shar_no_00_02, s_shar_no_00_01};
     for (unsigned int i = 0; i < 4; i++)
         Layout_ShowPartNamed(&menu->mainLayout, hide[i], false);
     Layout_SetFlags(&menu->mainLayout, (unsigned int)g_PartUseKeyOffsets);
     MainMenu_InitWidgets((Layout *)menu);
     FileBuf_Load(&menu->text, (Addr)s_interface_mainmenu_help_bin);
-    const char *names[10] = {s_main_hp, s_main_mp_00, s_main_mp_01, s_main_hp_gate, s_main_master_lv, s_main_no_00_00,
+    REF(const char)
+    names[10] = {s_main_hp, s_main_mp_00, s_main_mp_01, s_main_hp_gate, s_main_master_lv, s_main_no_00_00,
         s_main_no_00_01, s_main_money, s_shar_no_01_00, s_shar_ppt};
     for (unsigned int i = 0; i < 10; i++) {
         const char *name = names[i];

@@ -1,6 +1,7 @@
 #ifndef GAME_MINIMAP_H
 #define GAME_MINIMAP_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 typedef struct MinimapMark {
@@ -19,18 +20,18 @@ typedef struct MinimapMark {
 
 typedef struct MinimapMarks {
     int count;
-    MinimapMark *marks;
-    void *offsets;
+    REF(MinimapMark) marks;
+    REF(void) offsets;
 } MinimapMarks;
 
 typedef struct Minimap {
-    void *files;
-    void *grid;
-    void *resources;
+    REF(void) files;
+    REF(void) grid;
+    REF(void) resources;
     char padC[0x8];
-    void *tiles;
+    REF(void) tiles;
     char pad18[0x8];
-    void *cells;
+    REF(void) cells;
 } Minimap;
 
 #endif

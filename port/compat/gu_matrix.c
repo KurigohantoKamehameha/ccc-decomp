@@ -1,14 +1,14 @@
 // Stands in for src/gu/guSetMatrix_internal.c and src/gu/sceGuBoneMatrix.c, which copy matrices with MIPS instructions.
 
+#include "../psp/address.h"
+
 typedef struct GuContext {
-    unsigned int *start;
-    unsigned int *stall;
-    unsigned int *current;
+    unsigned int start, stall, current;
 } GuContext;
 
 typedef struct GuState {
     char pad0[0x48];
-    GuContext *ctx;
+    unsigned int ctx;
 } GuState;
 
 extern GuState D_08AF2C84;
@@ -29,24 +29,24 @@ void guSetMatrix_internal(GuContext *context, int type, const float *matrix)
 {
     static const unsigned int starts[4] = {0x3E000000, 0x3C000000, 0x3A000000, 0x40000000};
     static const unsigned int values[4] = {0x3F000000, 0x3D000000, 0x3B000000, 0x41000000};
-    unsigned int *list = context->current;
+    unsigned int *list = Address_Get(context->current);
     int row;
     if (type < 0 || type > 3)
         return;
     *list++ = starts[type];
     for (row = 0; row < 4; row++)
         list = PutRow(list, values[type], matrix + row * 4, type == 0 ? 4 : 3);
-    context->current = list;
+    context->current = Address_Of(list);
 }
 
 void sceGuBoneMatrix(unsigned int index, const float *matrix)
 {
-    GuContext *context = D_08AF2C84.ctx;
-    unsigned int *list = context->current;
+    GuContext *context = Address_Get(D_08AF2C84.ctx);
+    unsigned int *list = Address_Get(context->current);
     int row;
     *list++ = 0xFF000000;
     *list++ = 0x2A000000 | index * 12;
     for (row = 0; row < 4; row++)
         list = PutRow(list, 0x2B000000, matrix + row * 4, 3);
-    context->current = list;
+    context->current = Address_Of(list);
 }

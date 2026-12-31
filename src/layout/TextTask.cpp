@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/render_task.h"
 #include "game/text_buf_funcs.h"
 #include "game/text_funcs.h"
@@ -79,7 +80,7 @@ typedef struct Clock {
 
 typedef struct View {
     char pad0[0xD4];
-    Clock *owner;
+    REF(Clock) owner;
 } View;
 
 int TextTask_Update(MobLayout *mobLayout, RenderTask *renderTask)

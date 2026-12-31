@@ -1,6 +1,7 @@
 #ifndef GAME_UV_ANIM_DATA_H
 #define GAME_UV_ANIM_DATA_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 typedef struct UvAnimKey {
@@ -14,15 +15,15 @@ typedef struct UvAnimTrack {
     char pad[0x40];
     int id;
     int keyCount;
-    UvAnimKey *keys;
+    REF(UvAnimKey) keys;
 } UvAnimTrack;
 
 typedef struct UvAnimData {
     char pad0[0x8];
     int flags;
     char padC[0xC];
-    void *vtable;
-    void *data;
+    REF(void) vtable;
+    REF(void) data;
 } UvAnimData;
 
 #endif

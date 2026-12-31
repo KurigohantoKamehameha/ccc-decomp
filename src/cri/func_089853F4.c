@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 
 struct Config
@@ -19,7 +20,7 @@ struct Config
 struct Server
 {
   struct Config config;
-  void *thread;
+  REF(void) thread;
   char pad38[0x10];
   char work[0x48];
 };

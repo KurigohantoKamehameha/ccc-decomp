@@ -1,6 +1,7 @@
 #ifndef GAME_LAYOUT_H
 #define GAME_LAYOUT_H
 
+#include "game/ref.h"
 #include "game/mob.h"
 #include "game/vec.h"
 
@@ -26,15 +27,15 @@ typedef struct LayoutBind {
 } LayoutBind;
 
 typedef struct Layout {
-    Mob *mob;
+    REF(Mob) mob;
     unsigned int flags;
     int motion;
     int resourceId;
     int packId;
     int imageBank;
     int motionFrames;
-    LayoutPart *parts;
-    LayoutBind *binds;
+    REF(LayoutPart) parts;
+    REF(LayoutBind) binds;
     int partCount;
     int step;
     int f2C;

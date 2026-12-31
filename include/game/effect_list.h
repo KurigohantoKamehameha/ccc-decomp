@@ -1,10 +1,11 @@
 #ifndef GAME_EFFECT_LIST_H
 #define GAME_EFFECT_LIST_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 typedef struct EffectList {
-    struct Effect *effects;
+    REF(struct Effect) effects;
     int count;
     int used;
 } EffectList;

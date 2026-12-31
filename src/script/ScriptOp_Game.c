@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/script.h"
 #include "game/advice_funcs.h"
@@ -134,7 +135,7 @@ FORCE_INLINE void AddBacklog(Script *script)
         flag = 1;
     int *pc = script->pc;
     int offset = pc[1];
-    Backlog_Add(script->base + offset, script->owner->tasks[pc[2]].data, flag);
+    Backlog_Add(script->base + offset, (int)script->owner->tasks[pc[2]].data, flag);
     script->pc += 4;
 }
 

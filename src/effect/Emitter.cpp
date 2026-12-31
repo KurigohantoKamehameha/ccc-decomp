@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/emitter.h"
 #include "game/bone_funcs.h"
@@ -357,9 +358,10 @@ FORCE_INLINE void SetSpawnOrigin(Vec3 *out, Vec3 *outOrigin, Vec3 *basePos)
 FORCE_INLINE void AttachToBone(Effect *effect, Emitter *emitter, Vec3 *out, Vec3 *basePos, unsigned attachKind)
 {
     if (attachKind >= ATTACH_BONE_FIRST && attachKind < ATTACH_BONE_END) {
-        if (BoneRef_IsValid((Model **)effect->skeleton) && !(emitter->flags2 & EMITTER_FOLLOW_MASK)) {
+        if (BoneRef_IsValid((REF(Model) *)effect->skeleton) && !(emitter->flags2 & EMITTER_FOLLOW_MASK)) {
             Vec3 tmp;
-            Bone_LoadPositionOrZero((Vec4 *)&tmp, (Model **)((void *)effect->skeleton), attachKind - ATTACH_BONE_FIRST);
+            Bone_LoadPositionOrZero(
+                (Vec4 *)&tmp, (REF(Model) *)((void *)effect->skeleton), attachKind - ATTACH_BONE_FIRST);
             Vfpu_Vec3Add(out, &tmp, basePos);
         } else {
             *out = *basePos;
@@ -525,7 +527,8 @@ void Emitter_GetSpawnOffset(Emitter *emitter, Mat4A *out, Particle *particle, Ve
             if ((unsigned int)attachKind >= ATTACH_BONE_FIRST && (unsigned int)attachKind < ATTACH_BONE_END &&
                 effect->skeleton) {
                 Mat4A t;
-                Bone_LoadRotation((float *)&t, (Model **)((void *)effect->skeleton), attachKind - ATTACH_BONE_FIRST);
+                Bone_LoadRotation(
+                    (float *)&t, (REF(Model) *)((void *)effect->skeleton), attachKind - ATTACH_BONE_FIRST);
                 Mat4_TransformDir((float *)out, (const float *)out, (const float *)&t);
             }
             break;
@@ -561,7 +564,7 @@ void Emitter_GetSpawnDirection(Emitter *emitter, Vec3 *out, Mat4A *rotation, Vec
         void *skeleton = (void *)effect->skeleton;
         if (skeleton && (emitter->flags2 & EMITTER_FOLLOW_MASK) != EMITTER_FOLLOWS_ROTATION) {
             Mat4A u;
-            Model_GetRotation((char **)skeleton, &u);
+            Model_GetRotation((REF(char) *)skeleton, &u);
             Mat4_TransformDir((float *)out, (const float *)dir, (const float *)&u);
         } else {
             *out = *dir;
@@ -581,7 +584,7 @@ void Emitter_GetSpawnDirection(Emitter *emitter, Vec3 *out, Mat4A *rotation, Vec
             void *skeleton = (void *)effect->skeleton;
             if (skeleton && (emitter->flags2 & EMITTER_FOLLOW_MASK) != EMITTER_FOLLOWS_ROTATION) {
                 Mat4A u;
-                Bone_LoadRotation((float *)&u, (Model **)skeleton, kind - ATTACH_BONE_FIRST);
+                Bone_LoadRotation((float *)&u, (REF(Model) *)skeleton, kind - ATTACH_BONE_FIRST);
                 Mat4_TransformDir((float *)out, (const float *)dir, (const float *)&u);
             } else {
                 *out = *dir;

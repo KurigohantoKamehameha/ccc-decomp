@@ -1,6 +1,7 @@
 #ifndef GAME_EFFECT_H
 #define GAME_EFFECT_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 enum EffectFlag {
@@ -56,9 +57,9 @@ typedef struct EffectTrackEntry {
 } EffectTrackEntry;
 
 typedef struct Effect {
-    void *data;
-    void *list;
-    struct EffectPack *pack;
+    REF(void) data;
+    REF(void) list;
+    REF(struct EffectPack) pack;
     float time;
     Mat4 world;
     Mat4 local;
@@ -67,13 +68,13 @@ typedef struct Effect {
     unsigned char trackCount;
     char padD3[0x1];
     int tag;
-    EffectLightList *lights;
-    void *updateCallback;
-    void *drawCallback;
-    void *updateArg;
+    REF(EffectLightList) lights;
+    REF(void) updateCallback;
+    REF(void) drawCallback;
+    REF(void) updateArg;
     int drawArg;
     int bone;
-    void *target;
+    REF(void) target;
     unsigned short boneFlags;
     unsigned short callbackFlags;
     int skeleton;

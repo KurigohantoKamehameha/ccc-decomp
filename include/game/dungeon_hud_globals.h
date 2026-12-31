@@ -1,12 +1,14 @@
 #ifndef GAME_DUNGEON_HUD_GLOBALS_H
 #define GAME_DUNGEON_HUD_GLOBALS_H
 
+#include "game/ref.h"
+
 typedef struct DungeonHud DungeonHud;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern DungeonHud *g_DungeonHud;
+extern REF(DungeonHud) g_DungeonHud;
 extern char D_089BBD48[];
 extern const char D_089BBDBC[];
 extern const char D_089BBDCC[];

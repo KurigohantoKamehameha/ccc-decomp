@@ -1,14 +1,15 @@
 #ifndef GAME_MY_ROOM_H
 #define GAME_MY_ROOM_H
 
+#include "game/ref.h"
 #include "game/bool.h"
 #include "game/vec.h"
 
 typedef struct MyRoomItem {
-    const char *name;
-    const char *part;
-    const char *part2;
-    const char *part3;
+    REF(const char) name;
+    REF(const char) part;
+    REF(const char) part2;
+    REF(const char) part3;
     int textId;
     int helpTextId;
     float offsetY;
@@ -25,7 +26,7 @@ typedef struct MyRoom {
     char pad14[0x20];
     unsigned char done;
     char pad35[0xF];
-    void *vtable;
+    REF(void) vtable;
     char pad48[0x8];
     Layout background;
     Layout main;
@@ -33,7 +34,7 @@ typedef struct MyRoom {
     MyRoomParam param;
     Layout popup;
     char file[0xC];
-    void *view;
+    REF(void) view;
     int mode;
     int page;
     int pendingResult;

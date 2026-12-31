@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/force_inline.h"
 #include "game/actor.h"
@@ -66,7 +67,7 @@ inline int Clamp(const int &v, const int &lo, const int &hi)
 
 struct Unit {
     int actor;
-    Unit *foe;
+    REF(Unit) foe;
     char pad8[0xC];
     int side;
     char pad18[0x38];
@@ -403,19 +404,20 @@ int BattleUnit_GetAtkForAction(BattleUnit *unit, int action)
 }
 
 typedef struct Record {
-    void *model, *resource;
+    REF(void) model;
+    REF(void) resource;
 } Record;
 
 typedef struct Holder {
     char pad[8];
-    Record *record;
+    REF(Record) record;
 } Holder;
 
 typedef struct RelocateModelsUnit {
     char pad[0x3F0];
     int state;
     char gap[0x4E8];
-    Holder *holder;
+    REF(Holder) holder;
 } RelocateModelsUnit;
 
 void BattleUnit_RelocateModels(BattleUnit *unit)
@@ -428,7 +430,7 @@ void BattleUnit_RelocateModels(BattleUnit *unit)
     if (unit->camBank)
         CamBank_Relocate((CamBank *)unit->camBank);
     if (unit->prop) {
-        Model_Relocate((Model *)(*(void **)((Record *)unit->prop)->model));
+        Model_Relocate((Model *)(*(REF(void) *)((Record *)unit->prop)->model));
         if (unit->kind == CHARA_KIARA)
             UvAnimData_Relocate((UvAnimData *)((char *)((Record *)unit->prop)->model + 0x24));
         Record *record = (Record *)unit->prop;
@@ -1044,21 +1046,21 @@ int BattleUnit_CheckCond(BattleUnit *battleUnit, int k)
     return r;
 }
 
-inline BattleUnit *At(BattleUnit **u, int i)
+inline BattleUnit *At(REF(BattleUnit) * u, int i)
 {
     if (i < 0 || i >= 4)
         return 0;
     return u[i];
 }
 
-inline BattleUnit *FirstUnit(BattleUnit **u, int i)
+inline BattleUnit *FirstUnit(REF(BattleUnit) * u, int i)
 {
     if (i < 0 || i >= 4)
         return 0;
     return *u;
 }
 
-void BattleUnit_GetTargets(BattleUnit *unit, int kind, BattleUnit **out)
+void BattleUnit_GetTargets(BattleUnit *unit, int kind, REF(BattleUnit) * out)
 {
     switch (kind) {
     case 0:
@@ -1085,7 +1087,7 @@ void BattleUnit_GetTargets(BattleUnit *unit, int kind, BattleUnit **out)
         if (battle) {
             int i = 0;
             int count = 0;
-            BattleUnit **targets = out;
+            REF(BattleUnit) *targets = out;
             out = battle->units;
             for (; i < 4; i++, out++) {
                 BattleUnit *candidate = FirstUnit(out, i);
@@ -1102,7 +1104,7 @@ void BattleUnit_GetTargets(BattleUnit *unit, int kind, BattleUnit **out)
         if (battle) {
             int i = 0;
             int count = 0;
-            BattleUnit **targets = out;
+            REF(BattleUnit) *targets = out;
             out = battle->units;
             for (; i < 4; i++, out++) {
                 BattleUnit *target = FirstUnit(out, i);
@@ -1395,7 +1397,7 @@ struct Tab {
 
 struct Res {
     int dmg, action;
-    BattleUnit *src;
+    REF(BattleUnit) src;
     int sound, bone, effect, slot, extra;
 
     Res()

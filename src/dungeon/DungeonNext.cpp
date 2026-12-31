@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/unsized.h"
 #include "game/dungeon_next.h"
@@ -15,7 +16,7 @@
 
 extern "C" {
 struct PartImage {
-    const char *part;
+    REF(const char) part;
     int image;
 };
 

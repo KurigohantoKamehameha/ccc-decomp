@@ -123,12 +123,12 @@ void *sceKernelGetBlockHeadAddr(int id)
 }
 
 // 4 MB the system lends to the game while no system dialog needs them.
-int sceKernelVolatileMemLock(int type, void **address, int *size)
+int sceKernelVolatileMemLock(int type, uint32_t *address, int *size)
 {
     (void)type;
     if (!s_Volatile)
         s_Volatile = Take(VOLATILE_SIZE, 64);
-    *address = Address_Get(s_Volatile);
+    *address = s_Volatile;
     *size = VOLATILE_SIZE;
     return s_Volatile ? 0 : KERNEL_ERROR_NO_MEMORY;
 }

@@ -1,3 +1,5 @@
+#include "game/ref.h"
+
 typedef unsigned char u8;
 struct Channel { u8 program, volume, expression, pan, hold; u8 pad05[3]; int group, bend; };
 struct __attribute__((aligned(16))) Sequence {
@@ -7,9 +9,10 @@ struct __attribute__((aligned(16))) Sequence {
     signed char bank;
     u8 needDelta;
     unsigned short division;
-    char *start;
+    REF(char) start;
     int tempo, tempoOffset, f18;
-    u8 *cursor, *loopStart;
+    REF(u8) cursor;
+    REF(u8) loopStart;
     unsigned channelMask;
     unsigned wait;
     int f2C, loops, delta;

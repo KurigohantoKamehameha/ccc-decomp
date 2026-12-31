@@ -1,6 +1,7 @@
+#include "game/ref.h"
 #include "game/addr.h"
 
-typedef struct GuCtx { unsigned int *start; unsigned int *stall; unsigned int *current; int fC; int f10; int matrices[32]; int f94; int f98; int pixelFormat; int fA0; int fA4; int scissorEnable; int left; int top; int right; int bottom; int spriteU; int spriteV; int spriteX; int spriteY; int clearColor; int clearStencil; int clearDepth; int nearPlane; int farPlane; int depthOffset; int fragment2x; int tfx; int tcc; int proj; int mapmode; int fF8; } GuCtx;
+typedef struct GuCtx { REF(unsigned int) start; REF(unsigned int) stall; REF(unsigned int) current; int fC; int f10; int matrices[32]; int f94; int f98; int pixelFormat; int fA0; int fA4; int scissorEnable; int left; int top; int right; int bottom; int spriteU; int spriteV; int spriteX; int spriteY; int clearColor; int clearStencil; int clearDepth; int nearPlane; int farPlane; int depthOffset; int fragment2x; int tfx; int tcc; int proj; int mapmode; int fF8; } GuCtx;
 struct SpriteVertex { short u, v, x, y, z; };
 static inline void sendCommandi(GuCtx *gu, int cmd, Addr argument) { *(gu->current++) = (cmd << 24) | argument; }
 

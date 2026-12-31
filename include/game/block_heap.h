@@ -1,6 +1,7 @@
 #ifndef GAME_BLOCK_HEAP_H
 #define GAME_BLOCK_HEAP_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 enum BlockFlag {
@@ -14,9 +15,9 @@ typedef struct BlockHeapBlock {
     unsigned char magic;
     unsigned char flags;
     char name[0x32];
-    struct BlockHeap *owner;
-    struct BlockHeapBlock *next;
-    struct BlockHeapBlock *prev;
+    REF(struct BlockHeap) owner;
+    REF(struct BlockHeapBlock) next;
+    REF(struct BlockHeapBlock) prev;
 } BlockHeapBlock;
 
 typedef struct BlockHeap {
@@ -24,7 +25,7 @@ typedef struct BlockHeap {
     int isExternal;
     int freeSize;
     BlockHeapBlock head;
-    struct BlockHeapBlock *current;
+    REF(struct BlockHeapBlock) current;
 } BlockHeap;
 
 #endif

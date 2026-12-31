@@ -1,6 +1,7 @@
 #ifndef GAME_ATRAC_H
 #define GAME_ATRAC_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 typedef struct AtracFile {
@@ -9,8 +10,8 @@ typedef struct AtracFile {
 } AtracFile;
 
 typedef struct Atrac {
-    const char *name;
-    void * heapBuffer;
+    REF(const char) name;
+    REF(void) heapBuffer;
     int bufferSize;
     int channel;
     int f10;

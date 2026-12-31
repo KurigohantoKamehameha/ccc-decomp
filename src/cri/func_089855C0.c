@@ -1,5 +1,7 @@
+#include "game/ref.h"
+
 int func_0898609C(void);
-struct S { int (*f0)(int); int f4; void (*f8)(int); int fC; char p[0xC]; void (*f1C)(int); int f20; void (*f24)(int); int f28; char q[0xC]; int f38; int f3C; int f40; int f44; };
+struct S { REF_FUNCTION(int, f0, (int)); int f4; REF_FUNCTION(void, f8, (int)); int fC; char p[0xC]; REF_FUNCTION(void, f1C, (int)); int f20; REF_FUNCTION(void, f24, (int)); int f28; char q[0xC]; int f38; int f3C; int f40; int f44; };
 void func_089855C0(struct S* s){
  int done = 0;
  s->f44 = func_0898609C(); s->f38 = 1;

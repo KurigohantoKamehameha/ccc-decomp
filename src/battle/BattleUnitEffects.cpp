@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/force_inline.h"
 #include "game/battle.h"
@@ -801,13 +802,13 @@ struct Cmds {
 };
 
 struct Units {
-    BattleUnit *u[4];
+    REF(BattleUnit) u[4];
 
     BattleUnit *At2(int i)
     {
         if (i < 0 || i >= 4)
             return 0;
-        BattleUnit **p = u;
+        REF(BattleUnit) *p = u;
         p += i;
         return *p;
     }
@@ -863,7 +864,7 @@ inline BattleUnit *At(Units *units, int i)
     return units->u[i];
 }
 
-inline BattleUnit *UnitAt(BattleUnit **units, int i)
+inline BattleUnit *UnitAt(REF(BattleUnit) * units, int i)
 {
     return i < 0 || i >= 4 ? 0 : units[i];
 }
@@ -1946,7 +1947,7 @@ bool BattleUnit_HasEffectOp(BattleUnit *unit, int kind)
 #undef STATUS_ROW
 #undef EFFECT_ROW
 
-inline BattleUnit *At(BattleUnit **u, int i)
+inline BattleUnit *At(REF(BattleUnit) * u, int i)
 {
     if (i < 0 || i >= 4)
         return 0;

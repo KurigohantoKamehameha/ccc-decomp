@@ -1,8 +1,9 @@
+#include "game/ref.h"
 #include "game/unsized.h"
 struct Item { int status, f04; int path[6]; int f20, binder, f28, loader, f30, f34; };
-struct Work { char pad00[0x20]; int list[0x74]; struct Item *item; };
-struct List { int count; struct Item *items; int loader, index; };
-struct Binder { char pad00[0x18]; int kind; char pad1C[0x20]; union { struct Work *work; struct List *list; } u; };
+struct Work { char pad00[0x20]; int list[0x74]; REF(struct Item) item; };
+struct List { int count; REF(struct Item) items; int loader, index; };
+struct Binder { char pad00[0x18]; int kind; char pad1C[0x20]; union { REF(struct Work) work; REF(struct List) list; } u; };
 extern const char D_08A21E8C[UNSIZED];
 extern int func_0896FA2C(int);
 extern int func_0896FAC4(int, int, int *);

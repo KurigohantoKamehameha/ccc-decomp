@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/unsized.h"
 #include "game/chara_assets_funcs.h"
@@ -13,8 +14,8 @@
 #include "game/tex_bank_funcs.h"
 
 extern "C" {
-extern char *g_CharaAssetsPakExt;
-extern char *g_CharaAssetsPakExt2;
+extern REF(char) g_CharaAssetsPakExt;
+extern REF(char) g_CharaAssetsPakExt2;
 extern const char s_pack_sta_chara_pack_02d_02d[UNSIZED], s_interface_chara_sta_cha_02d_02d_txb[UNSIZED];
 }
 

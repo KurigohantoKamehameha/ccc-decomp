@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/unit_events.h"
 #include "game/battle_unit_funcs.h"
@@ -282,7 +283,7 @@ int BattleUnit_Show(BattleUnit *unit, unsigned char shows, int group, int cond)
         if (group == 0) {
             unit->visible = shows;
         } else {
-            BattleUnit *entries[4];
+            REF(BattleUnit) entries[4];
             int i = 0;
             do {
                 entries[i] = 0;
@@ -290,7 +291,7 @@ int BattleUnit_Show(BattleUnit *unit, unsigned char shows, int group, int cond)
             } while (i < 4);
             BattleUnit_GetTargets(unit, group, entries);
             int j = 0;
-            BattleUnit **cursor = entries;
+            REF(BattleUnit) *cursor = entries;
             do {
                 BattleUnit *entry = *cursor;
                 if (entry) {
@@ -1045,7 +1046,7 @@ int BattleUnit_Hold(BattleUnit *unit, int value, int group, int cond)
         if (group == 0) {
             unit->held = value;
         } else {
-            BattleUnit *entries[4];
+            REF(BattleUnit) entries[4];
             int i = 0;
             do {
                 entries[i] = 0;
@@ -1053,7 +1054,7 @@ int BattleUnit_Hold(BattleUnit *unit, int value, int group, int cond)
             } while (i < 4);
             BattleUnit_GetTargets(unit, group, entries);
             int j = 0;
-            BattleUnit **cursor = entries;
+            REF(BattleUnit) *cursor = entries;
             do {
                 BattleUnit *entry = *cursor;
                 if (entry) {
@@ -1257,7 +1258,7 @@ inline BattleUnit *FoeOf(const BattleUnit *battleUnit)
 
 struct MoveToBattle {
     char p[0xF4];
-    BattleUnit *side[2];
+    REF(BattleUnit) side[2];
     char q[0x228];
     int actionIdx;
     char r[0xE0];
@@ -1271,7 +1272,7 @@ struct MoveToBattle {
 
     BattleUnit *Side(int i)
     {
-        BattleUnit **t = side;
+        REF(BattleUnit) *t = side;
         return t[i];
     }
 };
@@ -1376,7 +1377,7 @@ int BattleUnit_MoveTo(BattleUnit *unit, int mode, int kind, int cond, float x, f
         Pos3 firstPos, secondPos;
         Battle_GetBasePositions((Battle *)battle, mode != 1, (UnitPosition *)&firstPos, (UnitPosition *)&secondPos);
         Pos3 *firstPtr = &firstPos, *secondPtr = &secondPos;
-        BattleUnit **units = battle->side;
+        REF(BattleUnit) *units = battle->side;
         (*(Pos3 *)&units[0]->position) = *firstPtr;
         (*(Pos3 *)&units[1]->position) = *secondPtr;
         BattleUnit_Update(units[0]);
@@ -1593,7 +1594,7 @@ int BattleUnit_ShowProp(BattleUnit *unit, unsigned char shows, int group, int co
         if (group == 0) {
             unit->propVisible = shows;
         } else {
-            BattleUnit *entries[4];
+            REF(BattleUnit) entries[4];
             int i = 0;
             do {
                 entries[i] = 0;
@@ -1601,7 +1602,7 @@ int BattleUnit_ShowProp(BattleUnit *unit, unsigned char shows, int group, int co
             } while (i < 4);
             BattleUnit_GetTargets(unit, group, entries);
             int j = 0;
-            BattleUnit **cursor = entries;
+            REF(BattleUnit) *cursor = entries;
             do {
                 BattleUnit *entry = *cursor;
                 if (entry) {

@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/movie_time.h"
 #include "game/heap_funcs.h"
@@ -12,7 +13,7 @@ extern float sceDisplayGetFramePerSec(void);
 }
 
 template <class T> struct R {
-    T *p;
+    REF(T) p;
 
     R(T *q) : p(q) {}
 };

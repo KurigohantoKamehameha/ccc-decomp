@@ -1,6 +1,7 @@
 #ifndef GAME_POPUP_DIALOG_H
 #define GAME_POPUP_DIALOG_H
 
+#include "game/ref.h"
 #include "game/layout.h"
 #include "game/file_ref.h"
 
@@ -10,7 +11,7 @@ typedef struct PopupDialog {
     Layout layout;
     Layout indicator;
     Vec2A offset;
-    char *messages[6];
+    REF(char) messages[6];
     int noPause;
     int mode;
     int state;

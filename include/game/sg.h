@@ -1,6 +1,7 @@
 #ifndef GAME_SG_H
 #define GAME_SG_H
 
+#include "game/ref.h"
 #include "game/bool.h"
 #include "game/layout.h"
 #include "game/state_prop.h"
@@ -60,7 +61,7 @@ typedef struct Sg {
     char pad0[0x34];
     unsigned char done;
     char pad35[0xF];
-    void *vtable;
+    REF(void) vtable;
     char pad48[0x8];
     Layout layout;
     Layout layoutB0;

@@ -1,5 +1,7 @@
-extern int *D_08AF14DC;
-extern int *D_08AF14E0;
+#include "game/ref.h"
+
+extern REF(int) D_08AF14DC;
+extern REF(int) D_08AF14E0;
 extern int D_08A2B7E4;
 extern void func_0897C6CC(int, unsigned *, int *);
 extern void func_0897C104(void *, unsigned, int);

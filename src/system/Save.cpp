@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/by_language.h"
 #include "game/unsized.h"
@@ -200,7 +201,7 @@ struct S2;
 
 struct S1 {
     char pad0[0x48];
-    S2 *saveDialog;
+    REF(S2) saveDialog;
 };
 
 struct S2 {
@@ -318,7 +319,7 @@ void Save_RecalcParams(int level)
 }
 
 struct Ls {
-    BattleUnit *u[4];
+    REF(BattleUnit) u[4];
 };
 
 inline int Min(int a, int b)

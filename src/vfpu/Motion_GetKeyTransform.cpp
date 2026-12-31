@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/types.h"
 
 struct Bone {
@@ -20,9 +21,9 @@ struct Track {
     int positionCount;
     int rotationCount;
     int scaleCount;
-    void *positions;
-    void *rotations;
-    void *scales;
+    REF(void) positions;
+    REF(void) rotations;
+    REF(void) scales;
     int f1C;
 };
 
@@ -37,13 +38,13 @@ struct MotionData {
     int frames;
     int partCount;
     float step;
-    MotionPart *parts;
+    REF(MotionPart) parts;
     int flags;
     float last;
 };
 
 struct Motion {
-    MotionData *data;
+    REF(MotionData) data;
 };
 
 extern "C" double fabs(double);
@@ -89,7 +90,7 @@ extern "C" bool Motion_GetKeyTransform(Motion *motion, int id, float time, Vec3 
     if (id >= motion->data->partCount)
         return false;
     Track *track = &motion->data->parts[id].track;
-    void *times;
+    REF(void) times;
     if (rotation) {
         R5 *keys = (R5 *)track->rotations;
         if (!keys)

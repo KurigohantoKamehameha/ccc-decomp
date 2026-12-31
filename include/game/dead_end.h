@@ -1,6 +1,7 @@
 #ifndef GAME_DEAD_END_H
 #define GAME_DEAD_END_H
 
+#include "game/ref.h"
 #include "game/bool.h"
 #include "game/byte_flag.h"
 #include "game/panel_surface.h"
@@ -19,7 +20,7 @@ typedef struct DeadEnd {
     char pad0[0x34];
     unsigned char done;
     char pad35[0xF];
-    void *vtable;
+    REF(void) vtable;
     char pad48[0x8];
     Surface image;
     ScreenState state;

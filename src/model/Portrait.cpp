@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/unsized.h"
 #include "game/libc_funcs.h"
@@ -16,7 +17,7 @@ void Portrait_LoadTexture(int bank, Addr path, Addr unused, int option)
 struct PortraitEntry {
     int id;
     int bank;
-    const char *format;
+    REF(const char) format;
 };
 
 extern "C" {

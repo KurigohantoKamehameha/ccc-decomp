@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/dispatch.h"
 #include "game/game_camera.h"
@@ -615,7 +616,7 @@ void GameCamera_StartShot(GameCamera *camera, int id)
 // The match depends on Pos3 at position.
 struct Fighter {
     char pad00[4];
-    Fighter *opponent;
+    REF(Fighter) opponent;
     char pad08[0x28];
     Pos3 position;
 };
@@ -729,7 +730,7 @@ struct GameCameraView : GameCamera {
     }
 };
 
-inline BattleUnit *Pick(BattleUnit **units, int index)
+inline BattleUnit *Pick(REF(BattleUnit) * units, int index)
 {
     if (index < 0 || index >= 4)
         return 0;
@@ -737,7 +738,7 @@ inline BattleUnit *Pick(BattleUnit **units, int index)
 }
 
 struct UnitList {
-    BattleUnit *list[4];
+    REF(BattleUnit) list[4];
 
     BattleUnit *Get(const int &i) { return Pick(list, i); }
 };
@@ -1236,7 +1237,7 @@ void GameCamera_UpdateOrbit(GameCamera *camera)
 }
 
 struct UpdateBattleKeyUnitList {
-    BattleUnit *list[4];
+    REF(BattleUnit) list[4];
 
     BattleUnit *Get(int i) { return Pick(list, i); }
 };
@@ -1615,7 +1616,7 @@ void GameCamera_GetUnitPoint(GameCamera *camera, int who, int kind, Vec3A *out, 
 }
 
 struct BattleView : Battle {
-    BattleUnit **Us() { return units; }
+    REF(BattleUnit) * Us() { return units; }
 
     BattleCameraData *Tab() const { return camera; }
 };
@@ -1681,7 +1682,7 @@ inline float MaxOf(const float &a, const float &b)
     return a < b ? b : a;
 }
 
-inline BattleUnit *At(BattleUnit **u, int i)
+inline BattleUnit *At(REF(BattleUnit) * u, int i)
 {
     if (i < 0 || i >= 4)
         return 0;
@@ -2623,7 +2624,7 @@ void GameCamera_UpdateKeyMove(CamN *camera)
     if (camera->shotFrame == 0) {
         GameCamera_SetRoll((GameCamera *)camera, 0.0f);
         GameCamera_StartRollStep((GameCamera *)camera, 0, 0.0f);
-        BattleUnit **units = battle->units;
+        REF(BattleUnit) *units = battle->units;
         int row = BattleCamera_GetMoveRow(units[0], units[1]);
         BattleCameraMove move = battle->Tab()->moves[row][camera->lastRandomShot];
         BattleCameraKey k0 = move.from, k1 = move.to;

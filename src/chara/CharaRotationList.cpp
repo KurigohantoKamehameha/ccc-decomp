@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/unsized.h"
 #include "game/chara_rotation_list.h"
 #include "game/chara_rotation_list_funcs.h"
@@ -41,7 +42,7 @@ void CharaRotationList_Clear(CharaRotationList *list)
 
 typedef struct RotationList {
     int id;
-    CharaRotation *entries;
+    REF(CharaRotation) entries;
     int count;
     unsigned char active;
 } RotationList;

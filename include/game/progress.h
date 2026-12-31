@@ -1,6 +1,7 @@
 #ifndef GAME_PROGRESS_H
 #define GAME_PROGRESS_H
 
+#include "game/ref.h"
 #include "game/bool.h"
 #include "game/byte_flag.h"
 #include "game/layout.h"
@@ -18,7 +19,7 @@ typedef struct Progress {
     char pad0[0x34];
     unsigned char done;
     char pad35[0xF];
-    void *vtable;
+    REF(void) vtable;
     char pad48[0x8];
     Layout layout;
     ScreenState state;

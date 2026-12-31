@@ -1,6 +1,8 @@
 #ifndef GAME_HEAP_GLOBALS_H
 #define GAME_HEAP_GLOBALS_H
 
+#include "game/ref.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -11,7 +13,7 @@ extern char g_HeapNewWork[];
 extern char g_HeapServant[];
 extern char g_HeapSound[];
 extern char g_HeapSystem[];
-extern char *g_EffectWorkMemory;
+extern REF(char) g_EffectWorkMemory;
 #ifdef __cplusplus
 }
 #endif

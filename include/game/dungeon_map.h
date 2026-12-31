@@ -1,6 +1,7 @@
 #ifndef GAME_DUNGEON_MAP_H
 #define GAME_DUNGEON_MAP_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 typedef struct DungeonPartEntry {
@@ -10,11 +11,11 @@ typedef struct DungeonPartEntry {
     char pad6[0x2];
     float alpha;
     char padC[0xC];
-    struct DesignPart *part;
+    REF(struct DesignPart) part;
 } DungeonPartEntry;
 
 typedef struct DungeonMapGrid {
-    void *f0;
+    REF(void) f0;
     char pad4[0x20];
     short width;
     short height;
@@ -23,14 +24,14 @@ typedef struct DungeonMapGrid {
 } DungeonMapGrid;
 
 typedef struct DungeonMap {
-    void **models;
-    void *grid;
-    void *design;
+    REF(REF(void)) models;
+    REF(void) grid;
+    REF(void) design;
     int flags;
-    void *tiles;
-    void *entries;
+    REF(void) tiles;
+    REF(void) entries;
     char pad18[0x8];
-    void *cells;
+    REF(void) cells;
 } DungeonMap;
 
 #endif

@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/script_state.h"
 #include "game/array_funcs.h"
@@ -11,7 +12,7 @@
 
 extern "C" struct {
     char pad0[0x8C];
-    LayoutResEntry *extData;
+    REF(LayoutResEntry) extData;
 } g_ScriptContext;
 
 Addr LayoutRes_LoadScripts(void *file, LayoutResEntry *entry, int id, int count)

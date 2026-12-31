@@ -1,6 +1,7 @@
 #ifndef GAME_TEXTURE_H
 #define GAME_TEXTURE_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 #include "game/palette.h"
@@ -13,8 +14,8 @@ enum TexImageFlag {
 typedef struct Texture {
     int imageCount;
     int paletteCount;
-    struct TexImage *image;
-    struct Palette *palette;
+    REF(struct TexImage) image;
+    REF(struct Palette) palette;
 } Texture;
 
 typedef struct TexImage {
@@ -25,9 +26,9 @@ typedef struct TexImage {
     unsigned short bufferWidth;
     unsigned short fA;
     int size;
-    void *data;
+    REF(void) data;
     int flags;
-    void *palette;
+    REF(void) palette;
     int f1C;
 } TexImage;
 

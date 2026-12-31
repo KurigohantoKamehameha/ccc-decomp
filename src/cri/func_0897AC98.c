@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/unsized.h"
 extern int D_08AF14D8;
 extern const char D_08A239B0[UNSIZED], D_08A239BC[UNSIZED];
@@ -8,7 +9,7 @@ extern void func_0897C654(int);
 extern int func_0897B170(void *, long long, long long, int, long long);
 extern void func_0897AE04(void *);
 extern void func_08984F9C(void *, void *);
-struct Loader { void *pool; char pad04[0xA4]; int reader; char padAC[0x20]; char fCC, fCD, fCE, fCF; };
+struct Loader { REF(void) pool; char pad04[0xA4]; int reader; char padAC[0x20]; char fCC, fCD, fCE, fCF; };
 
 static inline void release(struct Loader *loader)
 {

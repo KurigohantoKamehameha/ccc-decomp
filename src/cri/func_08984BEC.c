@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 
 struct Manager
@@ -6,14 +7,14 @@ struct Manager
     int count;
     int f8;
     int fC;
-    char *data;
-    char *end;
-    void *cs;
+    REF(char) data;
+    REF(char) end;
+    REF(void) cs;
     char lock[0x4C];
     char items[4];
 };
 extern const char D_08A2545C[];
-extern const char *D_08AF28B4;
+extern REF(const char) D_08AF28B4;
 extern void *func_0898464C(void *, int, int);
 extern void *criCs_Create(void *, int);
 

@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/unsized.h"
 #include "game/vec.h"
@@ -22,7 +23,7 @@ struct P2 {
 extern const char s_tab_font00[UNSIZED], s_font_00_4[UNSIZED], s_select_add00[UNSIZED], s_select_add01[UNSIZED];
 extern int g_NameEntryColorReady0, g_NameEntryColorReady1, g_NameEntryColorReady2;
 extern Vec2 g_NameEntryColorPos0, g_NameEntryColorPos1, g_NameEntryColorPos2;
-extern const char *g_NameEntryHelp00Part;
+extern REF(const char) g_NameEntryHelp00Part;
 LayoutColor Layout_GetPartColor(Layout *, Addr);
 void Layout_GetPartPos(Layout *, Addr, Vec2Zero *);
 int Layout_SetPartOffsetNamed(Layout *, const char *, Vec2Zero *);
@@ -70,7 +71,7 @@ void NameEntry_UpdateTextColors(NameEntry *entry)
         base.y += g_NameEntryColorPos2.y * 0.5f - 1.0f;
         if (entry->tableMode == 3) {
             P2 found;
-            if (NameEntry_FindKanjiRow(entry, (const char *)(*(void **)&entry->kanjiKey), (unsigned int *)&found) ==
+            if (NameEntry_FindKanjiRow(entry, (const char *)(*(REF(void) *)&entry->kanjiKey), (unsigned int *)&found) ==
                 1) {
                 int rowLength = CharTable_GetRowLength(&entry->kanjiTable, found.x);
                 int total = 0, col = 0, row = 0;

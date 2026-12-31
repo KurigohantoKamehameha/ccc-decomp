@@ -1,6 +1,7 @@
 #ifndef GAME_BATTLE_H
 #define GAME_BATTLE_H
 
+#include "game/ref.h"
 #include "game/bool.h"
 #include "game/action.h"
 #include "game/battle_unit.h"
@@ -73,7 +74,7 @@ enum BattlePerfectFlag {
 };
 
 struct BattleUnitArray {
-    BattleUnit *u[4];
+    REF(BattleUnit) u[4];
     BattleUnit *At(int i) const { if (i < 0 || i >= 4) return 0; return u[i]; }
     int Has(int i) const { int r = At(i) != 0; return r; }
 };
@@ -147,7 +148,7 @@ typedef TASK_BEGIN(Battle)
     int resultFlags;
 #ifdef __cplusplus
     union {
-        BattleUnit *units[4];
+        REF(BattleUnit) units[4];
         BattleUnitArray unitArray;
     };
 #else
@@ -171,11 +172,11 @@ typedef TASK_BEGIN(Battle)
     unsigned char betweenActions;
     char pad35A[0x2];
     int supportSide;
-    struct BattleCameraData *camera;
+    REF(struct BattleCameraData) camera;
     int nextShotDelay;
     int nextShotId;
     int nextShotUnit;
-    BattleUnit *shotUnit;
+    REF(BattleUnit) shotUnit;
     int forcedShot;
     int extraAttacker;
     int f37C;
@@ -204,7 +205,7 @@ typedef TASK_BEGIN(Battle)
     unsigned char revived[2];
     char pad3D6[0x2];
     int reviveHpPercent[2];
-    struct BattleHud *hud;
+    REF(struct BattleHud) hud;
     BattleLogRequest logRequests[2];
     unsigned char undying[4];
     int vsType;
@@ -234,7 +235,7 @@ typedef TASK_BEGIN(Battle)
     {
         if (i < 0 || i >= 4)
             return 0;
-        BattleUnit **list = units;
+        REF(BattleUnit) *list = units;
         return list[i];
     }
 
@@ -276,13 +277,13 @@ typedef TASK_BEGIN(Battle)
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern Battle *g_Battle;
+extern REF(Battle) g_Battle;
 #ifdef __cplusplus
 }
 #endif
 
 #ifdef __cplusplus
-inline BattleUnit *Battle_UnitAt(BattleUnit **u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
+inline BattleUnit *Battle_UnitAt(REF(BattleUnit) *u, int i) { if (i < 0 || i >= 4) return 0; return u[i]; }
 inline int Battle_CurAction(Battle *b) { int *a = b->actions; return a[b->actionIdx]; }
 #endif
 

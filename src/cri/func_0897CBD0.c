@@ -1,5 +1,7 @@
+#include "game/ref.h"
+
 typedef long long ll;
-typedef struct S { int f0, f4, f8, fC, f10, f14, f18, f1C, f20, f24; ll f28; int a[4]; ll f40; int f48, f4C, f50, f54, f58, f5C; char *f60; char f64, f65, f66; signed char f67; char f68, f69; signed char f6A; char f6B; int f6C, f70; void (*f74)(int, struct S *, int, int, ll, int); int f78; } S;
+typedef struct S { int f0, f4, f8, fC, f10, f14, f18, f1C, f20, f24; ll f28; int a[4]; ll f40; int f48, f4C, f50, f54, f58, f5C; REF(char) f60; char f64, f65, f66; signed char f67; char f68, f69; signed char f6A; char f6B; int f6C, f70; REF_FUNCTION(void, f74, (int, struct S *, int, int, ll, int)); int f78; } S;
 extern int D_08AF1504;
 extern int func_0897D474(S *, int, int, int), func_0897D34C(S *, int, int, ll, ll, char *, ll), func_0897D40C(S *, int, int, int *), func_0897D450(S *, int, int, ll *);
 static inline int mi(int a, int b) { return a < b ? a : b; }

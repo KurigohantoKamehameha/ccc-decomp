@@ -1,6 +1,7 @@
 #ifndef GAME_MOVIE_RING_H
 #define GAME_MOVIE_RING_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 enum MovieRingState {
@@ -12,7 +13,7 @@ enum MovieRingState {
 typedef struct MovieRing {
     int streamSize;
     int state;
-    void *ring;
+    REF(void) ring;
     int sync;
 } MovieRing;
 

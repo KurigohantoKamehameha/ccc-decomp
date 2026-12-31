@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/mem_funcs.h"
 #include "game/name_entry_res_funcs.h"
 
@@ -9,7 +10,7 @@ void *NameEntryRes_Ctor(void *p)
 
 struct H {
     int flags;
-    void *self;
+    REF(void) self;
 
     H(void *s, int f)
     {

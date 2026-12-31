@@ -1,5 +1,7 @@
+#include "game/ref.h"
+
 int strcmp(const char *a, const char *b);
-struct Val { unsigned char type; char pad[7]; union { unsigned char uc; signed char sc; unsigned short us; short ss; int i; float f; double d; char *s; int w[4]; } u; };
+struct Val { unsigned char type; char pad[7]; union { unsigned char uc; signed char sc; unsigned short us; short ss; int i; float f; double d; REF(char) s; int w[4]; } u; };
 int func_08987704(struct Val *a, struct Val *b)
 {
     int r;

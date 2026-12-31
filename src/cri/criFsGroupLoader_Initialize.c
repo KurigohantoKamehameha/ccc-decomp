@@ -1,7 +1,8 @@
+#include "game/ref.h"
 #include "game/unsized.h"
-struct Pools { int loaders, groups; void *loaderPool, *groupPool; };
+struct Pools { int loaders, groups; REF(void) loaderPool; REF(void) groupPool; };
 extern int D_08AF143C;
-extern struct Pools *D_08AF1440;
+extern REF(struct Pools) D_08AF1440;
 extern struct Pools D_08AF1444;
 extern const char D_08A23008[UNSIZED], D_08A23054[UNSIZED], D_08A23090[UNSIZED];
 extern void func_089848EC(int, const char *);

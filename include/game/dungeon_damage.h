@@ -1,6 +1,7 @@
 #ifndef GAME_DUNGEON_DAMAGE_H
 #define GAME_DUNGEON_DAMAGE_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 enum DungeonDamageFlag {
@@ -10,7 +11,7 @@ enum DungeonDamageFlag {
 };
 
 typedef struct DungeonDamageSlot {
-    struct Mob *mob;
+    REF(struct Mob) mob;
     int flags;
     int amount;
     int color;
@@ -23,7 +24,7 @@ typedef struct DungeonDamageSlot {
 
 typedef struct DungeonDamage {
     char pad0[0x44];
-    void *vtable;
+    REF(void) vtable;
     char pad48[0x8];
     DungeonDamageSlot slots[5];
 } DungeonDamage;

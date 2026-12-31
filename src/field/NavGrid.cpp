@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/dispatch.h"
 #include "game/nav_grid.h"
@@ -13,7 +14,7 @@ struct Hp {
     char p[2];
     int f10;
     int f14;
-    void *vt;
+    REF(void) vt;
     ORIGINAL_CTOR(Hp, (), (void *), (self), FileBuffer_Ctor);
     ORIGINAL_DTOR(Hp, FileBuffer_Dtor, 2);
 };
@@ -27,7 +28,7 @@ void *NavGrid_Load(char *name)
     if (!(grid->flags & NAV_GRID_RELOCATED)) {
         int i;
         grid->cells = grid->cells ? (int *)((char *)grid->cells + (Addr)&grid->cells) : 0;
-        grid->routes = grid->routes ? (short **)((char *)grid->routes + (Addr)&grid->routes) : 0;
+        grid->routes = grid->routes ? (REF(short) *)((char *)grid->routes + (Addr)&grid->routes) : 0;
         for (i = 0; i < grid->cellCount; i++) {
             grid->routes[i] = grid->routes[i] ? (short *)((char *)grid->routes[i] + (Addr)&grid->routes[i]) : 0;
         }
@@ -167,7 +168,7 @@ int NavGrid_FindNearbyCell(NavGrid *navGrid, Vec3 *pos, int radius, Vec3 *out)
         if (k == -1)
             continue;
         take = 0;
-#define DIST ((int)((unsigned int)(((short **)navGrid->routes)[c][k] & 0xFFF0) >> 4))
+#define DIST ((int)((unsigned int)(((REF(short) *)navGrid->routes)[c][k] & 0xFFF0) >> 4))
         if (DIST >= bestDist && DIST < 4) {
             seed = rand();
             if (Next(&seed) % 10 < 5)

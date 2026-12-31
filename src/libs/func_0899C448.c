@@ -1,3 +1,5 @@
+#include "game/ref.h"
+
 typedef struct {
     unsigned char id[4];
     int unk4;

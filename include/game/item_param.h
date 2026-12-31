@@ -1,6 +1,8 @@
 #ifndef GAME_ITEM_PARAM_H
 #define GAME_ITEM_PARAM_H
 
+#include "game/ref.h"
+
 
 typedef struct ItemParam {
     int category;
@@ -46,12 +48,12 @@ typedef struct EquipParam {
 
 typedef struct ItemTable {
     int count;
-    ItemParam *items;
+    REF(ItemParam) items;
 } ItemTable;
 
 typedef struct EquipTable {
     int count;
-    EquipParam *items;
+    REF(EquipParam) items;
 } EquipTable;
 
 typedef struct EquipEntry {

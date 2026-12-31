@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/field_model_funcs.h"
 #include "game/libc_funcs.h"
@@ -23,8 +24,8 @@ int PropTable_Create(int count)
 {
     if (count == 0)
         return 1;
-    int size = count * sizeof(char *);
-    g_PropModels = (char **)Mem_NewArray(size);
+    int size = count * sizeof(REF(char));
+    g_PropModels = (REF(char) *)Mem_NewArray(size);
     if (g_PropModels == 0)
         return 0;
     memset(g_PropModels, 0, size);

@@ -1,6 +1,7 @@
 #ifndef GAME_BATTLE_HUD_H
 #define GAME_BATTLE_HUD_H
 
+#include "game/ref.h"
 #include "game/bool.h"
 #include "game/layout.h"
 #include "game/panel_surface.h"
@@ -93,7 +94,7 @@ typedef struct BattleHud {
     int helpSide;
     int helpPart;
     int f72C;
-    const char *message;
+    REF(const char) message;
     int f734;
     int messageStep;
     int messageFrames;

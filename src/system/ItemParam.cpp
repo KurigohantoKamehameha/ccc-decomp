@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/unsized.h"
 #include "game/item_param.h"
 #include "game/equip_globals.h"
@@ -11,7 +12,7 @@ extern char s_cmn_item_param_01_bin[UNSIZED], s_cmn_item_param_04_bin[UNSIZED];
 
 void ItemParam_Load(void)
 {
-    char *names[2];
+    REF(char) names[2];
     names[0] = s_cmn_item_param_01_bin;
     names[1] = s_cmn_item_param_04_bin;
     g_ItemTable = (ItemTable *)(EquipTable *)File_Load(names[0], 0, 0, -1, 0, 0);

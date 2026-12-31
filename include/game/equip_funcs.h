@@ -1,6 +1,7 @@
 #ifndef GAME_EQUIP_FUNCS_H
 #define GAME_EQUIP_FUNCS_H
 
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/bool.h"
 

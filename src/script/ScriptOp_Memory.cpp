@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/rng.h"
 #include "game/script_funcs.h"
 #include "game/script_task.h"

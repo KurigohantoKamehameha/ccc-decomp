@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/unsized.h"
 struct Params
@@ -7,13 +8,13 @@ struct Params
 };
 struct Config
 {
-  void (*lock)(void);
+  REF_FUNCTION(void, lock, (void));
   int f04;
-  void (*wait)(void);
-  void *waitArg;
-  void (*wake)(void);
-  void *wakeArg;
-  const char *name;
+  REF_FUNCTION(void, wait, (void));
+  REF(void) waitArg;
+  REF_FUNCTION(void, wake, (void));
+  REF(void) wakeArg;
+  REF(const char) name;
   int f1C[4];
   int stack;
   int priority;
@@ -23,8 +24,8 @@ struct Server
   int f00[8];
   int changed;
   int f24[8];
-  void *thread;
-  void *cond;
+  REF(void) thread;
+  REF(void) cond;
   int condWork[18];
   int f94;
   int f98;

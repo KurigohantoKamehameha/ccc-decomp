@@ -1,6 +1,7 @@
 #ifndef GAME_BATTLE_HUD_FUNCS_H
 #define GAME_BATTLE_HUD_FUNCS_H
 
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/bool.h"
 

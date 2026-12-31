@@ -1,7 +1,8 @@
+#include "game/ref.h"
 #include "game/addr.h"
 
 typedef void (*Callback)(int, int, int, int);
-extern Callback D_08AF279C;
+extern REF_OF(Callback) D_08AF279C;
 extern int D_08AF27A0;
 extern int D_08AF27A4, D_08AF27A8, D_08AF27AC;
 extern void func_089874CC(void);

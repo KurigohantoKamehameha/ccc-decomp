@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/msg_dialog_task.h"
 #include "game/mem_funcs.h"
 #include "game/msg_dialog.h"

@@ -1,6 +1,7 @@
 #ifndef GAME_HIT_EFFECT_PARAMS_H
 #define GAME_HIT_EFFECT_PARAMS_H
 
+#include "game/ref.h"
 #include "game/vec_copy.h"
 
 struct BattleUnit;
@@ -8,7 +9,7 @@ struct BattleUnit;
 struct UnitHit {
     int damage;
     int action;
-    BattleUnit *source;
+    REF(BattleUnit) source;
     int sound;
     int bone;
     int effect;
@@ -18,7 +19,7 @@ struct UnitHit {
 
 struct HitEffectParams {
     int frame;
-    BattleUnit *source;
+    REF(BattleUnit) source;
     int sound, bone, effect, addsEffect, action;
     Pos3W position;
     unsigned char applies, mode;

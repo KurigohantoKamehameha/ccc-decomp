@@ -1,17 +1,18 @@
 #ifndef GAME_CHAR_TABLE_H
 #define GAME_CHAR_TABLE_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 typedef struct CharTableRow {
-    void *data;
+    REF(void) data;
     int count;
 } CharTableRow;
 
 typedef struct CharTable {
-    CharTableRow *entries;
+    REF(CharTableRow) entries;
     int count;
-    void *vtable;
+    REF(void) vtable;
 } CharTable;
 
 #endif

@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/new_size.h"
 #include "game/uv_anim_pak.h"
@@ -84,7 +85,7 @@ void UvAnimPak_Release(UvAnimPak *uvAnimPak)
             func_08988788(uvAnimPak->anims, -1, sizeof(UvAnimPakEntry), UvAnimData_Dtor, CharaModelPak_ArrayDelete, 0);
         }
         if (uvAnimPak->file) {
-            File_Free(*(void **)uvAnimPak->file);
+            File_Free(*(REF(void) *)uvAnimPak->file);
             Mem_Free(uvAnimPak->file);
         }
         Mem_Free(uvAnimPak);

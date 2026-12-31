@@ -1,11 +1,13 @@
+#include "game/ref.h"
+
 struct File
 {
   int f0;
-  void *writer;
+  REF(void) writer;
   int state;
 };
 extern int func_0897E590(struct File **);
-extern int criFsWriter_Create(void **);
+extern int criFsWriter_Create(REF(void) *);
 extern void func_0897FE1C(void *, int);
 extern int func_0897F5B4(void *, int, const char *);
 extern int func_0897F5F4(void *, long long, long long, int, long long);

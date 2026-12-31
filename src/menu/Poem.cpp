@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/effect_follow_funcs.h"
 #include "game/poem.h"
@@ -73,8 +74,8 @@ Addr Poem_Ctor(Addr param_1, unsigned int param_2)
     unsigned int uVar2;
 
     Task_Ctor((Task *)param_1, 0);
-    *(unsigned char **)(param_1 + 0x44) = (unsigned char *)&Poem_vtable;
-    *(unsigned char **)(param_1 + 0x48) = (unsigned char *)&Poem_ifaceVtable;
+    *(REF(unsigned char) *)(param_1 + 0x44) = (unsigned char *)&Poem_vtable;
+    *(REF(unsigned char) *)(param_1 + 0x48) = (unsigned char *)&Poem_ifaceVtable;
     Layout_Init((Layout *)(param_1 + 0x50));
     Layout_Init((Layout *)(param_1 + 0xb0));
     FadeRect_Ctor((FadeRect *)(param_1 + 0x110), 0xff000000, 1, 0, 0);

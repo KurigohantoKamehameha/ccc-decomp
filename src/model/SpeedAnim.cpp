@@ -30,8 +30,8 @@ void SpeedAnim_Interpolate(
         *out = (((FloatKey *)key)[1].value - a) * ratio + a;
     } else if (curve == KEY_CURVE_SPLINE) {
         FloatKey *k0, *k1, *k2, *k3;
-        KeyAnim_GetSplineKeys((Addr)((void *)speedKeyAnim), (UAddr)keys, stride, (unsigned int *)&k0,
-            (unsigned int *)&k1, (unsigned int *)&k2, (unsigned int *)&k3);
+        KeyAnim_GetSplineKeys(
+            (Addr)((void *)speedKeyAnim), (UAddr)keys, stride, (UAddr *)&k0, (UAddr *)&k1, (UAddr *)&k2, (UAddr *)&k3);
         *out = Math_CatmullRom(k0->value, k1->value, k2->value, k3->value, ratio);
     }
 }

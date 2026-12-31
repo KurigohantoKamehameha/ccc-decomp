@@ -1,6 +1,7 @@
 #ifndef GAME_FILE_BUFFER_H
 #define GAME_FILE_BUFFER_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 typedef struct FileBuffer {
@@ -12,7 +13,7 @@ typedef struct FileBuffer {
     char padE[0x2];
     int alignment;
     int heapId;
-    void *vtable;
+    REF(void) vtable;
 } FileBuffer;
 
 #endif

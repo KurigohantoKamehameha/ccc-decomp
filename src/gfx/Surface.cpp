@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/gfx_funcs.h"
 #include "game/gfx_vertex.h"
 #include "game/mem_funcs.h"
@@ -12,7 +13,7 @@
 
 inline void SetVtable(Surface *surface, void *vtable)
 {
-    *(void **)((char *)surface + 0x44) = vtable;
+    *(REF(void) *)((char *)surface + 0x44) = vtable;
 }
 
 Surface *Surface_Ctor(Surface *surface)

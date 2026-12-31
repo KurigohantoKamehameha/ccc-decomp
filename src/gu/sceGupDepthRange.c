@@ -1,9 +1,11 @@
+#include "game/ref.h"
+
 
 typedef struct GuCtx
 {
     int f0;
-    unsigned *stall;
-    unsigned *current;
+    REF(unsigned) stall;
+    REF(unsigned) current;
     int fC;
     int f10;
     char pad0[128];

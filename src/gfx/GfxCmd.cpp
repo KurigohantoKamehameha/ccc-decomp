@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/gfx_cmd.h"
 #include "game/gfx_cmd_funcs.h"
@@ -24,7 +25,7 @@
 #endif
 
 extern "C" {
-extern void (*g_GfxCmdHandlers[])(GfxCmd *);
+extern REF_FUNCTION(void, g_GfxCmdHandlers[], (GfxCmd *));
 }
 
 int GfxCmd_Init(int bufferSize, int layerCount, int priorityCount)
@@ -46,14 +47,14 @@ int GfxCmd_Init(int bufferSize, int layerCount, int priorityCount)
     g_GfxLists = (GfxCmdList *)Mem_NewArray(layerCount * 8);
     for (i = 0; i < layerCount; i++) {
         g_GfxLists[i].heads = (GfxCmdLink *)Mem_NewArray(priorityCount * 8);
-        g_GfxLists[i].tails = (GfxCmdLink **)Mem_NewArray(priorityCount * 4);
+        g_GfxLists[i].tails = (REF(GfxCmdLink) *)Mem_NewArray(priorityCount * 4);
         memset(g_GfxLists[i].heads, 0, priorityCount * 8);
         memset(g_GfxLists[i].tails, 0, priorityCount * 4);
     }
     g_GfxBackLists = (GfxCmdList *)Mem_NewArray(layerCount * 8);
     for (i = 0; i < layerCount; i++) {
         g_GfxBackLists[i].heads = (GfxCmdLink *)Mem_NewArray(priorityCount * 8);
-        g_GfxBackLists[i].tails = (GfxCmdLink **)Mem_NewArray(priorityCount * 4);
+        g_GfxBackLists[i].tails = (REF(GfxCmdLink) *)Mem_NewArray(priorityCount * 4);
         memset(g_GfxBackLists[i].heads, 0, priorityCount * 8);
         memset(g_GfxBackLists[i].tails, 0, priorityCount * 4);
     }
@@ -189,7 +190,7 @@ int GfxCmd_PushCallback(Addr value, int layer, int priority)
 
 struct CallbackCmd {
     int a, b;
-    void (*fn)(void);
+    REF_FUNCTION(void, fn, (void));
 };
 
 int GfxCmd_RunCallback(void *callbackArg)
@@ -612,7 +613,7 @@ typedef struct TileMap {
     int w, h;
     short count, size;
     int fC;
-    short *tiles;
+    REF(short) tiles;
 } TileMap;
 
 typedef struct GfxTiledImageCmd {

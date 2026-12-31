@@ -1,6 +1,7 @@
 #ifndef GAME_FIELD_SCENE_H
 #define GAME_FIELD_SCENE_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 #include "game/script_state.h"
@@ -37,16 +38,16 @@ enum FieldSceneState {
 
 typedef struct FieldScene {
     char pad0[0x4];
-    void * children;
+    REF(void) children;
     char pad8[0x2C];
     unsigned char done;
     char pad35[0xF];
-    void *vtable;
+    REF(void) vtable;
     unsigned int flags;
     int state;
     int areaId;
     int pointTable;
-    void * pointNames;
+    REF(void) pointNames;
     int scriptTable;
     char pad60[0x4];
     int enemyRank;
@@ -54,7 +55,7 @@ typedef struct FieldScene {
     char pad6C[0x4];
     int subScript;
     int redEnemyWins;
-    void * screenTask;
+    REF(void) screenTask;
     char pad7C[0x4];
     Script script;
     BattleParam battle;

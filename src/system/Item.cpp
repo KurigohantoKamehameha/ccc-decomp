@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/unsized.h"
 #include "game/day_funcs.h"
 #include "game/equip_funcs.h"

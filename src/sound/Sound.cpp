@@ -1,6 +1,7 @@
 #ifdef CCC_PORT
 #include "subtitles.h"
 #endif
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/unsized.h"
 #include "game/sound.h"
@@ -132,8 +133,8 @@ int Sound_StartThread(void)
 }
 
 typedef struct Node {
-    struct Node *next;
-    struct Node *prev;
+    REF(struct Node) next;
+    REF(struct Node) prev;
     int data;
 } Node;
 
@@ -187,7 +188,7 @@ void Sound_Dtor(Sound *sound, int flag)
 }
 
 template <class T> struct R {
-    T *p;
+    REF(T) p;
 
     R(T *q) : p(q) {}
 };
@@ -501,7 +502,7 @@ int Sound_ReleaseAllBanks(Sound *sound)
 }
 
 struct Holder {
-    Atrac *p;
+    REF(Atrac) p;
     int i;
 
     Holder(Atrac *a, int b)
@@ -594,7 +595,7 @@ void *Sound_LoadFile(void *x, char *path)
 }
 
 struct LoadPbdSnd {
-    List<SoundBankEntry *> l;
+    List<REF(SoundBankEntry)> l;
 };
 
 static inline int BankId(const SoundBankEntry *bank)
@@ -758,7 +759,7 @@ void SoundGlobal_Dtor(void *p, int flag)
 }
 
 struct VoiceEntry {
-    const char *name;
+    REF(const char) name;
     unsigned char loop;
 };
 
@@ -841,7 +842,7 @@ void Sound_ApplyStreamVolume(Sound *sound, int channel, int volume)
 }
 
 struct LoadedBankList {
-    List<SoundBankEntry *> list;
+    List<REF(SoundBankEntry)> list;
 };
 
 int Sound_UnloadBank(LoadedBankList *banks, int id)
@@ -849,7 +850,7 @@ int Sound_UnloadBank(LoadedBankList *banks, int id)
     if (!banks->list.size())
         return 0;
     int removed = 0;
-    List<SoundBankEntry *>::iterator it;
+    List<REF(SoundBankEntry)>::iterator it;
     it = banks->list.begin();
     while (it != banks->list.end()) {
         if ((*it)->id == id) {

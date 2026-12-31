@@ -1,6 +1,7 @@
 #ifndef GAME_MOVIE_FUNCS_H
 #define GAME_MOVIE_FUNCS_H
 
+#include "game/ref.h"
 #include "game/addr.h"
 
 typedef struct MovieRing MovieRing;
@@ -16,7 +17,7 @@ int Movie_CheckReadDone(void *sync);
 int Movie_ConvertFrame(MovieVideo *movieVideo, void *src);
 int Movie_DecodeAudio(UAddr mpeg, Addr stream, Addr time, int isFirst);
 int Movie_DecodeVideo(void *mpeg, void *stream, MovieTime *movieTime);
-int Movie_FillRing(int argc, MovieRing **argp);
+int Movie_FillRing(int argc, REF(MovieRing) *argp);
 int Movie_DecodeLoop(void *mpeg, void *mpegRing, void *streams, void *movieRing, void *movieTime, void *sync, unsigned char skip);
 int Movie_Init(const char *name);
 int Movie_InitFrameBuffer(MovieVideo *movieVideo, void *mpeg, int count, int format, Addr sync);

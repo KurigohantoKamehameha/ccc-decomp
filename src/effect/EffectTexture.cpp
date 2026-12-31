@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/effect_texture.h"
 #include "game/effect_heap_funcs.h"
@@ -14,7 +15,7 @@ void EffectTexture_ClearCurrent(void)
 
 struct Mip {
     int p[4];
-    void *data;
+    REF(void) data;
 };
 
 void *EffectTexture_New(Addr a, signed char id, Texture *textureArg)

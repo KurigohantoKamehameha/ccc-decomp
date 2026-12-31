@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/by_language.h"
 #include "game/render_task.h"
@@ -130,9 +131,9 @@ void Backlog_Dtor(Addr param_1, unsigned int param_2)
 
 {
     if (param_1 != 0) {
-        *(unsigned char **)(param_1 + 0x44) = (unsigned char *)&Backlog_vtable;
+        *(REF(unsigned char) *)(param_1 + 0x44) = (unsigned char *)&Backlog_vtable;
         *(unsigned char *)(param_1 + 0x34) = 1;
-        Mob *mob = *(Mob **)(param_1 + 0x48);
+        Mob *mob = *(REF(Mob) *)(param_1 + 0x48);
         if (mob)
             Mob_Delete(mob);
         ScrollBar_Dtor((ScrollBar *)(param_1 + 0x50), 2);
@@ -338,7 +339,7 @@ void Backlog_Update(Backlog *backlog)
 
 typedef struct Res {
     int f0;
-    MobLayout *lay;
+    REF(MobLayout) lay;
 } Res;
 
 void Backlog_Draw(Backlog *backlog)
@@ -351,8 +352,8 @@ void Backlog_Draw(Backlog *backlog)
         if (backlog->log) {
             Rect rect;
             MobPart *item;
-            const char **text;
-            const char **name;
+            REF(const char) * text;
+            REF(const char) * name;
             float x, y;
             int state, row, lineCount, i;
             unsigned int color;
@@ -450,12 +451,12 @@ struct OpenRes {
 
 struct Lay {
     char pad00[0x88];
-    OpenRes *res;
+    REF(OpenRes) res;
 };
 
 struct Lo {
     unsigned int f00;
-    Lay *lay;
+    REF(Lay) lay;
 };
 
 static inline void PlaySe(int id, bool ch)
@@ -488,7 +489,7 @@ void Backlog_Open(Backlog *backlog)
     backlog->step = 10;
     backlog->scrollMax = 0.0f;
     BacklogBuffer *log = ((BacklogBuffer *)backlog->log);
-    const char **lines = log->lines;
+    REF(const char) *lines = log->lines;
     int index, shown;
     switch (backlog->state) {
     case 1: {
@@ -507,7 +508,7 @@ void Backlog_Open(Backlog *backlog)
         break;
     }
     for (int i = 0; i < shown; i++, index--) {
-        const char **line = &lines[index & (((BacklogBuffer *)backlog->log)->capacity - 1)];
+        REF(const char) *line = &lines[index & (((BacklogBuffer *)backlog->log)->capacity - 1)];
         if (*line) {
             int lineCount = 0;
             int length;

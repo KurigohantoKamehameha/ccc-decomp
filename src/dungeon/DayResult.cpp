@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/day_result.h"
 #include "game/asset_selection.h"
@@ -32,7 +33,7 @@
 #include "game/vec.h"
 
 extern "C" {
-extern const char *g_DayResultCompleteParts[2];
+extern REF(const char) g_DayResultCompleteParts[2];
 extern int g_DayResultCharaPart;
 }
 
@@ -236,7 +237,7 @@ void DayResult_SetState(DayResult *dayResult, int nextState)
 
 typedef struct O {
     int a;
-    MobLayout *mdl;
+    REF(MobLayout) mdl;
 } O;
 
 void DayResult_DrawTextAtPart(DayResult *dayResult, void *mobArg, int x, int y, const char *name, int value, int rgb)

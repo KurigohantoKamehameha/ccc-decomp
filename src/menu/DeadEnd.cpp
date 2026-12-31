@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/task_globals.h"
@@ -145,8 +146,9 @@ void DeadEnd_LoadAssets(DeadEnd *end)
 {
     switch (end->state.phase) {
     case 0: {
-        const char *paths[5] = {s_interface_deadend_deadend_txb, s_interface_deadend_badend_txb,
-            s_interface_deadend_neverend_txb, s_interface_deadend_fin_txb, s_interface_deadend_continued_txb};
+        REF(const char)
+        paths[5] = {s_interface_deadend_deadend_txb, s_interface_deadend_badend_txb, s_interface_deadend_neverend_txb,
+            s_interface_deadend_fin_txb, s_interface_deadend_continued_txb};
         int reason = end->kind;
         if (reason < 0) {
             reason = 0;

@@ -1,6 +1,7 @@
 #ifndef GAME_BG_FIELD_MODEL_H
 #define GAME_BG_FIELD_MODEL_H
 
+#include "game/ref.h"
 #include "game/palette_anim.h"
 #include "game/vec.h"
 
@@ -16,9 +17,9 @@ typedef struct BgFieldModel {
     char pad4[0xC];
     Model model;
     char uvAnim[0x24];
-    void *colorAnim;
+    REF(void) colorAnim;
     int f268;
-    void *motion;
+    REF(void) motion;
     int motionId;
     char materialAnim[0xC];
     PaletteAnim paletteAnim;

@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/color.h"
 #include "game/dungeon_hud.h"
@@ -28,20 +29,20 @@ struct Part {
 
 struct Mdl {
     char p0[0x50];
-    Part *f50;
+    REF(Part) f50;
     char p54[0x34];
-    Part *parts;
+    REF(Part) parts;
 };
 
 struct Layout {
     int flags;
-    Mdl *mdl;
+    REF(Mdl) mdl;
     char p8[0xC];
     int animIndex;
 };
 
 extern const double g_RatioOrigin;
-extern const char *g_DungeonHudCounterParts[3];
+extern REF(const char) g_DungeonHudCounterParts[3];
 bool LayoutMob_ShowPartNamed(Layout *, const char *, bool);
 Part *LayoutMob_GetPartNamed(Layout *, const char *);
 }

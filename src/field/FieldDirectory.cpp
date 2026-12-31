@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/field_directory.h"
 #include "game/bust_tex_funcs.h"
 #include "game/dungeon_icon_funcs.h"
@@ -85,13 +86,13 @@ static inline int HasI(Rec *record, int i, int j)
 
 bool FieldDirectory_Find(int id, FieldDirectory *out)
 {
-    if (!(*(int **)&g_FieldDirList) || !((int *)g_FieldFileList))
+    if (!(*(REF(int) *)&g_FieldDirList) || !((int *)g_FieldFileList))
         return 0;
     ItemTab *table = (ItemTab *)((int *)g_FieldFileList);
     int fileCount = *((int *)g_FieldFileList);
-    RecTab *rl = (RecTab *)(*(int **)&g_FieldDirList);
+    RecTab *rl = (RecTab *)(*(REF(int) *)&g_FieldDirList);
     Item *files = table->v;
-    int recordCount = *(*(int **)&g_FieldDirList);
+    int recordCount = *(*(REF(int) *)&g_FieldDirList);
     Rec *record = rl->v;
     for (int i = 0; i < recordCount; i++) {
         if (record[i].id == id) {

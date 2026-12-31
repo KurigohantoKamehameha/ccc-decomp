@@ -1,6 +1,7 @@
 #ifndef GAME_BATTLE_PROP_FUNCS_H
 #define GAME_BATTLE_PROP_FUNCS_H
 
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/bool.h"
 
@@ -20,7 +21,7 @@ int BattleProp_LoadMotions(BattleProp *prop, const char *file);
 int BattleProp_LoadUvAnim(BattleProp *prop, Addr file);
 void BattleProp_PlayMotion(BattleProp *prop, int motion, bool loop);
 void BattleProp_PlayNextMotion(BattleProp *prop, int motion, bool loop);
-void BattleProp_ResetMotion(BattleProp **battleProp);
+void BattleProp_ResetMotion(REF(BattleProp) *battleProp);
 void BattleProp_SetMotionFlag(BattleProp *prop, unsigned char paused);
 void BattleProp_SetVisible(BattleProp *prop, unsigned char visible);
 void BattleProp_Update(BattleProp *prop);

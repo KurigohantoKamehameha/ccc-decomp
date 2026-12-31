@@ -1,6 +1,7 @@
 #ifndef GAME_MODEL_FUNCS_H
 #define GAME_MODEL_FUNCS_H
 
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/bool.h"
 
@@ -75,7 +76,7 @@ MaterialTween *Model_GetMaterialTween(Model *model, const char *name);
 Addr Model_GetPaletteFormat(Model *model, int i);
 int Model_GetPaletteKind(Model *model, int i);
 void *Model_GetPosition(Model *model, void *out);
-float *Model_GetRotation(char **p, void *out);
+float *Model_GetRotation(REF(char) *p, void *out);
 Addr Model_GetSkinMatrix(Model *model, int index);
 int Model_GetTexCmdCount(Model *model, int i);
 Addr Model_GetTexture(Model *model, int i);

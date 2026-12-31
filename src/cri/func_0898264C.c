@@ -1,11 +1,12 @@
+#include "game/ref.h"
 #include "game/addr.h"
 
 struct Table
 {
   int f00;
-  void *first;
-  void *second;
-  void *third;
+  REF(void) first;
+  REF(void) second;
+  REF(void) third;
   int firstCount;
   int secondCount;
   int thirdCount;

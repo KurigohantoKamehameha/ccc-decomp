@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/atrac.h"
 #include "game/at3_globals.h"
@@ -27,11 +28,11 @@ int func_08999F68(int, int, int, void *);
 }
 
 typedef struct BufInfo {
-    unsigned char *writePos;
+    REF(unsigned char) writePos;
     unsigned int writableByte;
     unsigned int minWriteByte;
     unsigned int filePos;
-    unsigned char *writePos2;
+    REF(unsigned char) writePos2;
     unsigned int writableByte2;
     unsigned int minWriteByte2;
     unsigned int filePos2;
@@ -103,7 +104,7 @@ int Atrac_Open(Atrac *atrac, int arg1)
 }
 
 template <class T> struct R {
-    T *p;
+    REF(T) p;
 
     R(T *q) : p(q) {}
 };

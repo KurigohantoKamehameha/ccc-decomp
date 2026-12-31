@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/chara_ids.h"
 #include "game/libc_funcs.h"
@@ -8,7 +9,7 @@
 #include "game/tex_bank_funcs.h"
 
 extern "C" {
-extern const char *g_SgAssetPakExt;
+extern REF(const char) g_SgAssetPakExt;
 }
 
 SgAsset *SgAsset_Init(SgAsset *asset)
@@ -88,8 +89,8 @@ void SgAsset_Update(SgAsset *asset)
 }
 
 struct Ent {
-    const char *pak;
-    const char *tex;
+    REF(const char) pak;
+    REF(const char) tex;
 };
 
 extern "C" {

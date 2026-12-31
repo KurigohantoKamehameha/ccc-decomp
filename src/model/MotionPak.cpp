@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/motion_pak.h"
 #include "game/chara_model_pak_globals.h"
@@ -87,7 +88,7 @@ void MotionPak_Release(MotionPak *motionPak)
             motionPak->motions = 0;
         }
         if (motionPak->file) {
-            File_Free(*(void **)motionPak->file);
+            File_Free(*(REF(void) *)motionPak->file);
             Mem_Free(motionPak->file);
         }
         Mem_Free(motionPak);

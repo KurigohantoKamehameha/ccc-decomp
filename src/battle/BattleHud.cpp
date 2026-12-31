@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/unsized.h"
 #include "game/dispatch.h"
@@ -93,15 +94,15 @@ extern const float g_BattleLogScale[5];
 extern const int g_StatusIconEffects[20];
 extern int g_BattleHudCmdPartNames[5];
 extern const int g_CmdPanelCountImages[6];
-extern const char *g_PlayerCmdIconParts[6];
-extern const char *g_PlayerCmdParts[6];
-extern const char *g_PlayerCmdBgParts[6];
-extern const char *g_EnemyCmdIconParts[6];
-extern const char *g_EnemyCmdParts[6];
-extern const char *g_EnemyCmdBgParts[6];
-extern const char *g_CmdPanelIcon00Part;
-extern const char *g_CmdPanelIcon02Part;
-extern const char *g_CmdPanelIcon01Part;
+extern REF(const char) g_PlayerCmdIconParts[6];
+extern REF(const char) g_PlayerCmdParts[6];
+extern REF(const char) g_PlayerCmdBgParts[6];
+extern REF(const char) g_EnemyCmdIconParts[6];
+extern REF(const char) g_EnemyCmdParts[6];
+extern REF(const char) g_EnemyCmdBgParts[6];
+extern REF(const char) g_CmdPanelIcon00Part;
+extern REF(const char) g_CmdPanelIcon02Part;
+extern REF(const char) g_CmdPanelIcon01Part;
 extern int g_CmdPanelPriority;
 extern const char s_fmt_s_2[UNSIZED], s_fmt_d[UNSIZED], s_damage_pc[UNSIZED], s_damage_enm[UNSIZED],
     s_log_pc_bg[UNSIZED], s_log_enm_bg[UNSIZED], s_icon[UNSIZED], s_list_font[UNSIZED], s_list_no_00[UNSIZED],
@@ -653,7 +654,7 @@ void BattleHud_OpenSupport(BattleHud *hud, bool on)
     hud->blinkTimer[0] = 0;
 }
 
-inline BattleUnit *At(BattleUnit **u, int i)
+inline BattleUnit *At(REF(BattleUnit) * u, int i)
 {
     if (i < 0 || i >= 4)
         return 0;
@@ -726,7 +727,7 @@ void BattleHud_StartResult(BattleHud *hud, BattleResultInfo result)
     Battle *battle = Battle_Get();
     // Original bug: the test is the wrong way round, so the old maximums are never saved.
     if (!battle) {
-        BattleUnit **units = battle->units;
+        REF(BattleUnit) *units = battle->units;
         hud->prevMasterMaxMp = Chara_GetMaxMp(units[2]->actor);
         hud->prevMaxHp = Chara_GetMaxHp(units[0]->actor);
         hud->prevMaxMp = Chara_GetMaxMp(units[0]->actor);
@@ -1100,8 +1101,10 @@ void BattleHud_DrawRecovery(BattleHud *hud)
 }
 
 struct LevelParts {
-    const char *secondTens, *secondOnes;
-    const char *firstTens, *firstOnes;
+    REF(const char) secondTens;
+    REF(const char) secondOnes;
+    REF(const char) firstTens;
+    REF(const char) firstOnes;
 };
 
 static inline void Clamp(int &value, const int &low, const int &high)
@@ -3362,7 +3365,7 @@ inline bool IsPressed(int button)
     return g_Pad.btn[button].pressed == PAD_PRESSED;
 }
 
-inline BattleUnit *RawUnit(BattleUnit **p, int i)
+inline BattleUnit *RawUnit(REF(BattleUnit) * p, int i)
 {
     return p[i];
 }
@@ -3690,7 +3693,7 @@ void BattleHud_UpdateResult(BattleHud *hud)
 
 inline BattleUnit *At(BattleUnit *battleUnit, int i)
 {
-    BattleUnit **p = ((BattleUnit **)&battleUnit->actor);
+    REF(BattleUnit) *p = ((REF(BattleUnit) *)&battleUnit->actor);
     return p[i];
 }
 
@@ -3938,7 +3941,7 @@ void BattleHud_DrawSupport(BattleHud *hud)
         Battle *battle = 0;
         battle = Battle_Get();
         if (battle) {
-            BattleUnit **units = battle->units;
+            REF(BattleUnit) *units = battle->units;
             unit = units[0];
         }
         Actor *actor = 0;

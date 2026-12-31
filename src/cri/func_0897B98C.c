@@ -1,9 +1,10 @@
+#include "game/ref.h"
 #include "game/addr.h"
 
-struct Loader { int f00; int f04; int f08; int sync[39]; int stream; int fAC; int fB0; int state; int device; int fBC; int task; int padC4[2]; signed char hasHandle; signed char skipClamp; signed char fCE; signed char fCF; signed char fD0; signed char fD1; int padD4[4]; void *binder; int crc; char *path; int id; int padF4; long long extractSize; char *openPath; int pad104; long long offset; long long size; int handle; int pad11C; long long position; int user; int f12C; };
+struct Loader { int f00; int f04; int f08; int sync[39]; int stream; int fAC; int fB0; int state; int device; int fBC; int task; int padC4[2]; signed char hasHandle; signed char skipClamp; signed char fCE; signed char fCF; signed char fD0; signed char fD1; int padD4[4]; REF(void) binder; int crc; REF(char) path; int id; int padF4; long long extractSize; REF(char) openPath; int pad104; long long offset; long long size; int handle; int pad11C; long long position; int user; int f12C; };
 typedef void (*Trace)(void *, int, int, int, const char *, long long, long long, const char *, long long, void *, int);
-extern Trace D_08AF14F0;
-extern void *D_08AF14F4;
+extern REF_OF(Trace) D_08AF14F0;
+extern REF(void) D_08AF14F4;
 extern void func_089848EC(int, const char *);
 extern void func_08984A78(int, const char *, int);
 extern int func_089769D0(int, int);

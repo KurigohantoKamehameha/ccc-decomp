@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/area_funcs.h"
 #include "game/battle_param.h"
@@ -51,7 +52,7 @@
 #include "game/chara_ids.h"
 
 extern "C" {
-extern const char *D_08A2B584[0x1A];
+extern REF(const char) D_08A2B584[0x1A];
 }
 
 void Field_ResetSceneFlags(void)
@@ -274,11 +275,11 @@ void Field_LoadLevelData(void)
     }
     entry = entries;
     if (g_LevelSoundBanks.count > 0) {
-        g_LevelSoundBanks.items = new SoundBankRef *[g_LevelSoundBanks.count];
+        g_LevelSoundBanks.items = new REF(SoundBankRef)[g_LevelSoundBanks.count];
         memset(g_LevelSoundBanks.items, 0, g_LevelSoundBanks.count * 4);
     }
     if (g_LevelEffects.count > 0) {
-        g_LevelEffects.data = new FieldPack *[g_LevelEffects.count];
+        g_LevelEffects.data = new REF(FieldPack)[g_LevelEffects.count];
         memset(g_LevelEffects.data, 0, g_LevelEffects.count * 4);
     }
     int idx = 0;
@@ -365,14 +366,14 @@ unsigned char Field_IsServantName(void *bgFieldArg)
 }
 
 typedef struct Slot {
-    FieldObj *owner;
-    void *data;
-    void *collision;
+    REF(FieldObj) owner;
+    REF(void) data;
+    REF(void) collision;
 } Slot;
 
 void Field_LoadFld(BgField *bgField, FieldObj *fieldObj, int modelId)
 {
-    const char *table[0x1A];
+    REF(const char) table[0x1A];
     char buf0[0x100];
     char buf1[0x100];
     char buf2[0x100];
@@ -540,13 +541,13 @@ int Field_FindParam(int id, FieldView *out)
     Table *table;
     int y40;
     FieldView *field;
-    if (!(*(Table **)&g_FieldParamTable)) {
+    if (!(*(REF(Table) *)&g_FieldParamTable)) {
         return 0;
     }
     int i, count, found;
-    table = (*(Table **)&g_FieldParamTable);
+    table = (*(REF(Table) *)&g_FieldParamTable);
     found = 0;
-    count = (*(Table **)&g_FieldParamTable)->count;
+    count = (*(REF(Table) *)&g_FieldParamTable)->count;
     field = (FieldView *)(1 + table);
     for (i = 0; i < count; i++, field++) {
         if (field->id == id) {
@@ -753,11 +754,11 @@ void Field_LoadResident(void)
     }
     entry = entries;
     if (g_ResidentSoundBanks.count > 0) {
-        g_ResidentSoundBanks.items = new SoundBankRef *[g_ResidentSoundBanks.count];
+        g_ResidentSoundBanks.items = new REF(SoundBankRef)[g_ResidentSoundBanks.count];
         memset(g_ResidentSoundBanks.items, 0, g_ResidentSoundBanks.count * 4);
     }
     if (g_ResidentEffects.count > 0) {
-        g_ResidentEffects.data = new FieldPack *[g_ResidentEffects.count];
+        g_ResidentEffects.data = new REF(FieldPack)[g_ResidentEffects.count];
         memset(g_ResidentEffects.data, 0, g_ResidentEffects.count * 4);
     }
     int effectIndex = 0, soundIndex = 0;

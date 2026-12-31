@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/bg_model_list_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/mem_funcs.h"
@@ -42,7 +43,9 @@ inline E *Get(unsigned n)
 }
 
 struct V {
-    E *start, *finish, *eos;
+    REF(E) start;
+    REF(E) finish;
+    REF(E) eos;
 
     unsigned size() const { return finish - start; }
 

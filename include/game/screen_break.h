@@ -1,6 +1,7 @@
 #ifndef GAME_SCREEN_BREAK_H
 #define GAME_SCREEN_BREAK_H
 
+#include "game/ref.h"
 #include "game/gfx_vertex.h"
 
 enum ScreenBreakFlag {
@@ -41,10 +42,10 @@ typedef struct ScreenBreakWork {
 } ScreenBreakWork;
 
 typedef struct ScreenBreak {
-    ScreenBreakWork *work;
+    REF(ScreenBreakWork) work;
     signed char flags;
     char pad5[0x3];
-    void *texture;
+    REF(void) texture;
     unsigned char duration;
     unsigned char holdFrames;
     unsigned char frame;

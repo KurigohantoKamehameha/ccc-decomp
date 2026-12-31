@@ -1,4 +1,6 @@
-struct Stream { char pad00[0xBC]; void *f_BC; char padC0[0x38]; long long size; char pad100[0x18]; int handle; };
+#include "game/ref.h"
+
+struct Stream { char pad00[0xBC]; REF(void) f_BC; char padC0[0x38]; long long size; char pad100[0x18]; int handle; };
 extern int func_089789F0(void *, int, long long *);
 
 int func_0897B26C(struct Stream *stream, long long *out)

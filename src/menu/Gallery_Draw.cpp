@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/layout_funcs.h"
 #include "game/mob.h"
 #include "game/screen_state.h"
@@ -33,8 +34,9 @@ extern const ScreenStateFunc Gallery_UpdateNextPage_method;
 extern const ScreenStateFunc Gallery_UpdateView_method;
 extern const ScreenStateFunc Gallery_UpdateMovie_method;
 extern const ScreenStateFunc Gallery_UpdateClose_method;
-extern const char *const g_GallerySampleParts[6];
-extern const char *g_GalleryHelp00Part, *g_GalleryHelp01Part;
+extern REF(const char) const g_GallerySampleParts[6];
+extern REF(const char) g_GalleryHelp00Part;
+extern REF(const char) g_GalleryHelp01Part;
 }
 
 void Gallery_Draw(GalleryScreen *screen)

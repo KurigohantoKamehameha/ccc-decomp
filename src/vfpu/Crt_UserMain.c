@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/unsized.h"
 typedef unsigned int size_t;
 typedef struct Mbstate { int count; int value; } Mbstate;
@@ -13,19 +14,19 @@ typedef struct Reent {
     int inc;
     char emergency[25];
     int category;
-    const char *locale;
+    REF(const char) locale;
     int sdidinit;
     void (*cleanup)(struct Reent *);
-    void *result;
+    REF(void) result;
     int result_k;
-    void *p5s;
+    REF(void) p5s;
     void **freelist;
     int cvtlen;
-    char *cvtbuf;
+    REF(char) cvtbuf;
     union {
         struct {
             unsigned int unused_rand;
-            char *strtok_last;
+            REF(char) strtok_last;
             char asctime_buf[26];
             Tm localtime_buf;
             int gamma_signgam;
@@ -39,7 +40,7 @@ typedef struct Reent {
         } state;
         struct { unsigned char *nextf[30]; unsigned int sizes[30]; } unused;
     } n;
-    Atexit *atexit;
+    REF(Atexit) atexit;
     Atexit atexit0;
     void (**sig_func)(int);
     Glue glue;

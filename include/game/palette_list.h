@@ -1,15 +1,16 @@
 #ifndef GAME_PALETTE_LIST_H
 #define GAME_PALETTE_LIST_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 typedef struct PaletteListEntry {
-    void *palette;
+    REF(void) palette;
     int kind;
 } PaletteListEntry;
 
 typedef struct PaletteList {
-    PaletteListEntry *entries;
+    REF(PaletteListEntry) entries;
     int count;
 } PaletteList;
 

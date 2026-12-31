@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/unsized.h"
 #include "game/dispatch.h"
@@ -51,13 +52,13 @@ extern char g_OsiokiPakPath[64];
 extern char g_OsiokiDatPath[];
 extern char g_OsiokiTxbPath[];
 extern struct Vec2 g_OsiokiTextSize;
-extern const char *g_OsiokiListFont00Part;
-extern const char *g_OsiokiListFont01Part;
-extern const char *g_OsiokiListFont02Part;
-extern const char *g_OsiokiListFont00Part2;
-extern const char *g_OsiokiOsHp01Part;
-extern const char *g_OsiokiOsHp02Part;
-extern const char *g_OsiokiOsHp03Part;
+extern REF(const char) g_OsiokiListFont00Part;
+extern REF(const char) g_OsiokiListFont01Part;
+extern REF(const char) g_OsiokiListFont02Part;
+extern REF(const char) g_OsiokiListFont00Part2;
+extern REF(const char) g_OsiokiOsHp01Part;
+extern REF(const char) g_OsiokiOsHp02Part;
+extern REF(const char) g_OsiokiOsHp03Part;
 int printf(const char *, ...);
 extern ScreenStateFunc Osioki_NoState_method;
 extern const ScreenStateFunc Osioki_UpdateMain_method, Osioki_LoadPack_method, Osioki_LoadAssets_method,
@@ -413,7 +414,7 @@ void Osioki_UpdateMode0(Osioki *screen)
     if (*(int *)((char *)screen + 0x340) == 0) {
         struct {
             OsiokiParams next;
-            Osioki *owner;
+            REF(Osioki) owner;
         } local;
 
         Osioki *owner;
@@ -441,7 +442,7 @@ void Osioki_UpdateMode1(Osioki *screen)
 {
     struct {
         OsiokiParams next;
-        Osioki *owner;
+        REF(Osioki) owner;
     } local;
 
     local.owner = screen;
@@ -463,7 +464,7 @@ void Osioki_UpdateMode2(Osioki *screen)
 {
     struct {
         OsiokiParams next;
-        Osioki *owner;
+        REF(Osioki) owner;
     } local;
 
     local.owner = screen;
@@ -485,7 +486,7 @@ void Osioki_UpdateMode3(Osioki *screen)
 {
     struct {
         OsiokiParams next;
-        Osioki *owner;
+        REF(Osioki) owner;
     } local;
 
     local.owner = screen;
@@ -521,7 +522,7 @@ void Osioki_UpdateMode9(Osioki *screen)
 {
     struct {
         OsiokiParams next;
-        Osioki *owner;
+        REF(Osioki) owner;
     } local;
 
     local.owner = screen;
@@ -543,7 +544,7 @@ void Osioki_UpdateMode10(Osioki *screen)
 {
     struct {
         OsiokiParams next;
-        Osioki *owner;
+        REF(Osioki) owner;
     } local;
 
     local.owner = screen;
@@ -597,7 +598,7 @@ void Osioki_UpdateMode12(Osioki *screen)
 {
     struct {
         OsiokiParams next;
-        Osioki *owner;
+        REF(Osioki) owner;
     } local;
 
     local.owner = screen;
@@ -619,7 +620,7 @@ void Osioki_UpdateOneChoice(Osioki *screen)
 {
     struct {
         OsiokiParams selection;
-        Layout *volatile front;
+        REF(Layout) volatile front;
     } local;
 
     switch (screen->state.phase) {
@@ -1308,7 +1309,7 @@ struct Key {
     int f, g, h;
 };
 
-inline void Apply(void *h, OsiokiHeart *slot, const char *&name)
+inline void Apply(void *h, OsiokiHeart *slot, REF(const char) & name)
 {
     if (slot->used) {
         MobPart *part = (MobPart *)LayoutMob_GetPartNamed((Mob *)h, name);

@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 
 struct Item
@@ -8,7 +9,7 @@ struct Request
 {
   char pad00[0xC];
   char work[0x9C];
-  struct Item *loader;
+  REF(struct Item) loader;
   int fAC;
   int binder;
   int state;

@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 
 struct Config
@@ -6,8 +7,8 @@ struct Config
   int f04;
   int f08;
 };
-extern void *D_08AF14E4;
-extern void *D_08AF14E8;
+extern REF(void) D_08AF14E4;
+extern REF(void) D_08AF14E8;
 extern int D_08AF14EC;
 extern char D_08A2386C[];
 extern char D_08A23878[];

@@ -1,6 +1,7 @@
 #ifdef CCC_PORT
 #include "subtitles.h"
 #endif
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/new_size.h"
 #include "game/unsized.h"
@@ -111,7 +112,7 @@ int BattleCamera_GetMoveRow(BattleUnit *attacker, BattleUnit *target)
 
 struct Hud;
 
-inline BattleUnit *At(BattleUnit **u, int i)
+inline BattleUnit *At(REF(BattleUnit) * u, int i)
 {
     if (i < 0 || i >= 4)
         return 0;
@@ -290,7 +291,7 @@ int Battle_RollFoeCmd(Battle *battle, int side, int *action, int slot)
 }
 }
 
-inline BattleUnit *Get(BattleUnit **v, int i)
+inline BattleUnit *Get(REF(BattleUnit) * v, int i)
 {
     if (i < 0 || i >= 4)
         return 0;
@@ -301,9 +302,9 @@ int Battle_HasDeadUnit(Battle *battle)
 {
     int r = 0;
     for (int i = 0; i < 4; i++) {
-        int has = Get(((BattleUnit **)&battle->units), i) != 0;
+        int has = Get(((REF(BattleUnit) *)&battle->units), i) != 0;
         if (has) {
-            BattleUnit *GetValue = Get(((BattleUnit **)&battle->units), i);
+            BattleUnit *GetValue = Get(((REF(BattleUnit) *)&battle->units), i);
             if (GetValue->hasTickResult)
                 r = 1;
         }
@@ -316,7 +317,7 @@ int Battle_ShowTickResults(Battle *battle)
     if (g_TickResultFrames == 0) {
         int index = 0;
         int inRange = 1;
-        BattleUnit **slots = battle->units;
+        REF(BattleUnit) *slots = battle->units;
         do {
             if (index < 0 || !inRange ? 0 : *slots) {
                 BattleUnit_ShowTickResult(index < 0 || !inRange ? 0 : *slots);
@@ -403,7 +404,7 @@ int Battle_IsKind2FPair(void)
 {
     Battle *battle = Battle_Get();
     if (Battle_IsAutoBattle() && battle) {
-        BattleUnit *pair[2];
+        REF(BattleUnit) pair[2];
         int i;
         for (i = 0; i < 2; i++)
             pair[i] = Battle_UnitAt(battle->units, i);
@@ -434,7 +435,7 @@ bool Battle_IsFoeFlagged(void)
     Battle *battle = Battle_Get();
     if (!battle)
         return 0;
-    BattleUnit **units = battle->units;
+    REF(BattleUnit) *units = battle->units;
     BattleUnit *unit = units[1];
     if (!unit)
         return 0;
@@ -476,7 +477,7 @@ BattleUnit *Battle_GetPlayerUnit(int unused)
 {
     Battle *battle = Battle_Get();
     if (battle) {
-        BattleUnit **units = battle->units;
+        REF(BattleUnit) *units = battle->units;
         return units[0];
     }
     return 0;
@@ -561,11 +562,11 @@ struct Sub {
 
 struct EnterB {
     char p[0xE0];
-    Script *script;
+    REF(Script) script;
     char q[0x360 - 0xE4];
-    void *camera;
+    REF(void) camera;
     char r[0x3E0 - 0x364];
-    Hud *hud;
+    REF(Hud) hud;
     Sub sub[2];
     char s[0x404 - 0x3FC];
     int startVoice;
@@ -640,7 +641,7 @@ int Battle_UpdateDownPhase(Battle *battle)
         int total = 0;
         unsigned int ready = 0;
         int i = 0;
-        BattleUnit **slot = battle->units;
+        REF(BattleUnit) *slot = battle->units;
 
         do {
             BattleUnit *unit = i < 0 || i >= 4 ? 0 : *slot;
@@ -707,7 +708,7 @@ int Battle_IsMainPair(Battle *battle)
         return 0;
     }
 
-    BattleUnit **units = battle->units;
+    REF(BattleUnit) *units = battle->units;
     BattleUnit *foe = units[2];
     BattleUnit *player = units[0];
     if (!foe || !player) {
@@ -724,7 +725,7 @@ int Battle_IsMainPair(Battle *battle)
 
 unsigned char Battle_IsKind27LastTurn(Battle *battle)
 {
-    BattleUnit **units = battle->units;
+    REF(BattleUnit) *units = battle->units;
     return units[1]->kind == CHARA_BB && battle->turn == 10;
 }
 
@@ -750,7 +751,7 @@ inline bool HasReturnRun(int kind)
 
 extern "C" int Battle_SetReturnSpeed(Battle *battle)
 {
-    BattleUnit **units = battle->units;
+    REF(BattleUnit) *units = battle->units;
     BattleUnit *unit = units[0];
     unit->speed = 2.0f;
     unit->frames = 10;
@@ -796,7 +797,7 @@ void Battle_Exit(Battle *battle, int flag)
     Subtitles_SetBattle(0);
 #endif
     if (battle) {
-        *(void **)((char *)battle + 0x44) = Battle_vtable;
+        *(REF(void) *)((char *)battle + 0x44) = Battle_vtable;
         Battle_Cleanup(battle);
         BattleEffect_Close();
         Battle_ReleaseMemory();
@@ -916,7 +917,7 @@ void Battle_ResetTurn(Battle *battle)
 }
 
 struct Units {
-    BattleUnit *u[4];
+    REF(BattleUnit) u[4];
 
     BattleUnit *At(int i) const
     {
@@ -993,7 +994,7 @@ void Battle_DecideResult(Battle *battle)
 {
     unsigned int flags = battle->resultFlags;
     if (flags & BATTLE_SIDE_IS_DOWN) {
-        void **units = (void **)battle->units;
+        REF(void) *units = (REF(void) *)battle->units;
         if (units[0] && BattleUnit_IsDead((BattleUnit *)units[0])) {
             unsigned int status = battle->perfectFlags;
             battle->outcome = 1;
@@ -1016,7 +1017,7 @@ void Battle_DecideResult(Battle *battle)
 
 extern "C" int Battle_HasFoeCharaFlag(Battle *battle)
 {
-    BattleUnit **units = battle->units;
+    REF(BattleUnit) *units = battle->units;
     if (!units[1])
         return 0;
     CharaFlagEntry *entry = (CharaFlagEntry *)CharaFlag_Find(units[1]->kind);
@@ -1121,7 +1122,7 @@ static inline void SetupSlotCharacters(Battle *battle, bool &usesPreset)
 Battle *Battle_Ctor(Battle *battle, Addr arg)
 {
     Task_Ctor(battle, 0);
-    *(void **)((char *)battle + 0x44) = Battle_vtable;
+    *(REF(void) *)((char *)battle + 0x44) = Battle_vtable;
     battle->active = 1;
     battle->houguFieldTurns = 0;
     battle->outcome = 0;
@@ -1210,7 +1211,7 @@ Battle *Battle_Ctor(Battle *battle, Addr arg)
     return battle;
 }
 
-inline bool HasUnit(BattleUnit **u, int i)
+inline bool HasUnit(REF(BattleUnit) * u, int i)
 {
     bool r = At(u, i) != 0;
     return r;
@@ -1294,7 +1295,7 @@ inline int TypeForPair(Battle *battle, int *kinds, Actor *actor)
 int Battle_GetVsType(Battle *battle)
 {
     int kinds[4];
-    BattleUnit **units = battle->units;
+    REF(BattleUnit) *units = battle->units;
     BattleUnit *other;
     int kind;
     for (int i = 0; i < 4; i++) {
@@ -1349,10 +1350,10 @@ inline void Kill(BattleUnit *unit)
 }
 
 struct Step {
-    BattleUnit *const *p;
+    REF(REF(BattleUnit) const) p;
     int i;
 
-    Step(BattleUnit *const *a, int b) : i(b) { p = a; }
+    Step(REF(BattleUnit) const *a, int b) : i(b) { p = a; }
 };
 
 inline void KillAll(Battle *battle)
@@ -1361,7 +1362,7 @@ inline void KillAll(Battle *battle)
     BattleUnit *unit;
     unsigned h;
     int in;
-    BattleUnit *const *p;
+    REF(BattleUnit) const *p;
     i = 0;
     in = 1;
     unit = battle->unitArray.u[0];
@@ -1398,7 +1399,7 @@ FORCE_INLINE void FreezeAndStopUnits(Battle *battle, const BattleCameraView &vie
         BattleUnit *unit;
         unsigned exists;
         int inRange;
-        BattleUnit *const *p;
+        REF(BattleUnit) const *p;
         i = 0;
         inRange = 1;
         unit = battle->unitArray.u[0];
@@ -2015,7 +2016,7 @@ struct EventActor {
 
 struct DrawCommand {
     int op;
-    void (*callback)(int);
+    REF_FUNCTION(void, callback, (int));
     int actor;
 };
 

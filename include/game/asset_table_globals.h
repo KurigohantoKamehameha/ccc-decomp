@@ -1,13 +1,15 @@
 #ifndef GAME_ASSET_TABLE_GLOBALS_H
 #define GAME_ASSET_TABLE_GLOBALS_H
 
+#include "game/ref.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
 extern int g_AssetCollisionCount;
-extern int *g_AssetCollisions;
+extern REF(int) g_AssetCollisions;
 extern int g_AssetModelCount;
-extern int *g_AssetModels;
+extern REF(int) g_AssetModels;
 #ifdef __cplusplus
 }
 #endif

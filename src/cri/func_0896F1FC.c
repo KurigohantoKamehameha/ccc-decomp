@@ -1,23 +1,25 @@
+#include "game/ref.h"
+
 typedef struct N N;
 typedef struct L L;
 typedef struct G G;
 struct N
 {
-  struct N *f0;
-  struct N *f4;
+  REF(struct N) f0;
+  REF(struct N) f4;
   char p[0x28];
   int f30;
 };
 struct L
 {
-  struct N *head;
+  REF(struct N) head;
 };
 struct G
 {
   char p[0x3C];
-  struct L *f3C;
+  REF(struct L) f3C;
 };
-extern struct G *D_08AF0D30;
+extern REF(struct G) D_08AF0D30;
 void func_0896ED08(struct N *);
 int func_0896F1FC(struct N *n)
 {

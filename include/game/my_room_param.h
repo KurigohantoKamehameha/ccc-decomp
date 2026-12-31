@@ -1,6 +1,7 @@
 #ifndef GAME_MY_ROOM_PARAM_H
 #define GAME_MY_ROOM_PARAM_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 typedef struct MyRoomParam {
@@ -18,9 +19,9 @@ typedef struct MyRoomParam {
 } MyRoomParam;
 
 typedef struct MyRoomPartNames {
-    const char *part;
-    const char *part2;
-    const char *part3;
+    REF(const char) part;
+    REF(const char) part2;
+    REF(const char) part3;
 } MyRoomPartNames;
 
 #endif

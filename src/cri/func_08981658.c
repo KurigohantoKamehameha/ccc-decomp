@@ -1,7 +1,9 @@
+#include "game/ref.h"
+
 struct Table
 {
-  void *index;
-  void *data;
+  REF(void) index;
+  REF(void) data;
   int indexCount;
   int dataCount;
   unsigned short kind;

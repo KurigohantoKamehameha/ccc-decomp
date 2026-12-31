@@ -1,6 +1,7 @@
 #ifndef GAME_RENDER_TASK_H
 #define GAME_RENDER_TASK_H
 
+#include "game/ref.h"
 #include "game/mob.h"
 #include "game/vec.h"
 
@@ -131,9 +132,9 @@ typedef struct RenderTask {
     int priority;
     int parent;
     int f18;
-    void *data;
+    REF(void) data;
     int type;
-    void *param;
+    REF(void) param;
     int param2;
     int param3;
     int link;

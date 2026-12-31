@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/new_size.h"
 #include "game/unsized.h"
@@ -345,8 +346,9 @@ void Actor_ClearInvisible(Actor *actor)
 
 void Actor_SetHands(Actor *actor, int side, int shape, unsigned char hide)
 {
-    const char *names[8] = {s_L_hand_pShape, s_R_hand_pShape, s_L_hand_gShape, s_R_hand_gShape, s_L_hand_aShape,
-        s_R_hand_aShape, s_L_hand_bShape, s_R_hand_bShape};
+    REF(const char)
+    names[8] = {s_L_hand_pShape, s_R_hand_pShape, s_L_hand_gShape, s_R_hand_gShape, s_L_hand_aShape, s_R_hand_aShape,
+        s_L_hand_bShape, s_R_hand_bShape};
     for (int i = 0; i < 4; ++i)
         Model_ShowMesh(&actor->model, names[i * 2 + side], 0);
     if (!hide) {
@@ -358,7 +360,8 @@ void Actor_SetHands(Actor *actor, int side, int shape, unsigned char hide)
 
 void Actor_ShowWeapon(Actor *actor, int weapon, int show)
 {
-    char *names[7] = {s_weapon_00Shape, s_weapon_01Shape, s_weapon_02Shape, s_weapon_03Shape, s_weapon_04Shape,
+    REF(char)
+    names[7] = {s_weapon_00Shape, s_weapon_01Shape, s_weapon_02Shape, s_weapon_03Shape, s_weapon_04Shape,
         s_weapon_05Shape, s_weapon_06Shape};
     if ((unsigned int)weapon < 7)
         Model_ShowMesh(&actor->model, names[weapon], (show != 0) & 0xFF);
@@ -426,7 +429,7 @@ void Actor_UpdateFace(Actor *actor)
 
 void Actor_SetHair(Actor *actor, unsigned int index, int show)
 {
-    char *names[3] = {s_hair_aShape, s_hair_bShape, s_hair_cShape};
+    REF(char) names[3] = {s_hair_aShape, s_hair_bShape, s_hair_cShape};
     if (index < 3)
         Model_ShowMesh(&actor->model, names[index], (show != 0) & 0xFF);
 }

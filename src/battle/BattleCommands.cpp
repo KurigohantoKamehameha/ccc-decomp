@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/battle.h"
 #include "game/battle_cmd_funcs.h"
@@ -249,7 +250,7 @@ void Battle_ResetCmds(Battle *battle)
         battle->actions[i] = -1;
 }
 
-inline BattleUnit *At(BattleUnit **u, int i)
+inline BattleUnit *At(REF(BattleUnit) * u, int i)
 {
     if (i < 0 || i >= 4)
         return 0;
@@ -714,7 +715,7 @@ inline int Judge(int *cmds)
 
 int Battle_JudgeCmds(Battle *battle, int *cmds)
 {
-    BattleUnit **units = battle->units;
+    REF(BattleUnit) *units = battle->units;
     if (Any(units[0]))
         return 0;
     if (Any(units[1]))

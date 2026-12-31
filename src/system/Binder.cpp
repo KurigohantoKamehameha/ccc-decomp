@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/binder.h"
 #include "game/binder_funcs.h"
@@ -178,7 +179,7 @@ void Binder_UseSavedData(unsigned char x)
 }
 
 template <class T> struct R {
-    T *p;
+    REF(T) p;
 
     R(T *q) : p(q) {}
 };
@@ -186,7 +187,7 @@ template <class T> struct R {
 void Binder_FallBackToDisc(void)
 {
     Binder *binder = Binder_Get();
-    void *errorKind = (*(void **)&binder->errorKind);
+    void *errorKind = (*(REF(void) *)&binder->errorKind);
     if (errorKind && !binder->errorShown) {
         R<Binder> r(binder);
         int ok = Install_SetMessage((Addr)errorKind, 1);

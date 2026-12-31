@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/mob.h"
 #include "game/layout_camera.h"
@@ -57,7 +58,7 @@ template <class T> static inline T *KeyAt(void *keys, unsigned int i)
 
 struct ShortTrack {
     int keyCount;
-    MobKeyShort *keys;
+    REF(MobKeyShort) keys;
 };
 
 void Mob_FindKeys(Mob *mob, MobAnim *anim, int idx, void *prev, void *next, int time, int *prevOffset, int *nextOffset)
@@ -767,7 +768,7 @@ int MobTask_Update(MobLayout *mobLayout, MobPart *mobPart)
         return 1;
     Mat4A a, b;
     MobKey *keys = ((MobKey *)layout->keys);
-    char *mob = (*(char **)&mobPart->childOffsetY);
+    char *mob = (*(REF(char) *)&mobPart->childOffsetY);
     Mat4A *mat = ((Mat4A *)&mobPart->mtx);
     if (mob) {
         memcpy(&b, mat, 0x40);

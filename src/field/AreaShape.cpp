@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/area_shape.h"
 #include "game/actor.h"
@@ -220,8 +221,8 @@ void AreaShape_LinkObjects(void)
         }
     }
     for (int j = 0; j < 4; j++) {
-        for (it = ((FieldList **)g_FieldObjLists)[j]->list.Begin();
-            it != ((FieldList **)g_FieldObjLists)[j]->list.End(); it = it->next) {
+        for (it = ((REF(FieldList) *)g_FieldObjLists)[j]->list.Begin();
+            it != ((REF(FieldList) *)g_FieldObjLists)[j]->list.End(); it = it->next) {
             FieldObj *fieldObj = (FieldObj *)it->data;
             if (fieldObj->markerId != -1) {
                 AreaShape *area = (AreaShape *)AreaShape_FindById(fieldObj->markerId);

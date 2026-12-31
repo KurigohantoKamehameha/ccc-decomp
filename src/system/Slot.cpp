@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/effect_model_funcs.h"
 #include "game/effect_pack.h"
@@ -16,7 +17,7 @@ typedef union F {
 
 typedef struct O {
     char p[0x1A4];
-    void *h;
+    REF(void) h;
     char p1A8[0x23C - 0x1A8];
     F f;
     short a, b, c;

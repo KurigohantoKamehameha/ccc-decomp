@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/actor_params.h"
 #include "game/chara_id_funcs.h"
@@ -76,7 +77,7 @@ typedef struct CharaParamView {
 } CharaParamView;
 
 struct H {
-    CharaParamView *p;
+    REF(CharaParamView) p;
     int v;
 
     H(CharaParamView *s)

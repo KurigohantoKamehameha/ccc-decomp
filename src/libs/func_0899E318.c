@@ -1,4 +1,6 @@
-unsigned char *func_0899E318(unsigned *fromCount, unsigned char **from, int *toCount, unsigned char **to, int id)
+#include "game/ref.h"
+
+unsigned char *func_0899E318(unsigned *fromCount, REF(unsigned char) *from, int *toCount, REF(unsigned char) *to, int id)
 {
     unsigned count = *fromCount;
     unsigned char *entry = 0;

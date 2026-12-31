@@ -466,18 +466,18 @@ static int Decode(const uint8_t *data, int size, uint8_t *out)
     return 1;
 }
 
-int sceMpegAvcDecodeYCbCr(void *mpeg, AccessUnit *unit, uint8_t **buffer, int *isShown)
+int sceMpegAvcDecodeYCbCr(void *mpeg, AccessUnit *unit, const uint32_t *buffer, int *isShown)
 {
     (void)mpeg;
     (void)unit;
-    *isShown = Decode(s_Pictures.unit, s_Pictures.unitSize, *buffer);
+    *isShown = Decode(s_Pictures.unit, s_Pictures.unitSize, Address_Get(*buffer));
     return 0;
 }
 
-int sceMpegAvcDecodeStopYCbCr(void *mpeg, uint8_t **buffer, int *isShown)
+int sceMpegAvcDecodeStopYCbCr(void *mpeg, const uint32_t *buffer, int *isShown)
 {
     (void)mpeg;
-    *isShown = Decode(0, 0, *buffer);
+    *isShown = Decode(0, 0, Address_Get(*buffer));
     return 0;
 }
 

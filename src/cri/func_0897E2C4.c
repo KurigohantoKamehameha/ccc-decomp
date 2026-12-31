@@ -1,5 +1,7 @@
-struct Device { unsigned kind; int f04[14]; int f3C, f40, f44; int (*query)(int, unsigned *, int *); };
-extern struct Device *D_08AF1510[8];
+#include "game/ref.h"
+
+struct Device { unsigned kind; int f04[14]; int f3C, f40, f44; REF_FUNCTION(int, query, (int, unsigned *, int *)); };
+extern REF(struct Device) D_08AF1510[8];
 extern int func_0897E270(struct Device *, int);
 
 static inline void ask(struct Device *device, int path, unsigned *kind, int *size)

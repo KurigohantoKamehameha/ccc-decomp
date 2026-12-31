@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/tex_ref.h"
 #include "game/frame_globals.h"
@@ -53,7 +54,7 @@ void TexRef_QueueClut(TexRef *texRef)
 }
 
 typedef struct CmdBuf {
-    unsigned int *cur;
+    REF(unsigned int) cur;
 } CmdBuf;
 
 static inline void QueueTexMode(int a, int b, int c, int d)

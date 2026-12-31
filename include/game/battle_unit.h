@@ -1,6 +1,7 @@
 #ifndef GAME_BATTLE_UNIT_H
 #define GAME_BATTLE_UNIT_H
 
+#include "game/ref.h"
 #include "game/bool.h"
 #include "game/action.h"
 #include "game/flag_funcs.h"
@@ -124,10 +125,10 @@ void BattleUnit_DeleteEffects(struct BattleUnit *unit, int mask);
 #endif
 
 typedef struct BattleUnit {
-    struct Actor *actor;
-    struct BattleUnit *foe;
-    struct BattleUnit *master;
-    struct BattleUnit *servant;
+    REF(struct Actor) actor;
+    REF(struct BattleUnit) foe;
+    REF(struct BattleUnit) master;
+    REF(struct BattleUnit) servant;
     int prop;
     int side;
     int kind;
@@ -197,10 +198,10 @@ typedef struct BattleUnit {
     int effectAmounts[7][35];
     int effectTurns[7][35];
     int actionAtk;
-    struct Script *script;
-    int *actions;
-    int *skills;
-    int *items;
+    REF(struct Script) script;
+    REF(int) actions;
+    REF(int) skills;
+    REF(int) items;
     int actionTimes;
     int reactFlags;
     int condFlags;

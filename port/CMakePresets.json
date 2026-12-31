@@ -28,6 +28,12 @@
             "toolchainFile": "${sourceDir}/cmake/linux-x86-clang.cmake"
         },
         {
+            "name": "linux-x64-test",
+            "inherits": "base",
+            "displayName": "Linux, 64-bit, without window, for tests",
+            "toolchainFile": "${sourceDir}/cmake/linux-x64.cmake"
+        },
+        {
             "name": "linux-x86",
             "inherits": "base",
             "displayName": "Linux, 32-bit",
@@ -52,6 +58,7 @@
         { "name": "compile-only", "configurePreset": "compile-only" },
         { "name": "linux-x86-test", "configurePreset": "linux-x86-test" },
         { "name": "linux-x86-clang", "configurePreset": "linux-x86-clang" },
+        { "name": "linux-x64-test", "configurePreset": "linux-x64-test" },
         { "name": "linux-x86", "configurePreset": "linux-x86" },
         {
             "name": "linux-ppc-test",

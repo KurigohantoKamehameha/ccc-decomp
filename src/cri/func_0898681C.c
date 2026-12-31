@@ -1,3 +1,5 @@
+#include "game/ref.h"
+
 typedef struct I I;
 typedef struct E E;
 typedef struct T T;
@@ -20,11 +22,11 @@ struct T
   char p[0x1C];
   int f1C;
   char q[4];
-  char *f24;
+  REF(char) f24;
   char r[6];
   unsigned short h2E;
   unsigned f30;
-  struct E *f34;
+  REF(struct E) f34;
 };
 int func_0898681C(struct T *t, unsigned idx, int i)
 {

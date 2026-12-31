@@ -1,6 +1,7 @@
 #ifndef GAME_MATERIAL_ANIM_FUNCS_H
 #define GAME_MATERIAL_ANIM_FUNCS_H
 
+#include "game/ref.h"
 #include "game/addr.h"
 
 typedef struct MaterialAnim MaterialAnim;

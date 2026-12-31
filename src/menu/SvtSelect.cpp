@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/unsized.h"
 #include "game/dispatch.h"
@@ -42,7 +43,7 @@
 #endif
 
 extern "C" {
-extern const char *g_SvtSelectHelpPart;
+extern REF(const char) g_SvtSelectHelpPart;
 extern StateOf<SvtSelectParams> *SvtSelectState_Ctor(StateOf<SvtSelectParams> *s);
 extern ScreenStateFunc SvtSelect_NoState_method;
 extern const ScreenStateFunc SvtSelect_UpdateOpen_method, SvtSelect_UpdateMain_method, SvtSelect_UpdateClose_method,
@@ -392,7 +393,7 @@ bool SvtSelect_IsState(ScreenState *state, ScreenStateFunc method)
 }
 
 struct H {
-    SvtSelect *p;
+    REF(SvtSelect) p;
 
     H(SvtSelect *q) : p(q) {}
 };

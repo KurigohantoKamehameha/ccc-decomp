@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/unsized.h"
 #include "game/cha_data_funcs.h"
@@ -43,7 +44,7 @@ char *ChaData_Text1(int i)
 {
     if (i < 0 || i >= 0x212)
         return 0;
-    char **chaDataText = &g_ChaDataText;
+    REF(char) *chaDataText = &g_ChaDataText;
     int n = i * 5 + 1;
     char *p = *chaDataText;
     for (; n != 0; n--)
@@ -56,7 +57,7 @@ char *ChaData_Text2(int i)
 {
     if (i < 0 || i >= 0x212)
         return 0;
-    char **chaDataText = &g_ChaDataText;
+    REF(char) *chaDataText = &g_ChaDataText;
     int n = i * 5 + 2;
     char *p = *chaDataText;
     for (; n != 0; n--)
@@ -69,7 +70,7 @@ char *ChaData_Text3(int i)
 {
     if (i < 0 || i >= 0x212)
         return 0;
-    char **chaDataText = &g_ChaDataText;
+    REF(char) *chaDataText = &g_ChaDataText;
     int n = i * 5 + 3;
     char *p = *chaDataText;
     for (; n != 0; n--)
@@ -82,7 +83,7 @@ char *ChaData_Text4(Addr i)
 {
     if (i < 0 || i >= 0x212)
         return 0;
-    char **chaDataText = &g_ChaDataText;
+    REF(char) *chaDataText = &g_ChaDataText;
     Addr n = i * 5 + 4;
     char *p = *chaDataText;
     for (; n != 0; n--)

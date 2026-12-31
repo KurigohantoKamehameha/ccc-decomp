@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/dispatch.h"
 #include "game/layout_part_pos.h"
@@ -57,9 +58,9 @@
 #include "game/vec_copy.h"
 
 extern "C" {
-extern const char *g_MyRoomCharaPart;
+extern REF(const char) g_MyRoomCharaPart;
 extern StateOf<MyRoomParam> *MyRoomState_Ctor(StateOf<MyRoomParam> *s);
-extern const char *g_MyRoomPickerFontParts[12];
+extern REF(const char) g_MyRoomPickerFontParts[12];
 extern int g_MyRoomPickerColorParts[12];
 extern struct Vec2 g_MyRoomTextSize;
 extern const ScreenStateFunc MyRoom_CommitParam_method, MyRoom_LoadAssets2_method, MyRoom_UpdateSelect_method,

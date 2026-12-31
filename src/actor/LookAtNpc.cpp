@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/look_at_npc_funcs.h"
 
@@ -12,7 +13,7 @@ extern "C" unsigned int LookAtNpc_HasParams(int charaId)
 }
 
 struct LookAtNpcParams {
-    const int *ids;
+    REF(const int) ids;
     int count;
     int f8;
     int charaId;

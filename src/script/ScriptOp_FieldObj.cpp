@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/area_shape.h"
 #include "game/design_parts.h"
@@ -248,7 +249,8 @@ FORCE_INLINE void LoadModel(Script *script, int *&instanceCount, int *&loadFlags
 FORCE_INLINE void AcquireModelInstance(Script *script, int *&slot)
 {
     script->pc = Script_ReadOpOperand(script, script->pc, &slot);
-    Addr instance = (Addr)FieldModel_AcquireInstance(((FieldModel **)g_FieldObjScripts[SELF->scriptId].vars)[*slot]);
+    Addr instance =
+        (Addr)FieldModel_AcquireInstance(((REF(FieldModel) *)g_FieldObjScripts[SELF->scriptId].vars)[*slot]);
     script->res = instance;
     script->res2 = instance;
 }
@@ -404,7 +406,7 @@ FORCE_INLINE void HasReachedTarget(Script *script, Vec3WA &difference, Vec3WA &t
 FORCE_INLINE void NewModelInstance(Script *script, int *&modelId)
 {
     script->pc = Script_ReadOpOperand(script, script->pc, &modelId);
-    Addr instance = (Addr)FieldModel_NewInstance((int **)(void *)FieldAsset_GetModel(*modelId));
+    Addr instance = (Addr)FieldModel_NewInstance((REF(int) *)(void *)FieldAsset_GetModel(*modelId));
     script->res2 = script->res = instance;
 }
 
@@ -516,7 +518,7 @@ FORCE_INLINE void IsModelLoaded(Script *script, int *&modelId)
 FORCE_INLINE void SetScriptModel(Script *script, int *&slot, int *&model)
 {
     script->pc = Script_ReadOpOperands2(script, script->pc, &slot, &model);
-    ((void **)g_FieldObjScripts[SELF->scriptId].vars)[*slot] = (void *)*model;
+    ((REF(void) *)g_FieldObjScripts[SELF->scriptId].vars)[*slot] = (void *)*model;
     int value = *model;
     script->res = value;
     script->res2 = value;
@@ -776,14 +778,14 @@ int *ScriptOp_FieldObj(Script *script)
         break;
     case 11:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        FieldModel_Delete(((FieldModel **)g_FieldObjScripts[SELF->scriptId].vars)[*a]);
+        FieldModel_Delete(((REF(FieldModel) *)g_FieldObjScripts[SELF->scriptId].vars)[*a]);
         break;
     case 12:
         AcquireModelInstance(script, a);
         break;
     case 13:
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        FieldModel_ReleaseInstance(((FieldModel **)g_FieldObjScripts[SELF->scriptId].vars)[*a], (Model *)*b);
+        FieldModel_ReleaseInstance(((REF(FieldModel) *)g_FieldObjScripts[SELF->scriptId].vars)[*a], (Model *)*b);
         break;
     case 14:
         ShowModel(script, a);
@@ -1043,7 +1045,7 @@ int *ScriptOp_FieldObj(Script *script)
     case 53: {
         Model *model = 0;
         if (script->pc[1] > 1 && script->pc[1] == 3)
-            model = ((Model **)script->owner->vars)[script->pc[2]];
+            model = ((REF(Model) *)script->owner->vars)[script->pc[2]];
         if (model) {
             float d = 0.0f;
             if (script->pc[3] < 2 && script->pc[3] >= 0)

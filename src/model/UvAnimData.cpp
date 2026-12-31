@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/uv_anim_data.h"
 #include "game/anim_timing.h"
@@ -64,7 +65,7 @@ struct UvAnimHeader {
     int pad;
     float rate;
     int trackCount;
-    UvAnimTrack *tracks;
+    REF(UvAnimTrack) tracks;
 };
 
 void UvAnimData_FindKeys(UvAnimData *uvAnimData, int id, void *prev, void *next, float time)

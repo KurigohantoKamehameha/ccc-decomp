@@ -1,5 +1,7 @@
+#include "game/ref.h"
+
 typedef struct { unsigned char f0; char a[8]; unsigned char f9; unsigned short fA; int fC; int f10, f14; char b[0x10]; unsigned f28; int f2C, f30, f34; } S;
-extern int D_08AF4C9C; extern S *D_08AF4CA0[0x80];
+extern int D_08AF4C9C; extern REF(S) D_08AF4CA0[0x80];
 extern int func_0899C7D4(S *); extern void func_0899CAD8(S *);
 int _sceSsSmf_atick(void)
 {

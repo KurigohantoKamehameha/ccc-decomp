@@ -1,7 +1,9 @@
-struct Hooks { void *fetch, *release, *arg; };
+#include "game/ref.h"
+
+struct Hooks { REF(void) fetch; REF(void) release; REF(void) arg; };
 struct Settings { int f[8]; };
 struct List { int count, last; };
-struct Reader { int state, f04; struct List lists[3]; char pad20[0x12C]; int f14C, f150, f154; long long f158, f160; int f168, f16C; void *heap; int heapSize; void (*open)(void); void (*close)(void); void *self; char f184[0x14]; char f198[4]; int f19C, f1A0, f1A4, f1A8, f1AC, f1B0, f1B4; long long f1B8; };
+struct Reader { int state, f04; struct List lists[3]; char pad20[0x12C]; int f14C, f150, f154; long long f158, f160; int f168, f16C; REF(void) heap; int heapSize; REF_FUNCTION(void, open, (void)); REF_FUNCTION(void, close, (void)); REF(void) self; char f184[0x14]; char f198[4]; int f19C, f1A0, f1A4, f1A8, f1AC, f1B0, f1B4; long long f1B8; };
 extern int D_08AF111C;
 extern struct Hooks D_08AF1120;
 extern void func_08974748(void);

@@ -1,6 +1,7 @@
 #ifndef GAME_EFFECT_TRACK_H
 #define GAME_EFFECT_TRACK_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 enum EffectTrackFlag {
@@ -20,7 +21,7 @@ typedef struct EffectTrack {
 } EffectTrack;
 
 typedef struct EffectTrackPool {
-    EffectTrack *items;
+    REF(EffectTrack) items;
     int capacity;
     int count;
     int last;

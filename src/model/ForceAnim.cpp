@@ -60,8 +60,8 @@ void ForceAnim_Interpolate(
         Vfpu_Vec3Lerp((Vec3 *)out, &forceKey[0].force, &forceKey[1].force, ratio);
     } else if (curve == KEY_CURVE_SPLINE) {
         ForceKey *k0, *k1, *k2, *k3;
-        KeyAnim_GetSplineKeys((Addr)((void *)forceKeyAnim), (UAddr)keys, stride, (unsigned int *)&k0,
-            (unsigned int *)&k1, (unsigned int *)&k2, (unsigned int *)&k3);
+        KeyAnim_GetSplineKeys(
+            (Addr)((void *)forceKeyAnim), (UAddr)keys, stride, (UAddr *)&k0, (UAddr *)&k1, (UAddr *)&k2, (UAddr *)&k3);
         sceVfpuVector3Hermite(out, &k0->force, &k1->force, &k2->force, &k3->force, ratio);
     }
 }

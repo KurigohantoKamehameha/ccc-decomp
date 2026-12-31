@@ -1,6 +1,7 @@
 #ifndef GAME_MOVIE_VIDEO_H
 #define GAME_MOVIE_VIDEO_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 // Late frames are dropped and early ones wait for the audio.
@@ -14,9 +15,9 @@ enum MovieVideoMode {
 typedef struct MovieVideo {
     int sema;
     int event;
-    void *frames;
-    void *frameBuffer;
-    void *times;
+    REF(void) frames;
+    REF(void) frameBuffer;
+    REF(void) times;
     int writeIndex;
     int readIndex;
     int queued;
@@ -26,7 +27,7 @@ typedef struct MovieVideo {
     int scale;
     int width;
     int height;
-    void *mpeg;
+    REF(void) mpeg;
     int sync;
 } MovieVideo;
 

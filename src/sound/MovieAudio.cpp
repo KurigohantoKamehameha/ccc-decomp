@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/movie_audio.h"
 #include "game/heap_funcs.h"
@@ -37,14 +38,14 @@ int MovieAudio_Release(MovieAudio *movieAudio)
 {
     int i;
     sceKernelDeleteSema(movieAudio->sema);
-    if (((void **)movieAudio->buffers)) {
+    if (((REF(void) *)movieAudio->buffers)) {
         for (i = 0; i < movieAudio->bufferCount; i++) {
-            if (((void **)movieAudio->buffers)[i]) {
-                Heap_FreeOrFail(Heap_Get(HEAP_GAME), ((void **)movieAudio->buffers)[i]);
-                ((void **)movieAudio->buffers)[i] = 0;
+            if (((REF(void) *)movieAudio->buffers)[i]) {
+                Heap_FreeOrFail(Heap_Get(HEAP_GAME), ((REF(void) *)movieAudio->buffers)[i]);
+                ((REF(void) *)movieAudio->buffers)[i] = 0;
             }
         }
-        Heap_FreeOrFail(Heap_Get(HEAP_GAME), ((void **)movieAudio->buffers));
+        Heap_FreeOrFail(Heap_Get(HEAP_GAME), ((REF(void) *)movieAudio->buffers));
         movieAudio->buffers = (void *)0;
     }
     if (((void *)movieAudio->times)) {
@@ -127,7 +128,7 @@ int MovieAudio_IsEnd(MovieAudio *movieAudio)
 
 int MovieAudio_ThreadMain(unsigned int argc, void *argpArg)
 {
-    MovieTime **argp = (MovieTime **)argpArg;
+    REF(MovieTime) *argp = (REF(MovieTime) *)argpArg;
     MovieAudio *movieAudio = (MovieAudio *)(*argp)->audio;
     MovieSync_WaitAudioStart((MovieSync *)movieAudio->sync);
     MovieSync_WaitVblank((void *)movieAudio->sync);
@@ -175,7 +176,7 @@ int MovieAudio_Output(MovieAudio *movieAudio, void *src, void *arg2)
 
 int MovieAudio_OutputCurrent(MovieAudio *movieAudio)
 {
-    MovieAudio_Output(movieAudio, ((void **)movieAudio->buffers)[movieAudio->readIndex], movieAudio->buffers);
+    MovieAudio_Output(movieAudio, ((REF(void) *)movieAudio->buffers)[movieAudio->readIndex], movieAudio->buffers);
     return 0;
 }
 
@@ -196,18 +197,18 @@ int MovieAudio_Init(MovieAudio *movieAudio, int size, int count, Addr sync)
         goto fail;
     }
     movieAudio->sema = sceKernelCreateSema("sound_lockSema", 0, 1, 1, 0);
-    movieAudio->buffers =
-        (void *)((void **)Heap_NewOrFail(Heap_Get(HEAP_GAME), movieAudio->bufferCount * 4, 2, 0x10, HEAP_FILE, 0x9D));
-    if (!((void **)movieAudio->buffers)) {
+    movieAudio->buffers = (void *)((REF(void) *)Heap_NewOrFail(
+        Heap_Get(HEAP_GAME), movieAudio->bufferCount * 4, 2, 0x10, HEAP_FILE, 0x9D));
+    if (!((REF(void) *)movieAudio->buffers)) {
         ret = -1;
         goto fail;
     }
     for (i = 0; i < movieAudio->bufferCount; i++)
-        ((void **)movieAudio->buffers)[i] = 0;
+        ((REF(void) *)movieAudio->buffers)[i] = 0;
     for (i = 0; i < movieAudio->bufferCount; i++) {
-        ((void **)movieAudio->buffers)[i] =
+        ((REF(void) *)movieAudio->buffers)[i] =
             Heap_NewOrFail(Heap_Get(HEAP_GAME), movieAudio->bufferSize, 2, 0x40, HEAP_FILE, 0x9D);
-        if (!((void **)movieAudio->buffers)[i]) {
+        if (!((REF(void) *)movieAudio->buffers)[i]) {
             ret = -1;
             goto fail;
         }
@@ -226,14 +227,14 @@ int MovieAudio_Init(MovieAudio *movieAudio, int size, int count, Addr sync)
     g_MovieAudioTicks = 0x1053;
     goto end;
 fail:
-    if (((void **)movieAudio->buffers)) {
+    if (((REF(void) *)movieAudio->buffers)) {
         for (i = 0; i < movieAudio->bufferCount; i++) {
-            if (((void **)movieAudio->buffers)[i]) {
-                Heap_FreeOrFail(Heap_Get(HEAP_GAME), ((void **)movieAudio->buffers)[i]);
-                ((void **)movieAudio->buffers)[i] = 0;
+            if (((REF(void) *)movieAudio->buffers)[i]) {
+                Heap_FreeOrFail(Heap_Get(HEAP_GAME), ((REF(void) *)movieAudio->buffers)[i]);
+                ((REF(void) *)movieAudio->buffers)[i] = 0;
             }
         }
-        Heap_FreeOrFail(Heap_Get(HEAP_GAME), ((void **)movieAudio->buffers));
+        Heap_FreeOrFail(Heap_Get(HEAP_GAME), ((REF(void) *)movieAudio->buffers));
         movieAudio->buffers = (void *)0;
     }
     if (((void *)movieAudio->times)) {

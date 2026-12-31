@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/battle.h"
 #include "game/battle_unit.h"
 #include "game/rng.h"
@@ -22,7 +23,7 @@ extern "C" {
 BattlePattern BattleUnit_PickPattern(BattleUnit *, BattleSide *, int *, int *, int *, int *);
 #endif
 
-inline BattleUnit *At(BattleUnit **u, int i)
+inline BattleUnit *At(REF(BattleUnit) * u, int i)
 {
     if (i < 0 || i >= 4)
         return 0;
@@ -32,7 +33,7 @@ inline BattleUnit *At(BattleUnit **u, int i)
 void Battle_PickCmds(Battle *battle, int side)
 {
     int cmd = 0, supportSlot = -1, rate = 0, patternIndex = -1;
-    BattleUnit **units;
+    REF(BattleUnit) * units;
     battle->side[side].pattern = BattleUnit_PickPattern(
         At(units = battle->units, side), &battle->side[side], &cmd, &supportSlot, &rate, &patternIndex);
     battle->side[side].cmdCount = 6;

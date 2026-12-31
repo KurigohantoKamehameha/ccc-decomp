@@ -1,6 +1,7 @@
 #ifndef GAME_NAME_ENTRY_H
 #define GAME_NAME_ENTRY_H
 
+#include "game/ref.h"
 #include "game/bool.h"
 #include "game/asset_buffer.h"
 #include "game/layout.h"
@@ -25,7 +26,7 @@ typedef struct NameEntry {
     char pad0[0x34];
     unsigned char done;
     char pad35[0xF];
-    void *vtable;
+    REF(void) vtable;
     int files;
     AssetBuffer kanji;
     char pad54[0xC];
@@ -37,7 +38,7 @@ typedef struct NameEntry {
     int kanjiRow;
     int kanjiScroll;
     int kanjiKey;
-    void * strings;
+    REF(void) strings;
     ScreenState state;
     NameEntryParams params;
     char pad2E8[0x8];

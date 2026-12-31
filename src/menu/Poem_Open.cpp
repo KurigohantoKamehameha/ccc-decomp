@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/poem_task.h"
 #include "game/mem_funcs.h"
 #include "game/poem_funcs.h"
@@ -6,7 +7,8 @@
 struct P2 {
     int a, b;
 };
-extern "C" struct PoemTask *g_Poem;
+
+extern "C" REF(struct PoemTask) g_Poem;
 extern "C" struct P2 g_PoemPos;
 
 bool Poem_Open(void)

@@ -1,24 +1,25 @@
 #ifndef GAME_GFX_CMDS_H
 #define GAME_GFX_CMDS_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 #include "game/gfx_vertex.h"
 
 typedef struct GfxPolyCmd {
     int type;
-    struct GfxPolyCmd *next;
+    REF(struct GfxPolyCmd) next;
     float dx;
     float dy;
     int flip;
     int texture;
     int blend;
-    TexColorVertex *vertices;
+    REF(TexColorVertex) vertices;
 } GfxPolyCmd;
 
 typedef struct GfxCircleCmd {
     int type;
-    struct GfxCircleCmd *next;
+    REF(struct GfxCircleCmd) next;
     float centerX;
     float centerY;
     float scaleX;
@@ -33,7 +34,7 @@ typedef struct GfxCircleCmd {
 
 typedef struct GfxRingCmd {
     int type;
-    struct GfxRingCmd *next;
+    REF(struct GfxRingCmd) next;
     float centerX;
     float centerY;
     float scaleX;
@@ -49,7 +50,7 @@ typedef struct GfxRingCmd {
 
 typedef struct GfxRectCmd {
     int type;
-    struct GfxRectCmd *next;
+    REF(struct GfxRectCmd) next;
     int x0;
     int y0;
     int x1;
@@ -58,7 +59,7 @@ typedef struct GfxRectCmd {
 
 typedef struct GfxSpriteCmd {
     int type;
-    struct GfxSpriteCmd *next;
+    REF(struct GfxSpriteCmd) next;
     float centerX;
     float centerY;
     float scaleX;
@@ -72,7 +73,7 @@ typedef struct GfxSpriteCmd {
 
 typedef struct GfxQuadCmd {
     int type;
-    struct GfxQuadCmd *next;
+    REF(struct GfxQuadCmd) next;
     float offsetX;
     float offsetY;
     int flip;
@@ -100,11 +101,11 @@ typedef struct GfxTextCmd {
     int time;
     int charWidth;
     int charHeight;
-    int *charTimes;
-    char *text;
-    TexColorVertex *vertices;
-    struct Font *font;
-    struct Font *rubyFont;
+    REF(int) charTimes;
+    REF(char) text;
+    REF(TexColorVertex) vertices;
+    REF(struct Font) font;
+    REF(struct Font) rubyFont;
 } GfxTextCmd;
 
 #endif

@@ -337,7 +337,7 @@ static void RunSave(void)
         memcpy(info.title, s_Save->saveTitle, sizeof(info.title));
         memcpy(info.detail, s_Save->detail, sizeof(info.detail));
         Platform_GetLocalDate(&info.date);
-        if (SaveFile_Write(s_Save->gameName, slot->name, &info, s_Save->dataBuf, s_Save->dataSize,
+        if (SaveFile_Write(s_Save->gameName, slot->name, &info, REF_GET(s_Save->dataBuf), s_Save->dataSize,
                 strcmp(slot->name, "SYSTEM") ? SmallPicture_Get() : 0))
             Tell(TEXT_SAVED, RESULT_DONE);
         else
@@ -347,7 +347,7 @@ static void RunSave(void)
             Tell(TEXT_DELETED, RESULT_DONE);
         else
             Tell(TEXT_DELETE_FAILED, RESULT_DELETE_FAILED);
-    } else if (!s_Save->dataBuf || SaveFile_Read(s_Save->gameName, slot->name, s_Save->dataBuf, s_Save->dataBufSize)) {
+    } else if (!s_Save->dataBuf || SaveFile_Read(s_Save->gameName, slot->name, REF_GET(s_Save->dataBuf), s_Save->dataBufSize)) {
         // Without a buffer the game only asks whether there is a save.
         CloseSave(RESULT_DONE);
     } else {
@@ -435,7 +435,7 @@ static void AddOwnSlot(const char *name)
 
 static void FindSlots(void)
 {
-    const char *name = s_Save->saveNameList;
+    const char *name = REF_GET(s_Save->saveNameList);
     int latest = -1;
     int i;
     s_SlotCount = s_Chosen = s_Top = 0;

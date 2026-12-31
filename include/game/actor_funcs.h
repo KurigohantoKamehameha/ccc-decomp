@@ -283,7 +283,7 @@ void Actor_ApplyFieldEffect(Action *action);
 #ifdef __cplusplus
 }
 
-#ifdef CCC_PORT
+#if defined(CCC_PORT) && defined(__cplusplus) && !defined(PORT_C_FILE)
 // On the PSP a returned struct is an output pointer. Other machines pass the two in different ways.
 inline Mat4 Actor_GetWorldMatrix(Actor *actor)
 {

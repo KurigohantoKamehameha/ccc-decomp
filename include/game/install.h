@@ -1,6 +1,7 @@
 #ifndef GAME_INSTALL_H
 #define GAME_INSTALL_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 typedef struct Install {
@@ -17,9 +18,9 @@ typedef struct Install {
     char pad34[0x524];
     unsigned char parentalLevel;
     char pad559[0x37];
-    void *currentFile;
+    REF(void) currentFile;
     int currentIndex;
-    void *entries;
+    REF(void) entries;
     int entryCount;
     int status;
 } Install;

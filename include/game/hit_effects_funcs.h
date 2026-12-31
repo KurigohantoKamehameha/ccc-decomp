@@ -1,6 +1,7 @@
 #ifndef GAME_HIT_EFFECTS_FUNCS_H
 #define GAME_HIT_EFFECTS_FUNCS_H
 
+#include "game/ref.h"
 #include "game/battle_unit.h"
 
 typedef struct HitEffectTotal {
@@ -20,8 +21,8 @@ typedef struct HitEffectTotal {
 } HitEffectTotal;
 
 typedef struct HitEffects {
-    BattleUnit *source;
-    BattleUnit *target;
+    REF(BattleUnit) source;
+    REF(BattleUnit) target;
     int slot;
     HitEffectTotal hpDrain;
     HitEffectTotal mpDrain;

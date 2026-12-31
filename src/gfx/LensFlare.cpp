@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/effect_camera_funcs.h"
 #include "game/effect_globals.h"
@@ -55,9 +56,9 @@ typedef struct LensFlareShapeKey {
 struct LensFlare {
     int f00;
     int f04;
-    void *shapeKeys;
+    REF(void) shapeKeys;
     char pad0C[0x1C];
-    void *colorKeys;
+    REF(void) colorKeys;
     char pad2C[0x20];
     Vec3 pos;
     char pad58[0x70];

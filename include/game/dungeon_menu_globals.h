@@ -1,12 +1,14 @@
 #ifndef GAME_DUNGEON_MENU_GLOBALS_H
 #define GAME_DUNGEON_MENU_GLOBALS_H
 
+#include "game/ref.h"
+
 typedef struct DungeonMenu DungeonMenu;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern DungeonMenu *g_DungeonMenu;
+extern REF(DungeonMenu) g_DungeonMenu;
 extern const char D_089A7898[8];
 extern const char D_089BBAB0[];
 extern const char D_089BBABC[];

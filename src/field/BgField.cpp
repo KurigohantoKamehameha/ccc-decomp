@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/bg_field.h"
 #include "game/actor.h"
@@ -218,7 +219,7 @@ void BgField_Update(BgField *bgField)
         BgField_CollectParts(bgField, &pos, 4.0f);
         count = DesignData_GetModelCount((DesignData *)(((struct DungeonMap *)bgField->map)->design));
         for (i = 0; i < count; i++) {
-            struct FieldModel *model = ((struct FieldModel **)((struct DungeonMap *)bgField->map)->models)[i];
+            struct FieldModel *model = ((REF(struct FieldModel) *)((struct DungeonMap *)bgField->map)->models)[i];
             if (model && (model->flags & FIELD_MODEL_MATERIAL_ANIM)) {
                 Model_UpdateMaterialAnim((Model *)model->models);
             }
@@ -467,7 +468,7 @@ void BgField_SetTrapsEnabled(BgField *bgField, int enabled)
 
 struct CtorObj {
     int id, flags;
-    BgFieldModel *entries;
+    REF(BgFieldModel) entries;
     int map, partCollisions, collision, shadowCollision, shadowSeen;
     char pad20[0x60];
     int design, navigation, fogEnabled;
@@ -607,12 +608,14 @@ struct Block {
 };
 
 template <class T> struct Vector {
-    T *first, *last, *limit;
+    REF(T) first;
+    REF(T) last;
+    REF(T) limit;
 };
 
 struct DtorObj {
     char pad0[8];
-    void *cells;
+    REF(void) cells;
     char padC[0x104];
     char slots[0x28];
     Vector<int> mainModels;
@@ -799,7 +802,9 @@ struct D2 : FieldDirectory {
 };
 
 struct Vec {
-    int *begin, *end, *cap;
+    REF(int) begin;
+    REF(int) end;
+    REF(int) cap;
 
     unsigned size() const { return end - begin; }
 
@@ -833,14 +838,17 @@ struct Vec {
 
 struct UnloadObj {
     int id, flags;
-    BgFieldModel *models;
-    DungeonMap *map;
-    PartCollision *partCollisions;
-    void *collision, *shadowCollision, *shadowSeen;
+    REF(BgFieldModel) models;
+    REF(DungeonMap) map;
+    REF(PartCollision) partCollisions;
+    REF(void) collision;
+    REF(void) shadowCollision;
+    REF(void) shadowSeen;
     char collisionList[0x60];
-    void *design, *navigation;
+    REF(void) design;
+    REF(void) navigation;
     char p88[0x18];
-    void *lightBox;
+    REF(void) lightBox;
     char pA4[0x6C];
     PaletteList palettes[5];
     Vec mainModels, frontModels, partList, animPartList, soundBanks;
@@ -1027,7 +1035,9 @@ template <class T> inline T *FillN(T *p, unsigned n, const T &x)
 }
 
 template <class T> struct LoadVector {
-    T *start, *finish, *eos;
+    REF(T) start;
+    REF(T) finish;
+    REF(T) eos;
 
     unsigned size() const { return finish - start; }
 
@@ -1059,7 +1069,7 @@ template <class T> struct LoadVector {
         const unsigned old = size();
         const unsigned len = old + Max(old, fill);
         T *s = Get(len);
-        T *f = Copy(start, pos, s);
+        T *f = Copy<T>(start, pos, s);
         f = FillN(f, fill, x);
         Clear();
         Set(s, f, s + len);
@@ -1068,7 +1078,7 @@ template <class T> struct LoadVector {
     void push_back(const T &x)
     {
         if (finish != eos) {
-            Construct(finish, x);
+            Construct<T>(finish, x);
             ++finish;
         } else
             Overflow(finish, x, TrueType(), 1u);
@@ -1077,18 +1087,22 @@ template <class T> struct LoadVector {
 
 struct BgFieldView {
     int id, flags;
-    BgFieldModel *models;
-    DungeonMap *map;
-    void *partCollisions, *collision, *shadowCollision, *shadowSeen;
+    REF(BgFieldModel) models;
+    REF(DungeonMap) map;
+    REF(void) partCollisions;
+    REF(void) collision;
+    REF(void) shadowCollision;
+    REF(void) shadowSeen;
     char collisionList[0x60];
-    void *design, *navigation;
+    REF(void) design;
+    REF(void) navigation;
     char p88[0x18];
-    void *lightBox;
+    REF(void) lightBox;
     char pA4[0x50];
     int waveColor, waveFlash;
     float waveFade, waveSteps;
     char p104[0x34];
-    LoadVector<BgFieldModel *> mainModels, frontModels;
+    LoadVector<REF(BgFieldModel)> mainModels, frontModels;
     char p150[0x18];
     LoadVector<int> soundBanks;
     char p174[0x28];
@@ -1338,13 +1352,13 @@ void BgField_LoadParts(BgField *bgField, const char *dir, int arg2)
         return;
     char path[128];
     char base[128];
-    const char *keys[3] = {"flor_ES", "secret_flor_link_", "flor_"};
+    REF(const char) keys[3] = {"flor_ES", "secret_flor_link_", "flor_"};
     int count = DesignData_GetModelCount((DesignData *)bgField->map->design);
     if (!count)
         return;
     bgField->modelCount = count;
-    bgField->map->models = (void **)Mem_NewArray(count * 4);
-    FieldModel **models = (FieldModel **)bgField->map->models;
+    bgField->map->models = (REF(void) *)Mem_NewArray(count * 4);
+    REF(FieldModel) *models = (REF(FieldModel) *)bgField->map->models;
     for (int i = 0; i < count; i++) {
         char *name = (char *)DesignData_GetModel((DesignData *)bgField->map->design, i);
         int instances = DesignData_GetModelInstances((DesignData *)bgField->map->design, i);

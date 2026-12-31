@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/actor_actions.h"
 #include "game/actor_funcs.h"
@@ -159,7 +160,7 @@ FORCE_INLINE void SetModelPaletteAnim(Script *script)
 {
     if (BgField_GetMap()) {
         int count = DesignData_GetModelCount((DesignData *)((DungeonMap *)BgField_GetMap())->design);
-        FieldModel **models = (FieldModel **)((DungeonMap *)BgField_GetMap())->models;
+        REF(FieldModel) *models = (REF(FieldModel) *)((DungeonMap *)BgField_GetMap())->models;
         for (int j = 0; j < count; j++) {
             if (models[j] && models[j]->models && strcmp(models[j]->name, (const char *)(script->pc + 7)) == 0) {
                 int *pc = script->pc;

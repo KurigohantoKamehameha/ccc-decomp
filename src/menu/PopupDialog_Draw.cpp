@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/by_language.h"
 #include "game/popup_dialog.h"
 #include "game/gfx_funcs.h"
@@ -80,9 +81,15 @@ inline Point &operator+=(Point &pos, const Point &offset)
 
 extern "C" {
 extern const TexColorVertex g_DialogDimQuad[4];
-extern const char *g_PopupDialogFont00Part, *g_PopupDialogFont01Part, *g_PopupDialogFont02Part,
-    *g_PopupDialogFont03Part, *g_PopupDialogFont04Part, *g_PopupDialogFont05Part, *g_PopupDialogFont03Part2,
-    *g_PopupDialogFont04Part2, *g_PopupDialogFont05Part2;
+extern REF(const char) g_PopupDialogFont00Part;
+extern REF(const char) g_PopupDialogFont01Part;
+extern REF(const char) g_PopupDialogFont02Part;
+extern REF(const char) g_PopupDialogFont03Part;
+extern REF(const char) g_PopupDialogFont04Part;
+extern REF(const char) g_PopupDialogFont05Part;
+extern REF(const char) g_PopupDialogFont03Part2;
+extern REF(const char) g_PopupDialogFont04Part2;
+extern REF(const char) g_PopupDialogFont05Part2;
 }
 
 inline void SetP(Point &a, const Point &b)

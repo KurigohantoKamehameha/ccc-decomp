@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/effect.h"
 #include "game/effect_context_funcs.h"
@@ -166,8 +167,8 @@ Addr EffectSystem_CreateByName(void *name, int tagged)
     Addr pack;
 
     union {
-        Hdr *h;
-        char *c;
+        REF(Hdr) h;
+        REF(char) c;
     } data;
 
     if ((((CreateByNameFlags *)&g_EffectSystem)->b2 || ((CreateByNameFlags *)&g_EffectSystem)->b3) && name) {

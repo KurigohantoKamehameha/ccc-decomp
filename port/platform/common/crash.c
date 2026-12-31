@@ -35,6 +35,7 @@ __attribute__((constructor)) static void LogCrashes(void)
 #else
 #include <execinfo.h>
 #include <signal.h>
+#include <stdint.h>
 #include <string.h>
 #include <ucontext.h>
 #include <unistd.h>
@@ -49,6 +50,24 @@ static void LogCrash(int number, siginfo_t *info, void *context)
     // The rest does not work when the stack is damaged, so this comes first.
     calls[0] = (void *)((ucontext_t *)context)->uc_mcontext.gregs[REG_EIP];
     backtrace_symbols_fd(calls, 1, 2);
+#elif defined(__x86_64__)
+    // The game's code has no tables for following its calls, so every word on the stack that points into the program is printed.
+    calls[0] = (void *)((ucontext_t *)context)->uc_mcontext.gregs[REG_RIP];
+    backtrace_symbols_fd(calls, 1, 2);
+    if (number != SIGABRT) {
+        extern char __executable_start[], etext[];
+        char *const *stack = (char *const *)((ucontext_t *)context)->uc_mcontext.gregs[REG_RSP];
+        int i, lines = 0;
+        for (i = 0; i < 1024 && lines < 32 && ((uintptr_t)(stack + i) & 0xFFFF); i++) {
+            if (stack[i] >= __executable_start && stack[i] < etext) {
+                calls[0] = stack[i];
+                backtrace_symbols_fd(calls, 1, 2);
+                lines++;
+            }
+        }
+        raise(number);
+        return;
+    }
 #endif
     (void)info;
     (void)context;

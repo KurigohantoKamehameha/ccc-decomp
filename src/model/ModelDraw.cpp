@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/chara_anim_paks_globals.h"
 #include "game/color_anim_funcs.h"
@@ -277,7 +278,7 @@ void Model_CreateTextures(Model *model)
             int *p = (int *)Model_NewTaggedMemoryOrFail(model, c);
             data = ((ModelData *)model->data);
             c = h.size;
-            data->textureResources = (void **)(p);
+            data->textureResources = (REF(void) *)(p);
             data = ((ModelData *)model->data);
             q = ((int *)data->textureResources);
         } else {
@@ -285,7 +286,7 @@ void Model_CreateTextures(Model *model)
             int *p = (int *)Model_NewMemoryOrFail(model, c);
             data = ((ModelData *)model->data);
             c = h.size;
-            data->textureResources = (void **)(p);
+            data->textureResources = (REF(void) *)(p);
             data = ((ModelData *)model->data);
             q = ((int *)data->textureResources);
         }
@@ -404,41 +405,41 @@ void Model_SetFog(Model *model, float fogNear, float fogFar, int fogColor)
 }
 
 typedef struct ColorCmd {
-    unsigned long op;
+    unsigned int op;
     int kind;
     unsigned int color;
 } ColorCmd;
 
 typedef struct IntCmd {
-    unsigned long op;
+    unsigned int op;
     int v;
 } IntCmd;
 
 typedef struct StateCmd {
-    unsigned long op;
+    unsigned int op;
     int state;
     unsigned char on;
 } StateCmd;
 
 typedef struct ByteCmd {
-    unsigned long op;
+    unsigned int op;
     unsigned char a, b;
 } ByteCmd;
 
 typedef struct UvCmd {
-    unsigned long op;
+    unsigned int op;
     float u, v;
 } UvCmd;
 
 typedef struct BlendCmd {
-    unsigned long op;
+    unsigned int op;
     int eq, src, dst;
     int fa;
     unsigned int fb;
 } BlendCmd;
 
 typedef struct FilterCmd {
-    unsigned long op;
+    unsigned int op;
     int a, b;
 } FilterCmd;
 
@@ -638,14 +639,14 @@ int Model_GetTexCmdCount(Model *model, int i)
 }
 
 typedef struct FogCmd {
-    unsigned long op;
+    unsigned int op;
     int color;
     float fogNear;
     float fogFar;
 } FogCmd;
 
 typedef struct CallCmd {
-    unsigned long op;
+    unsigned int op;
     int list;
 } CallCmd;
 
@@ -706,11 +707,11 @@ void Model_QueueDraw(Model *model)
     int i;
     unsigned int *p;
     RenderQueue_Select(RENDER_QUEUE_OVERLAY);
-    p = *(unsigned int **)g_RenderQueue;
+    p = *(REF(unsigned int) *)g_RenderQueue;
     *p = QUEUE_PUSH_MATRIX;
     sceVfpuMemcpy(p + 4, (const unsigned int *)model->matrix.m, 0x40);
-    *(unsigned int **)g_RenderQueue += 0x14;
-    **(unsigned int **)g_RenderQueue = 0;
+    *(REF(unsigned int) *)g_RenderQueue += 0x14;
+    **(REF(unsigned int) *)g_RenderQueue = 0;
     sceGuSetMatrix(GU_MATRIX_WORLD, model->matrix.m);
     sceGuCallMode(0);
     for (i = 0; i < ((ModelData *)model->data)->meshCount; i++) {
@@ -728,18 +729,18 @@ void Model_QueueDraw(Model *model)
         }
         cmdList = ((void *)((ModelPartCmds *)model->parts)[i].commands);
         if (flag) {
-            unsigned int *q = *(unsigned int **)g_RenderQueue;
+            unsigned int *q = *(REF(unsigned int) *)g_RenderQueue;
             q[0] = QUEUE_CALL_LIST;
             q[1] = (UAddr)cmdList;
-            *(unsigned int **)g_RenderQueue += 2;
-            **(unsigned int **)g_RenderQueue = 0;
+            *(REF(unsigned int) *)g_RenderQueue += 2;
+            **(REF(unsigned int) *)g_RenderQueue = 0;
         } else {
             sceGuCallList(cmdList);
         }
     }
-    **(unsigned int **)g_RenderQueue = QUEUE_POP_MATRIX;
-    *(unsigned int **)g_RenderQueue += 1;
-    **(unsigned int **)g_RenderQueue = 0;
+    **(REF(unsigned int) *)g_RenderQueue = QUEUE_POP_MATRIX;
+    *(REF(unsigned int) *)g_RenderQueue += 1;
+    **(REF(unsigned int) *)g_RenderQueue = 0;
 }
 
 void Model_DrawLists(Model *model)
@@ -1345,26 +1346,26 @@ inline void Scale(Mat44A *d, const Vec4A &s)
 
 FORCE_INLINE void ApplyBoneTweens(Model *model, ModelMesh *mesh, BoneTweens *track, Vec4A &v)
 {
-    Vfpu_Mat4Identity(&(*(Mat44A **)&model->boneMatrices)[mesh->bone]);
+    Vfpu_Mat4Identity(&(*(REF(Mat44A) *)&model->boneMatrices)[mesh->bone]);
     v.x = track->scale.current.x;
     v.y = track->scale.current.y;
     v.z = track->scale.current.z;
     v.w = 1.0f;
-    Scale(&(*(Mat44A **)&model->boneMatrices)[mesh->bone], v);
+    Scale(&(*(REF(Mat44A) *)&model->boneMatrices)[mesh->bone], v);
     v.x = track->rotation.current.x * 0.017453292f;
     v.y = track->rotation.current.y * 0.017453292f;
     v.z = track->rotation.current.z * 0.017453292f;
     v.w = 1.0f;
     sceVfpuMatrix4Rot(
-        &(*(Mat44A **)&model->boneMatrices)[mesh->bone], &(*(Mat44A **)&model->boneMatrices)[mesh->bone], &v);
+        &(*(REF(Mat44A) *)&model->boneMatrices)[mesh->bone], &(*(REF(Mat44A) *)&model->boneMatrices)[mesh->bone], &v);
     v.x = track->position.current.x;
     v.y = track->position.current.y;
     v.z = track->position.current.z;
     v.w = 1.0f;
     Vfpu_Mat4Translate(
-        &(*(Mat44A **)&model->boneMatrices)[mesh->bone], &(*(Mat44A **)&model->boneMatrices)[mesh->bone], &v);
-    Vfpu_Mat4Mul(&(*(Mat44A **)&model->boneMatrices)[mesh->bone], &(*(Mat44A **)&model->boneMatrices)[mesh->bone],
-        &(*(Mat44A **)&model->skinMatrices)[mesh->bone]);
+        &(*(REF(Mat44A) *)&model->boneMatrices)[mesh->bone], &(*(REF(Mat44A) *)&model->boneMatrices)[mesh->bone], &v);
+    Vfpu_Mat4Mul(&(*(REF(Mat44A) *)&model->boneMatrices)[mesh->bone],
+        &(*(REF(Mat44A) *)&model->boneMatrices)[mesh->bone], &(*(REF(Mat44A) *)&model->skinMatrices)[mesh->bone]);
 }
 
 FORCE_INLINE void LoopBoneTween(BoneTween *tween)

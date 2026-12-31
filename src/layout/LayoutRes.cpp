@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/array_funcs.h"
 #include "game/layout_res.h"
@@ -137,8 +138,8 @@ typedef struct El {
 typedef struct Res {
     int id;
     int count;
-    int *used;
-    El *scripts;
+    REF(int) used;
+    REF(El) scripts;
     int partNames;
     int vars;
 } Res;
@@ -173,7 +174,7 @@ void LayoutRes_ReturnCopy(int id, Script *copy)
 
 typedef struct E {
     char pad[0x60];
-    void *varBase;
+    REF(void) varBase;
     char pad2[0x20];
     int taskCount;
     char pad3[0x58];

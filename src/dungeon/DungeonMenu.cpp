@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/dungeon_menu.h"
 #include "game/actor_actions.h"
@@ -153,8 +154,8 @@ void DungeonMenu_SetupMob(DungeonMenu *dungeonMenu)
     dungeonMenu->mob = Mob_CreateOrFail(1, LayoutRes_Get(0x31, 1), -1, 0, 0);
     *dungeonMenu->mob->packs = 0x14;
     LayoutMob_SetLayer(dungeonMenu->mob, 1);
-    const char *names[9] = {
-        "stock", "back", "help_base", "help", "help_icon", "list_base", "list_add", "list_no_00", "mp"};
+    REF(const char)
+    names[9] = {"stock", "back", "help_base", "help", "help_icon", "list_base", "list_add", "list_no_00", "mp"};
     int images[9] = {0x1340044, 0x134000C, 0x134000C, 0x1090001, 0x1340011, 0x1090000, 0x134000C, 0x1340016, 0x1090020};
     for (int i = 0; i < 9; i++) {
         int part = Mob_FindPart(dungeonMenu->mob->layout, names[i]);
@@ -288,12 +289,12 @@ struct Entry {
 
 struct Table {
     char pad0[0x88];
-    Entry *entries;
+    REF(Entry) entries;
 };
 
 struct Owner {
     int f0;
-    Table *table;
+    REF(Table) table;
 };
 
 void DungeonMenu_DrawTextAtPart(
@@ -751,7 +752,7 @@ void DungeonMenu_DrawItemList(DungeonMenu *dungeonMenu)
 int DungeonMenu_CanApplyEffect(DungeonMenu *menu, int effectOp, int target)
 {
     int missing = 0;
-    Actor *actors[2] = {0, 0};
+    REF(Actor) actors[2] = {0, 0};
     Actor *first = Actor_FindByKind(ACTOR_KIND_PLAYER);
     int canApply = 1;
     Actor *second = Actor_FindByKind(ACTOR_KIND_SERVANT);

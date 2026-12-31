@@ -1,15 +1,16 @@
 #ifndef GAME_SELECT_H
 #define GAME_SELECT_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 typedef struct Mob Mob;
 
 typedef struct Select {
     char pad0[0x44];
-    void *vtable;
+    REF(void) vtable;
     int step;
-    Mob *mob;
+    REF(Mob) mob;
     char indicator[96];
     int targetRow;
     int row;

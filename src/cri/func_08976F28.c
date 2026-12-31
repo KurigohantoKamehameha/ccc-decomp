@@ -1,8 +1,9 @@
+#include "game/ref.h"
 #include "game/addr.h"
 
 struct Config { int f[10]; };
-struct Pool { char pad00[0x5C]; void *f5C; int f60; struct Config config; void *condition; char f90[0x48]; void *thread; char padDC[0x20]; };
-struct ThreadConfig { void (*run)(void); void *runArg; void (*wake)(void); void *wakeArg; void (*sleep)(void); void *sleepArg; int f18, f1C, f20, f24, f28, f2C, f30; };
+struct Pool { char pad00[0x5C]; REF(void) f5C; int f60; struct Config config; REF(void) condition; char f90[0x48]; REF(void) thread; char padDC[0x20]; };
+struct ThreadConfig { REF_FUNCTION(void, run, (void)); REF(void) runArg; REF_FUNCTION(void, wake, (void)); REF(void) wakeArg; REF_FUNCTION(void, sleep, (void)); REF(void) sleepArg; int f18, f1C, f20, f24, f28, f2C, f30; };
 extern void *memset(void *, int, UAddr);
 extern void *func_0897729C(struct Pool *);
 extern void *criCond_Create(void *, int);

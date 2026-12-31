@@ -1,9 +1,10 @@
+#include "game/ref.h"
 #include "game/addr.h"
 
 struct Key
 {
   int kind;
-  const char *path;
+  REF(const char) path;
   int f8;
   int fC;
 };

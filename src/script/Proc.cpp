@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/actor_flag_groups.h"
 #include "game/actor_funcs.h"
 #include "game/bg_field_funcs.h"
@@ -501,12 +502,12 @@ struct ActorView {
 
 struct Cmd {
     int op;
-    void *fn;
-    void *arg;
+    REF(void) fn;
+    REF(void) arg;
 };
 
 struct Ge {
-    Cmd *cur;
+    REF(Cmd) cur;
 };
 
 template <class T> inline void QueueCallback(void (*fn)(T *), void *arg)

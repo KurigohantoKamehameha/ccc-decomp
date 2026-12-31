@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/dispatch.h"
 #include "game/effect.h"
@@ -41,8 +42,8 @@ int EffectFollow_Update(void *effect)
 {
     Mat44A matrix;
     Vfpu_Mat4Identity(&matrix);
-    if ((*(FollowTarget **)&g_EffectFollowTarget)) {
-        Vec2WA pos = (*(FollowTarget **)&g_EffectFollowTarget)->Get();
+    if ((*(REF(FollowTarget) *)&g_EffectFollowTarget)) {
+        Vec2WA pos = (*(REF(FollowTarget) *)&g_EffectFollowTarget)->Get();
         pos.x -= 240.0f;
         pos.y -= 136.0f;
         pos.y = -pos.y;

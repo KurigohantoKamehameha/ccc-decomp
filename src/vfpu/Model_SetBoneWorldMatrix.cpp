@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/types.h"
 #include "game/libc_funcs.h"
 #include "game/vfpu_funcs.h"
@@ -11,7 +12,7 @@ struct MaterialUpdate {
 
 struct ModelTransform {
     unsigned flags;
-    struct Skeleton *skeleton;
+    REF(struct Skeleton) skeleton;
     char pad08[8];
     Vec4 position;
     Vec4 rotation;
@@ -19,18 +20,18 @@ struct ModelTransform {
     char pad34[0xC];
     Mat4 world;
     char pad80[0xB0];
-    Mat4 *matrices;
-    Mat4 *boneTransforms;
+    REF(Mat4) matrices;
+    REF(Mat4) boneTransforms;
     char pad138[0xC];
     unsigned char alpha;
     char pad145[0xAF];
-    struct MatrixPatch *patches;
+    REF(struct MatrixPatch) patches;
     int patchCount;
-    void *commands;
+    REF(void) commands;
     unsigned commandBytes;
     char pad204[0xC];
-    struct MaterialUpdate *updates;
-    void *materialData;
+    REF(struct MaterialUpdate) updates;
+    REF(void) materialData;
     unsigned materialBytes;
 };
 
@@ -51,17 +52,17 @@ struct Bone {
 
 struct Skeleton {
     int count;
-    Bone *bones;
+    REF(Bone) bones;
     char pad08[8];
     int materialCount;
     int f14;
     int meshCount;
-    struct Mesh *meshes;
+    REF(struct Mesh) meshes;
     char pad20[0x18];
     Vec3 center;
     float radius;
     int f48;
-    struct MatrixTable *matrixTable;
+    REF(struct MatrixTable) matrixTable;
 };
 
 static inline void ApplyBoneCorrection(Mat4 *matrix, const Bone *bone)

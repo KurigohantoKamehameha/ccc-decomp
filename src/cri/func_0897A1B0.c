@@ -1,8 +1,9 @@
+#include "game/ref.h"
 #include "game/addr.h"
 
 typedef unsigned int size_t;
-extern int (*D_08AF149C)(void);
-extern char *D_08AF14A0;
+extern REF_FUNCTION(int, D_08AF149C, (void));
+extern REF(char) D_08AF14A0;
 extern char D_08AF14A4[];
 extern const char D_08A2378C[], D_08A237B4[];
 extern size_t strlen(const char *) __attribute__((pure));

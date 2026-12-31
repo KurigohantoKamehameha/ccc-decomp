@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/unsized.h"
 #include "game/dispatch.h"
@@ -46,20 +47,20 @@
 extern "C" {
 extern StateOf<EquipMenuParams> *EquipMenuState_Ctor(StateOf<EquipMenuParams> *s);
 extern int g_EquipMenuEqpHelp02Part;
-extern const char *g_EquipFontParts[13];
+extern REF(const char) g_EquipFontParts[13];
 extern const PartId g_EquipMenuParts[13];
 extern int g_EquipMenuPartsReady;
-extern const char *g_EquipMenuFont04Part;
-extern const char *g_EquipMenuFont05Part;
-extern const char *g_EquipMenuMpNoPart;
+extern REF(const char) g_EquipMenuFont04Part;
+extern REF(const char) g_EquipMenuFont05Part;
+extern REF(const char) g_EquipMenuMpNoPart;
 extern char g_EquipDetailMpText[64];
-extern const char *g_EquipMotionParts[6];
-extern const char *g_EquipMenuShar32x3210Part;
-extern const char *g_EquipMenuShar32x3203Part;
-extern const char *g_EquipMenuEquipIcon01Part;
-extern const char *g_EquipMenuEquipIcon02Part;
-extern const char *g_EquipMenuCodeIcon00Part;
-extern const char *g_EquipMenuSharX00Part;
+extern REF(const char) g_EquipMotionParts[6];
+extern REF(const char) g_EquipMenuShar32x3210Part;
+extern REF(const char) g_EquipMenuShar32x3203Part;
+extern REF(const char) g_EquipMenuEquipIcon01Part;
+extern REF(const char) g_EquipMenuEquipIcon02Part;
+extern REF(const char) g_EquipMenuCodeIcon00Part;
+extern REF(const char) g_EquipMenuSharX00Part;
 extern char g_EquipGlobalDtorNode[UNSIZED];
 extern Vec2 g_EquipDetailTextSize;
 void __record_needed_destruction(void *);
@@ -621,7 +622,9 @@ struct __attribute__((aligned(16))) P2 {
 };
 
 struct Texts {
-    const char *a, *b, *c;
+    const char *a;
+    const char *b;
+    const char *c;
 
     Texts()
     {
@@ -772,7 +775,7 @@ void EquipMenu_BindMotionParts(EquipMenu *menu)
     Layout_ResetParts(layout);
     EquipMenuParams *params = &menu->params;
     if (params->slot == 1) {
-        const char **ids = g_EquipMotionParts;
+        REF(const char) *ids = g_EquipMotionParts;
         const char *id = g_EquipMotionParts[0];
         Addr a = Layout_FindPart(layout, ids[1]), b = Layout_FindPart(layout, id);
         Layout_BindSwapX(layout, a, b);

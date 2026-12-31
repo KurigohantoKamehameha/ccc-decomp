@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/motion_set.h"
 #include "game/heap3_funcs.h"
@@ -16,10 +17,10 @@ MotionSet *MotionSet_New(Model *owner, int count, unsigned char pooled)
     int i;
     if (pooled) {
         motionSet = (MotionSet *)Heap3_NewTagged(sizeof(MotionSet), 1);
-        motionSet->paks = (void **)Heap3_NewArrayTagged(count * 4, 1);
+        motionSet->paks = (REF(void) *)Heap3_NewArrayTagged(count * 4, 1);
     } else {
         motionSet = (MotionSet *)Mem_New(sizeof(MotionSet));
-        motionSet->paks = (void **)Mem_NewArray(count * 4);
+        motionSet->paks = (REF(void) *)Mem_NewArray(count * 4);
     }
     motionSet->model = (void *)owner;
     motionSet->flags = 0;

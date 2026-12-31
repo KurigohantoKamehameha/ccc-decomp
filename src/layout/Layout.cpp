@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/by_language.h"
 #include "game/layout.h"
@@ -181,7 +182,7 @@ int Layout_SetImageBank(Layout *layout, int bank)
 }
 
 template <class T> struct R {
-    T *p;
+    REF(T) p;
 
     R(T *q) : p(q) {}
 };
@@ -1229,19 +1230,23 @@ extern "C" void Layout_InitGlobals(void)
 
 struct MobLayout;
 
+struct Obj3CE;
+struct MobPart;
+typedef void (*PartCallback)(struct Obj3CE *, struct MobPart *, int, int);
+
 struct Obj3CE {
     char pad0[0x60];
-    void (**partCallbacks)(struct Obj3CE *, struct MobPart *, int, int);
+    REF(REF_OF(PartCallback)) partCallbacks;
     char pad64[0x20];
     int partCount;
-    struct MobPart *parts;
+    REF(struct MobPart) parts;
 };
 
 int Layout_DrawFrame(MobLayout *mobLayout, MobPart *mobPart, int color, int overridesColor, float x, float y)
 {
     Obj3CE *owner = (Obj3CE *)mobLayout;
     int i, count;
-    void (**callbacks)(struct Obj3CE *, struct MobPart *, int, int);
+    REF_OF(PartCallback) * callbacks;
     int *images;
     if (!mobPart->images) {
         return 1;

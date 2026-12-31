@@ -1,8 +1,9 @@
+#include "game/ref.h"
 #include "game/addr.h"
 
 struct Item { int status; int f04[8]; int binder; int f28[4]; };
-struct List { int count; struct Item *items; };
-struct Binder { char pad00[0x18]; int kind; char pad1C[0x20]; struct List *list; };
+struct List { int count; REF(struct Item) items; };
+struct Binder { char pad00[0x18]; int kind; char pad1C[0x20]; REF(struct List) list; };
 extern struct Binder *func_08974404(Addr);
 
 int func_08971888(struct Binder *self)

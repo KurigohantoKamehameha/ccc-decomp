@@ -1,6 +1,7 @@
 #ifndef GAME_SHOP_FILES_H
 #define GAME_SHOP_FILES_H
 
+#include "game/ref.h"
 #include "game/asset_buffer.h"
 
 // An entry is offered once every show flag is set, and until every hide flag is; -1 is no flag.
@@ -17,8 +18,8 @@ typedef struct ShopStock {
 
 typedef struct ShopFiles {
     AssetBuffer text;
-    void *stockFile;
-    ShopStock *stock;
+    REF(void) stockFile;
+    REF(ShopStock) stock;
     int stockCount;
 } ShopFiles;
 

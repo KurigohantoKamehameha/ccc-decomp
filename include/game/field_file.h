@@ -1,6 +1,8 @@
 #ifndef GAME_FIELD_FILE_H
 #define GAME_FIELD_FILE_H
 
+#include "game/ref.h"
+
 
 typedef struct FieldFileEntry {
     int type;
@@ -15,12 +17,12 @@ typedef struct FieldFileList {
 
 typedef struct FieldPack {
     int id;
-    void *pack;
+    REF(void) pack;
 } FieldPack;
 
 typedef struct FieldPackList {
     int count;
-    FieldPack **data;
+    REF(REF(FieldPack)) data;
 } FieldPackList;
 
 #endif

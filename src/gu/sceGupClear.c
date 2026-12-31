@@ -1,10 +1,11 @@
+#include "game/ref.h"
 #include "game/addr.h"
 
 typedef struct GuCtx
 {
-  unsigned *start;
-  unsigned *stall;
-  unsigned *current;
+  REF(unsigned) start;
+  REF(unsigned) stall;
+  REF(unsigned) current;
   char pad0[0x9C - 12];
   int f9C;
   int fA0;

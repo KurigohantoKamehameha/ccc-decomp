@@ -1,6 +1,7 @@
 #ifndef GAME_EFFECT_WORK_H
 #define GAME_EFFECT_WORK_H
 
+#include "game/ref.h"
 #include "game/gfx_vertex.h"
 #include "game/vec.h"
 
@@ -13,7 +14,7 @@ typedef struct LensFlareQuad {
 } LensFlareQuad;
 
 typedef struct EffectWork {
-    void *buffer;
+    REF(void) buffer;
     Vec3 pos;
     char pad10[0x30];
     unsigned char count;

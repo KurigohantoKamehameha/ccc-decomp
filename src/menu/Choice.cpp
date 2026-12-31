@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/unsized.h"
 #include "game/render_task.h"
@@ -31,8 +32,8 @@
 #endif
 
 extern "C" {
-extern const char *g_ChoiceFontParts[6];
-extern const char *g_ChoiceBaseParts[UNSIZED];
+extern REF(const char) g_ChoiceFontParts[6];
+extern REF(const char) g_ChoiceBaseParts[UNSIZED];
 }
 
 struct T;
@@ -166,7 +167,7 @@ void Choice_Update(Choice *choice)
 {
     Vec2A pos;
     Vec2A target;
-    if ((*(void **)&g_GameState)) {
+    if ((*(REF(void) *)&g_GameState)) {
         return;
     }
     Choice_UpdateInput(choice);
@@ -193,7 +194,7 @@ void Choice_DrawTask(Addr choice, int x, int y, int alpha)
 
 struct Lay {
     int f0;
-    MobLayout *mob;
+    REF(MobLayout) mob;
 };
 
 void Choice_Draw(Choice *choice, int row)

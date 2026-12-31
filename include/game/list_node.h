@@ -1,18 +1,20 @@
 #ifndef GAME_LIST_NODE_H
 #define GAME_LIST_NODE_H
 
+#include "game/ref.h"
+
 typedef struct ListNode {
-    struct ListNode *next;
-    struct ListNode *prev;
+    REF(struct ListNode) next;
+    REF(struct ListNode) prev;
 } ListNode;
 
 typedef struct ListHead {
-    ListNode *head;
+    REF(ListNode) head;
 } ListHead;
 
 typedef struct ListLink {
-    struct ListLink *prev;
-    struct ListLink *next;
+    REF(struct ListLink) prev;
+    REF(struct ListLink) next;
 } ListLink;
 
 #endif

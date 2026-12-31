@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/battle.h"
 #include "game/battle_unit.h"
@@ -24,7 +25,7 @@ inline BattleUnit *UnitAt(Battle *battle, int i)
 {
     if (i < 0 || i > 3)
         return 0;
-    BattleUnit **units = battle->units;
+    REF(BattleUnit) *units = battle->units;
     units += i;
     return *units;
 }

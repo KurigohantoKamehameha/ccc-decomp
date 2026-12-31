@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/new_size.h"
 #include "game/unsized.h"
@@ -73,7 +74,7 @@
 #include "game/vfpu_funcs.h"
 
 extern "C" {
-extern char *g_ArrayHeaderSize;
+extern REF(char) g_ArrayHeaderSize;
 int Actor_OnLoadedStub(Actor *);
 extern char s_chr_cmn_proc_dat_2[UNSIZED], s_chr_cmn_base00_psp_Im_2[UNSIZED], s_chr_cmn_base01_psp_Im_2[UNSIZED],
     s_chr_s_0003_d_mob[UNSIZED], s_chr_s_0003_mob[UNSIZED], s_chr_s_0000_ex_dat_2[UNSIZED], s_chr_s_0000_dat_2[UNSIZED],
@@ -194,7 +195,7 @@ void Chara_LoadMotion(Actor *actor)
             sprintf(path, s_chr_s_0003_mob, name);
         CharacterData *entry = CharaData_Find(id);
         if (entry) {
-            void *motion = 0;
+            REF(void) motion = 0;
             CharaData_GetMotionPak(entry, 1, (int *)&motion, (Addr)path, 0, 0);
             MotionSet_SetPak(actor->motionSet, 1, (Addr)motion);
         }
@@ -221,7 +222,7 @@ struct Q {
 
 struct R {
     int a, b;
-    struct Q *f8;
+    REF(struct Q) f8;
 };
 
 void Chara_ReleaseMotion(Actor *actor)
@@ -484,7 +485,7 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, Addr charaId, bool 
     GameState *gameState = &g_GameState;
     char path[0x40];
     char *unusedPath = path;
-    Eq *paletteParams[4];
+    REF(Eq) paletteParams[4];
     const char *name = g_CharaNames[id];
     if (isEx) {
         flags = 2;
@@ -674,7 +675,7 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, Addr charaId, bool 
 
 typedef struct AreaShapeOwner {
     char pad00[12];
-    void *owner;
+    REF(void) owner;
 } AreaShapeOwner;
 
 static inline void DetachPaletteAnims(Actor *actor)
@@ -855,7 +856,7 @@ void *Chara_LoadTextures(int character, int variant, int kind, Model *slot, unsi
 }
 
 struct CharaTextures {
-    void *model;
+    REF(void) model;
     TexBankEntry bank;
 };
 
@@ -869,7 +870,7 @@ void Chara_FreeTextures(CharaTextures *set)
 }
 
 typedef struct DeathTextures {
-    void *model;
+    REF(void) model;
     TexBankEntry bank;
     char pad14[8];
     int variant;

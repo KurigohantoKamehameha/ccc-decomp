@@ -1,6 +1,7 @@
 #ifndef GAME_SCRIPT_CONTEXT_H
 #define GAME_SCRIPT_CONTEXT_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 struct Actor;
@@ -26,13 +27,13 @@ enum {
 };
 
 typedef struct ScriptContext {
-    void *persistent;
-    struct Save *save;
-    struct GameState *state;
-    struct Actor *actor;
-    struct Actor *target;
-    struct Actor *leader;
-    struct FieldObj *object;
+    REF(void) persistent;
+    REF(struct Save) save;
+    REF(struct GameState) state;
+    REF(struct Actor) actor;
+    REF(struct Actor) target;
+    REF(struct Actor) leader;
+    REF(struct FieldObj) object;
     unsigned int effectFlags;
     Vec3WA effectPosition;
     Vec3WA effectRotation;
@@ -40,7 +41,7 @@ typedef struct ScriptContext {
     unsigned int effectOptions;
     int effectKey;
     int effectTime;
-    struct LayoutResEntry *extData;
+    REF(struct LayoutResEntry) extData;
     int spawnVariant;
     unsigned char eventActive;
     char pad95[0x3];

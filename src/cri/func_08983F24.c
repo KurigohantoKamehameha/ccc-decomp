@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/unsized.h"
 struct File { int memory, f4; long long size; char pad10[8]; };
 extern const char D_08A24DB8[UNSIZED], D_08A24D70[UNSIZED], D_08A24CD0[UNSIZED], D_08A24CF4[UNSIZED], D_08A24D18[UNSIZED];
@@ -9,7 +10,7 @@ extern int func_089841D0(const char *, int, int *);
 extern struct File *func_0897871C(int *);
 extern void func_0898464C(void *, int, int);
 
-int func_08983F24(const char *path, int a, int b, struct File **out)
+int func_08983F24(const char *path, int a, int b, REF(struct File) *out)
 {
     int used, error, length, address;
     long long size;

@@ -1,6 +1,7 @@
 #ifndef GAME_GALLERY_H
 #define GAME_GALLERY_H
 
+#include "game/ref.h"
 #include "game/gallery_tex_list.h"
 #include "game/layout.h"
 #include "game/panel_surface.h"
@@ -37,7 +38,7 @@ typedef struct GalleryChoice {
 typedef struct GalleryPart {
     int name;
     int f4;
-    GalleryChoice *choices;
+    REF(GalleryChoice) choices;
     int count;
     int movie;
 } GalleryPart;

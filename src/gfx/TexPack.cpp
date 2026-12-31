@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/heap3_funcs.h"
 #include "game/mem_globals.h"
@@ -19,13 +20,13 @@ void *__vec_new(void *, int, int, TexRef *(*)(TexRef *));
 
 struct Pal {
     int a[4];
-    char *data;
+    REF(char) data;
 };
 
 struct Img {
     int imageCount, paletteCount;
-    TexImage *image;
-    Palette *palette;
+    REF(TexImage) image;
+    REF(Palette) palette;
     TexImage recs[1];
 };
 

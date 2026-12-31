@@ -466,11 +466,17 @@ static void RunThread(void *argument)
 {
     Thread *self = argument;
     PlatformSignal *turn = self->turn;
+    void *copy = 0;
     Platform_WaitSignal(turn);
+    if (self->argument) {
+        // On the stack its address fits into 4 bytes (Platform_NewLowMemory).
+        copy = __builtin_alloca(self->argumentSize);
+        memcpy(copy, self->argument, self->argumentSize);
+        free(self->argument);
+        self->argument = 0;
+    }
     if (!setjmp(self->exit))
-        self->exitStatus = self->entry(self->argumentSize, self->argument);
-    free(self->argument);
-    self->argument = 0;
+        self->exitStatus = self->entry(self->argumentSize, copy);
     self->turn = 0;
     self->state = THREAD_DORMANT;
     Kernel_Wake(self);

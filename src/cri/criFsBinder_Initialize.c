@@ -1,9 +1,10 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/unsized.h"
 typedef unsigned u32;
 extern int D_08AF0D30, D_08AF0D34, D_08AF0D38, D_08AF0D3C, D_08AF0D40, D_08AF0D44, D_08AF0D48, D_08AF0D4C, D_08AF0D50;
-struct L { int f0; int f4, f8; char *fC; };
-struct N { int f0; char *f4; int f8; int fC[3]; int f18, f1C, f20; char *f24; int f28[5]; struct L *f3C; };
+struct L { int f0; int f4, f8; REF(char) fC; };
+struct N { int f0; REF(char) f4; int f8; int fC[3]; int f18, f1C, f20; REF(char) f24; int f28[5]; REF(struct L) f3C; };
 extern struct N D_08AF0F84; extern struct L D_08AF0FC4;
 extern const char D_08A21900[UNSIZED], D_08A21940[UNSIZED], D_08A21974[UNSIZED];
 extern void func_089848EC(int, const char *); extern int func_0896F504(void), func_0896F400(int, int); extern void func_0896F450(void);

@@ -1,4 +1,6 @@
-struct Tables { void *files; void *extras; int pad[3]; int base; };
+#include "game/ref.h"
+
+struct Tables { REF(void) files; REF(void) extras; int pad[3]; int base; };
 extern unsigned short func_089864D0(void *, int, int);
 extern unsigned func_089865BC(void *, int, int);
 

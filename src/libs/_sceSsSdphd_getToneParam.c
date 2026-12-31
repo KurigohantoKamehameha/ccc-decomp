@@ -1,3 +1,5 @@
+#include "game/ref.h"
+
 struct Tone { int f0; char pad04[8]; int fC; char pad10[0x50]; };
 struct Chunk { char pad00[0x10]; unsigned first, last; char pad18[8]; struct Tone tones[1]; };
 extern int func_0899C3B8(void *, struct Chunk **);

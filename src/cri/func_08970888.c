@@ -1,3 +1,5 @@
+#include "game/ref.h"
+
 extern int func_089707C4(int, void *, int *);
 extern int func_08978788(void) __attribute__((pure));
 extern void func_08979A94(int, int);
@@ -23,12 +25,12 @@ struct Player
 {
   char pad00[0x20];
   char timer[0x1D0];
-  struct Work *work;
+  REF(struct Work) work;
 };
 struct Owner
 {
   char pad00[0x3C];
-  struct Player *player;
+  REF(struct Player) player;
 };
 int func_08970888(struct Owner *owner)
 {

@@ -1,11 +1,13 @@
 #ifndef GAME_LOAD_WAIT_STATE_FUNCS_H
 #define GAME_LOAD_WAIT_STATE_FUNCS_H
 
+#include "game/ref.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
 void LoadWaitState_Close(void);
-int **LoadWaitState_Ctor(int **state);
+REF(int) *LoadWaitState_Ctor(REF(int) *state);
 void LoadWaitState_Dtor(unsigned int *state, unsigned int flag);
 void *LoadWaitState_New(void);
 int LoadWaitState_NewNextState(void);

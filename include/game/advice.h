@@ -1,6 +1,7 @@
 #ifndef GAME_ADVICE_H
 #define GAME_ADVICE_H
 
+#include "game/ref.h"
 #include "game/bool.h"
 #include "game/byte_flag.h"
 #include "game/layout.h"
@@ -20,8 +21,8 @@ typedef struct Advice {
     char pad0[0x34];
     unsigned char done;
     char pad35[0xF];
-    void *vtable;
-    Mob *mob;
+    REF(void) vtable;
+    REF(Mob) mob;
     char pad4C[0x4];
     Layout layout;
     ScreenState state;

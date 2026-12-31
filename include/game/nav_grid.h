@@ -1,6 +1,7 @@
 #ifndef GAME_NAV_GRID_H
 #define GAME_NAV_GRID_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 enum NavGridFlag {
@@ -14,8 +15,8 @@ typedef struct NavGrid {
     int height;
     float originX;
     float originZ;
-    int *cells;
-    short **routes;
+    REF(int) cells;
+    REF(REF(short)) routes;
 } NavGrid;
 
 #endif

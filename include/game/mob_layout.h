@@ -1,28 +1,29 @@
 #ifndef GAME_MOB_LAYOUT_H
 #define GAME_MOB_LAYOUT_H
 
+#include "game/ref.h"
 #include "game/vec.h"
 
 typedef struct MobLayout {
     int flags;
     int speed;
-    void *f8;
-    void *owner;
+    REF(void) f8;
+    REF(void) owner;
     char pad10[0x4];
-    void *vars;
+    REF(void) vars;
     char pad18[0x4];
-    void * f1C;
+    REF(void) f1C;
     char pad20[0x30];
-    void * keys;
+    REF(void) keys;
     char pad54[0x10];
-    void *partNames;
+    REF(void) partNames;
     char pad68[0x1C];
     int count;
-    struct MobPart *parts;
+    REF(struct MobPart) parts;
     char pad8C[0x4];
     Mat4 matrix;
     int layer;
-    void * parentScript;
+    REF(void) parentScript;
     char padD8[0x8];
 } MobLayout;
 

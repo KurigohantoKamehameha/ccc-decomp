@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/libc_funcs.h"
 #include "game/actor_params.h"
@@ -22,7 +23,7 @@ struct Param {
 };
 
 struct State {
-    Param *p;
+    REF(Param) p;
     int id;
 };
 

@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/particle.h"
 #include "game/particle_funcs.h"
@@ -122,7 +123,7 @@ Addr ParticlePool_GetColor(short index)
 }
 
 template <class T> struct R {
-    T *p;
+    REF(T) p;
 
     R(T *q) : p(q) {}
 };

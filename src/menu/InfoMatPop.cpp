@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/unsized.h"
 #include "game/dispatch.h"
@@ -42,7 +43,7 @@ extern "C" {
 extern const PartId g_InfoMatPopParts[5];
 int __record_needed_destruction(int *, int *);
 extern int g_InfoMatPopGlobalDtorNode;
-extern const char *g_InfoMatPopSharMtxIcon00Part;
+extern REF(const char) g_InfoMatPopSharMtxIcon00Part;
 extern ScreenStateFunc InfoMatPop_NoState_method;
 extern const char s_interface_infomatpop_0000_dat[UNSIZED], s_interface_infomatpop_0000_mob[UNSIZED],
     s_interface_infomatpop_0000_txb[UNSIZED], s_interface_infomatpop_msg_bin[UNSIZED], s_pack_infomatrix_pop[UNSIZED],

@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/movie_sync.h"
 #include "game/heap_funcs.h"
 #include "game/movie_flags.h"
@@ -50,7 +51,7 @@ done:
 }
 
 template <class T> struct R {
-    T *p;
+    REF(T) p;
 
     R(T *q) : p(q) {}
 };

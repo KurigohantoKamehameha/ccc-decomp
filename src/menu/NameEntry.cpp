@@ -1,3 +1,4 @@
+#include "game/ref.h"
 #include "game/addr.h"
 #include "game/by_language.h"
 #include "game/unsized.h"
@@ -48,10 +49,10 @@
 #endif
 
 extern "C" {
-extern char *g_NameEntryBlankNick;
-extern const char *g_NameEntryFont02Part;
-extern const char *g_NameEntryFont03Part;
-extern const char *g_NameEntryFont01Part;
+extern REF(char) g_NameEntryBlankNick;
+extern REF(const char) g_NameEntryFont02Part;
+extern REF(const char) g_NameEntryFont03Part;
+extern REF(const char) g_NameEntryFont01Part;
 extern char g_NameEntryTableChar[3];
 extern const char s_default_family_name[UNSIZED];
 extern const char s_default_given_name[UNSIZED];
@@ -242,12 +243,12 @@ void NameEntry_Unload(NameEntry *entry)
 
 struct Scr {
     char p[0x44];
-    void *vtable;
+    REF(void) vtable;
 };
 
 struct H {
     int flags;
-    char *self;
+    REF(char) self;
 
     H(char *s, int f)
     {
@@ -1429,7 +1430,7 @@ struct Names {
 };
 
 struct UpdateFinishH {
-    void *p;
+    REF(void) p;
 
     UpdateFinishH() {}
 

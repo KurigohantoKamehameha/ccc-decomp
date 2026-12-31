@@ -1,6 +1,7 @@
 #ifndef GAME_FILE_TASK_H
 #define GAME_FILE_TASK_H
 
+#include "game/ref.h"
 #include "game/dlist.h"
 
 
@@ -19,10 +20,10 @@ typedef struct FileTask {
     unsigned int flags;
     unsigned int state;
     long long size;
-    void *data;
+    REF(void) data;
     int heap;
-    void *(*create)(int, int);
-    void (*release)(void *);
+    REF_FUNCTION(void *, create, (int, int));
+    REF_FUNCTION(void, release, (void *));
     DListNode link;
 } FileTask;
 
