@@ -5,6 +5,7 @@
 #include "../platform/platform.h"
 #include "kernel.h"
 #include "motion.h"
+#include "pack.h"
 #include "texture.h"
 
 #include <stdlib.h>
@@ -46,6 +47,8 @@ typedef struct Texture {
     uint32_t palette;
     int stride;
     int image;
+    // Those of the image, which a texture pack can make larger
+    int width, height;
     uint32_t mark;
     int usedAt;
 } Texture;
@@ -239,41 +242,58 @@ static int CopyToScratch(const Picture *picture)
 
 // Textures
 
-// The step before may still be drawn with what the image holds now, so new contents wait for their own step.
-static void FillImage(int image, const uint32_t *pixels, int count)
+// The step before may still be drawn with what the image holds now, so new contents wait for their own step. Takes the pixels
+// or the picture of a texture pack.
+static void FillImage(int image, uint32_t *pixels, PackPicture *picture)
 {
     ImageFill *fill;
     s_Step->fills = Motion_Grow(s_Step->fills, s_Step->fillCount, &s_Step->fillRoom, sizeof(*s_Step->fills));
     fill = &s_Step->fills[s_Step->fillCount++];
     fill->image = image;
-    fill->pixels = malloc((size_t)count * 4);
-    if (!fill->pixels)
-        Platform_Fatal("no memory for textures");
-    memcpy(fill->pixels, pixels, (size_t)count * 4);
+    fill->pixels = pixels;
+    fill->picture = picture;
 }
 
-static int Decode(const Level *level, Fetch fetch, int image)
+static uint32_t *NewPixels(int width, int height)
 {
-    static uint32_t *pixels;
-    static int room;
-    const int count = level->width * level->height;
-    int x, y;
-    if (count > room) {
-        room = count;
-        pixels = realloc(pixels, (size_t)room * 4);
-    }
+    uint32_t *pixels = malloc((size_t)width * height * 4);
     if (!pixels)
         Platform_Fatal("no memory for textures");
-    if (!image)
-        image = s_Device->newImage(GRAPHICS_IMAGE, level->width, level->height);
-    if (!image)
-        return 0;
+    return pixels;
+}
+
+static uint32_t *Decode(const Level *level, Fetch fetch)
+{
+    uint32_t *pixels = NewPixels(level->width, level->height);
+    int x, y;
     for (y = 0; y < level->height; y++) {
         for (x = 0; x < level->width; x++)
             pixels[y * level->width + x] = fetch(level, x, y);
     }
-    FillImage(image, pixels, count);
-    return image;
+    return pixels;
+}
+
+// Returns 0 when the graphics card has no room.
+static int FillTexture(Texture *texture, const Level *level, Fetch fetch)
+{
+    int width = level->width;
+    int height = level->height;
+    PackPicture *picture = Pack_IsOpen() ? Pack_Find(level, &width, &height) : 0;
+    if (texture->image && (texture->width != width || texture->height != height)) {
+        ForgetImage(texture->image);
+        texture->image = 0;
+    }
+    if (!texture->image)
+        texture->image = s_Device->newImage(GRAPHICS_IMAGE, width, height);
+    if (!texture->image) {
+        if (picture)
+            free(Pack_Finish(picture));
+        return 0;
+    }
+    texture->width = width;
+    texture->height = height;
+    FillImage(texture->image, picture ? 0 : Decode(level, fetch), picture);
+    return 1;
 }
 
 static void FreeTexture(Texture *texture)
@@ -338,13 +358,13 @@ static int GetTexture(const Level *level, Fetch fetch)
         texture->size = size;
         texture->palette = palette;
         texture->stride = level->stride;
-        texture->image = Decode(level, fetch, 0);
-        if (!texture->image)
+        if (!FillTexture(texture, level, fetch))
             return 0;
         texture->next = *bucket;
         *bucket = texture;
     } else if (mark != texture->mark) {
-        Decode(level, fetch, texture->image);
+        if (!FillTexture(texture, level, fetch))
+            Platform_Fatal("no memory on the graphics card");
     }
     texture->mark = mark;
     texture->usedAt = s_Now;
@@ -698,7 +718,7 @@ static void Copy(void)
 
 static void ShowMemory(const void *frame, int stride, int format)
 {
-    static uint32_t pixels[SCREEN_WIDTH * SCREEN_HEIGHT];
+    uint32_t *pixels = NewPixels(SCREEN_WIDTH, SCREEN_HEIGHT);
     int x, y;
     for (y = 0; y < SCREEN_HEIGHT; y++) {
         for (x = 0; x < SCREEN_WIDTH; x++) {
@@ -709,7 +729,7 @@ static void ShowMemory(const void *frame, int stride, int format)
     }
     if (!s_Movie)
         s_Movie = s_Device->newImage(GRAPHICS_IMAGE, SCREEN_WIDTH, SCREEN_HEIGHT);
-    FillImage(s_Movie, pixels, SCREEN_WIDTH * SCREEN_HEIGHT);
+    FillImage(s_Movie, pixels, 0);
 }
 
 // What a step changes for good happens when it is drawn for the first time.
@@ -717,8 +737,11 @@ static void Prepare(Step *step)
 {
     int i;
     for (i = 0; i < step->fillCount; i++) {
-        s_Device->fill(step->fills[i].image, step->fills[i].pixels);
-        free(step->fills[i].pixels);
+        ImageFill *fill = &step->fills[i];
+        if (fill->picture)
+            fill->pixels = Pack_Finish(fill->picture);
+        s_Device->fill(fill->image, fill->pixels);
+        free(fill->pixels);
     }
     step->fillCount = 0;
 }

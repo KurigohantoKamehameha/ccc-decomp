@@ -10,14 +10,16 @@ struct PlatformFile {
 // Both folders lie next to the program, wherever it is started from.
 static void GetPath(char *out, size_t size, PlatformFolder folder, const char *path)
 {
-    const char *root = SDL_getenv(folder == PLATFORM_FOLDER_SAVE ? "CCC_SAVE_FOLDER" : "CCC_DATA_FOLDER");
+    static const char *const names[] = {"data", "save", "mods"};
+    static const char *const variables[] = {"CCC_DATA_FOLDER", "CCC_SAVE_FOLDER", "CCC_MODS_FOLDER"};
+    const char *root = folder == PLATFORM_FOLDER_NONE ? 0 : SDL_getenv(variables[folder]);
     const char *base = SDL_GetBasePath();
     if (folder == PLATFORM_FOLDER_NONE)
         SDL_strlcpy(out, path, size);
     else if (root)
         SDL_snprintf(out, size, "%s/%s", root, path);
     else
-        SDL_snprintf(out, size, "%s%s/%s", base ? base : "", folder == PLATFORM_FOLDER_SAVE ? "save" : "data", path);
+        SDL_snprintf(out, size, "%s%s/%s", base ? base : "", names[folder], path);
 }
 
 static void MakeParentFolder(const char *path)

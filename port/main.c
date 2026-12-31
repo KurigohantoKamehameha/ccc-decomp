@@ -2,6 +2,7 @@
 #include "platform/platform.h"
 #include "psp/hardware.h"
 #include "psp/kernel.h"
+#include "psp/pack.h"
 
 #include <stdio.h>
 #include <string.h>
@@ -41,6 +42,7 @@ int Port_Main(int argc, char **argv)
     const GraphicsDevice *graphics;
     GraphicsOptions options = {1, 30, 0};
     const char *image = 0;
+    const char *pack = 0;
     int i;
     // First of all, before graphics drivers settle in the places the game needs.
     Kernel_InitMemory();
@@ -49,6 +51,8 @@ int Port_Main(int argc, char **argv)
     for (i = 1; i + 1 < argc; i++) {
         if (!strcmp(argv[i], "--install"))
             image = argv[i + 1];
+        else if (!strcmp(argv[i], "--textures"))
+            pack = argv[i + 1];
     }
     // A disc image dropped on the program arrives as its only argument.
     if (argc == 2)
@@ -58,7 +62,8 @@ int Port_Main(int argc, char **argv)
         return 1;
     }
     graphics = Platform_GetGraphics(&options);
-    Hardware_Start(graphics, &options);
+    if (Hardware_Start(graphics, &options) && !Pack_Open(pack) && pack)
+        Platform_Log("the texture pack cannot be used");
     Kernel_SetPictureRate(options.rate);
     Kernel_Run(Game_Main, MAIN_PRIORITY, MAIN_STACK);
     Kernel_LogThreads();

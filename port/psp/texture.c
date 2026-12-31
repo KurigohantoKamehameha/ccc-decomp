@@ -7,6 +7,7 @@
 
 static int s_IsPaletteNew = 1;
 static uint32_t s_PaletteFormat;
+static int s_PaletteSize;
 
 static int Expand5(int value)
 {
@@ -148,6 +149,12 @@ void Texture_LoadPalette(void)
     if (Kernel_IsGameAddress(address))
         memcpy(g_Ge.palette, Ge_GetPointer(address), size);
     s_IsPaletteNew = 1;
+    s_PaletteSize = (int)size;
+}
+
+int Texture_GetPaletteSize(void)
+{
+    return s_PaletteSize;
 }
 
 static uint32_t UnpackPaletteColor(uint32_t index)

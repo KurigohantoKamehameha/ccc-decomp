@@ -43,6 +43,8 @@ typedef struct Part {
 typedef struct ImageFill {
     int image;
     uint32_t *pixels;
+    // Instead of pixels: a picture of a texture pack that may still be in the works
+    struct PackPicture *picture;
 } ImageFill;
 
 // Everything the game drew for one of its pictures.

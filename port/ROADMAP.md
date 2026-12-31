@@ -48,7 +48,7 @@ Still to do:
 ## Order
 
 1. [x] The whole Japanese game playable from start to finish
-2. [ ] Renderer for graphics cards: Vulkan, Direct3D 12, OpenGL and smooth motion work; still to do are texture packs
+2. [x] Renderer for graphics cards: Vulkan, Direct3D 12, OpenGL, smooth motion and texture packs
 3. [ ] Keyboard, mouse and text input; button symbols
 4. [ ] PC Settings
 5. [ ] Better 2D pictures, font and movies
@@ -71,12 +71,14 @@ Parts of 3 to 6 can be done side by side. PC Settings gets each option when the 
 
 ## Picture
 
-- [ ] 3D drawn at the output resolution, 4K included.
+- [x] 3D drawn at the output resolution, 4K included.
 - [ ] 2D pictures enlarged: replacement pictures made beforehand by an optional AI step in the installer, a light filter for everyone else.
-- [ ] HD texture packs made for PPSSPP (`textures.ini` with KTX2 or PNG pictures) can be chosen in the installer or put into the mods
-      folder. They are optional, come from the player and are never part of the port. A picture is found by the same fingerprint as in PPSSPP.
+- [x] HD texture packs made for PPSSPP (`textures.ini` with KTX2 pictures) can be put into the mods folder, as a ZIP
+      file or unpacked. They are optional, come from the player and are never part of the port. A picture is found by the same fingerprint as in
+      PPSSPP.
   - All pieces of a large drawing are replaced together or not at all, and the pieces keep an edge so that no lines show between them.
-  - The fingerprints are worked out once and remembered, so that small machines do not pay for them while playing.
+  - [ ] They can be chosen in the installer.
+  - [ ] Packs with PNG pictures.
 - [ ] A sharp font for text, and Anime4K for movies.
 - [ ] Any resolution. It follows the monitor by itself and can be changed.
 - [ ] Any aspect ratio: 16:9, 16:10, 4:3, 3:2, ultrawide and others. 16:9 is the original, comes first in the list, is the recommended one

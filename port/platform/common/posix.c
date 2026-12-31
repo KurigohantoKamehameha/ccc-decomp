@@ -17,11 +17,13 @@ struct PlatformFile {
 
 static void GetPath(char *out, size_t size, PlatformFolder folder, const char *path)
 {
-    const char *root = getenv(folder == PLATFORM_FOLDER_SAVE ? "CCC_SAVE_FOLDER" : "CCC_DATA_FOLDER");
+    static const char *const names[] = {"data", "save", "mods"};
+    static const char *const variables[] = {"CCC_DATA_FOLDER", "CCC_SAVE_FOLDER", "CCC_MODS_FOLDER"};
+    const char *root = folder == PLATFORM_FOLDER_NONE ? 0 : getenv(variables[folder]);
     if (folder == PLATFORM_FOLDER_NONE)
         snprintf(out, size, "%s", path);
     else
-        snprintf(out, size, "%s/%s", root ? root : folder == PLATFORM_FOLDER_SAVE ? "save" : "data", path);
+        snprintf(out, size, "%s/%s", root ? root : names[folder], path);
 }
 
 static void MakeFolders(char *path)

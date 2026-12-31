@@ -20,6 +20,8 @@ typedef struct Level {
 typedef uint32_t (*Fetch)(const Level *level, int u, int v);
 
 void Texture_LoadPalette(void);
+// How many bytes were loaded last.
+int Texture_GetPaletteSize(void);
 int Texture_UsesPalette(void);
 // Whether the colours changed since the last call.
 int Texture_IsPaletteNew(void);

@@ -63,6 +63,15 @@ port/tools/build_ffmpeg.sh ffmpeg windows-x86 ffmpeg-windows    # or linux-x86
 cmake --preset windows-x86 -DFFMPEG_DIR=/path/to/ffmpeg-windows
 ```
 
+The pictures of texture packs are decoded with Basis Universal (Apache License 2.0) and the Zstandard decoder it contains (BSD license). It is
+optional as well; without it there are no texture packs.
+
+```
+git clone --depth 1 https://github.com/BinomialLLC/basis_universal.git basis
+port/tools/build_basis.sh basis windows-x86 basis-windows       # or linux-x86
+cmake --preset windows-x86 -DBASIS_DIR=/path/to/basis-windows
+```
+
 ## Installing the game's data
 
 At its first start the program asks for your own disc image (`.iso`) and copies the three files the game reads, about 1 GB, into `data/` next
@@ -85,6 +94,10 @@ save folder from the PSP (`NPJH50247DATA00`) into `save/`.
 The graphics card draws the game, at about the resolution of the screen. Until there are settings, start options change that:
 `--renderer automatic`, `vulkan`, `direct3d12`, `opengl` (2.1, for old cards) or `software` (the slow and exact one, also used when there is no suitable card), and
 `--scale N` for N times the points of the PSP's screen. `--low-power` takes the power-saving chip of computers with two.
+
+Texture packs made for PPSSPP work when their pictures are KTX2 files. The pack stays as it was downloaded: put the ZIP file as `textures.zip`,
+or its unpacked contents as the folder `textures`, into a folder `mods` next to the program, or name its place with `--textures PATH`. Packs are
+not part of this project, and the software renderer does not use them.
 
 A gamepad works too. The test build has no window and its own clock, so a run is always the same and as fast as the machine allows:
 

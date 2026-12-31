@@ -85,6 +85,7 @@ add_custom_target(report
             $<TARGET_OBJECTS:ccc_game> $<TARGET_OBJECTS:ccc_missing>
     COMMAND_EXPAND_LISTS VERBATIM DEPENDS ccc_game ccc_missing)
 
+set(BASIS_DIR "$ENV{BASIS_DIR}" CACHE PATH "Folder with the decoder built by tools/build_basis.sh")
 set(FFMPEG_DIR "$ENV{FFMPEG_DIR}" CACHE PATH "Folder with the FFmpeg built by tools/build_ffmpeg.sh")
 if(CCC_LINK)
     if(NOT EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/platform/${CCC_PLATFORM}/CMakeLists.txt)
@@ -106,6 +107,17 @@ if(CCC_LINK)
     else()
         message(STATUS "No FFmpeg in FFMPEG_DIR: no music, voices and movies")
         target_sources(ccc_psp PRIVATE codec/codec_none.c)
+    endif()
+    # Texture packs need a decoder for their pictures (tools/build_basis.sh). Without it the game only has its own textures.
+    find_library(BASIS_LIBRARY basis PATHS ${BASIS_DIR}/lib NO_DEFAULT_PATH)
+    if(BASIS_LIBRARY)
+        target_sources(ccc_psp PRIVATE codec/picture_basis.cpp)
+        set_source_files_properties(codec/picture_basis.cpp PROPERTIES COMPILE_OPTIONS "-std=c++17;-w;-fno-exceptions;-fno-rtti"
+            INCLUDE_DIRECTORIES ${BASIS_DIR}/include)
+        list(APPEND CODEC_LIBRARIES ${BASIS_LIBRARY})
+    else()
+        message(STATUS "No decoder in BASIS_DIR: no texture packs")
+        target_sources(ccc_psp PRIVATE codec/picture_none.c)
     endif()
     add_library(ccc_platform OBJECT)
     add_subdirectory(platform/${CCC_PLATFORM})

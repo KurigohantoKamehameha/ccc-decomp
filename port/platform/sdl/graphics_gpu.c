@@ -15,6 +15,7 @@
 // Blend, compare, and four options that are on or off
 #define PIPELINE_COUNT (GRAPHICS_BLEND_COUNT * COMPARE_COUNT * 16)
 #define FIRST_BUFFER_SIZE 0x100000
+#define MOST_WAITING (32u << 20)
 
 typedef struct Image {
     SDL_GPUTexture *texture;
@@ -94,11 +95,38 @@ static void FreeImage(int image)
         s_Shown = 0;
 }
 
+static Uint32 GetNewSize(Uint32 size, Uint32 wanted)
+{
+    size = size ? size : FIRST_BUFFER_SIZE;
+    while (size < wanted)
+        size *= 2;
+    return size;
+}
+
+static void Upload(SDL_GPUCommandBuffer *commands, const GraphicsVertex *vertices, int vertexCount);
+
+// Many large pictures at once would need too much memory in one piece, so full portions go ahead.
+static void SendWaiting(void)
+{
+    SDL_GPUCommandBuffer *commands = SDL_AcquireGPUCommandBuffer(s_Device);
+    SDL_GPUFence *fence;
+    if (!commands)
+        Platform_Fatal(SDL_GetError());
+    Upload(commands, 0, 0);
+    fence = SDL_SubmitGPUCommandBufferAndAcquireFence(commands);
+    if (!fence)
+        Platform_Fatal(SDL_GetError());
+    SDL_WaitForGPUFences(s_Device, true, &fence, 1);
+    SDL_ReleaseGPUFence(s_Device, fence);
+}
+
 static void FillImage(int image, const uint32_t *pixels)
 {
     const Uint32 size = s_Images[image].width * s_Images[image].height * 4;
+    if (s_WaitingUsed && s_WaitingUsed + size > MOST_WAITING)
+        SendWaiting();
     if (s_WaitingUsed + size > s_WaitingSize) {
-        s_WaitingSize = (s_WaitingUsed + size) * 2;
+        s_WaitingSize = GetNewSize(s_WaitingSize, s_WaitingUsed + size);
         s_Waiting = SDL_realloc(s_Waiting, s_WaitingSize);
     }
     if (s_FillCount == s_FillRoom) {
@@ -111,14 +139,6 @@ static void FillImage(int image, const uint32_t *pixels)
     s_Fills[s_FillCount].image = image;
     s_Fills[s_FillCount++].offset = s_WaitingUsed;
     s_WaitingUsed += size;
-}
-
-static Uint32 GetNewSize(Uint32 size, Uint32 wanted)
-{
-    size = size ? size : FIRST_BUFFER_SIZE;
-    while (size < wanted)
-        size *= 2;
-    return size;
 }
 
 static void MakeRoom(Uint32 vertexSize)

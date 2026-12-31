@@ -49,6 +49,7 @@ void Platform_WriteAudio(const int16_t *samples, int frames);
 typedef enum PlatformFolder {
     PLATFORM_FOLDER_DATA,
     PLATFORM_FOLDER_SAVE,
+    PLATFORM_FOLDER_MODS,
     PLATFORM_FOLDER_NONE
 } PlatformFolder;
 typedef struct PlatformFile PlatformFile;
@@ -70,7 +71,8 @@ typedef struct PlatformDate {
 } PlatformDate;
 void Platform_GetLocalDate(PlatformDate *date);
 
-// Threads. The PSP layer lets only one of them run at a time, so a signal that is raised once and waited for once is enough.
+// Threads. The PSP layer lets only one of them run at a time, except for its own helpers. Signals are
+// counted: each time one is raised lets one wait end.
 typedef struct PlatformSignal PlatformSignal;
 int Platform_StartThread(void (*entry)(void *), void *argument, int stackSize);
 int Platform_GetCoreCount(void);
