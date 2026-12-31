@@ -1,5 +1,7 @@
 # Fate/Extra CCC decompilation and PC port
 
+**English** | [日本語](README.ja.md)
+
 ![The title screen in 21:9](docs/pictures/title-21-9.webp)
 
 This project has two parts:
