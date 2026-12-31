@@ -127,16 +127,29 @@ static float CutStill(float speed)
     return speed > STILL ? speed - STILL : speed < -STILL ? speed + STILL : 0;
 }
 
+// SDL is built with the system's usual places for 64-bit numbers, which on 32-bit Linux differ from those of the game.
+static Uint64 GetMeasureTime(const SDL_GamepadSensorEvent *sensor)
+{
+#if defined(__i386__) && !defined(_WIN32)
+    Uint64 time;
+    memcpy(&time, (const char *)sensor->data + sizeof(sensor->data), sizeof(time));
+    return time;
+#else
+    return sensor->sensor_timestamp;
+#endif
+}
+
 int GamepadExtras_ReadTurn(const SDL_Event *event, float *x, float *y)
 {
     const SDL_GamepadSensorEvent *sensor = &event->gsensor;
-    Uint64 passed;
+    Uint64 passed, time;
     if (event->type != SDL_EVENT_GAMEPAD_SENSOR_UPDATE || sensor->sensor != SDL_SENSOR_GYRO)
         return 0;
-    passed = sensor->sensor_timestamp - s_MeasureTime;
+    time = GetMeasureTime(sensor);
+    passed = time - s_MeasureTime;
     if (!s_MeasureTime || passed > LONGEST_STEP)
         passed = 0;
-    s_MeasureTime = sensor->sensor_timestamp;
+    s_MeasureTime = time;
     // The sensor counts turning left and leaning back as more than 0, in radians per second.
     *x = -CutStill(sensor->data[1]) * (float)passed / SDL_NS_PER_SECOND;
     *y = -CutStill(sensor->data[0]) * (float)passed / SDL_NS_PER_SECOND;

@@ -7,5 +7,6 @@ foreach(language C CXX)
     set(CMAKE_${language}_FLAGS_INIT "-m32 -msse2 -mfpmath=sse -malign-double")
 endforeach()
 set(CMAKE_ASM_FLAGS_INIT "-m32")
-set(CMAKE_EXE_LINKER_FLAGS_INIT "-no-pie -Wl,--section-start=.game=0x0B000000")
+# Below the memory of the game, which starts at 0x08800000 and which a large program would reach from the usual place
+set(CMAKE_EXE_LINKER_FLAGS_INIT "-no-pie -Wl,-Ttext-segment=0x05000000 -Wl,--section-start=.game=0x0B000000")
 set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)

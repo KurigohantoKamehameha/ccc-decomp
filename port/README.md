@@ -53,7 +53,10 @@ cmake --preset linux-x86 && cmake --build --preset linux-x86          # and the 
 cmake --preset windows-x86 && cmake --build --preset windows-x86      # needs MinGW-w64 (i686) and SDL3 for MinGW
 ```
 
-Point `SDL3_DIR` at SDL3's `cmake` folder when CMake does not find it.
+Point `SDL3_DIR` at SDL3's `cmake` folder when CMake does not find it. `port/tools/build_sdl.sh` builds it for 32-bit Linux as a part of the
+program. `port/tools/package.py` packs a finished program with the licences of everything in it, about 4 MB. The automatic builds on GitHub do all
+of this for Windows and Linux with every change; the packages are at the end of each run. A tag such as `port-0.1` puts them into a draft of a
+release.
 
 Music and voices are stored as ATRAC3plus, the movies as H.264. The port decodes them with FFmpeg 7.1 (LGPL 2.1 or later), cut down to these decoders without
 processor-specific code; it adds less than 1 MB. Without it everything still builds and runs, only silent in those places.

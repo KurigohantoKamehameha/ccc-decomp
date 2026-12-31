@@ -10,4 +10,7 @@ target_sources(ccc_platform PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/platform_sdl.c $
 target_link_libraries(ccc_platform PUBLIC SDL3::SDL3)
 if(WIN32)
     target_link_libraries(ccc_platform PUBLIC imm32)
+else()
+    # So that it also starts on systems with older ones.
+    target_link_options(ccc_platform PUBLIC -static-libgcc -static-libstdc++)
 endif()

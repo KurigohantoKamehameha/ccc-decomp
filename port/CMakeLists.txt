@@ -147,8 +147,6 @@ if(CCC_LINK)
         add_link_options(-fsanitize=address,undefined)
         if(CCC_SANITIZE_GAME)
             target_compile_options(ccc_game PRIVATE $<$<COMPILE_LANGUAGE:C,CXX>:-fsanitize=address -fsanitize-recover=address -fno-omit-frame-pointer>)
-            # The checks make the program so large that it would reach the game's memory.
-            add_link_options(-Wl,-Ttext-segment=0x05000000)
         endif()
     endif()
     add_library(ccc_platform OBJECT)

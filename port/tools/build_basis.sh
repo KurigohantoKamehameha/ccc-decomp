@@ -24,3 +24,5 @@ rm -f lib/libbasis.a
 ${tools}ar rcs lib/libbasis.a transcoder.o zstd.o
 rm transcoder.o zstd.o
 cp "$source"/transcoder/*.h "$source"/transcoder/*.inl include/
+mkdir -p licenses
+cp "$source/LICENSE" "licenses/Basis Universal.txt"

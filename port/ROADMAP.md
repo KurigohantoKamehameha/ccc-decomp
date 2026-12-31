@@ -51,7 +51,7 @@ Still to do:
 - [ ] Automatic builds for each system. Nothing in the build needs the game any more.
   - [x] Linux, without window and sound, with the check for portable code
   - [x] The Windows program with all its libraries
-  - [ ] Windows and Linux programs ready to download
+  - [x] Windows and Linux programs ready to download, with every change, and as a draft of a release with a tag such as `port-0.1`
 
 ## Order
 

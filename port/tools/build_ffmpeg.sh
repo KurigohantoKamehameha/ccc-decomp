@@ -20,3 +20,5 @@ cd "$output/work"
     --enable-static --disable-shared --enable-decoder=atrac3,atrac3p,h264 --enable-small
 make -j"$(nproc)"
 make install
+mkdir -p "$output/licenses"
+cp "$source/COPYING.LGPLv2.1" "$output/licenses/FFmpeg.txt"
