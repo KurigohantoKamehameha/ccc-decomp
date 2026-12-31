@@ -14,6 +14,7 @@ typedef struct SaveInfo {
 } SaveInfo;
 
 // They return 0 when the save is not there, is damaged or could not be written. A failed Write leaves the old save as it was.
+// The last three saves of each place are kept in the folder backup, and the newest good one stands in for a damaged save.
 int SaveFile_ReadInfo(const char *game, const char *slot, SaveInfo *info);
 int SaveFile_Read(const char *game, const char *slot, void *data, int size);
 int SaveFile_Write(const char *game, const char *slot, const SaveInfo *info, const void *data, int size);

@@ -8,6 +8,9 @@
 #define HEADER_NUMBERS 8
 #define TEXT_START (8 + HEADER_NUMBERS * 4)
 #define DATA_START (TEXT_START + SAVE_TITLE_SIZE + SAVE_DETAIL_SIZE)
+#define BACKUPS 3
+#define CHECK_START 2166136261u
+#define COPY_SIZE 4096
 
 enum {
     NUMBER_SIZE,
@@ -18,6 +21,16 @@ enum {
 static void GetName(char *out, int size, const char *game, const char *slot, const char *ending)
 {
     snprintf(out, size, "%s%s.%s", game, slot, ending);
+}
+
+// Backup 0 is the save itself, 1 the one before it, and so on.
+static void GetBackupName(char *out, int size, const char *game, const char *slot, int backup)
+{
+    char ending[16];
+    char name[64];
+    snprintf(ending, sizeof(ending), backup ? "%d.sav" : "sav", backup);
+    GetName(name, sizeof(name), game, slot, ending);
+    snprintf(out, size, "%s%s", backup ? "backup/" : "", name);
 }
 
 static void PutNumber(uint8_t *to, uint32_t value)
@@ -41,21 +54,90 @@ static uint32_t AddToCheck(uint32_t check, const uint8_t *data, int size)
 
 static uint32_t GetCheck(const uint8_t *texts, const void *data, int size)
 {
-    return AddToCheck(AddToCheck(2166136261u, texts, SAVE_TITLE_SIZE + SAVE_DETAIL_SIZE), data, size);
+    return AddToCheck(AddToCheck(CHECK_START, texts, SAVE_TITLE_SIZE + SAVE_DETAIL_SIZE), data, size);
 }
 
-static PlatformFile *OpenSave(const char *game, const char *slot, uint8_t *header)
+static int IsGood(PlatformFile *file, const uint8_t *header)
 {
-    char name[64];
+    const uint32_t size = GetNumber(header + 8 + NUMBER_SIZE * 4);
+    uint32_t check = AddToCheck(CHECK_START, header + TEXT_START, SAVE_TITLE_SIZE + SAVE_DETAIL_SIZE);
+    uint8_t part[COPY_SIZE];
+    uint32_t done;
+    if (Platform_GetSize(file) != (int64_t)DATA_START + size)
+        return 0;
+    for (done = 0; done < size; done += COPY_SIZE) {
+        const int length = size - done < COPY_SIZE ? (int)(size - done) : COPY_SIZE;
+        if (Platform_ReadAt(file, (int64_t)DATA_START + done, part, length) != length)
+            return 0;
+        check = AddToCheck(check, part, length);
+    }
+    return check == GetNumber(header + 8 + NUMBER_CHECK * 4);
+}
+
+static PlatformFile *OpenBackup(const char *game, const char *slot, int backup, uint8_t *header, int *isThere)
+{
+    char name[80];
     PlatformFile *file;
-    GetName(name, sizeof(name), game, slot, "sav");
+    GetBackupName(name, sizeof(name), game, slot, backup);
     file = Platform_Open(PLATFORM_FOLDER_SAVE, name, 0);
+    *isThere = file != 0;
     if (!file)
         return 0;
-    if (Platform_ReadAt(file, 0, header, DATA_START) == DATA_START && !memcmp(header, MAGIC, 8))
+    if (Platform_ReadAt(file, 0, header, DATA_START) == DATA_START && !memcmp(header, MAGIC, 8) && IsGood(file, header))
         return file;
     Platform_Close(file);
     return 0;
+}
+
+// Opens the save, or the newest good backup when it is damaged. One the player deleted does not come back.
+static PlatformFile *OpenSave(const char *game, const char *slot, uint8_t *header)
+{
+    int isThere, isBackupThere, i;
+    PlatformFile *file = OpenBackup(game, slot, 0, header, &isThere);
+    for (i = 1; !file && isThere && i <= BACKUPS; i++) {
+        file = OpenBackup(game, slot, i, header, &isBackupThere);
+        if (file)
+            Platform_Log("a damaged save was replaced by its backup");
+    }
+    return file;
+}
+
+// A copy, so that the save itself is there all the time.
+static void Copy(PlatformFile *from, const char *name)
+{
+    PlatformFile *to = Platform_Open(PLATFORM_FOLDER_SAVE, name, 1);
+    const int64_t size = Platform_GetSize(from);
+    uint8_t part[COPY_SIZE];
+    int64_t done;
+    int isWritten = to != 0;
+    for (done = 0; isWritten && done < size; done += COPY_SIZE) {
+        const int length = size - done < COPY_SIZE ? (int)(size - done) : COPY_SIZE;
+        isWritten = Platform_ReadAt(from, done, part, length) == length && Platform_Write(to, part, length) == length;
+    }
+    if (to)
+        isWritten &= Platform_Close(to);
+    if (to && !isWritten)
+        Platform_Remove(PLATFORM_FOLDER_SAVE, name);
+}
+
+static void KeepBackup(const char *game, const char *slot)
+{
+    uint8_t header[DATA_START];
+    char from[80];
+    char to[80];
+    int isThere, i;
+    PlatformFile *file = OpenBackup(game, slot, 0, header, &isThere);
+    // A damaged save must not push out a good backup.
+    if (!file)
+        return;
+    for (i = BACKUPS; i > 1; i--) {
+        GetBackupName(from, sizeof(from), game, slot, i - 1);
+        GetBackupName(to, sizeof(to), game, slot, i);
+        Platform_Rename(PLATFORM_FOLDER_SAVE, from, to);
+    }
+    GetBackupName(to, sizeof(to), game, slot, 1);
+    Copy(file, to);
+    Platform_Close(file);
 }
 
 int SaveFile_ReadInfo(const char *game, const char *slot, SaveInfo *info)
@@ -83,9 +165,7 @@ int SaveFile_Read(const char *game, const char *slot, void *data, int size)
     PlatformFile *file = OpenSave(game, slot, header);
     if (!file)
         return 0;
-    isGood = GetNumber(header + 8 + NUMBER_SIZE * 4) == (uint32_t)size &&
-             Platform_ReadAt(file, DATA_START, data, size) == size &&
-             GetNumber(header + 8 + NUMBER_CHECK * 4) == GetCheck(header + TEXT_START, data, size);
+    isGood = GetNumber(header + 8 + NUMBER_SIZE * 4) == (uint32_t)size && Platform_ReadAt(file, DATA_START, data, size) == size;
     Platform_Close(file);
     return isGood;
 }
@@ -112,6 +192,8 @@ int SaveFile_Write(const char *game, const char *slot, const SaveInfo *info, con
         return 0;
     isWritten = Platform_Write(file, header, sizeof(header)) == sizeof(header) && Platform_Write(file, data, size) == size;
     isWritten &= Platform_Close(file);
+    if (isWritten)
+        KeepBackup(game, slot);
     if (isWritten && Platform_Rename(PLATFORM_FOLDER_SAVE, temporary, name))
         return 1;
     Platform_Remove(PLATFORM_FOLDER_SAVE, temporary);

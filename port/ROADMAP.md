@@ -179,7 +179,7 @@ Features these need, besides the ones under Input and Picture:
 - [ ] Hearing the voice of a line again from the backlog
 - [ ] Hiding the interface, and a photo mode with the free camera, within the same limits per area
 - [ ] More places for saves, with a small picture of the location
-- [ ] Backups of older saves, so that a damaged file never costs progress
+- [x] Backups of older saves, so that a damaged file never costs progress
 - [ ] A folder for mods: replacement pictures, music and texts. It uses the same loading as the enlarged pictures.
 - [ ] Import and export of PSP saves. On the PSP they are encrypted, and no keys may come into the repository.
 
