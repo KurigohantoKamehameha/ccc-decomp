@@ -1,0 +1,31 @@
+name: Port
+
+on:
+  push:
+    paths: ['port/**', 'src/**', 'include/**', 'symbols/**', '.github/workflows/port.yml']
+  pull_request:
+    paths: ['port/**', 'src/**', 'include/**', 'symbols/**', '.github/workflows/port.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: port-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the 32-bit compiler
+        run: sudo dpkg --add-architecture i386 && sudo apt-get update && sudo apt-get install -y ninja-build gcc-multilib g++-multilib
+      - name: Build
+        working-directory: port
+        run: cmake --preset linux-x86-test && cmake --build --preset linux-x86-test
+      - name: Check that the port's own code is portable
+        run: python3 port/tools/check_portable.py build/port/linux-x86-test
+      - name: Start it without the game's data
+        run: |
+          build/port/linux-x86-test/ccc --frames 1 2>&1 | tee log.txt || true
+          grep -q "not installed yet" log.txt

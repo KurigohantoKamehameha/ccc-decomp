@@ -43,7 +43,9 @@ Still to do:
 - [ ] Every action possible with a gamepad alone, with the keyboard alone, and later with touch
 - [ ] Texts, buttons and margins that also fit small screens and televisions
 - [x] Runs with the sanitizers of the compiler, which find mistakes that only show on other machines
-- [ ] Automatic builds for each system of everything that needs no game data
+- [ ] Automatic builds for each system. Nothing in the build needs the game any more.
+  - [x] Linux, without window and sound, with the check for portable code
+  - [ ] Windows and Linux programs ready to download
 
 ## Order
 
