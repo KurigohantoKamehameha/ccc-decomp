@@ -3,12 +3,15 @@
 
 usage: unpack_files.py GAME.DNS                       lists everything: size and name
        unpack_files.py GAME.DNS OUT [PATTERN ...]     unpacks what matches, for example 'pack/*' or '*.at3'
-                                                      a .pak file also becomes a folder with the files in it
+                                                      a .pak or .cmp file becomes a folder with the files in it
 
-GAME.DNS is data/PSP_GAME/INSDIR/GAME.DNS next to the program. The unpacked files belong to the game: never share them.
+GAME.DNS is data/PSP_GAME/INSDIR/GAME.DNS next to the program. A folder can stand in its place, such as data/english with the files of
+the translation. Unpacking everything takes about a minute and 1.6 GB. What it writes can be changed and put into the mods folder.
+The unpacked files belong to the game: never share them.
 """
 import fnmatch
 import mmap
+import multiprocessing
 import os
 import struct
 import sys
@@ -126,8 +129,38 @@ class Archive:
         return decompress(data) if data[:8] == b'CRILAYLA' else data
 
 
+def decode_cmp(data):
+    """The game's own compression for packs, which refers back to the last 4096 bytes (src/system/Lz_Decode.cpp)."""
+    size, = struct.unpack_from('<I', data, 4)
+    # The 4078 zeros the game's window starts with
+    out, at, flags = bytearray(0xFEE), 8, 0
+    while at < len(data):
+        flags >>= 1
+        if not flags & 0x100:
+            flags = data[at] | 0xFF00
+            at += 1
+            if at >= len(data):
+                break
+        if flags & 1:
+            out.append(data[at])
+            at += 1
+            continue
+        if at + 1 >= len(data):
+            break
+        place, length = data[at] | (data[at + 1] & 0xF0) << 4, (data[at + 1] & 15) + 3
+        at += 2
+        source = len(out) - ((len(out) - place) & 0xFFF or 0x1000)
+        for i in range(source, source + length):
+            out.append(out[i] if i >= 0 else 0)
+    return bytes(out[0xFEE:0xFEE + size])
+
+
 def unpack_pak(data):
     """The files in a pack by name. Packs without names give nothing."""
+    if data[:4] == b'IECP':
+        data = decode_cmp(data)
+    if len(data) < 4:
+        return {}
     count, = struct.unpack_from('<I', data, 0)
     if not count & 0x80000000:
         return {}
@@ -135,9 +168,28 @@ def unpack_pak(data):
     at, files = (count * 4 + 4 + 15) & ~15, {}
     for index, size in enumerate(struct.unpack_from('<%dI' % count, data, 4)):
         name = data[at:at + 64].split(b'\0')[0].decode('shift_jis', 'replace')
-        files[name or 'without name %d' % index] = data[at + 64:at + 64 + size]
+        # Some packs end with an empty entry that only names their folder.
+        if size or (name and not name.endswith('/')):
+            files[name or 'without name %d' % index] = data[at + 64:at + 64 + size]
         at += 64 + size
     return files
+
+
+class Folder:
+    def __init__(self, path):
+        self.path, self.files = path, {}
+        for folder, _, names in os.walk(path):
+            for name in names:
+                file = os.path.join(folder, name)
+                self.files[os.path.relpath(file, path).replace(os.sep, '/')] = (0, 0, os.path.getsize(file))
+
+    def read(self, name):
+        with open(os.path.join(self.path, name), 'rb') as file:
+            return file.read()
+
+
+def open_files(path):
+    return Folder(path) if os.path.isdir(path) else Archive(path)
 
 
 def save(folder, name, data):
@@ -149,27 +201,38 @@ def save(folder, name, data):
         file.write(data)
 
 
+def start(path, out):
+    global s_files, s_out
+    s_files, s_out = open_files(path), out
+
+
+def unpack(name):
+    data = s_files.read(name)
+    inner = unpack_pak(data) if name.lower().endswith(('.pak', '.cmp')) else {}
+    for part, content in inner.items():
+        save(s_out, name + '/' + part, content)
+    if not inner:
+        save(s_out, name, data)
+    return len(inner) or 1
+
+
 def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
-    archive = Archive(sys.argv[1])
+    files = open_files(sys.argv[1]).files
     if len(sys.argv) == 2:
-        for name, (_, _, size) in sorted(archive.files.items()):
+        for name, (_, _, size) in sorted(files.items()):
             print('%10d  %s' % (size, name))
         return
     patterns = sys.argv[3:] or ['*']
+    names = [name for name in sorted(files) if any(fnmatch.fnmatch(name.lower(), pattern.lower()) for pattern in patterns)]
     count = 0
-    for name in sorted(archive.files):
-        if not any(fnmatch.fnmatch(name.lower(), pattern.lower()) for pattern in patterns):
-            continue
-        data = archive.read(name)
-        inner = unpack_pak(data) if name.lower().endswith('.pak') else {}
-        for part, content in inner.items():
-            save(sys.argv[2], name + '/' + part, content)
-        if not inner:
-            save(sys.argv[2], name, data)
-        count += 1
-    print('%d files unpacked to %s' % (count, sys.argv[2]))
+    with multiprocessing.Pool(initializer=start, initargs=sys.argv[1:3]) as pool:
+        for done, written in enumerate(pool.imap_unordered(unpack, names, chunksize=4), 1):
+            count += written
+            if done % 1000 == 0:
+                print('%d of %d' % (done, len(names)), flush=True)
+    print('%d files from %d unpacked to %s' % (count, len(names), sys.argv[2]))
 
 
 if __name__ == '__main__':

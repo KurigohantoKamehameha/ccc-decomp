@@ -159,7 +159,8 @@ uses, such as `mods/My music/sound/bgm/M01.at3`. A folder named like a pack repl
 `mods/My texts/pack/title.pak/interface/title/msg.bin`. If two mods have the same file, the later one in the alphabet counts.
 Music and voices can also be 16-bit WAV files: `M01.wav` stands for `M01.at3`. Music repeats from its start, or between the loop points of a `smpl`
 part that lies before the sound in the file.
-`python3 port/tools/unpack_files.py GAME.DNS` lists the names, and unpacks files to start from. These files belong to the game, so please
+`python3 port/tools/unpack_files.py GAME.DNS` lists the names, and with a folder behind it unpacks all files or the ones that match a
+pattern, as a mod has to have them. Packs (`.pak` and the compressed `.cmp`) become folders. These files belong to the game, so please
 only share what you made yourself.
 
 A gamepad works too. The test build has no window and its own clock, so a run is always the same and as fast as the machine allows:
