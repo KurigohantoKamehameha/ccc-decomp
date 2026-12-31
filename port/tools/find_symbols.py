@@ -19,8 +19,10 @@ KEY_SIZE = 128
 BITS = {0: 16, 1: 16, 2: 16, 3: 32, 4: 4, 5: 8}
 
 # Pictures: file, number, and for every button x, y, width, height and how it looks. DISC has a background of its own, BARE has none and
-# gets one, PANEL stands on a plain one. The buttons are those of the Japanese version; the English one shows the other of the two.
-DISC, BARE, PANEL, PAGE = 'DISC', 'BARE', 'PANEL', 'PAGE'
+# gets one, PANEL stands on a plain one, SIGN on a black disc in front of a drawing,
+# BRIGHT has a dark letter. The buttons are those of the Japanese version; the English one shows the other of the two.
+DISC, BARE, PANEL, PAGE, SIGN, BRIGHT = 'DISC', 'BARE', 'PANEL', 'PAGE', 'SIGN', 'BRIGHT'
+BACKGROUNDS = {DISC: 'NOTHING', BARE: 'NOTHING', PANEL: 'PICTURE', PAGE: 'PICTURE', SIGN: 'DISC', BRIGHT: 'NOTHING'}
 
 
 def disc(button, x, y=1, kind=DISC):
@@ -30,15 +32,15 @@ def disc(button, x, y=1, kind=DISC):
 PROMPTS = {
     'battle/interface/btl_menu.txb': {
         36: [disc('CROSS', 1, 31), disc('CIRCLE', 66, 31)],
-        108: [('SQUARE', 0, 2, 12, 12, BARE)],
-        109: [('CIRCLE', 0, 2, 12, 12, BARE)],
-        110: [('CIRCLE', 0, 2, 12, 12, BARE)],
-        111: [('CIRCLE', 0, 2, 12, 12, BARE)],
-        177: [('L', 1, 2, 13, 11, DISC)],
-        178: [('R', 1, 2, 13, 11, DISC)],
+        108: [('SQUARE', 0, 2, 11, 11, BARE)],
+        109: [('CIRCLE', 1, 2, 12, 12, BARE)],
+        110: [('CIRCLE', 1, 2, 12, 12, BARE)],
+        111: [('CIRCLE', 1, 2, 12, 12, BARE)],
+        177: [('L', 1, 2, 13, 11, BRIGHT)],
+        178: [('R', 1, 2, 13, 11, BRIGHT)],
     },
     # The sign over doors and people
-    'interface/cmn/i_bpt.txb': {0: [disc('CIRCLE', 24, 13)]},
+    'interface/cmn/i_bpt.txb': {0: [disc('CIRCLE', 24, 13, SIGN)]},
     'interface/dungeon/i_dun.txb': {172: [('SQUARE', 36, 20, 8, 8, PANEL)]},
     'interface/equip/equip_00.txb': {
         6: [disc('CIRCLE', 3)], 7: [disc('TRIANGLE', 1)], 8: [disc('SQUARE', 1)], 9: [disc('SQUARE', 1)]},
@@ -181,11 +183,13 @@ def find_colors(picture, x, y, width, height, kind):
             index = picture.get_index(u, v)
             if index is not None and picture.palette[index][3] >= 64:
                 seen[index] = seen.get(index, 0) + 1
-    if kind == BARE:
+    if kind in (BARE, SIGN):
         solid = [i for i, color in enumerate(picture.palette) if color[3] >= 200]
         back = min(solid, key=lambda i: get_light(picture.palette[i]))
     elif kind == PANEL:
         back = picture.get_index(x - 1, y)
+    elif kind == BRIGHT:
+        back = max(sorted(seen, key=seen.get)[-2:], key=lambda i: get_light(picture.palette[i]))
     else:
         back = max(seen, key=seen.get)
     light = get_light(picture.palette[back])
@@ -203,7 +207,7 @@ def find_places(data, wanted):
             for left, top, across, down, contents, row in picture.get_parts():
                 if x - grow < left + across and x + width + grow > left and y - grow < top + down and y + height + grow > top:
                     places.add((make_hash(contents[:KEY_SIZE]), len(contents), make_hash(contents), x - left, y - top, width, height,
-                                grow, button, kind in (PANEL, PAGE), ink, back))
+                                grow, button, BACKGROUNDS[kind], ink, back))
     return places
 
 
@@ -243,9 +247,9 @@ def main():
     if missing:
         sys.exit('not found: ' + ', '.join(sorted(missing)))
     lines = []
-    for key, size, contents, x, y, width, height, grow, button, is_filled, ink, back in sorted({place for _, place in found}):
-        lines.append('    {0x%08X, %d, 0x%08X, %d, %d, %d, %d, %d, SYMBOL_%s, %d, %d, %d},\n' %
-                     (key, size, contents, x, y, width, height, grow, button, is_filled, ink, back))
+    for key, size, contents, x, y, width, height, grow, button, behind, ink, back in sorted({place for _, place in found}):
+        lines.append('    {0x%08X, %d, 0x%08X, %d, %d, %d, %d, %d, SYMBOL_%s, BEHIND_%s, %d, %d},\n' %
+                     (key, size, contents, x, y, width, height, grow, button, behind, ink, back))
     with open(OUT, 'w') as file:
         file.write('// Made by port/tools/find_symbols.py. In the order of the first three numbers.\n')
         file.writelines(lines)

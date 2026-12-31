@@ -12,8 +12,11 @@
 // Buffers may come this late and still sound without a gap.
 #define DELAY 1024
 #define FORMAT_MONO 0x10
-// Changes of the volume are this many samples long, so that nothing clicks.
-#define FADE 512
+// Fast-forward is silent. The sound goes in 512 samples and comes back in 8192, so that nothing clicks.
+#define FULL_VOLUME 8192
+#define FADE_STEP 16
+// It stays silent for a moment longer, or every gap between two scenes would be a short burst of sound.
+#define HOLD 11025
 #define ERROR_NO_CHANNEL ((int)0x80260005)
 
 // Positions count samples since the start of the game.
@@ -46,26 +49,39 @@ static int16_t Limit(int value)
     return value < -32768 ? -32768 : value > 32767 ? 32767 : value;
 }
 
+static int GetVolume(int speed)
+{
+    static int volume = FULL_VOLUME, hold;
+    if (speed > 1)
+        hold = HOLD;
+    else if (hold)
+        hold--;
+    if (hold)
+        volume = volume > FADE_STEP ? volume - FADE_STEP : 0;
+    else if (volume < FULL_VOLUME)
+        volume++;
+    return volume;
+}
+
 void Audio_Play(void)
 {
     static int16_t samples[TIMELINE][2], effects[TIMELINE][2];
-    static int volume = FADE;
     const int speed = Kernel_GetSpeed();
     int64_t end = GetNow() - DELAY;
     int count = 0;
     while (s_Played < end && count < TIMELINE) {
         const int at = (int)(s_Played++ & (TIMELINE - 1));
+        const int volume = GetVolume(speed);
         int *mix = s_Mix[at];
-        volume = speed > 1 ? (volume ? volume - 1 : 0) : volume < FADE ? volume + 1 : FADE;
-        samples[count][0] = Limit(mix[0]) * volume / FADE;
-        samples[count][1] = Limit(mix[1]) * volume / FADE;
-        effects[count][0] = (int16_t)(s_Effects[at][0] * volume / FADE);
-        effects[count][1] = (int16_t)(s_Effects[at][1] * volume / FADE);
+        samples[count][0] = (int16_t)(Limit(mix[0]) * volume / FULL_VOLUME);
+        samples[count][1] = (int16_t)(Limit(mix[1]) * volume / FULL_VOLUME);
+        effects[count][0] = (int16_t)(s_Effects[at][0] * volume / FULL_VOLUME);
+        effects[count][1] = (int16_t)(s_Effects[at][1] * volume / FULL_VOLUME);
         mix[0] = mix[1] = s_Effects[at][0] = s_Effects[at][1] = 0;
-        count++;
+        // There is only time for a part of the silence.
+        if (volume || s_Played % speed == 0)
+            count++;
     }
-    // Fast-forward is silent, and there is only time for a part of the silence.
-    count /= speed;
     if (count)
         Platform_WriteAudio(samples[0], effects[0], count);
 }

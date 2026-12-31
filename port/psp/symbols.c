@@ -26,6 +26,14 @@ typedef enum SymbolButton {
     SYMBOL_COUNT
 } SymbolButton;
 
+// What is around and behind a button in the picture
+typedef enum SymbolBehind {
+    BEHIND_NOTHING,
+    BEHIND_PICTURE,
+    // A black disc that the new button takes the place of
+    BEHIND_DISC
+} SymbolBehind;
+
 // A picture is known by the checksum of its first bytes, its size in bytes and the checksum of all of it. Large pictures of the game
 // lie in memory as many small ones, so a button can reach beyond the edges.
 struct SymbolPlace {
@@ -37,8 +45,7 @@ struct SymbolPlace {
     // How far the new button reaches beyond the old one
     uint8_t grow;
     uint8_t button;
-    // Whether the picture goes on behind the button. Otherwise there is nothing.
-    uint8_t isFilled;
+    uint8_t behind;
     // The numbers of its colours in the palette
     uint8_t ink, back;
 };
@@ -298,7 +305,7 @@ static void WriteName(Symbol *symbol, const char *name)
     const int length = (int)strlen(name) < MOST_LETTERS ? (int)strlen(name) : MOST_LETTERS;
     const float steps = length * LETTER_WIDTH + (length - 1) * LETTER_GAP;
     const float stepY = (symbol->height - 3.5f * BORDER) / LETTER_HEIGHT;
-    const float stepX = Min(stepY, (symbol->width - 2 * BORDER) / steps);
+    const float stepX = Min(stepY, (symbol->width - (symbol->corner > 3 ? 3 : 2) * BORDER) / steps);
     const float y = (symbol->height - LETTER_HEIGHT * stepY) / 2;
     float x = symbol->left + (symbol->width - steps * stepX) / 2;
     int i;
@@ -312,7 +319,7 @@ static void WriteName(Symbol *symbol, const char *name)
     }
 }
 
-static void MakeSymbol(Symbol *symbol, const char *name, int width, int height)
+static void MakeSymbol(Symbol *symbol, const char *name, int width, int height, int isOnDisc)
 {
     const char *sign = FIND(s_Signs, name);
     const char *shorter = FIND(s_ShortNames, name);
@@ -326,9 +333,9 @@ static void MakeSymbol(Symbol *symbol, const char *name, int width, int height)
     if (width > 2 * height)
         symbol->width = Min(symbol->width, sign ? height * 1.3f : (strlen(name) * (LETTER_WIDTH + LETTER_GAP)) + 2 * BORDER);
     symbol->left = width - symbol->width;
-    symbol->corner = isSquare && s_Device == PLATFORM_DEVICE_GAMEPAD && (sign || strlen(name) == 1) ? height / 2.0f : 3;
+    symbol->corner = isOnDisc ? height / 2.0f : isSquare && s_Device == PLATFORM_DEVICE_GAMEPAD && (sign || strlen(name) == 1) ? height / 2.0f : 3;
     if (sign) {
-        const float size = Min(symbol->width, symbol->height) * 0.8f;
+        const float size = Min(symbol->width, symbol->height) * (isOnDisc ? 0.7f : 0.8f);
         symbol->line = 0.65f;
         if (!strcmp(sign, RING))
             symbol->ring = size * 0.32f;
@@ -401,7 +408,7 @@ static void PaintPlace(const SymbolPlace *place, uint32_t *pixels, int width, in
     const int down = (place->height + 2 * place->grow) * scale;
     Symbol symbol;
     int x, y;
-    MakeSymbol(&symbol, s_Names[place->button], across / scale, down / scale);
+    MakeSymbol(&symbol, s_Names[place->button], across / scale, down / scale, place->behind == BEHIND_DISC);
     for (y = top < 0 ? -top : 0; y < down && top + y < height; y++) {
         for (x = left < 0 ? -left : 0; x < across && left + x < width; x++) {
             uint32_t *to = &pixels[(top + y) * width + left + x];
@@ -411,7 +418,7 @@ static void PaintPlace(const SymbolPlace *place, uint32_t *pixels, int width, in
             const float ink = back > 0 ? Cover(MeasureInk(&symbol, atX, atY), scale) : 0;
             if (back > 0)
                 *to = Mix(*to, palette[place->back], back);
-            else if (!(*to >> 24))
+            else if (!(*to >> 24) && place->behind != BEHIND_DISC)
                 *to = palette[place->back] & 0xFFFFFF;
             // The lines keep the strength of the button under them, where that lets something through.
             if (ink > 0)
@@ -437,7 +444,7 @@ static void EraseRow(const SymbolPlace *place, uint32_t *row, int width, int sca
     int x, i;
     for (x = left < 0 ? 0 : left; x < right && x < width; x++) {
         row[x] = 0;
-        for (i = 0; place->isFilled && i < 32; i += 8)
+        for (i = 0; place->behind == BEHIND_PICTURE && i < 32; i += 8)
             row[x] |= ((from >> i & 255) * (right - x) + (to >> i & 255) * (x - left)) / (right - left) << i;
     }
 }
@@ -447,6 +454,8 @@ void Symbols_Erase(const SymbolPlace *first, uint32_t *pixels, int width, int he
     const SymbolPlace *place;
     int y;
     for (place = first; IsSameTexture(first, place); place++) {
+        if (place->behind == BEHIND_DISC)
+            continue;
         for (y = place->y < 0 ? 0 : place->y * scale; y < (place->y + place->height) * scale && y < height; y++)
             EraseRow(place, &pixels[y * width], width, scale);
     }
