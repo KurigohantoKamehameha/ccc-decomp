@@ -1,4 +1,5 @@
-// Copies the game's data from the player's disc image into the data folder. After that the image is not needed any more.
+// Copies the game's data from the player's disc image into the data folder. After that the image is not needed any more. The image with
+// the English patch adds the second language to an installed Japanese version, and also works alone.
 #ifndef PORT_INSTALL_H
 #define PORT_INSTALL_H
 

@@ -56,7 +56,7 @@ Still to do:
 3. [ ] Keyboard, mouse and text input; button symbols
 4. [ ] PC Settings
 5. [ ] Better 2D pictures, font and movies
-6. [ ] English, and changing the language in the game
+6. [x] English, and changing the language in the game
 7. [ ] Installer; [x] game data out of the executable
 8. [ ] 64-bit, then macOS
 9. [ ] Last polish: achievements, and a preset for the Steam Deck (its screen and buttons)
@@ -70,7 +70,7 @@ Parts of 3 to 6 can be done side by side. PC Settings gets each option when the 
       floors of the dungeon can be clicked.
 - [x] Typing with the system's own input methods (Windows IME and Japanese keyboards, and every other layout) wherever the game asks for text.
       The Japanese input method is the default while the game is in Japanese, plain Latin letters while it is in English.
-- [ ] English names as in the English patch, together with the English game: up to 11 letters of one byte in each of the three names, 7 points
+- [x] English names as in the English patch, together with the English game: up to 11 letters of one byte in each of the three names, 7 points
       apart, the second name 85 points after the first, the given name first, and Hakuno, Kishinami and Hakunon as the automatic names.
 - [x] The on-screen keyboard depends on the device in use: with a keyboard the player types and it does not appear, with a controller it
       appears as in the original.

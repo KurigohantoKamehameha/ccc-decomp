@@ -57,6 +57,7 @@ int Platform_GetMonitorSize(int *width, int *height);
 typedef enum PlatformFileKind { PLATFORM_FILE_IMAGE, PLATFORM_FILE_EXECUTABLE } PlatformFileKind;
 int Platform_AskForFile(const char *text, PlatformFileKind kind, char *path, int size);
 int Platform_ShowProgress(const char *text, int percent);
+void Platform_Tell(const char *text);
 
 // Input, already mapped to PSP buttons (the bits of sceCtrlReadBufferPositive). The stick runs from 0 to 255, centre 128.
 typedef struct PlatformPad {
@@ -126,7 +127,7 @@ int Platform_ReadAt(PlatformFile *file, int64_t offset, void *to, int size);
 int Platform_Write(PlatformFile *file, const void *from, int size);
 // Returns 0 when something written before did not reach the disk.
 int Platform_Close(PlatformFile *file);
-// Replaces a file that already has the new name. Like Remove, only for single files.
+// Replaces a file that already has the new name, and makes the folders for it. Like Remove, only for single files.
 int Platform_Rename(PlatformFolder folder, const char *from, const char *to);
 int Platform_Remove(PlatformFolder folder, const char *path);
 // Calls the function for everything in a folder, in no order. Nothing happens when there is no such folder.

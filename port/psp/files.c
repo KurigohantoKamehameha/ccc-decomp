@@ -1,5 +1,7 @@
 // Files: disc0: is the folder with the installed data, ms0: (the memory stick) is the save folder, mods0: is what the mods have.
+#include "../language.h"
 #include "../platform/platform.h"
+#include "game_data.h"
 #include "kernel.h"
 #include "mods.h"
 
@@ -58,7 +60,13 @@ static int OpenFile(File *file, const char *path, int forWriting)
     name[i] = 0;
     if (isOnDisc && forWriting)
         return 0;
-    file->file = Platform_Open(isOnDisc ? PLATFORM_FOLDER_DATA : PLATFORM_FOLDER_SAVE, name, forWriting);
+    if (isOnDisc && Language_Get() == LANGUAGE_ENGLISH) {
+        char translated[sizeof(name) + sizeof(ENGLISH_FOLDER) + 1];
+        strcat(strcpy(translated, ENGLISH_FOLDER "/"), name);
+        file->file = Platform_Open(PLATFORM_FOLDER_DATA, translated, 0);
+    }
+    if (!file->file)
+        file->file = Platform_Open(isOnDisc ? PLATFORM_FOLDER_DATA : PLATFORM_FOLDER_SAVE, name, forWriting);
     if (!file->file)
         return 0;
     file->size = Platform_GetSize(file->file);

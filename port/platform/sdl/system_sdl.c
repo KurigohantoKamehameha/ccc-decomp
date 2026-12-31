@@ -124,6 +124,7 @@ int Platform_Rename(PlatformFolder folder, const char *from, const char *to)
     char fullTo[1024];
     System_GetPath(fullFrom, sizeof(fullFrom), folder, from);
     System_GetPath(fullTo, sizeof(fullTo), folder, to);
+    System_MakeParentFolder(fullTo);
     return SDL_RenamePath(fullFrom, fullTo);
 }
 

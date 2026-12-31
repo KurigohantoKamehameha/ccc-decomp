@@ -202,6 +202,12 @@ static void SDLCALL TakeFile(void *data, const char *const *files, int filter)
     SDL_SetAtomicInt(&choice->done, 1);
 }
 
+void Platform_Tell(const char *text)
+{
+    if (s_FramesLeft < 0)
+        SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_INFORMATION, "Fate/Extra CCC", text, s_Window);
+}
+
 int Platform_Ask(const char *text, const char *first, const char *second)
 {
     const SDL_MessageBoxButtonData buttons[] = {{SDL_MESSAGEBOX_BUTTON_RETURNKEY_DEFAULT, 0, first}, {0, 1, second}};

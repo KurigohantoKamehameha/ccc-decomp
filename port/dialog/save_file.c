@@ -6,6 +6,9 @@
 #include <stdio.h>
 #include <string.h>
 
+// Fate/Extra in Japan and in America
+#define FIRST_GAME "NPJH50247"
+#define FIRST_GAME_ENGLISH "ULUS10576"
 #define MAGIC "CCCSAVE1"
 #define HEADER_NUMBERS 8
 #define TEXT_START (8 + HEADER_NUMBERS * 4)
@@ -238,6 +241,10 @@ int SaveFile_IsPspFolder(const char *game, const char *slot)
     PlatformFile *file;
     snprintf(name, sizeof(name), "%s%s/PARAM.SFO", game, slot);
     file = Platform_Open(PLATFORM_FOLDER_SAVE, name, 0);
+    if (!file && !strcmp(game, FIRST_GAME)) {
+        snprintf(name, sizeof(name), FIRST_GAME_ENGLISH "%s/PARAM.SFO", slot);
+        file = Platform_Open(PLATFORM_FOLDER_SAVE, name, 0);
+    }
     if (!file)
         return 0;
     Platform_Close(file);

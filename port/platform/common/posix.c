@@ -87,6 +87,7 @@ int Platform_Rename(PlatformFolder folder, const char *from, const char *to)
     char fullTo[1024];
     GetPath(fullFrom, sizeof(fullFrom), folder, from);
     GetPath(fullTo, sizeof(fullTo), folder, to);
+    MakeFolders(fullTo);
     return !rename(fullFrom, fullTo);
 }
 

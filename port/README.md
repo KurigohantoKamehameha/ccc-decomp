@@ -82,6 +82,11 @@ the image if it is decrypted there, otherwise as a file of its own, which PPSSPP
 boot). The program does not decrypt anything itself. Dropping an image or that file on the program or `ccc --install FILE` installs it again. The
 environment variables `CCC_DATA_FOLDER` and `CCC_SAVE_FOLDER` choose other folders.
 
+The game can be played in Japanese and in English. The English texts come from your own disc image with the English patch (version 1.0, by its
+team, not part of this project). Drop it on the program as well, in any order: what differs from the Japanese disc, about 160 MB, is then kept in
+`data/english/`. The PC Settings change the language (System); the game starts again and goes on in the same place. Saves work in both. The English
+image also works alone. As on the English PSP, × means yes and ○ means no then, on the controller and for the keys of these two buttons.
+
 All of it stays next to the program, so its folder can be moved as a whole. Only where the program may not write, such as in `Program Files` or in a
 Linux package, does it use the player's own folder: `%APPDATA%\fate-extra-ccc` or `~/.local/share/fate-extra-ccc`.
 
@@ -90,7 +95,7 @@ The options of the game have a row for the settings of the PC version: window, r
 
 Each save is one file in `save/`, named after its place in the list (`NPJH50505DATA00.sav`). The three
 saves before it are in `save/backup/`; when a save is damaged, the newest good one of them is used. For the bonus of a finished Fate/Extra, copy its
-save folder from the PSP (`NPJH50247DATA00`) into `save/`.
+save folder from the PSP (`NPJH50247DATA00`, or `ULUS10576DATA00` of the American version) into `save/`.
 
 | Keyboard | PSP |
 |---|---|

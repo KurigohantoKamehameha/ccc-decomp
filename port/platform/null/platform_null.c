@@ -328,6 +328,11 @@ int Platform_WantsPicture(void)
     return SmallPicture_IsWanted() || (s_PictureStep && (s_PictureCount + DRAWN_BEFORE) % s_PictureStep <= DRAWN_BEFORE);
 }
 
+void Platform_Tell(const char *text)
+{
+    (void)text;
+}
+
 int Platform_Ask(const char *text, const char *first, const char *second)
 {
     (void)text;

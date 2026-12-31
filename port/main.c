@@ -27,7 +27,8 @@ static int Install(const char *path)
     while ((state = Install_GetState()) != INSTALL_COMPLETE || path) {
         if (!path) {
             snprintf(text, sizeof(text), "%s%s%s", problem ? problem : "", problem ? "\n\n" : "", state == INSTALL_NEEDS_IMAGE ?
-                "The game's data is not installed yet. Please choose your own disc image (.iso) of Fate/Extra CCC. About 1 GB is "
+                "The game's data is not installed yet. Please choose your own disc image (.iso) of Fate/Extra CCC, Japanese or with the "
+                "English patch (version 1.0). About 1 GB is "
                 "copied into the data folder next to the program. After that the image is not needed any more." :
                 "One file is still missing: the decrypted executable of the game. On your disc image it is encrypted. Please choose "
                 "your own decrypted EBOOT.BIN of the Japanese disc. PPSSPP can write it (Settings, Tools, Developer tools: Dump decrypted "
@@ -40,6 +41,9 @@ static int Install(const char *path)
         problem = Install_Run(path);
         if (problem)
             Platform_Log(problem);
+        // Otherwise the next question tells it.
+        if (problem && Install_GetState() == INSTALL_COMPLETE)
+            Platform_Tell(problem);
         path = 0;
     }
     return 1;
