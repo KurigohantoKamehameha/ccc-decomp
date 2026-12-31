@@ -142,6 +142,8 @@ build/port/linux-x86-test/ccc --press 1500:8,1700:2000        # Start at frame 1
 
 `GAME.DNS` on the image must not be encrypted. The original Japanese disc has it encrypted; the English patch does not.
 
+- `cmake --build --preset compile-only -t layout` compares the sizes of the game's structures with the PSP's. After a change in `include/game`,
+  `tools/struct_layout.py` writes the numbers again; it needs the original compiler.
 - `cmake --build --preset compile-only -t report` lists what the compiled code still needs from outside.
 - `python3 port/tools/test_vfpu.py` checks the translated vector code against plain mathematics.
 - `python3 port/tools/check_calls.py build/port/linux-x86-test` finds calls that only work with the PSP's argument registers. Run it after

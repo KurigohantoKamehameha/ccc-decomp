@@ -74,6 +74,11 @@ target_compile_options(ccc_game PRIVATE
     $<$<COMPILE_LANGUAGE:CXX>:-fno-weak>
     $<$<COMPILE_LANGUAGE:CXX>:-fno-exceptions -fno-rtti -fno-threadsafe-statics>)
 
+# Compares the sizes of the game's structures and the places of their members with the PSP's (cmake --build ... -t layout).
+add_library(layout OBJECT EXCLUDE_FROM_ALL tests/struct_layout.cpp)
+target_include_directories(layout PRIVATE ${CCC_ROOT}/include)
+target_compile_options(layout PRIVATE -DCCC_PORT -std=gnu++11 -w -fsigned-char)
+
 # The PSP's system calls. Whatever port/psp does not define yet gets a stand-in that logs its name.
 file(GLOB PSP_SOURCES CONFIGURE_DEPENDS psp/*.c dialog/*.c)
 add_custom_command(OUTPUT ${GEN}/missing_calls.c

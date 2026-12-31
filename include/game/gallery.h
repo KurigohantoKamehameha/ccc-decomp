@@ -1,6 +1,7 @@
 #ifndef GAME_GALLERY_H
 #define GAME_GALLERY_H
 
+#include "game/gallery_tex_list.h"
 #include "game/layout.h"
 #include "game/panel_surface.h"
 

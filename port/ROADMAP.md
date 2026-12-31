@@ -32,8 +32,8 @@ The 64-bit step stays late in the order, but nothing new may make it harder. For
 Still to do:
 
 - [ ] Clang: another way than `-fno-weak` to keep private names with the same name apart, for example by giving each file its own names
-- [ ] A test in the build that compares the sizes and places of the game's structures with the PSP's. 32-bit PCs need `-malign-double` for
-      them, and ARM processors need `-fsigned-char`.
+- [x] A test that compares the sizes and places of the game's structures with the PSP's (`-t layout`). 32-bit PCs need `-malign-double` for
+      them, and ARM processors need `-fsigned-char`. On a 64-bit system it names every structure that has to change: half of them.
 - [ ] Files of the game that hold 4-byte pointers: change them while loading, in one place
 - [ ] Pointers kept in `int` in `src/`, folder by folder, with a type of their own instead of many small exceptions
 - [ ] Renderer behind a small interface, with a simple one for old graphics chips and today's software renderer always as a fallback.
@@ -63,8 +63,7 @@ Parts of 3 to 6 can be done side by side. PC Settings gets each option when the 
 
 ## Input
 
-- [x] Proper keyboard and mouse control everywhere: the field, menus, battles, dungeons, dialogs. Today the keys and two mouse buttons
-      only stand in for PSP buttons.
+- [x] Proper keyboard and mouse control everywhere: the field, menus, battles, dungeons, dialogs.
 - [x] Mouse in menus: pointing selects, left click confirms, right click goes back, the wheel scrolls. Prompts, tabs, the gallery and the
       floors of the dungeon can be clicked.
 - [x] Typing with the system's own input methods (Windows IME and Japanese keyboards, and every other layout) wherever the game asks for text.
