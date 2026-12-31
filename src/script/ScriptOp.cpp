@@ -31,6 +31,9 @@
 #include "game/save_dialog.h"
 #include "game/actor_flags.h"
 #include "game/motion_set.h"
+#ifdef CCC_PORT
+#include "reading.h"
+#endif
 
 using namespace vec_ops;
 
@@ -478,6 +481,9 @@ int *ScriptOp_Pad(Script *script)
         int result;
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
         result = (unsigned char)(g_Pad.btn[*a].pressed == PAD_PRESSED);
+#ifdef CCC_PORT
+        result |= Reading_IsPressed(*a);
+#endif
         script->res = result;
         script->res2 = result;
         break;

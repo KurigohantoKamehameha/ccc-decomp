@@ -21,6 +21,9 @@
 #include "game/system_dialog_globals.h"
 #include "game/gu.h"
 #include "game/render_queue.h"
+#ifdef CCC_PORT
+#include "../dialog/notice.h"
+#endif
 
 void Frame_SetEffectsBeforeUi(unsigned char enabled)
 {
@@ -72,6 +75,9 @@ void Frame_End(void)
         if (installTask)
             InstallTask_UpdateDialog((InstallTask *)installTask);
     }
+#ifdef CCC_PORT
+    Notice_Draw();
+#endif
     Gfx_SwapBuffers();
 }
 

@@ -1003,6 +1003,7 @@ static void Show(const void *frame, int stride, int format)
             picture[y * SCREEN_WIDTH + x] = Ge_Unpack(pixel, format);
         }
     }
+    Kernel_CountPicture();
     Platform_Present(picture, SCREEN_WIDTH, SCREEN_HEIGHT);
 }
 

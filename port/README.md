@@ -95,6 +95,8 @@ save folder from the PSP (`NPJH50247DATA00`) into `save/`.
 | Mouse wheel | up, down |
 | Q, E | L, R |
 | hold Ctrl, or the right trigger of a gamepad | runs the game up to four times faster, without sound |
+| T, or the left trigger of a gamepad | auto mode on or off: dialogues turn their pages when the voice has ended |
+| Left, right, confirm or a click in the backlog | chooses a line with a voice and plays it again |
 | Enter, Backspace or Tab | Start, Select |
 | F11 or Alt+Enter, F12 | full screen, save a picture into `pictures/` |
 

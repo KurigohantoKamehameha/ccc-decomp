@@ -46,6 +46,9 @@ static int s_IsTyping;
 static int s_CheckedRate;
 // --fast FROM:TO holds the button for fast-forward.
 static int s_FastFrom, s_FastTo;
+// --do FRAME:ACTION,FRAME:ACTION presses the buttons of the port itself, by their InputAction.
+static const char *s_Actions = "";
+static int s_LastAction;
 // --point FRAME:X:Y,FRAME:X:Y:1 moves the mouse there; with 1 it also clicks.
 static const char *s_Points = "";
 
@@ -76,6 +79,8 @@ int Platform_Init(int argc, char **argv)
             s_Points = argv[i + 1];
         else if (!strcmp(argv[i], "--fast"))
             sscanf(argv[i + 1], "%d:%d", &s_FastFrom, &s_FastTo);
+        else if (!strcmp(argv[i], "--do"))
+            s_Actions = argv[i + 1];
         else if (!strcmp(argv[i], "--check"))
             s_CheckedRate = atoi(argv[i + 1]);
         else if (!strcmp(argv[i], "--type")) {
@@ -216,6 +221,23 @@ int Platform_GetChoice(int setting, int index, int *value, char *name, int size)
 int Platform_WantsFast(void)
 {
     return s_Frame >= s_FastFrom && s_Frame < s_FastTo;
+}
+
+int Platform_TakeAction(int action)
+{
+    const char *next = s_Actions;
+    while (*next) {
+        int frame, wanted;
+        if (sscanf(next, "%d:%d", &frame, &wanted) < 2 || s_Frame < frame)
+            return 0;
+        if (wanted == action && frame > s_LastAction) {
+            s_LastAction = frame;
+            return 1;
+        }
+        next += strcspn(next, ",");
+        next += *next == ',';
+    }
+    return 0;
 }
 
 void Platform_UpdatePicture(void)

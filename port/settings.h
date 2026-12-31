@@ -22,6 +22,7 @@ typedef enum InputAction {
     INPUT_START,
     INPUT_SELECT,
     INPUT_FAST,
+    INPUT_AUTO,
     INPUT_BUTTON_COUNT,
     INPUT_STICK_UP = INPUT_BUTTON_COUNT,
     INPUT_STICK_DOWN,
@@ -47,6 +48,7 @@ typedef enum SettingId {
     SETTING_DEAD_ZONE,
     SETTING_SWAPS_CONFIRM,
     SETTING_WAITS_BEHIND,
+    SETTING_READS_ALONE,
     // One for each InputAction: the number of the key on every keyboard for USB, and the platform's number of the button.
     // 0 is for none.
     SETTING_KEYS,

@@ -67,6 +67,8 @@ typedef struct PlatformPointer {
 void Platform_GetPointer(PlatformPointer *pointer);
 // Whether the player holds the button for fast-forward.
 int Platform_WantsFast(void);
+// Whether the player pressed the key or button of an InputAction since this was asked last. For those the PSP did not have.
+int Platform_TakeAction(int action);
 // Whether the game should stand still, because the player is busy with another window.
 int Platform_WantsPause(void);
 

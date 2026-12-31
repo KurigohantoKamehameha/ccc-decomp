@@ -149,6 +149,7 @@ static const Row s_GraphicsRows[] = {
 };
 static const Row s_PerformanceRows[] = {
     {KIND_CHOICE, SETTING_RATE, {{"フレームレート", "Frame rate"}}, {{"１秒間に表示する枚数です", "Pictures per second."}}, s_Rates, COUNT(s_Rates)},
+    {KIND_CHOICE, SETTING_SHOWS_RATE, {{"レート表示", "Show frame rate"}}, {{"画面の右上に枚数を表示します", "In the corner."}}, s_OffOn, COUNT(s_OffOn)},
 };
 static const Row s_AudioRows[] = {
     {KIND_BAR, SETTING_VOLUME, {{"全体の音量", "Volume"}}, {{"すべての音の大きさを変更します", "The volume of everything."}}, 0, BAR_STEPS},
@@ -179,6 +180,7 @@ static const Row s_KeyRows[] = {
     {KIND_KEY, SETTING_KEYS + INPUT_START, {{"ＳＴＡＲＴ", "START"}}, KEY_HELP},
     {KIND_KEY, SETTING_KEYS + INPUT_SELECT, {{"ＳＥＬＥＣＴ", "SELECT"}}, KEY_HELP},
     {KIND_KEY, SETTING_KEYS + INPUT_FAST, {{"早送り", "Fast-forward"}}, KEY_HELP},
+    {KIND_KEY, SETTING_KEYS + INPUT_AUTO, {{"オートモード", "Auto mode"}}, KEY_HELP},
     {KIND_KEY, SETTING_KEYS + INPUT_STICK_UP, {{"移動：上", "Walk up"}}, KEY_HELP},
     {KIND_KEY, SETTING_KEYS + INPUT_STICK_DOWN, {{"移動：下", "Walk down"}}, KEY_HELP},
     {KIND_KEY, SETTING_KEYS + INPUT_STICK_LEFT, {{"移動：左", "Walk left"}}, KEY_HELP},
@@ -198,8 +200,10 @@ static const Row s_ButtonRows[] = {
     {KIND_BUTTON, SETTING_BUTTONS + INPUT_START, {{"ＳＴＡＲＴ", "START"}}, BUTTON_HELP},
     {KIND_BUTTON, SETTING_BUTTONS + INPUT_SELECT, {{"ＳＥＬＥＣＴ", "SELECT"}}, BUTTON_HELP},
     {KIND_BUTTON, SETTING_BUTTONS + INPUT_FAST, {{"早送り", "Fast-forward"}}, BUTTON_HELP},
+    {KIND_BUTTON, SETTING_BUTTONS + INPUT_AUTO, {{"オートモード", "Auto mode"}}, BUTTON_HELP},
 };
 static const Row s_SystemRows[] = {
+    {KIND_CHOICE, SETTING_READS_ALONE, {{"オートモード", "Auto mode"}}, {{"会話を自動で進めます", "Dialogues go on by themselves."}}, s_OffOn, COUNT(s_OffOn)},
     {KIND_CHOICE, SETTING_WAITS_BEHIND, {{"背面で一時停止", "Pause behind"}}, {{"背面では一時停止します", "Waits behind other windows."}}, s_OffOn, COUNT(s_OffOn)},
     {KIND_FOLDER, PLATFORM_FOLDER_SAVE, {{"セーブフォルダー", "Folder of saves"}}, {{"セーブデータのフォルダーを開きます", "Opens the folder."}}},
     {KIND_FOLDER, PLATFORM_FOLDER_PICTURES, {{"画像フォルダー", "Folder of pictures"}}, {{"Ｆ１２で保存した画像を開きます", "Pictures saved with F12."}}},

@@ -21,6 +21,7 @@
 #define EXTRA_STACK 0x40000
 // In millionths of a second
 #define PAUSE_STEP 15000
+#define SECOND 1000000
 #define CLOSE_TIMEOUT 3000000
 // The PSP needs about this long to put a thread to sleep and wake it. Loops in the game wait for 1 microsecond at a time.
 #define SHORTEST_DELAY 200
@@ -297,6 +298,26 @@ void Kernel_Run(int (*entry)(int, void *), int priority, int stackSize)
 void Kernel_SetPictureRate(int rate)
 {
     s_PictureTime = rate <= 60 ? VBLANK_MICROSECONDS : VBLANK_MICROSECONDS * 60 / rate;
+}
+
+static int s_PictureCount;
+
+void Kernel_CountPicture(void)
+{
+    s_PictureCount++;
+}
+
+int Kernel_GetPictureRate(void)
+{
+    static uint64_t since;
+    static int rate;
+    const uint64_t now = Platform_GetMicroseconds();
+    if (now - since < SECOND)
+        return rate;
+    rate = (int)((s_PictureCount * (uint64_t)SECOND + (now - since) / 2) / (now - since));
+    since = now;
+    s_PictureCount = 0;
+    return rate;
 }
 
 void Kernel_Exit(void)

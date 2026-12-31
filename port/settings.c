@@ -38,6 +38,7 @@ static const Setting s_Settings[SETTING_COUNT] = {
     [SETTING_DEAD_ZONE] = {"dead zone", 10, 0, 50},
     [SETTING_SWAPS_CONFIRM] = {"swaps confirm", 0, 0, 1},
     [SETTING_WAITS_BEHIND] = {"waits in background", 0, 0, 1},
+    [SETTING_READS_ALONE] = {"auto mode", 0, 0, 1},
     [SETTING_KEYS + INPUT_UP] = {"key up", 82, 0, MOST_KEY},
     [SETTING_KEYS + INPUT_DOWN] = {"key down", 81, 0, MOST_KEY},
     [SETTING_KEYS + INPUT_LEFT] = {"key left", 80, 0, MOST_KEY},
@@ -51,6 +52,7 @@ static const Setting s_Settings[SETTING_COUNT] = {
     [SETTING_KEYS + INPUT_START] = {"key start", 40, 0, MOST_KEY},
     [SETTING_KEYS + INPUT_SELECT] = {"key select", 42, 0, MOST_KEY},
     [SETTING_KEYS + INPUT_FAST] = {"key fast", 224, 0, MOST_KEY},
+    [SETTING_KEYS + INPUT_AUTO] = {"key auto", 23, 0, MOST_KEY},
     [SETTING_KEYS + INPUT_STICK_UP] = {"key stick up", 26, 0, MOST_KEY},
     [SETTING_KEYS + INPUT_STICK_DOWN] = {"key stick down", 22, 0, MOST_KEY},
     [SETTING_KEYS + INPUT_STICK_LEFT] = {"key stick left", 4, 0, MOST_KEY},
@@ -69,6 +71,7 @@ static const Setting s_Settings[SETTING_COUNT] = {
     [SETTING_BUTTONS + INPUT_START] = {"button start", 7, 0, MOST_BUTTON},
     [SETTING_BUTTONS + INPUT_SELECT] = {"button select", 5, 0, MOST_BUTTON},
     [SETTING_BUTTONS + INPUT_FAST] = {"button fast", 102, 0, MOST_BUTTON},
+    [SETTING_BUTTONS + INPUT_AUTO] = {"button auto", 101, 0, MOST_BUTTON},
 };
 
 typedef struct Value {

@@ -29,6 +29,9 @@
 #include "game/text_buf_funcs.h"
 #include "game/text_funcs.h"
 #include "game/vec.h"
+#ifdef CCC_PORT
+#include "backlog_voice.h"
+#endif
 
 struct T;
 
@@ -155,6 +158,9 @@ int Backlog_Push(Backlog *backlog, int a, int b)
     BacklogBuffer *buffer = (BacklogBuffer *)backlog->log;
     int *lines = (int *)buffer->lines;
     int *e = lines + buffer->capacity;
+#ifdef CCC_PORT
+    BacklogVoice_NoteLine((const char *)a);
+#endif
     lines[buffer->head] = a;
     e[buffer->head] = b;
     buffer->head++;
@@ -261,6 +267,9 @@ void Backlog_Update(Backlog *backlog)
         }
         break;
     case 20: {
+#ifdef CCC_PORT
+        BacklogVoice_Update();
+#endif
         int dir = 0;
         int old = (int)backlog->scrollOffset;
         Pad *pad = &g_Pad;
@@ -269,6 +278,9 @@ void Backlog_Update(Backlog *backlog)
             backlog->mob->flags &= ~MOB_LOOPS;
             Mob_Play(backlog->mob, -1, 1, 0);
             PlaySe(5, 0, 0, 0x7F, 0x40);
+#ifdef CCC_PORT
+            BacklogVoice_Stop();
+#endif
         } else if (Pad_IsFastRepeat((PadRepeat *)pad, PAD_UP)) {
             dir = -1;
             backlog->scrollOffset += 24.0f;
@@ -376,10 +388,17 @@ void Backlog_Draw(Backlog *backlog)
                 break;
             }
             color = item->color.rgba[3] << 24 | 0xC4EF01;
+#ifdef CCC_PORT
+            const unsigned int normalColor = color;
+            BacklogVoice_StartLines();
+#endif
             for (i = 0; i < lineCount; i++, row--) {
                 int index = row & (((BacklogBuffer *)backlog->log)->capacity - 1);
                 if (text[index]) {
                     length = Text_Parse(text[index], -1, -1, -1, -1, 0, &lines, 0, 0, &length, 10);
+#ifdef CCC_PORT
+                    color = BacklogVoice_DrawLine(text[index], y - (float)(lines * 24) + 8.0f, lines * 24, normalColor);
+#endif
                     if (y > -272.0f && y < 515.0f) {
                         int left = 144;
                         if (!name[index])

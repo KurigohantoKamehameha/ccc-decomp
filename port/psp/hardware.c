@@ -808,6 +808,7 @@ static void ShowNext(void)
         PlayDone();
     else
         PlayBetween((float)s_ShownPictures / s_PicturesPerStep);
+    Kernel_CountPicture();
     if (s_Done->shown)
         s_Device->show(s_Done->shown, s_Done->width, s_Done->height);
 }

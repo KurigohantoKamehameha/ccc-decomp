@@ -6,6 +6,7 @@
 #include "game/vfpu_funcs.h"
 #ifdef CCC_PORT
 #include "menu_pointer.h"
+#include "reading.h"
 #endif
 
 extern "C" {
@@ -256,6 +257,7 @@ void Pad_Update(Pad *padArg)
         }
 #ifdef CCC_PORT
         MenuPointer_Update((PadRepeat *)pad);
+        Reading_Update();
 #endif
     }
 }

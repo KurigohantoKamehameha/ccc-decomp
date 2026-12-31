@@ -3,6 +3,9 @@
 #include "game/text_funcs.h"
 #include "game/text_scroll.h"
 #include "game/text_task_funcs.h"
+#ifdef CCC_PORT
+#include "reading.h"
+#endif
 
 int TextTask_GetPos(RenderTask *renderTask)
 {
@@ -40,6 +43,10 @@ void TextTask_SetPos(RenderTask *renderTask, int position)
 {
     if ((renderTask->param) != 0) {
         ((TextScroll *)renderTask->param)->position = position;
+#ifdef CCC_PORT
+        if (position == -1)
+            Reading_EndText();
+#endif
     } else {
     }
 }
@@ -91,5 +98,9 @@ int TextTask_Update(MobLayout *mobLayout, RenderTask *renderTask)
     endTime = (endTime + scroll->fadeSpan) << 8;
     if (scroll->position >= endTime)
         scroll->position = -1;
+#ifdef CCC_PORT
+    if (scroll->position == -1)
+        Reading_EndText();
+#endif
     return result;
 }

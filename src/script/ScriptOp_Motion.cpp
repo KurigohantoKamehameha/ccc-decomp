@@ -10,6 +10,9 @@
 #include "game/text_scroll.h"
 #include "game/text_task_funcs.h"
 #include "game/force_inline.h"
+#ifdef CCC_PORT
+#include "reading.h"
+#endif
 
 FORCE_INLINE void SetResult(Script *script, int value)
 {
@@ -135,6 +138,9 @@ FORCE_INLINE void RestartText(Script *script, int i, int &count)
     TextScroll *scroll = (TextScroll *)script->owner->tasks[i].param;
     count = 0;
     scroll->position = 0;
+#ifdef CCC_PORT
+    Reading_StartText((char *)script->owner->tasks[i].data);
+#endif
     Text_Parse(
         (char *)script->owner->tasks[i].data, scroll->width, scroll->height, scroll->wrap, -1, 0, &count, 0, 0, 0, 10);
     SetResult(script, count);

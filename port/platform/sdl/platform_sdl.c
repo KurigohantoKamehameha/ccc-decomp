@@ -345,6 +345,8 @@ static void HandleKey(const SDL_KeyboardEvent *key)
     }
     if (key->repeat)
         return;
+    if (!s_Typing)
+        Input_NoteKey(key->scancode);
     if (IsButton(key->scancode) && !(key->mod & SDL_KMOD_ALT))
         Tap(Input_GetKeyButtons(key->scancode));
     if (key->scancode == SDL_SCANCODE_F11 || (key->scancode == SDL_SCANCODE_RETURN && key->mod & SDL_KMOD_ALT))
@@ -438,6 +440,7 @@ int Platform_PumpEvents(void)
             break;
         }
     }
+    Input_NoteGamepad(s_Gamepad);
     if (s_FramesLeft > 0)
         s_FramesLeft--;
     return s_FramesLeft != 0;

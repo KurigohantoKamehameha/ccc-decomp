@@ -180,8 +180,8 @@ Features these need, besides the ones under Input and Picture:
   - Scenes, battles and fixed views keep the camera the game gives them.
   - It never shows what was not built: missing walls, empty space, the back of the scenery. Each area gets limits for turning, tilting and
     distance, and the camera slows down softly before it reaches them. An area where that leaves too little keeps the original camera.
-- [ ] Auto mode, which turns the page when the voice line has ended
-- [ ] Hearing the voice of a line again from the backlog
+- [x] Auto mode (T, or the left trigger of a gamepad), which turns the page when the voice line has ended
+- [x] Hearing the voice of a line again from the backlog
 - [ ] Hiding the interface, and a photo mode with the free camera, within the same limits per area
 - [ ] More places for saves, with a small picture of the location
 - [x] Backups of older saves, so that a damaged file never costs progress

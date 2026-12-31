@@ -25,6 +25,9 @@
 #include "game/stl.h"
 #include "game/vec.h"
 #include "game/vfpu_funcs.h"
+#ifdef CCC_PORT
+#include "backlog_voice.h"
+#endif
 
 extern "C" {
 extern int sceKernelCreateThread(const char *, int (*)(unsigned int, void *), int, int, unsigned int, void *);
@@ -757,6 +760,9 @@ int Sound_PlayVoice(Sound *sound, int id, int channel, unsigned char resume, int
 {
     if (id < 0 || id >= VOICE_COUNT)
         return PLAY_VOICE_FAILED;
+#ifdef CCC_PORT
+    BacklogVoice_NoteVoice(channel, id);
+#endif
     if (channel == CHANNEL_BGM)
         volume = (int)((float)volume * ((float)sound->bgmVolume / 10.0f));
     else

@@ -97,6 +97,39 @@ uint32_t Input_GetGamepadButtons(SDL_Gamepad *gamepad)
     return buttons;
 }
 
+static uint32_t s_Actions;
+
+void Input_NoteKey(SDL_Scancode key)
+{
+    int i;
+    for (i = INPUT_AUTO; i < INPUT_BUTTON_COUNT; i++) {
+        if (Settings_Get(SETTING_KEYS + i) == (int)key)
+            s_Actions |= 1u << i;
+    }
+}
+
+void Input_NoteGamepad(SDL_Gamepad *gamepad)
+{
+    static uint32_t held;
+    uint32_t now = 0;
+    int i;
+    for (i = INPUT_AUTO; i < INPUT_BUTTON_COUNT; i++) {
+        if (Input_IsGamepadHeld(gamepad, i))
+            now |= 1u << i;
+    }
+    if (!Input_IsSilent(gamepad))
+        s_Actions |= now & ~held;
+    held = now;
+}
+
+int Platform_TakeAction(int action)
+{
+    const uint32_t bit = 1u << action;
+    const int isPressed = (s_Actions & bit) != 0;
+    s_Actions &= ~bit;
+    return isPressed;
+}
+
 void Platform_StartCapture(PlatformDevice device)
 {
     s_CapturedDevice = device;

@@ -6,6 +6,10 @@
 
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #define KERNEL_ERROR_NO_MEMORY ((int)0x80020190)
 #define KERNEL_ERROR_UNKNOWN_THREAD ((int)0x80020198)
 #define KERNEL_ERROR_UNKNOWN_SEMAPHORE ((int)0x80020199)
@@ -63,6 +67,9 @@ void Kernel_Notify(int callback, int argument);
 void Kernel_RunInterrupt(void (*handler)(int, void *, void *), int id, void *argument, void *extra);
 
 int Kernel_GetVblankCount(void);
+// Renderers count each new picture; the other one gives those of the last second.
+void Kernel_CountPicture(void);
+int Kernel_GetPictureRate(void);
 void Kernel_WaitVblank(int runCallbacks);
 
 void Kernel_InitMemory(void);
@@ -75,5 +82,9 @@ void Ge_LogTotals(void);
 
 
 void Kernel_Log(const char *format, ...) __attribute__((format(printf, 1, 2)));
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif
