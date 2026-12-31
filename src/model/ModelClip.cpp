@@ -9,6 +9,9 @@
 #include "game/psp_funcs.h"
 #include "game/vec.h"
 #include "game/gu.h"
+#ifdef CCC_PORT
+#include "label.h"
+#endif
 
 extern "C" {
 extern float sqrtf(float);
@@ -26,6 +29,22 @@ extern "C" {
 extern Plane g_ClipPlanes[5];
 }
 
+#ifdef CCC_PORT
+// Tilts a side outwards. Both planes point into the view.
+static void WidenPlane(Vec4 *side, const Vec4 *front)
+{
+    const float share = 0.2f;
+    float x = side->x + front->x * share;
+    float y = side->y + front->y * share;
+    float z = side->z + front->z * share;
+    float length = sqrtf(x * x + y * y + z * z);
+    side->x = x / length;
+    side->y = y / length;
+    side->z = z / length;
+    side->w = (side->w + front->w * share) / length;
+}
+#endif
+
 int ModelClip_UpdatePlanes(void)
 {
     Camera *camera = ((Camera *)&g_Camera->camera);
@@ -40,6 +59,11 @@ int ModelClip_UpdatePlanes(void)
             g_ClipPlanes[i].v.w = camera->frustumPlanes[idx[i]].w;
             g_ClipPlanes[i].scale = 0.0f;
         }
+#ifdef CCC_PORT
+        // A little more than the screen shows, for pictures between two steps
+        for (i = 1; i < 5; i++)
+            WidenPlane(&g_ClipPlanes[i].v, &g_ClipPlanes[0].v);
+#endif
     }
     return 0;
 }
@@ -53,10 +77,16 @@ int ModelClip_DrawStrip(void *ctx, void *a, int b, int c, TexColorVertex *texCol
 {
     void *vt = (void *)Model_GetVertexFormat((Model *)ctx, 0, c);
     unsigned int i;
+#ifdef CCC_PORT
+    Label_CutShapes();
+#endif
     for (i = 0; i + 2 < n; i++, texColorVertex++) {
         if (ModelClip_ClipTriangle((int)ctx, (Plane *)a, b, texColorVertex) != 0)
             sceGuDrawArray(GU_TRIANGLE_STRIP, vt, 3, 0, texColorVertex);
     }
+#ifdef CCC_PORT
+    Label_Shapes(0, 0);
+#endif
     return 0;
 }
 
@@ -69,10 +99,16 @@ int ModelClip_DrawTriangles(void *ctx, void *a, int b, int c, Tri *triangle, uns
 {
     void *vt = (void *)Model_GetVertexFormat((Model *)ctx, 0, c);
     unsigned int i;
+#ifdef CCC_PORT
+    Label_CutShapes();
+#endif
     for (i = 0; i < n; i += 3, triangle++) {
         if (ModelClip_ClipTriangle((int)ctx, (Plane *)a, b, (TexColorVertex *)triangle) != 0)
             sceGuDrawArray(GU_TRIANGLE_STRIP, vt, 3, 0, triangle);
     }
+#ifdef CCC_PORT
+    Label_Shapes(0, 0);
+#endif
     return 0;
 }
 }

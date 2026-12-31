@@ -134,8 +134,17 @@ typedef struct GraphicsDevice {
     void (*show)(int image, int width, int height);
 } GraphicsDevice;
 
-// The graphics card, or 0 for the software renderer. The picture gets `scale` times the PSP's points in both directions.
-const GraphicsDevice *Platform_GetGraphics(int *scale);
+typedef struct GraphicsOptions {
+    // So many times the PSP's points in both directions
+    int scale;
+    // Pictures per second, 30 or a multiple of 60. The game always makes 30; the others lie between two of those.
+    int rate;
+    // Shows all of them at once, for test runs that do not follow a clock.
+    int isTest;
+} GraphicsOptions;
+
+// The graphics card, or 0 for the software renderer.
+const GraphicsDevice *Platform_GetGraphics(GraphicsOptions *options);
 
 #ifdef __cplusplus
 }

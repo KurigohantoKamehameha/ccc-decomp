@@ -39,7 +39,7 @@ static int Install(const char *image)
 int Port_Main(int argc, char **argv)
 {
     const GraphicsDevice *graphics;
-    int scale = 1;
+    GraphicsOptions options = {1, 30, 0};
     const char *image = 0;
     int i;
     // First of all, before graphics drivers settle in the places the game needs.
@@ -57,8 +57,9 @@ int Port_Main(int argc, char **argv)
         Platform_Shutdown();
         return 1;
     }
-    graphics = Platform_GetGraphics(&scale);
-    Hardware_Start(graphics, scale);
+    graphics = Platform_GetGraphics(&options);
+    Hardware_Start(graphics, &options);
+    Kernel_SetPictureRate(options.rate);
     Kernel_Run(Game_Main, MAIN_PRIORITY, MAIN_STACK);
     Kernel_LogThreads();
     Ge_LogTotals();

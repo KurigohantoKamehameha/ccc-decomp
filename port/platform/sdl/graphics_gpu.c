@@ -355,7 +355,8 @@ static void Play(const GraphicsVertex *vertices, int vertexCount, const Graphics
             Copy(commands, command->as.copy.from, command->as.copy.to);
             break;
         default:
-            Draw(commands, &pass, &command->as.draw);
+            if (command->as.draw.vertexCount)
+                Draw(commands, &pass, &command->as.draw);
             break;
         }
     }

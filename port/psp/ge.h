@@ -9,6 +9,8 @@
 
 // Register numbers are the command numbers of the display lists.
 enum {
+    // Does nothing on the PSP. The port hides its labels in it.
+    GE_NOTHING = 0x00,
     GE_VERTEX_ADDRESS = 0x01,
     GE_INDEX_ADDRESS = 0x02,
     GE_PRIMITIVE = 0x04,
@@ -186,7 +188,30 @@ static inline void *Ge_GetPointer(uint32_t address)
 // Red in the lowest byte, alpha in the highest.
 uint32_t Ge_Unpack(uint32_t pixel, int format);
 
+// A vertex before the division by w. Shapes in screen coordinates only use the second part.
+typedef struct ClipVertex {
+    float x, y, z, w;
+    GeVertex out;
+} ClipVertex;
+
+// One draw command and how its vertices get to the screen.
+typedef struct VertexBatch {
+    int primitive;
+    int count;
+    int isThrough;
+    float scale[3], center[3], offset[2];
+    // Where the game keeps the vertices
+    uint32_t address;
+    // The name from Label_Shapes, or 0
+    uint32_t label;
+    // Where the thing stands, and the view and projection in one
+    float world[12];
+    float camera[16];
+} VertexBatch;
+
 void Vertex_Draw(int primitive, int count);
+// Cuts what lies behind the camera and gives the shapes to the renderer.
+void Vertex_Assemble(const VertexBatch *batch, const ClipVertex *vertices);
 
 #define SCREEN_WIDTH 480
 #define SCREEN_HEIGHT 272
@@ -196,6 +221,8 @@ void Vertex_Draw(int primitive, int count);
 typedef struct Renderer {
     void (*begin)(void);
     void (*end)(void);
+    // Not every renderer has it: the same shapes before they are cut, to draw them a little further on later.
+    void (*keep)(const VertexBatch *batch, const ClipVertex *vertices);
     void (*flush)(void);
     void (*drawTriangle)(const GeVertex *a, const GeVertex *b, const GeVertex *c);
     void (*drawSprite)(const GeVertex *a, const GeVertex *b);
@@ -204,6 +231,8 @@ typedef struct Renderer {
     // Copies a rectangle of pixels between two places in memory.
     void (*copy)(void);
     void (*show)(const void *frame, int stride, int format);
+    // Not every renderer has it: called for each picture of the screen, which may be more than the game makes.
+    void (*showNext)(void);
 } Renderer;
 
 extern const Renderer *g_Renderer;

@@ -43,6 +43,9 @@
 #include "game/vfpu_funcs.h"
 #include "game/force_inline.h"
 #include "game/gu.h"
+#ifdef CCC_PORT
+#include "label.h"
+#endif
 
 extern "C" {
 extern Mat4A g_EmitterRotation;
@@ -291,8 +294,15 @@ void Emitter_Draw(Emitter *emitter, int pack)
     if (emitter->kind) {
         void *particle;
         for (particle = ParticleList_First(&emitter->particles); particle;
-            particle = ParticleList_Next(&emitter->particles))
+            particle = ParticleList_Next(&emitter->particles)) {
+#ifdef CCC_PORT
+            Label_Shapes(particle, ((Particle *)particle)->flags & PARTICLE_NEW);
+#endif
             Particle_Draw((Particle *)particle, emitter, pack);
+        }
+#ifdef CCC_PORT
+        Label_Shapes(0, 0);
+#endif
     } else
         Emitter_DrawBatch(emitter, (void *)pack);
     Emitter_DrawByKind(emitter, pack);
@@ -905,6 +915,28 @@ int Emitter_Setup(Emitter *emitter, char *base, EmitterEntry *entry, short paren
     return 0;
 }
 
+#ifdef CCC_PORT
+// One command for each quad, in the order of Emitter_BuildQuads, so that each can have its name.
+static void DrawQuads(Emitter *emitter, char *verts)
+{
+    Particle *particle;
+    int i = 0;
+    for (particle = ParticleList_First(&emitter->particles); particle && i < emitter->quadCount;
+        particle = ParticleList_Next(&emitter->particles)) {
+        if (!(particle->flags & PARTICLE_VISIBLE))
+            continue;
+        Label_Shapes(particle, particle->flags & PARTICLE_NEW);
+        sceGuDrawArray(GU_TRIANGLE_STRIP, (void *)GU_VERTEX_TEXTURED, 4, 0, verts + i++ * 0x60);
+    }
+    Label_Shapes(0, 0);
+}
+
+#define DRAW_QUADS(emitter, count, verts) DrawQuads(emitter, (char *)(verts))
+#else
+#define DRAW_QUADS(emitter, count, verts)                                                                              \
+    sceGuDrawArrayN(GU_TRIANGLE_STRIP, (void *)GU_VERTEX_TEXTURED, 4, count, 0, verts)
+#endif
+
 void Emitter_DrawBatch(Emitter *emitter, void *pack)
 {
     Mat4 m;
@@ -924,12 +956,12 @@ void Emitter_DrawBatch(Emitter *emitter, void *pack)
         verts = sceGuGetMemory(size);
         sceVfpuMemcpy((unsigned int *)verts, (const unsigned int *)emitter->quads, size);
         sceGuEnable(GU_TEXTURE);
-        sceGuDrawArrayN(GU_TRIANGLE_STRIP, (void *)GU_VERTEX_TEXTURED, 4, quadCount, 0, verts);
+        DRAW_QUADS(emitter, quadCount, verts);
         sceGuDisable(GU_TEXTURE);
     } else {
         verts = sceGuGetMemory(size);
         sceVfpuMemcpy((unsigned int *)verts, (const unsigned int *)emitter->quads, size);
-        sceGuDrawArrayN(GU_TRIANGLE_STRIP, (void *)GU_VERTEX_TEXTURED, 4, quadCount, 0, verts);
+        DRAW_QUADS(emitter, quadCount, verts);
     }
     for (particle = ParticleList_First((ParticleList *)((int *)&emitter->particles)); particle;
         particle = ParticleList_Next((ParticleList *)((int *)&emitter->particles)))

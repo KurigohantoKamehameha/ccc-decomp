@@ -27,14 +27,9 @@ typedef struct Format {
     int size;
 } Format;
 
-// A vertex before the division by w.
-typedef struct Clip {
-    float x, y, z, w;
-    GeVertex out;
-} Clip;
-
-static Clip s_Vertices[MAX_VERTICES];
+static ClipVertex s_Vertices[MAX_VERTICES];
 static Format s_Format;
+static VertexBatch s_Batch;
 
 static int Place(int *at, int size, int count, int *biggest)
 {
@@ -345,7 +340,7 @@ static void SetColor(const Raw *raw, GeVertex *out)
     out->specular[0] = out->specular[1] = out->specular[2] = 0;
 }
 
-static void Process(Raw *raw, Clip *out)
+static void Process(Raw *raw, ClipVertex *out)
 {
     float world[3];
     float view[3];
@@ -390,26 +385,22 @@ static void Process(Raw *raw, Clip *out)
 }
 
 // Returns 0 when the vertex lies outside the area the chip can address; it drops such shapes.
-static int Project(const Clip *in, GeVertex *out)
+static int Project(const VertexBatch *batch, const ClipVertex *in, GeVertex *out)
 {
-    float scale[3];
-    float center[3];
     float inverse;
     *out = in->out;
-    if (s_Format.through)
+    if (batch->isThrough)
         return 1;
     if (in->w < MIN_W)
         return 0;
     inverse = 1 / in->w;
-    ReadFloats(GE_VIEWPORT_SCALE, scale, 3);
-    ReadFloats(GE_VIEWPORT_CENTER, center, 3);
-    out->x = in->x * inverse * scale[0] + center[0];
-    out->y = in->y * inverse * scale[1] + center[1];
-    out->z = in->z * inverse * scale[2] + center[2];
+    out->x = in->x * inverse * batch->scale[0] + batch->center[0];
+    out->y = in->y * inverse * batch->scale[1] + batch->center[1];
+    out->z = in->z * inverse * batch->scale[2] + batch->center[2];
     if (!(out->x >= 0 && out->x < MAX_COORDINATE && out->y >= 0 && out->y < MAX_COORDINATE))
         return 0;
-    out->x -= Ge_Bits(GE_SCREEN_OFFSET, 0, 16) / 16.0f;
-    out->y -= Ge_Bits(GE_SCREEN_OFFSET + 1, 0, 16) / 16.0f;
+    out->x -= batch->offset[0];
+    out->y -= batch->offset[1];
     out->z = out->z < 0 ? 0 : out->z > 65535 ? 65535 : out->z;
     out->u *= inverse;
     out->v *= inverse;
@@ -417,7 +408,7 @@ static int Project(const Clip *in, GeVertex *out)
     return 1;
 }
 
-static void Mix(const Clip *a, const Clip *b, float t, Clip *out)
+static void Mix(const ClipVertex *a, const ClipVertex *b, float t, ClipVertex *out)
 {
     int i;
     out->x = a->x + (b->x - a->x) * t;
@@ -434,25 +425,25 @@ static void Mix(const Clip *a, const Clip *b, float t, Clip *out)
         out->out.specular[i] = a->out.specular[i] + (int)((b->out.specular[i] - a->out.specular[i]) * t);
 }
 
-static void DrawTriangle(const Clip *a, const Clip *b, const Clip *c)
+static void DrawTriangle(const VertexBatch *batch, const ClipVertex *a, const ClipVertex *b, const ClipVertex *c)
 {
-    const Clip *corners[3] = {a, b, c};
-    Clip cut[4];
+    const ClipVertex *corners[3] = {a, b, c};
+    ClipVertex cut[4];
     GeVertex out[4];
     int count = 0;
     int i;
-    if (s_Format.through) {
+    if (batch->isThrough) {
         g_Renderer->drawTriangle(&a->out, &b->out, &c->out);
         return;
     }
     if (a->z >= -a->w && b->z >= -b->w && c->z >= -c->w) {
-        if (Project(a, &out[0]) && Project(b, &out[1]) && Project(c, &out[2]))
+        if (Project(batch, a, &out[0]) && Project(batch, b, &out[1]) && Project(batch, c, &out[2]))
             g_Renderer->drawTriangle(&out[0], &out[1], &out[2]);
         return;
     }
     for (i = 0; i < 3; i++) {
-        const Clip *from = corners[i];
-        const Clip *to = corners[(i + 1) % 3];
+        const ClipVertex *from = corners[i];
+        const ClipVertex *to = corners[(i + 1) % 3];
         float fromSide = from->z + from->w;
         float toSide = to->z + to->w;
         if (fromSide >= 0)
@@ -461,7 +452,7 @@ static void DrawTriangle(const Clip *a, const Clip *b, const Clip *c)
             Mix(from, to, fromSide / (fromSide - toSide), &cut[count++]);
     }
     for (i = 0; i < count; i++) {
-        if (!Project(&cut[i], &out[i]))
+        if (!Project(batch, &cut[i], &out[i]))
             return;
     }
     for (i = 2; i < count; i++)
@@ -482,14 +473,80 @@ static uint32_t GetIndex(const void *indices, int i)
     }
 }
 
+void Vertex_Assemble(const VertexBatch *batch, const ClipVertex *vertices)
+{
+    const int count = batch->count;
+    GeVertex a, b;
+    int i;
+    switch (batch->primitive) {
+    case 0:
+        for (i = 0; i < count; i++) {
+            if (Project(batch, &vertices[i], &a))
+                g_Renderer->drawPoint(&a);
+        }
+        break;
+    case 1:
+    case 2:
+        for (i = 0; i + 1 < count; i += batch->primitive == 1 ? 2 : 1) {
+            if (Project(batch, &vertices[i], &a) && Project(batch, &vertices[i + 1], &b))
+                g_Renderer->drawLine(&a, &b);
+        }
+        break;
+    case 3:
+        for (i = 0; i + 2 < count; i += 3)
+            DrawTriangle(batch, &vertices[i], &vertices[i + 1], &vertices[i + 2]);
+        break;
+    // Every second triangle of a strip runs the other way round. The last corner stays last, flat colours come from it.
+    case 4:
+        for (i = 0; i + 2 < count; i++)
+            DrawTriangle(batch, &vertices[i + (i & 1)], &vertices[i + !(i & 1)], &vertices[i + 2]);
+        break;
+    case 5:
+        for (i = 1; i + 1 < count; i++)
+            DrawTriangle(batch, &vertices[0], &vertices[i], &vertices[i + 1]);
+        break;
+    case 6:
+        for (i = 0; i + 1 < count; i += 2) {
+            if (Project(batch, &vertices[i], &a) && Project(batch, &vertices[i + 1], &b))
+                g_Renderer->drawSprite(&a, &b);
+        }
+        break;
+    default:
+        Kernel_Log("primitive %d is not written", batch->primitive);
+        break;
+    }
+}
+
+static void ReadBatch(int primitive, int count)
+{
+    const float *v = g_Ge.view;
+    const float *p = g_Ge.projection;
+    int i, k;
+    s_Batch.primitive = primitive;
+    s_Batch.count = count;
+    s_Batch.isThrough = s_Format.through;
+    s_Batch.address = g_Ge.vertices;
+    s_Batch.label = Ge_Bits(GE_NOTHING, 0, 24);
+    memcpy(s_Batch.world, g_Ge.world, sizeof(s_Batch.world));
+    for (i = 0; i < 4; i++) {
+        for (k = 0; k < 4; k++) {
+            s_Batch.camera[i * 4 + k] = v[i * 3] * p[k] + v[i * 3 + 1] * p[4 + k] + v[i * 3 + 2] * p[8 + k] + (i == 3 ? p[12 + k] : 0);
+        }
+    }
+    ReadFloats(GE_VIEWPORT_SCALE, s_Batch.scale, 3);
+    ReadFloats(GE_VIEWPORT_CENTER, s_Batch.center, 3);
+    s_Batch.offset[0] = Ge_Bits(GE_SCREEN_OFFSET, 0, 16) / 16.0f;
+    s_Batch.offset[1] = Ge_Bits(GE_SCREEN_OFFSET + 1, 0, 16) / 16.0f;
+}
+
 void Vertex_Draw(int primitive, int count)
 {
     static const int indexSizes[4] = {0, 1, 2, 4};
     const int isWanted = Platform_WantsPicture();
     const void *indices;
-    GeVertex a, b;
     int i;
     ReadFormat();
+    ReadBatch(primitive, count);
     indices = Ge_GetPointer(g_Ge.indices);
     for (i = 0; i < count && isWanted; i++) {
         Raw raw;
@@ -503,42 +560,8 @@ void Vertex_Draw(int primitive, int count)
     if (!isWanted)
         return;
     g_Renderer->begin();
-    switch (primitive) {
-    case 0:
-        for (i = 0; i < count; i++) {
-            if (Project(&s_Vertices[i], &a))
-                g_Renderer->drawPoint(&a);
-        }
-        break;
-    case 1:
-    case 2:
-        for (i = 0; i + 1 < count; i += primitive == 1 ? 2 : 1) {
-            if (Project(&s_Vertices[i], &a) && Project(&s_Vertices[i + 1], &b))
-                g_Renderer->drawLine(&a, &b);
-        }
-        break;
-    case 3:
-        for (i = 0; i + 2 < count; i += 3)
-            DrawTriangle(&s_Vertices[i], &s_Vertices[i + 1], &s_Vertices[i + 2]);
-        break;
-    // Every second triangle of a strip runs the other way round. The last corner stays last, flat colours come from it.
-    case 4:
-        for (i = 0; i + 2 < count; i++)
-            DrawTriangle(&s_Vertices[i + (i & 1)], &s_Vertices[i + !(i & 1)], &s_Vertices[i + 2]);
-        break;
-    case 5:
-        for (i = 1; i + 1 < count; i++)
-            DrawTriangle(&s_Vertices[0], &s_Vertices[i], &s_Vertices[i + 1]);
-        break;
-    case 6:
-        for (i = 0; i + 1 < count; i += 2) {
-            if (Project(&s_Vertices[i], &a) && Project(&s_Vertices[i + 1], &b))
-                g_Renderer->drawSprite(&a, &b);
-        }
-        break;
-    default:
-        Kernel_Log("primitive %d is not written", primitive);
-        break;
-    }
+    if (g_Renderer->keep)
+        g_Renderer->keep(&s_Batch, s_Vertices);
+    Vertex_Assemble(&s_Batch, s_Vertices);
     g_Renderer->end();
 }

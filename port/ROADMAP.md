@@ -48,7 +48,7 @@ Still to do:
 ## Order
 
 1. [x] The whole Japanese game playable from start to finish
-2. [ ] Renderer for graphics cards: Vulkan, Direct3D 12 and OpenGL work; still to do are smooth motion and texture packs
+2. [ ] Renderer for graphics cards: Vulkan, Direct3D 12, OpenGL and smooth motion work; still to do are texture packs
 3. [ ] Keyboard, mouse and text input; button symbols
 4. [ ] PC Settings
 5. [ ] Better 2D pictures, font and movies
@@ -82,7 +82,7 @@ Parts of 3 to 6 can be done side by side. PC Settings gets each option when the 
 - [ ] Any aspect ratio: 16:9, 16:10, 4:3, 3:2, ultrawide and others. 16:9 is the original, comes first in the list, is the recommended one
       and the default; "Automatic" follows the monitor. Black bars fill the rest where picture and monitor differ. When the monitor is not
       16:9, the first start asks once: keep 16:9 (recommended) or fill the screen.
-- [ ] 60 and 120 frames per second.
+- [x] 60 and 120 frames per second (`--rate`, 60 by default). The software renderer stays at 30.
 - [ ] Choice of renderer: Vulkan, OpenGL and others.
 - [ ] Choice of graphics card in PC Settings, for computers with more than one, such as laptops: Automatic (default), and each one by its
       name. Until then the start option `--low-power` takes the power-saving one.
@@ -92,8 +92,7 @@ Things to know:
 - The PSP's screen has 480x272 points, which is 30:17 and slightly narrower than 16:9.
 - The game draws every second refresh, 30 pictures per second, and counts time in pictures. **Decided: interpolation, not delta time.**
   The game's own steps stay at 30 per second, and the port draws pictures between the last two steps. Objects are labelled where the
-  game draws them, so that both steps can be matched; what cannot be matched stays at 30, and camera cuts are never blended. The
-  renderer has to be designed for this from the start.
+  game draws them, so that both steps can be matched; what cannot be matched stays at 30, and camera cuts are never blended.
 - Blur, glow and other effects that read the screen back were made for the small picture and need their own scale.
 - Menus are built from pieces laid edge to edge. Enlarged one by one they show thin lines between them.
 - Wider pictures show parts of a scene that were never meant to be seen, and full-screen 2D pictures do not fill them.
@@ -157,6 +156,9 @@ Features these need, besides the ones under Input and Picture:
 - [ ] Quick save and quick load
 - [ ] Autosave when changing areas, in a place of its own so that it never replaces a save of the player
 - [ ] Vibration
+- [ ] DualSense: adaptive triggers and light bar, the touchpad as a mouse, motion for the free camera, and real haptic feedback instead of
+      plain vibration. The haptic feedback is played like sound and only works over a cable; without one it becomes ordinary vibration.
+      The game has no data for any of this, so the effects are the port's own. Each part can be switched off.
 - [ ] A free camera on the right stick or the mouse, where the game's own camera allows it. It has to feel natural:
   - It is the port's own code and runs on real time for every picture drawn, without the delay of interpolation.
   - The mouse turns it directly, without smoothing or acceleration. The stick has a curve, slow near the middle and fast at the edge, and

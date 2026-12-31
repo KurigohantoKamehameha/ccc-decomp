@@ -6,11 +6,14 @@
 
 #define SCREEN_HEIGHT 272
 #define MOST_SCALE 16
+#define MOST_RATE 240
+#define USUAL_RATE 60
 // Without a wish the picture fills screens up to this many times the size of the PSP's.
 #define USUAL_MOST_SCALE 8
 
 static const char *s_Wish = "automatic";
 static int s_WishedScale;
+static int s_WishedRate;
 static int s_SavesPower;
 static const GraphicsBackend *s_Backend;
 
@@ -25,6 +28,8 @@ void GraphicsSdl_ReadArguments(int argc, char **argv, const char *usual)
             s_Wish = argv[i + 1];
         else if (!strcmp(argv[i], "--scale"))
             s_WishedScale = SDL_clamp(SDL_atoi(argv[i + 1]), 0, MOST_SCALE);
+        else if (!strcmp(argv[i], "--rate"))
+            s_WishedRate = SDL_atoi(argv[i + 1]);
     }
 }
 
@@ -46,10 +51,14 @@ static const GraphicsDevice *Try(const GraphicsBackend *backend, SDL_Window **wi
     return device;
 }
 
-const GraphicsDevice *GraphicsSdl_Open(SDL_Window **window, int *scale)
+const GraphicsDevice *GraphicsSdl_Open(SDL_Window **window, GraphicsOptions *options)
 {
     const GraphicsDevice *device;
+    int *scale = &options->scale;
     *scale = GetScale(window ? *window : 0);
+    options->rate = s_WishedRate ? s_WishedRate : window ? USUAL_RATE : 30;
+    options->rate = options->rate < 60 ? 30 : SDL_min(options->rate / 60 * 60, MOST_RATE);
+    options->isTest = !window;
     if (!strcmp(s_Wish, "software"))
         return 0;
     if (!strcmp(s_Wish, "opengl"))

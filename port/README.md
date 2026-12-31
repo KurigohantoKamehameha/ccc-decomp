@@ -27,6 +27,11 @@ port/cmake/          one toolchain file per target
 port/tools/          generators and checks
 ```
 
+Smooth motion (`psp/motion.c`): the renderer keeps what the game drew for its last two pictures, finds every draw command of one in the
+other, and draws pictures between them. `compat/label.h` lets the game's code say which spark is which, or that it cut a shape itself.
+When something flickers or tears only above 30 pictures per second (`--rate 30` turns it off), look there first. The test build shows it
+with `--rate 60 --pictures 1 --pictures-from N`: every second picture is one of the game's own.
+
 Three rules keep it portable:
 
 - Only `platform/<name>/` may include headers of an operating system or a library such as SDL.

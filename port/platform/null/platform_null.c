@@ -23,6 +23,9 @@ static FILE *s_Sound;
 static int s_PictureCount;
 static int s_IsSkipping;
 static int s_DrawFrom;
+static int s_PicturesFrom;
+// --stick FRAME:X:Y holds the stick from that frame on.
+static int s_StickFrom, s_StickX, s_StickY;
 #define BUTTON_UP 0x10
 #define BUTTON_DOWN 0x40
 #define BUTTON_CIRCLE 0x2000
@@ -53,6 +56,10 @@ int Platform_Init(int argc, char **argv)
             s_FramesLeft = atoi(argv[i + 1]);
         else if (!strcmp(argv[i], "--pictures"))
             s_PictureStep = atoi(argv[i + 1]);
+        else if (!strcmp(argv[i], "--stick"))
+            sscanf(argv[i + 1], "%d:%d:%d", &s_StickFrom, &s_StickX, &s_StickY);
+        else if (!strcmp(argv[i], "--pictures-from"))
+            s_PicturesFrom = atoi(argv[i + 1]);
         else if (!strcmp(argv[i], "--draw-from"))
             s_DrawFrom = atoi(argv[i + 1]);
         else if (!strcmp(argv[i], "--sound"))
@@ -67,13 +74,13 @@ int Platform_Init(int argc, char **argv)
     return 1;
 }
 
-const GraphicsDevice *Platform_GetGraphics(int *scale)
+const GraphicsDevice *Platform_GetGraphics(GraphicsOptions *options)
 {
 #ifdef _WIN32
     if (SDL_Init(SDL_INIT_VIDEO))
-        return GraphicsSdl_Open(0, scale);
+        return GraphicsSdl_Open(0, options);
 #endif
-    (void)scale;
+    (void)options;
     return 0;
 }
 
@@ -105,6 +112,10 @@ int Platform_PumpEvents(void)
     if (s_FramesLeft > 0)
         s_FramesLeft--;
     return s_FramesLeft != 0;
+}
+
+void Platform_UpdatePicture(void)
+{
 }
 
 uint64_t Platform_GetMicroseconds(void)
@@ -158,14 +169,14 @@ int Platform_ShowProgress(const char *text, int percent)
     return 1;
 }
 
-// Saves every so many pictures as picture-NNNNN.ppm in the current folder.
+// Saves every so many pictures as picture-NNNNN.ppm in the current folder, with --pictures-from N only from frame N on.
 void Platform_Present(const uint32_t *pixels, int width, int height)
 {
     char name[32];
     FILE *file;
     int i;
     int number = s_PictureCount++;
-    if (!s_PictureStep || number % s_PictureStep)
+    if (!s_PictureStep || number % s_PictureStep || s_Frame < s_PicturesFrom)
         return;
     snprintf(name, sizeof(name), "picture-%05d.ppm", number);
     file = fopen(name, "wb");
@@ -214,8 +225,8 @@ void Platform_ReadPad(PlatformPad *pad)
             pad->buttons |= button;
         at = *end ? end + 1 : end;
     }
-    pad->stickX = 128;
-    pad->stickY = 128;
+    pad->stickX = s_StickFrom && s_Frame >= s_StickFrom ? s_StickX : 128;
+    pad->stickY = s_StickFrom && s_Frame >= s_StickFrom ? s_StickY : 128;
 }
 
 void Platform_WriteAudio(const int16_t *samples, int frames)

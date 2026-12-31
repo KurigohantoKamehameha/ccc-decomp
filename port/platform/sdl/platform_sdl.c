@@ -116,13 +116,13 @@ static void OpenSimpleRenderer(void)
     SDL_SetTextureScaleMode(s_Texture, SDL_SCALEMODE_LINEAR);
 }
 
-const GraphicsDevice *Platform_GetGraphics(int *scale)
+const GraphicsDevice *Platform_GetGraphics(GraphicsOptions *options)
 {
     // A window can only belong to one of them.
     if (s_Renderer)
         SDL_DestroyRenderer(s_Renderer);
     s_Renderer = 0;
-    s_Graphics = GraphicsSdl_Open(&s_Window, scale);
+    s_Graphics = GraphicsSdl_Open(&s_Window, options);
     if (!s_Graphics)
         OpenSimpleRenderer();
     return s_Graphics;
@@ -296,7 +296,6 @@ static void HandleKey(const SDL_KeyboardEvent *key)
         SaveNewPicture();
 }
 
-// Windows belong to the first thread of a program, so the picture is shown here and not where the game finishes it.
 int Platform_PumpEvents(void)
 {
     SDL_Event event;
@@ -328,6 +327,14 @@ int Platform_PumpEvents(void)
             break;
         }
     }
+    if (s_FramesLeft > 0)
+        s_FramesLeft--;
+    return s_FramesLeft != 0;
+}
+
+// Windows belong to the first thread of a program, so the picture is shown here and not where the game finishes it.
+void Platform_UpdatePicture(void)
+{
     if (s_Graphics) {
         GraphicsSdl_Update(s_IsWindowOld);
         s_IsWindowOld = 0;
@@ -338,9 +345,6 @@ int Platform_PumpEvents(void)
         SDL_RenderTexture(s_Renderer, s_Texture, 0, 0);
         SDL_RenderPresent(s_Renderer);
     }
-    if (s_FramesLeft > 0)
-        s_FramesLeft--;
-    return s_FramesLeft != 0;
 }
 
 int Platform_WantsPicture(void)

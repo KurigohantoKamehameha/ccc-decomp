@@ -21,6 +21,8 @@ void Platform_Fatal(const char *text) __attribute__((noreturn));
 
 // Window and frames. PumpEvents returns 0 once the player closes the game.
 int Platform_PumpEvents(void);
+// Puts the newest picture into the window. Called for every picture of the screen.
+void Platform_UpdatePicture(void);
 void Platform_GetDrawableSize(int *width, int *height);
 // Shows a finished picture: rows from the top, red in the lowest byte of a pixel, the highest byte means nothing.
 // Returns 0 when nobody will see the picture being drawn, so that it can be skipped.

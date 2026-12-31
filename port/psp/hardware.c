@@ -4,6 +4,7 @@
 
 #include "../platform/platform.h"
 #include "kernel.h"
+#include "motion.h"
 #include "texture.h"
 
 #include <stdlib.h>
@@ -19,8 +20,7 @@
 #define LOGIC_COPY 3
 // Textures nobody used for this many pictures make room for others.
 #define TEXTURE_LIFE 90
-// Collected shapes are played early when they get this many.
-#define MANY_VERTICES 600000
+#define STEPS_PER_SECOND 30
 
 // A picture in the game's memory whose pixels are on the graphics card. The mark is made from what the memory holds instead;
 // when it changes, the game has put something else there. Sizes are those of the PSP.
@@ -34,6 +34,8 @@ typedef struct Picture {
     int markedAt;
     int usedAt;
     int isNew;
+    // The last steps that read it and that drew into it
+    int readAt, drawnAt;
 } Picture;
 
 typedef struct Texture {
@@ -63,39 +65,28 @@ static int s_Movie;
 static uint32_t s_Palette[256];
 static uint32_t s_PaletteMark;
 
-static GraphicsVertex *s_Vertices;
-static int s_VertexCount;
-static int s_VertexRoom;
-static GraphicsCommand *s_Commands;
-static int s_CommandCount;
-static int s_CommandRoom;
-// Images to give back once the picture that uses them is played
-static int s_Old[MAX_TEXTURES];
-static int s_OldCount;
+// The step the game is drawing, the last complete one and the one before that
+static Step s_Steps[3];
+static Step *s_Step = &s_Steps[0];
+static Step *s_Done = &s_Steps[1];
+static Step *s_Before = &s_Steps[2];
+// Pictures of the screen for each step of the game, and how many of the last step's have been shown
+static int s_PicturesPerStep = 1;
+static int s_ShownPictures;
+static int s_IsMixed;
+static int s_IsTest;
+// Where new vertices go: into the step, or into a picture between two
+static VertexList *s_Out = &s_Steps[0].vertices;
 
 static GraphicsDraw s_Next;
-static float s_DepthStart, s_DepthScale;
-static int s_IsSmooth;
-static int s_IsBlack;
-static int s_HidesFace, s_ShownFace;
+static Shape s_Shape;
 static int s_IsSkipped;
-
-static void *Grow(void *list, int count, int *room, int size)
-{
-    if (count < *room)
-        return list;
-    *room = *room ? *room * 2 : 4096;
-    list = realloc(list, (size_t)*room * size);
-    if (!list)
-        Platform_Fatal("no memory for the picture");
-    return list;
-}
 
 static GraphicsCommand *AddCommand(GraphicsCommandKind kind)
 {
     GraphicsCommand *command;
-    s_Commands = Grow(s_Commands, s_CommandCount, &s_CommandRoom, sizeof(*s_Commands));
-    command = &s_Commands[s_CommandCount++];
+    s_Step->commands = Motion_Grow(s_Step->commands, s_Step->commandCount, &s_Step->commandRoom, sizeof(*s_Step->commands));
+    command = &s_Step->commands[s_Step->commandCount++];
     memset(command, 0, sizeof(*command));
     command->kind = kind;
     return command;
@@ -161,11 +152,11 @@ static Picture *FindPicture(uint32_t address, int stride)
     return 0;
 }
 
+// The image goes once the step that may still use it is played.
 static void ForgetImage(int image)
 {
-    if (s_OldCount == MAX_TEXTURES)
-        Platform_Fatal("too many textures in one picture");
-    s_Old[s_OldCount++] = image;
+    s_Step->old = Motion_Grow(s_Step->old, s_Step->oldCount, &s_Step->oldRoom, sizeof(*s_Step->old));
+    s_Step->old[s_Step->oldCount++] = image;
 }
 
 static int GetScale(int width)
@@ -248,6 +239,19 @@ static int CopyToScratch(const Picture *picture)
 
 // Textures
 
+// The step before may still be drawn with what the image holds now, so new contents wait for their own step.
+static void FillImage(int image, const uint32_t *pixels, int count)
+{
+    ImageFill *fill;
+    s_Step->fills = Motion_Grow(s_Step->fills, s_Step->fillCount, &s_Step->fillRoom, sizeof(*s_Step->fills));
+    fill = &s_Step->fills[s_Step->fillCount++];
+    fill->image = image;
+    fill->pixels = malloc((size_t)count * 4);
+    if (!fill->pixels)
+        Platform_Fatal("no memory for textures");
+    memcpy(fill->pixels, pixels, (size_t)count * 4);
+}
+
 static int Decode(const Level *level, Fetch fetch, int image)
 {
     static uint32_t *pixels;
@@ -268,7 +272,7 @@ static int Decode(const Level *level, Fetch fetch, int image)
         for (x = 0; x < level->width; x++)
             pixels[y * level->width + x] = fetch(level, x, y);
     }
-    s_Device->fill(image, pixels);
+    FillImage(image, pixels, count);
     return image;
 }
 
@@ -368,6 +372,7 @@ static void SetUpTexture(void)
     if (picture && IsStillThere(picture)) {
         image = picture == s_Target ? CopyToScratch(picture) : picture->image;
         picture->usedAt = s_Now;
+        picture->readAt = s_Now;
         isCopied = !Ge_Bits(GE_TEXTURE_FILTER, 8, 1);
         s_Next.shade.texelU = 1.0f / picture->width;
         s_Next.shade.texelV = 1.0f / picture->height;
@@ -466,11 +471,15 @@ static void Begin(void)
     if (s_IsSkipped)
         return;
     memset(&s_Next, 0, sizeof(s_Next));
-    s_Next.firstVertex = s_VertexCount;
+    s_Next.firstVertex = s_Step->vertices.count;
     s_Next.texture = s_White;
     picture = GetPicture(Address_Of(Ge_GetPointer(address)), stride, stride == SCREEN_STRIDE ? SCREEN_HEIGHT : stride,
         stride == SCREEN_STRIDE ? SCREEN_HEIGHT : stride / 2);
     Mark(picture);
+    // What builds on its own last picture would do so twice if it were drawn for a picture in between as well.
+    if (picture->drawnAt != s_Now && (picture->readAt == s_Now || (!isClear && Ge_Bits(GE_BLEND_ON, 0, 1) && !picture->isNew)))
+        s_Step->isOnce = 1;
+    picture->drawnAt = s_Now;
     SetTarget(picture);
     s_Next.shade.isStored = !isClear;
     if (!isClear && Ge_Bits(GE_TEXTURE_ON, 0, 1)) {
@@ -482,10 +491,10 @@ static void Begin(void)
     s_Next.top = Ge_Bits(GE_SCISSOR_START, 10, 10);
     s_Next.right = Ge_Bits(GE_SCISSOR_END, 0, 10) + 1;
     s_Next.bottom = Ge_Bits(GE_SCISSOR_END, 10, 10) + 1;
-    s_IsSmooth = Ge_Bits(GE_SMOOTH, 0, 1);
-    s_IsBlack = !isClear && Ge_Bits(GE_LOGIC_ON, 0, 1) && Ge_Bits(GE_LOGIC, 0, 4) == LOGIC_BLACK;
-    s_HidesFace = !isClear && Ge_Bits(GE_CULL_ON, 0, 1);
-    s_ShownFace = Ge_Bits(GE_CULL_FACE, 0, 1);
+    s_Shape.isSmooth = Ge_Bits(GE_SMOOTH, 0, 1);
+    s_Shape.isBlack = !isClear && Ge_Bits(GE_LOGIC_ON, 0, 1) && Ge_Bits(GE_LOGIC, 0, 4) == LOGIC_BLACK;
+    s_Shape.hidesFace = !isClear && Ge_Bits(GE_CULL_ON, 0, 1);
+    s_Shape.shownFace = Ge_Bits(GE_CULL_FACE, 0, 1);
     s_Next.depthTest = GRAPHICS_ALWAYS;
     s_Next.shade.alphaTest = GRAPHICS_ALWAYS;
     if (isClear) {
@@ -521,8 +530,10 @@ static void Begin(void)
         if (end <= start)
             end = start + 1;
     }
-    s_DepthStart = start;
-    s_DepthScale = 1 / (end - start);
+    if (s_PicturesPerStep > 1)
+        Motion_BeginPart(s_Step);
+    s_Shape.depthStart = start;
+    s_Shape.depthScale = 1 / (end - start);
     s_Next.minDepth = start / DEEPEST;
     s_Next.maxDepth = end / DEEPEST;
 }
@@ -532,31 +543,25 @@ static int IsSameDraw(const GraphicsDraw *a, const GraphicsDraw *b)
     return !memcmp(&a->texture, &b->texture, sizeof(*a) - ((const char *)&a->texture - (const char *)a));
 }
 
-static void Play(void)
+static void Keep(const VertexBatch *batch, const ClipVertex *vertices)
 {
-    int i;
-    s_Device->play(s_Vertices, s_VertexCount, s_Commands, s_CommandCount);
-    s_VertexCount = 0;
-    s_CommandCount = 0;
-    s_Target = 0;
-    for (i = 0; i < s_OldCount; i++)
-        s_Device->freeImage(s_Old[i]);
-    s_OldCount = 0;
+    if (!s_IsSkipped && s_PicturesPerStep > 1)
+        Motion_Keep(s_Step, batch, vertices, &s_Shape, &s_Next);
 }
 
 static void End(void)
 {
-    GraphicsCommand *last = s_CommandCount ? &s_Commands[s_CommandCount - 1] : 0;
-    s_Next.vertexCount = s_VertexCount - s_Next.firstVertex;
-    if (s_IsSkipped || !s_Next.vertexCount)
+    GraphicsCommand *last = s_Step->commandCount ? &s_Step->commands[s_Step->commandCount - 1] : 0;
+    s_Next.vertexCount = s_Step->vertices.count - s_Next.firstVertex;
+    if (s_IsSkipped || (!s_Next.vertexCount && s_PicturesPerStep == 1))
         return;
     if (last && last->kind == GRAPHICS_DRAW && IsSameDraw(&last->as.draw, &s_Next))
         last->as.draw.vertexCount += s_Next.vertexCount;
     else
         AddCommand(GRAPHICS_DRAW)->as.draw = s_Next;
-    s_Next.firstVertex = s_VertexCount;
-    if (s_VertexCount > MANY_VERTICES)
-        Play();
+    if (s_PicturesPerStep > 1)
+        Motion_EndPart(s_Step, s_Step->commandCount - 1, s_Next.firstVertex, s_Next.vertexCount);
+    s_Next.firstVertex = s_Step->vertices.count;
 }
 
 static void Flush(void)
@@ -567,19 +572,19 @@ static GraphicsVertex *AddVertex(const GeVertex *place, const GeVertex *color)
 {
     GraphicsVertex *to;
     int i;
-    s_Vertices = Grow(s_Vertices, s_VertexCount, &s_VertexRoom, sizeof(*s_Vertices));
-    to = &s_Vertices[s_VertexCount++];
+    s_Out->list = Motion_Grow(s_Out->list, s_Out->count, &s_Out->room, sizeof(*s_Out->list));
+    to = &s_Out->list[s_Out->count++];
     to->x = place->x;
     to->y = place->y;
-    to->z = (place->z - s_DepthStart) * s_DepthScale;
+    to->z = (place->z - s_Shape.depthStart) * s_Shape.depthScale;
     to->u = place->u;
     to->v = place->v;
     to->q = place->q;
     to->fog = place->fog;
     for (i = 0; i < 4; i++)
-        to->color[i] = s_IsBlack && i < 3 ? 0 : color->color[i];
+        to->color[i] = s_Shape.isBlack && i < 3 ? 0 : color->color[i];
     for (i = 0; i < 3; i++)
-        to->specular[i] = s_IsBlack ? 0 : color->specular[i];
+        to->specular[i] = s_Shape.isBlack ? 0 : color->specular[i];
     to->specular[3] = 0;
     return to;
 }
@@ -587,10 +592,10 @@ static GraphicsVertex *AddVertex(const GeVertex *place, const GeVertex *color)
 static void DrawTriangle(const GeVertex *a, const GeVertex *b, const GeVertex *c)
 {
     const float area = (b->x - a->x) * (c->y - a->y) - (c->x - a->x) * (b->y - a->y);
-    if (s_IsSkipped || area == 0 || (s_HidesFace && (area > 0) != s_ShownFace))
+    if (s_IsSkipped || area == 0 || (s_Shape.hidesFace && (area > 0) != s_Shape.shownFace))
         return;
-    AddVertex(a, s_IsSmooth ? a : c);
-    AddVertex(b, s_IsSmooth ? b : c);
+    AddVertex(a, s_Shape.isSmooth ? a : c);
+    AddVertex(b, s_Shape.isSmooth ? b : c);
     AddVertex(c, c);
 }
 
@@ -646,7 +651,7 @@ static void DrawLine(const GeVertex *a, const GeVertex *b)
     for (i = 0; i < 4; i++) {
         corners[i].x += i & 1 ? sideX : -sideX;
         corners[i].y += i & 1 ? 0.5f - sideX : sideX - 0.5f;
-        if (!s_IsSmooth)
+        if (!s_Shape.isSmooth)
             memcpy(corners[i].color, b->color, sizeof(b->color));
     }
     DrawBox(corners);
@@ -682,9 +687,11 @@ static void Copy(void)
         return;
     }
     source->usedAt = s_Now;
+    source->readAt = s_Now;
     target = GetPicture(to, stride, source->height, height);
     CopyImage(source->image, target->image);
     target->isNew = 0;
+    target->drawnAt = s_Now;
     target->markedAt = 0;
     Mark(target);
 }
@@ -702,40 +709,132 @@ static void ShowMemory(const void *frame, int stride, int format)
     }
     if (!s_Movie)
         s_Movie = s_Device->newImage(GRAPHICS_IMAGE, SCREEN_WIDTH, SCREEN_HEIGHT);
-    s_Device->fill(s_Movie, pixels);
+    FillImage(s_Movie, pixels, SCREEN_WIDTH * SCREEN_HEIGHT);
+}
+
+// What a step changes for good happens when it is drawn for the first time.
+static void Prepare(Step *step)
+{
+    int i;
+    for (i = 0; i < step->fillCount; i++) {
+        s_Device->fill(step->fills[i].image, step->fills[i].pixels);
+        free(step->fills[i].pixels);
+    }
+    step->fillCount = 0;
+}
+
+// The picture as the game made it. Later steps may build on it, so this happens to every step, seen or not.
+static void PlayDone(void)
+{
+    int i;
+    if (s_Done->isPlayed)
+        return;
+    Prepare(s_Done);
+    s_Device->play(s_Done->vertices.list, s_Done->vertices.count, s_Done->commands, s_Done->commandCount);
+    for (i = 0; i < s_Done->oldCount; i++)
+        s_Device->freeImage(s_Done->old[i]);
+    s_Done->oldCount = 0;
+    s_Done->isPlayed = 1;
+}
+
+// A picture between the last two steps. Every part is moved, cut and laid out again.
+static void PlayBetween(float along)
+{
+    static VertexList vertices;
+    static GraphicsCommand *commands;
+    static int room;
+    int i;
+    Prepare(s_Done);
+    if (room < s_Done->commandCount) {
+        room = s_Done->commandCount * 2;
+        commands = realloc(commands, room * sizeof(*commands));
+        if (!commands)
+            Platform_Fatal("no memory for the picture");
+    }
+    memcpy(commands, s_Done->commands, s_Done->commandCount * sizeof(*commands));
+    for (i = 0; i < s_Done->commandCount; i++) {
+        if (commands[i].kind == GRAPHICS_DRAW)
+            commands[i].as.draw.vertexCount = 0;
+    }
+    vertices.count = 0;
+    s_IsSkipped = 0;
+    s_Out = &vertices;
+    for (i = 0; i < s_Done->partCount; i++) {
+        const Part *part = &s_Done->parts[i];
+        GraphicsDraw *draw = &commands[part->command].as.draw;
+        const int first = vertices.count;
+        s_Shape = part->shape;
+        if (!Motion_DrawBetween(s_Done, s_Before, part, along))
+            Motion_AddVertices(&vertices, &s_Done->vertices.list[part->firstVertex], part->vertexCount);
+        if (!draw->vertexCount)
+            draw->firstVertex = first;
+        draw->vertexCount += vertices.count - first;
+    }
+    s_Out = &s_Step->vertices;
+    s_Device->play(vertices.list, vertices.count, commands, s_Done->commandCount);
+}
+
+static void ShowNext(void)
+{
+    if (s_ShownPictures >= s_PicturesPerStep)
+        return;
+    s_ShownPictures++;
+    if (s_ShownPictures == s_PicturesPerStep || !s_IsMixed)
+        PlayDone();
+    else
+        PlayBetween((float)s_ShownPictures / s_PicturesPerStep);
+    if (s_Done->shown)
+        s_Device->show(s_Done->shown, s_Done->width, s_Done->height);
 }
 
 static void Show(const void *frame, int stride, int format)
 {
     Picture *picture = format == GE_FORMAT_5551 ? FindPicture(Address_Of(frame), stride) : 0;
+    Step *oldest = s_Before;
     if (picture && !IsStillThere(picture))
         picture = 0;
     if (!picture)
         ShowMemory(frame, stride, format);
-    Play();
-    if (picture)
-        s_Device->show(picture->image, SCREEN_WIDTH * s_Scale, SCREEN_HEIGHT * s_Scale);
-    else
-        s_Device->show(s_Movie, SCREEN_WIDTH, SCREEN_HEIGHT);
+    s_Step->shown = picture ? picture->image : s_Movie;
+    s_Step->width = SCREEN_WIDTH * (picture ? s_Scale : 1);
+    s_Step->height = SCREEN_HEIGHT * (picture ? s_Scale : 1);
+    // The next step builds on the last one, even when there was no time to show it.
+    PlayDone();
+    s_Before = s_Done;
+    s_Done = s_Step;
+    s_Step = oldest;
+    Motion_ClearStep(s_Step);
+    s_Out = &s_Step->vertices;
+    s_Target = 0;
     s_Now++;
     if (s_Now % TEXTURE_LIFE == 0)
         FreeUnusedTextures(TEXTURE_LIFE);
+    s_ShownPictures = 0;
+    s_IsMixed = s_PicturesPerStep > 1 && picture && Motion_Match(s_Done, s_Before);
+    if (s_PicturesPerStep == 1 || s_IsTest) {
+        do
+            ShowNext();
+        while (s_ShownPictures < s_PicturesPerStep);
+    }
 }
 
-static const Renderer s_Renderer = {Begin, End, Flush, DrawTriangle, DrawSprite, DrawLine, DrawPoint, Copy, Show};
+static const Renderer s_Renderer = {Begin, End, Keep, Flush, DrawTriangle, DrawSprite, DrawLine, DrawPoint, Copy, Show, ShowNext};
 
-int Hardware_Start(const GraphicsDevice *device, int scale)
+int Hardware_Start(const GraphicsDevice *device, const GraphicsOptions *options)
 {
     static const uint32_t white = 0xFFFFFFFF;
     if (!device)
         return 0;
     s_Device = device;
-    s_Scale = scale < 1 ? 1 : scale;
+    s_Scale = options->scale < 1 ? 1 : options->scale;
+    s_PicturesPerStep = options->rate <= STEPS_PER_SECOND ? 1 : options->rate / STEPS_PER_SECOND;
+    s_IsTest = options->isTest;
     s_White = device->newImage(GRAPHICS_IMAGE, 1, 1);
     s_Depth = device->newImage(GRAPHICS_DEPTH, SCREEN_STRIDE * s_Scale, SCREEN_HEIGHT * s_Scale);
     if (!s_White || !s_Depth)
         return 0;
     device->fill(s_White, &white);
+    s_Done->isPlayed = s_Before->isPlayed = 1;
     g_Renderer = &s_Renderer;
     return 1;
 }

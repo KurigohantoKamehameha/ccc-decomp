@@ -1006,4 +1006,4 @@ static void Show(const void *frame, int stride, int format)
     Platform_Present(picture, SCREEN_WIDTH, SCREEN_HEIGHT);
 }
 
-const Renderer g_SoftwareRenderer = {Begin, End, Flush, AddTriangle, AddSprite, AddLine, AddPoint, Copy, Show};
+const Renderer g_SoftwareRenderer = {Begin, End, 0, Flush, AddTriangle, AddSprite, AddLine, AddPoint, Copy, Show, 0};

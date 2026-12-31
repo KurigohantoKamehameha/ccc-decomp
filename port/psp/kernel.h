@@ -45,6 +45,8 @@ void Kernel_DeleteObject(void *object);
 void Kernel_Run(int (*entry)(int, void *), int priority, int stackSize);
 void Kernel_Exit(void) __attribute__((noreturn));
 void Kernel_LogThreads(void);
+// How often the screen is drawn; the PSP's 60 vertical blanks per second stay.
+void Kernel_SetPictureRate(int rate);
 
 // Every system call that may switch threads begins with this. It lets time pass and interrupts happen.
 void Kernel_Enter(void);

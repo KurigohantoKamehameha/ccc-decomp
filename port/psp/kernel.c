@@ -4,6 +4,7 @@
 #include "kernel.h"
 
 #include "../platform/platform.h"
+#include "ge.h"
 
 #include <setjmp.h>
 #include <stdarg.h>
@@ -66,6 +67,8 @@ static unsigned int s_ReadyCounter;
 static int s_InInterrupt;
 static int s_Ended;
 static uint64_t s_NextVblank;
+static uint64_t s_NextPicture;
+static uint32_t s_PictureTime = VBLANK_MICROSECONDS;
 static int s_VblankCount;
 static VblankHandler s_VblankHandlers[MAX_VBLANK_HANDLERS];
 static int s_ExitCallback;
@@ -141,7 +144,7 @@ static Thread *PickThread(void)
 static uint64_t GetNextEvent(void)
 {
     KernelObject *object;
-    uint64_t next = s_NextVblank;
+    uint64_t next = s_NextVblank < s_NextPicture ? s_NextVblank : s_NextPicture;
     for (object = s_Objects; object; object = object->next) {
         Thread *thread = (Thread *)object;
         if (object->kind == KERNEL_THREAD && thread->state == THREAD_WAITING && thread->deadline < next)
@@ -170,18 +173,33 @@ static void HandleVblank(void)
         s_Ended = 1;
 }
 
+static void ShowPicture(void)
+{
+    if (g_Renderer->showNext)
+        g_Renderer->showNext();
+    Platform_UpdatePicture();
+}
+
 static void HandleEvents(void)
 {
     KernelObject *object;
     uint64_t now = Kernel_GetTime();
     s_InInterrupt++;
+    if (now >= s_NextPicture || now >= s_NextVblank)
+        ShowPicture();
     if (now >= s_NextVblank) {
         HandleVblank();
         s_NextVblank += VBLANK_MICROSECONDS;
         // After a long pause, such as a stop in the debugger, go on from now.
         if (now > s_NextVblank + 10 * VBLANK_MICROSECONDS)
             s_NextVblank = now + VBLANK_MICROSECONDS;
+        s_NextPicture = s_NextVblank - VBLANK_MICROSECONDS;
     }
+    // The last picture before a vertical blank comes together with it, so that both never drift apart.
+    while (s_NextPicture <= now)
+        s_NextPicture += s_PictureTime;
+    if (s_NextPicture + s_PictureTime / 2 > s_NextVblank)
+        s_NextPicture = s_NextVblank;
     for (object = s_Objects; object; object = object->next) {
         Thread *thread = (Thread *)object;
         if (object->kind == KERNEL_THREAD && thread->state == THREAD_WAITING && thread->deadline <= now)
@@ -203,6 +221,7 @@ void Kernel_Run(int (*entry)(int, void *), int priority, int stackSize)
 {
     s_MainTurn = Platform_NewSignal();
     s_NextVblank = Kernel_GetTime() + VBLANK_MICROSECONDS;
+    s_NextPicture = s_NextVblank;
     s_InInterrupt++;
     sceKernelStartThread(sceKernelCreateThread("user_main", entry, priority, stackSize, 0, 0), 0, 0);
     s_InInterrupt--;
@@ -222,6 +241,11 @@ void Kernel_Run(int (*entry)(int, void *), int priority, int stackSize)
                 Platform_Sleep((uint32_t)(event - now));
         }
     }
+}
+
+void Kernel_SetPictureRate(int rate)
+{
+    s_PictureTime = rate <= 60 ? VBLANK_MICROSECONDS : VBLANK_MICROSECONDS * 60 / rate;
 }
 
 void Kernel_Exit(void)

@@ -349,7 +349,8 @@ static void PlayCommands(const Job *job)
             glBindTexture_(GL_TEXTURE_2D, s_Images[command->as.copy.to].texture);
             glCopyTexSubImage2D_(GL_TEXTURE_2D, 0, 0, 0, 0, 0, from->width, from->height);
         } else {
-            Draw(&command->as.draw, &target);
+            if (command->as.draw.vertexCount)
+                Draw(&command->as.draw, &target);
         }
     }
 }

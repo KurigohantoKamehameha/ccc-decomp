@@ -7,11 +7,11 @@
 #include <SDL3/SDL.h>
 
 // --renderer automatic, vulkan, direct3d12, opengl or software, and --scale N for N times the points of the PSP's screen.
-// --low-power takes the power-saving chip of computers with two.
+// --rate 30, 60 or 120 is the number of pictures per second. --low-power takes the power-saving chip of computers with two.
 void GraphicsSdl_ReadArguments(int argc, char **argv, const char *usual);
 // Without a window finished pictures go to Platform_Present. The window may be replaced by another one. Returns 0 for the
 // software renderer, which is also the answer when this computer has nothing suitable.
-const GraphicsDevice *GraphicsSdl_Open(SDL_Window **window, int *scale);
+const GraphicsDevice *GraphicsSdl_Open(SDL_Window **window, GraphicsOptions *options);
 void GraphicsSdl_Close(void);
 // Puts the newest picture into the window, if there is one. Windows belong to the first thread of a program.
 void GraphicsSdl_Update(int isWindowOld);
