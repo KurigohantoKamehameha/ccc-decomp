@@ -12,8 +12,35 @@ This project has two parts:
 
 ## The port
 
-It is not released yet. The first release will have a 32-bit and a 64-bit version together; both run and are being tested. Until then it can be
-[built from source](port/README.md). You need your own copy of the game.
+**[Download version 0.1](https://github.com/KurigohantoKamehameha/ccc-decomp/releases)** for Windows and Linux. You need your own copy of the game as a disc image (`.iso`); nothing of the
+game is in the download.
+
+| System | File |
+|---|---|
+| Windows (most computers) | `fate-extra-ccc-windows-x64.zip` |
+| Windows, 32-bit | `fate-extra-ccc-windows-x86.zip` |
+| Linux | `fate-extra-ccc-linux-x64.tar.gz` |
+| Linux, 32-bit | `fate-extra-ccc-linux-x86.tar.gz` |
+
+Unpack the folder and start `ccc.exe`, on Linux `ccc`. It asks for the disc image once and copies what it needs, about 1 GB. Linux needs glibc 2.38
+or newer, such as Ubuntu 24.04. The port can also be [built from source](port/README.md).
+
+This is an early version: automatic tests ran every scene, dungeon and boss, but nobody has played it by hand from start to finish yet. Please keep
+more than one save, and [report what goes wrong](#found-a-bug).
+
+### Found a bug?
+
+Your reports are what makes the port better, and small things count too: a picture out of place, a line that does not fit, a sound that is
+missing. Please [open an issue](https://github.com/KurigohantoKamehameha/ccc-decomp/issues), in English or Japanese, with:
+
+- what you did, what happened, and what you expected
+- the version, from the first line of `READ ME.txt`, and your system and graphics card
+- a screenshot, if it can be seen
+- the file `log.txt` from the folder `save`; on Linux, what the terminal shows
+- the save from just before it, if it happens again from there
+
+AMD graphics cards, the Steam Deck, and the DualSense's vibration and triggers have not been tried on real hardware yet, so reports that they
+work are welcome too. Please never attach the game or parts of it.
 
 ### Picture
 
@@ -95,6 +122,27 @@ is not part of this project; the installation adds it from the ZIP file its team
 
 ![The same dialogue in Japanese and English](docs/pictures/languages.webp)
 
+#### Thank you
+
+The English text of this game exists because the CCC Translation Team translated it and shared their work with everyone. Thank you to:
+
+| | |
+|---|---|
+| cj_iwakura | Producer, editor |
+| esperknight | Hacker |
+| rikkuchou | Translator |
+| ItsumoKnight | Translator; idea of the patcher |
+| Kotcrab | Hacker, patcher |
+| Cargodin, IgorAkou, RoboticBomber | Image editors |
+| EDreamer | Translator |
+| Kinsei | Quality checker |
+| JS | Translator, tools |
+| SnowyAria | Translator, battles |
+| khikari | Translator; art of the patcher |
+| Telephone_ghost | Tester |
+
+The names are from the README of their patch. If something is wrong with the English version in this port, please tell us first, not them.
+
 ### Controls
 
 - **Keyboard and mouse** everywhere: menus, battles, dungeons and dialogues. Every key and button can be changed.
@@ -136,7 +184,7 @@ WAV for that. How it works is in the [port's own guide](port/README.md).
 
 ### What comes next
 
-The first release, then macOS, touch controls and achievements. The full list is in the [roadmap](port/ROADMAP.md).
+macOS, touch controls and achievements. The full list is in the [roadmap](port/ROADMAP.md).
 
 # The decompilation
 
