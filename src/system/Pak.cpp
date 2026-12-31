@@ -27,7 +27,7 @@ int Pak_IsIdle(void)
     return 0;
 }
 
-void Pak_Release(int name)
+void Pak_Release(Addr name)
 {
     ObjFileEntry *entry;
     entry = g_ObjFileList.first;
@@ -108,12 +108,12 @@ int Pak_Request(const char *name, unsigned int flags, int heap, void *(*create)(
     return 0;
 }
 
-int Pak_Open(const char *name, unsigned int flags, int heap, int create, int release)
+Addr Pak_Open(const char *name, unsigned int flags, int heap, Addr create, Addr release)
 {
     char path[0x100];
     int size;
     ObjFileEntry *entry;
-    int data;
+    Addr data;
     int heapUsed;
     sprintf(path, "%s.cmp", name);
     entry = (ObjFileEntry *)ObjFile_FindEntry(path);
@@ -137,12 +137,12 @@ int Pak_Open(const char *name, unsigned int flags, int heap, int create, int rel
     return 0;
 }
 
-void Pak_ReleaseByName(int name)
+void Pak_ReleaseByName(Addr name)
 {
     FileTask_Cancel((FileTask *)FileTask_Find(name));
 }
 
-void PakListGlobal_Dtor(int entry, int flag)
+void PakListGlobal_Dtor(Addr entry, int flag)
 {
     if (entry != 0) {
         ListLink_Dtor((ListLink *)entry, 0);

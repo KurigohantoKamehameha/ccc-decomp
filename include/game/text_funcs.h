@@ -1,6 +1,7 @@
 #ifndef GAME_TEXT_FUNCS_H
 #define GAME_TEXT_FUNCS_H
 
+#include "game/addr.h"
 #include "game/bool.h"
 
 typedef struct Font Font;
@@ -11,12 +12,12 @@ typedef struct Vec2 Vec2;
 extern "C" {
 #endif
 void Text_CopyBytes(char *dst, const char *src, int count);
-int Text_Draw(float x, float y, float sx, float sy, int charWidth, int charHeight, const char *str, int align, unsigned int color, int blend, unsigned int image, int layer, int priority, int s4, int s3);
+int Text_Draw(float x, float y, float sx, float sy, int charWidth, int charHeight, const char *str, int align, unsigned int color, int blend, unsigned int image, int layer, int priority, Addr s4, Addr s3);
 int Text_DrawFontGlyphs(GfxTextCmd *gfxTextCmd, Font *font, int perRow, int unused, int perPage, const char *str, const char *end, int baseCount, float x, float y, int first, int width);
-int Text_DrawFormatted(float x, float y, float sx, float sy, int charWidth, int charHeight, int fadeSpan, int charDelay, int time, int wrap, const char *str, int align, int color, int blend, unsigned int image, int layer, int priority, int s4, int s3);
+int Text_DrawFormatted(float x, float y, float sx, float sy, int charWidth, int charHeight, int fadeSpan, int charDelay, int time, int wrap, const char *str, int align, int color, int blend, unsigned int image, int layer, int priority, Addr s4, Addr s3);
 void Text_DrawFormattedVec(const Vec2 *origin, const Vec2 *scale, const Vec2 *clip, const char *format, int align, int color, int font, int style, int limit);
 int Text_DrawGlyphs(GfxTextCmd *cmd);
-int Text_DrawTwoColor(float x, float y, float sx, float sy, int charWidth, int charHeight, const char *str, int align, unsigned int topColor, unsigned int bottomColor, int blend, unsigned int image, int layer, int priority, int s5, int s4);
+int Text_DrawTwoColor(float x, float y, float sx, float sy, int charWidth, int charHeight, const char *str, int align, unsigned int topColor, unsigned int bottomColor, int blend, unsigned int image, int layer, int priority, Addr s5, Addr s4);
 void Text_DrawVec(const Vec2 *origin, const Vec2 *scale, const Vec2 *clip, const char *text, unsigned int color, int font, int style, int align);
 char *Text_Expand(const char *src, char *out, int size);
 int Text_GetNumberVar(int i);

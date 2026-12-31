@@ -11,17 +11,17 @@ typedef struct GuState {
 } GuState;
 extern GuState D_08AF2C84;
 
-static inline void sendWord(GuCtx *ctx, unsigned int word)
+static inline void sendWord(GuCtx *ctx, UAddr word)
 {
     *(ctx->current++) = word;
 }
 
-static inline void sendCommand(GuCtx *ctx, int cmd, int argument)
+static inline void sendCommand(GuCtx *ctx, int cmd, Addr argument)
 {
     *(ctx->current++) = (cmd << 24) | argument;
 }
 
-static inline void sendBuffer(GuCtx *ctx, int low, int high, unsigned int address, int width)
+static inline void sendBuffer(GuCtx *ctx, int low, int high, UAddr address, int width)
 {
     sendWord(ctx, (((address >> 24) & 0xF) << 16 | (high << 24)) | width);
     sendCommand(ctx, low, address & 0xFFFFFF);

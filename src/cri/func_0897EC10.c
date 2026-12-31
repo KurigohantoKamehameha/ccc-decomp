@@ -1,3 +1,5 @@
+#include "game/addr.h"
+
 typedef struct S S;
 struct S
 {
@@ -5,7 +7,7 @@ struct S
 };
 int func_0897B170(int, long long, long long, int, long long);
 int func_0897E820(int, int);
-long long func_0897C370(int, long long *);
+long long func_0897C370(Addr, long long *);
 long long func_0897EC10(struct S *s, long long a, long long b, int c, long long d)
 {
   long long tmp;

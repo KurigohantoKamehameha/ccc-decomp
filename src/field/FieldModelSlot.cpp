@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/bg_field_model.h"
 #include "game/color_anim_funcs.h"
 #include "game/field_model_slot_funcs.h"
@@ -26,7 +27,7 @@ void *FieldModelSlot_Ctor(void *slotArg)
     return slot;
 }
 
-void FieldModelSlot_Dtor(int slot, int flags)
+void FieldModelSlot_Dtor(Addr slot, int flags)
 {
     if (slot) {
         PaletteAnim_Dtor(&((BgFieldModel *)slot)->paletteAnim, 2);

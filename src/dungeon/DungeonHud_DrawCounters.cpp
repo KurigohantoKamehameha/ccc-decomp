@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/color.h"
 #include "game/dungeon_hud.h"
 #include "game/save.h"

@@ -1,3 +1,5 @@
+#include "game/addr.h"
+
 struct Info
 {
   int f00;
@@ -50,7 +52,7 @@ extern int func_0897C4D0(int, int);
 extern void func_0897C538(int, long long);
 extern void func_0897C5C4(int, int);
 extern long long func_0897750C(long long);
-extern int func_0897AF9C(int, int, const char *, long long, long long, int, long long);
+extern int func_0897AF9C(int, int, const char *, long long, long long, Addr, long long);
 extern void func_08977A9C(struct Group *, struct Item *);
 extern void func_089777E0(struct Item *, int);
 int func_08977B2C(struct Group *group)

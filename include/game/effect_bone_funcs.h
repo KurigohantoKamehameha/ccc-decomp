@@ -1,6 +1,8 @@
 #ifndef GAME_EFFECT_BONE_FUNCS_H
 #define GAME_EFFECT_BONE_FUNCS_H
 
+#include "game/addr.h"
+
 typedef struct BoneModel BoneModel;
 typedef struct Mat4 Mat4;
 typedef struct Target Target;

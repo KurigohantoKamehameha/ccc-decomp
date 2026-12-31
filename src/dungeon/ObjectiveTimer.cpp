@@ -2,6 +2,7 @@
 #include "gamepad_light.h"
 #include "subtitles.h"
 #endif
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/actor_funcs.h"
 #include "game/actor_kinds.h"
@@ -130,7 +131,7 @@ void ObjectiveTimer_Update(void)
             break;
         }
         {
-            int next = DungeonNext_Get();
+            Addr next = DungeonNext_Get();
             if (next) {
                 DungeonNext_Hide((DungeonNext *)next);
             }

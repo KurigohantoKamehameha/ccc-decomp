@@ -1,6 +1,7 @@
 #ifndef GAME_BACKLOG_FUNCS_H
 #define GAME_BACKLOG_FUNCS_H
 
+#include "game/addr.h"
 #include "game/bool.h"
 
 typedef struct Backlog Backlog;
@@ -21,16 +22,16 @@ void Backlog_Destroy(void);
 void Backlog_DestroyInstance(void);
 void Backlog_DestroyInstanceTrap(void);
 void Backlog_Draw(Backlog *o);
-void Backlog_Dtor(int param_1, unsigned int param_2);
+void Backlog_Dtor(Addr param_1, unsigned int param_2);
 void Backlog_EndBlock(int a);
-int Backlog_Get(void);
+Addr Backlog_Get(void);
 int Backlog_IsOpen(void);
-int Backlog_IsShown(int unused);
+int Backlog_IsShown(Addr unused);
 void Backlog_LoadMob(Backlog *backlog);
 void Backlog_Open(Backlog *s);
 void Backlog_OpenCurrent(void);
-int Backlog_Push(Backlog *o, int a, int b);
-void Backlog_SetBuffer(Backlog *p0, int log);
+int Backlog_Push(Backlog *o, Addr a, int b);
+void Backlog_SetBuffer(Backlog *p0, Addr log);
 void Backlog_SetCurrentBuffer(int a);
 void Backlog_Update(Backlog *s);
 #ifdef __cplusplus

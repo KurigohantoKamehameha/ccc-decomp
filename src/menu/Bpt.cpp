@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/by_language.h"
 #include "game/tex_ref.h"
 #include "game/tex_bank_funcs.h"
@@ -92,7 +93,7 @@ void Bpt_Init(Bpt *bpt)
     Task_SetEnabled((Task *)bpt, 0);
 }
 
-void Bpt_Start(Bpt *bpt, unsigned int text, unsigned int icon, int unused)
+void Bpt_Start(Bpt *bpt, UAddr text, unsigned int icon, int unused)
 {
     unsigned int tiles;
 

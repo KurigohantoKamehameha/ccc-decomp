@@ -60,9 +60,9 @@ void Dialog_Unload(void)
 }
 }
 
-int Dialog_GetError(void)
+Addr Dialog_GetError(void)
 {
-    int dialog;
+    Addr dialog;
     if (Binder_Get()->usesNotice == 0) {
         dialog = (Addr)SystemDialogOf();
         if (!dialog)
@@ -95,7 +95,7 @@ void Dialog_Open(int text, int noPause, int mode)
     FieldDialog_Open(dialog, text, noPause, mode);
 }
 
-void Dialog_OpenItem(int text, int noPause, int mode)
+void Dialog_OpenItem(Addr text, int noPause, int mode)
 {
     FieldDialog *dialog = FieldDialog_Get();
     if (!dialog)

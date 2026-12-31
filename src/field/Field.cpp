@@ -298,7 +298,7 @@ void Field_LoadLevelData(void)
     }
 }
 
-int Field_LoadTexture(int id, int name)
+int Field_LoadTexture(int id, Addr name)
 {
     int result = TexBank_Load((char *)name, id, 0);
     return result;
@@ -306,9 +306,9 @@ int Field_LoadTexture(int id, int name)
 
 int Field_LoadLists(void)
 {
-    int dirList = (Addr)File_Load((const char *)("field_new/FieldLoadList.bin"), 0, 0, -1, 0, 0);
+    Addr dirList = (Addr)File_Load((const char *)("field_new/FieldLoadList.bin"), 0, 0, -1, 0, 0);
     g_FieldDirList = dirList;
-    int fileList = (Addr)File_Load((const char *)("field_new/FieldLoadListTable.bin"), 0, 0, -1, 0, 0);
+    Addr fileList = (Addr)File_Load((const char *)("field_new/FieldLoadListTable.bin"), 0, 0, -1, 0, 0);
     g_FieldFileList = (FieldFileList *)fileList;
     return 0x1;
 }
@@ -455,7 +455,7 @@ void Field_MakeSubMapPakName(FieldMapPack *fieldMapPack, int areaId, char *out, 
 
 int Field_IsMapPakReady(void)
 {
-    int bgField;
+    Addr bgField;
     int ready;
 
     bgField = BgField_Get();
@@ -468,7 +468,7 @@ int Field_IsMapPakReady(void)
 
 void Field_RequestSubMapPak(int areaId, int p1, int p2)
 {
-    int bgField = BgField_Get();
+    Addr bgField = BgField_Get();
     if (bgField == 0) {
         return;
     }
@@ -484,7 +484,7 @@ void Field_ReleaseSubMapPak(void)
 
 int Field_IsSubMapPakReady(void)
 {
-    int bgField;
+    Addr bgField;
     int ready;
 
     bgField = BgField_Get();
@@ -511,7 +511,7 @@ void Field_ReleaseMapResources(void)
 
 int Field_LoadParamList(void)
 {
-    int table = (Addr)File_Load((const char *)("field_new/FieldParamList.bin"), 0, 0, -1, 0, 0);
+    Addr table = (Addr)File_Load((const char *)("field_new/FieldParamList.bin"), 0, 0, -1, 0, 0);
     g_FieldParamTable = table;
     return 0x1;
 }
@@ -788,7 +788,7 @@ void Field_PlayEncounterEffectStub(void *arg0, int arg1)
 {
 }
 
-int Field_Get(void)
+Addr Field_Get(void)
 {
     return (Addr)g_FieldScene;
 }
@@ -805,7 +805,7 @@ unsigned char Field_GetSkipNext(void)
 
 int Field_IsActive(void)
 {
-    int scene = Field_Get();
+    Addr scene = Field_Get();
     return (scene != 0);
 }
 
@@ -816,7 +816,7 @@ void Field_Destroy(void)
 
 void Field_Unload(void)
 {
-    int scene = Field_Get();
+    Addr scene = Field_Get();
     if (scene == 0) {
         return;
     }
@@ -834,10 +834,10 @@ void Field_Exit(void)
     GameFlow_RequestNext((GameFlow *)GameFlow_Get());
 }
 
-int Field_GetInfo(void)
+Addr Field_GetInfo(void)
 {
     FieldScene *scene;
-    int result;
+    Addr result;
 
     scene = (FieldScene *)Field_Get();
     result = 0;
@@ -898,7 +898,7 @@ void Field_SetPointTable(int table)
     }
 }
 
-void Field_SetPointNames(int names)
+void Field_SetPointNames(Addr names)
 {
     FieldScene *scene = (FieldScene *)Field_Get();
     if (scene != 0) {
@@ -907,10 +907,10 @@ void Field_SetPointNames(int names)
     }
 }
 
-int Field_GetPoint(int index, int out)
+Addr Field_GetPoint(int index, Addr out)
 {
-    int scene;
-    int result;
+    Addr scene;
+    Addr result;
 
     scene = Field_Get();
     result = 0;
@@ -920,9 +920,9 @@ int Field_GetPoint(int index, int out)
     return result;
 }
 
-int Field_FindPoint(int name)
+int Field_FindPoint(Addr name)
 {
-    int scene;
+    Addr scene;
     int result;
 
     scene = Field_Get();
@@ -953,7 +953,7 @@ void Field_SetArea(int areaId)
 
 void Field_SetEnabled(unsigned char enabled, int skip)
 {
-    int scene = Field_Get();
+    Addr scene = Field_Get();
     if (scene)
         FieldScene_SetEnabled((FieldScene *)scene, enabled, skip);
 }
@@ -1024,7 +1024,7 @@ void Field_SetScriptTable(int table)
 
 int Field_RunScript(int scriptId)
 {
-    int scene;
+    Addr scene;
     int result;
 
     scene = Field_Get();
@@ -1035,9 +1035,9 @@ int Field_RunScript(int scriptId)
     return result;
 }
 
-void Field_StartBattle(int player, int enemy, int p2, int p3, float angle)
+void Field_StartBattle(Addr player, Addr enemy, int p2, int p3, float angle)
 {
-    int scene = Field_Get();
+    Addr scene = Field_Get();
     if (scene == 0) {
         return;
     }
@@ -1053,7 +1053,7 @@ void Field_StartBattle(int player, int enemy, int p2, int p3, float angle)
 BattleParam Field_GetBattleParam(void)
 {
     BattleParam param;
-    int scene = Field_Get();
+    Addr scene = Field_Get();
     int k;
     if (scene == 0) {
         param.outcome = 0;
@@ -1130,7 +1130,7 @@ void Field_ClearFade(void)
 
 int Field_UpdateFade(void)
 {
-    int scene;
+    Addr scene;
 
     scene = Field_Get();
     if (scene != 0) {
@@ -1141,7 +1141,7 @@ int Field_UpdateFade(void)
 
 int Field_HasNoFade(void)
 {
-    int scene;
+    Addr scene;
 
     scene = Field_Get();
     if (scene != 0) {
@@ -1185,7 +1185,7 @@ void Field_UpdateObjectiveTimer(void)
 
 void Field_ShowObjective(void)
 {
-    int dungeonNext;
+    Addr dungeonNext;
 
     dungeonNext = DungeonNext_Get();
     if ((dungeonNext != 0) && (g_ObjectiveTimerState != OBJECTIVE_TIMER_SHOWN) &&
@@ -1207,7 +1207,7 @@ void Field_HideObjective(void)
 
 void Field_ShowObjectiveBriefly(void)
 {
-    int dungeonNext;
+    Addr dungeonNext;
 
     dungeonNext = DungeonNext_Get();
     if ((dungeonNext != 0) && (g_ObjectiveTimerState != OBJECTIVE_TIMER_START_BRIEF) &&

@@ -1,6 +1,8 @@
 #ifndef GAME_EFFECT_RENDER_FUNCS_H
 #define GAME_EFFECT_RENDER_FUNCS_H
 
+#include "game/addr.h"
+
 typedef struct Particle Particle;
 
 #ifdef __cplusplus
@@ -14,7 +16,7 @@ void EffectRender_ClearTexture(void);
 void EffectRender_End(void);
 void *EffectRender_GetContext(void);
 void EffectRender_ResetColor(void);
-int EffectRender_ResetDepth(void);
+Addr EffectRender_ResetDepth(void);
 void EffectRender_ResetState(void);
 void EffectRender_ResetTexCount(void);
 void EffectRender_SetDepthTest(Particle *particle, unsigned int depthTest);

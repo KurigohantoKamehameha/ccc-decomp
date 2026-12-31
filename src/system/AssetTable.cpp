@@ -24,7 +24,7 @@ void AssetTable_Create(int count)
     }
 }
 
-void AssetTable_SetModel(int model, int index)
+void AssetTable_SetModel(Addr model, int index)
 {
     if ((index < g_AssetModelCount) == 0) {
         return;
@@ -43,7 +43,7 @@ int AssetTable_GetModel(int index)
     return ret;
 }
 
-void AssetTable_SetCollision(int collision, int index)
+void AssetTable_SetCollision(Addr collision, int index)
 {
     if ((index < g_AssetCollisionCount) == 0) {
         return;

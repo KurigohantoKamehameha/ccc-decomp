@@ -100,7 +100,7 @@ int Movie_ReadSectors(void *buf, int sectors, void *arg2)
     return readSize / size;
 }
 
-int Movie_Play(int name)
+int Movie_Play(Addr name)
 {
     Frame_End();
     if (!(g_Sound == 0)) {
@@ -218,7 +218,7 @@ int Movie_UnloadModules(void)
     return -1;
 }
 
-int Movie_CheckBuffered(int *time, int ring, int sync)
+int Movie_CheckBuffered(int *time, Addr ring, Addr sync)
 {
     int result;
     if (g_MovieHasAudio == 1) {
@@ -252,7 +252,7 @@ int Movie_CheckReadDone(void *sync)
     return -1;
 }
 
-int Movie_CheckEndFlag(int sync)
+int Movie_CheckEndFlag(Addr sync)
 {
     int flags;
     MovieSync_GetFlags((MovieSync *)sync, &flags);
@@ -327,7 +327,7 @@ end:
     return ret;
 }
 
-int Movie_QueryStream(void *mpeg, int p1, int *size, int *offset)
+int Movie_QueryStream(void *mpeg, Addr p1, int *size, int *offset)
 {
     char buf[0x800];
     int result = 0;
@@ -549,7 +549,7 @@ fail:
     return -1;
 }
 
-int Movie_DecodeAudio(unsigned int mpeg, int stream, int time, int isFirst)
+int Movie_DecodeAudio(UAddr mpeg, Addr stream, Addr time, int isFirst)
 {
     int result;
     unsigned char attr[4];
@@ -627,7 +627,7 @@ end:
     return result;
 }
 
-int Movie_StopVideo(unsigned int mpeg, unsigned int *time)
+int Movie_StopVideo(UAddr mpeg, unsigned int *time)
 {
     int result;
     unsigned int buffer;
@@ -749,7 +749,7 @@ int Movie_ConvertFrame(MovieVideo *movieVideo, void *src)
     return ret;
 }
 
-int Movie_InitFrameBuffer(MovieVideo *movieVideo, void *mpeg, int count, int format, int sync)
+int Movie_InitFrameBuffer(MovieVideo *movieVideo, void *mpeg, int count, int format, Addr sync)
 {
     int ret = 0, i, size;
     char *base;

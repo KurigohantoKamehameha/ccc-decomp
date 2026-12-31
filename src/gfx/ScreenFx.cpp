@@ -20,7 +20,7 @@ inline int Min(int a, int b)
     return a > b ? b : a;
 }
 
-void ScreenFx_DrawToBuffer(void *buffer, int bufferWidth, int srcOffset, int size, int x, int y)
+void ScreenFx_DrawToBuffer(void *buffer, int bufferWidth, Addr srcOffset, int size, int x, int y)
 {
     int i, width;
     sceGuTexImage(0, size, size, size, (char *)sceGeEdramGetAddr() + srcOffset);
@@ -50,7 +50,7 @@ inline int Conv(int a, int b)
     return a * b / 512;
 }
 
-void ScreenFx_DrawRect(int buffer, int bufferWidth, int srcOffset, int size, Rect *dst, Rect *src)
+void ScreenFx_DrawRect(Addr buffer, int bufferWidth, int srcOffset, int size, Rect *dst, Rect *src)
 {
     sceGuTexImage(0, size, size, size, (char *)sceGeEdramGetAddr() + srcOffset);
     sceGuDrawBufferList((void *)g_GuPixelFormat, (int *)buffer, bufferWidth);
@@ -127,7 +127,7 @@ void ScreenFx_BlurInto(void *dst, int stride, int src, int srcWidth, int offsetX
     sceGuScissor(0, 0, 480, 272);
 }
 
-void ScreenFx_Smooth(int addr, int size, int count)
+void ScreenFx_Smooth(Addr addr, int size, int count)
 {
     int i, j, rows, h;
     short step;
@@ -314,17 +314,17 @@ void ScreenFx_DrawWave(void)
     FieldScreen_DrawWave();
 }
 
-int ScreenFx_GetBarModePtr(void)
+Addr ScreenFx_GetBarModePtr(void)
 {
     return (Addr)FieldScreen_GetBarModePtr();
 }
 
-int ScreenFx_GetScriptVar14Ptr(void)
+Addr ScreenFx_GetScriptVar14Ptr(void)
 {
     return (Addr)FieldScreen_GetScriptVar14Ptr();
 }
 
-int ScreenFx_GetScriptVar15Ptr(void)
+Addr ScreenFx_GetScriptVar15Ptr(void)
 {
     return (Addr)FieldScreen_GetScriptVar15Ptr();
 }

@@ -131,13 +131,13 @@ void AreaShape_DeleteWithObj(AreaShape *areaShape)
 
 void AreaShape_DeleteById(int id)
 {
-    int shape = (Addr)AreaShape_FindById(id);
+    Addr shape = (Addr)AreaShape_FindById(id);
     AreaShape_DeleteWithObj((AreaShape *)shape);
 }
 
 void AreaShape_DeleteByFieldObj(FieldObj *fieldObj)
 {
-    int shape = (Addr)AreaShape_FindByFieldObj(fieldObj);
+    Addr shape = (Addr)AreaShape_FindByFieldObj(fieldObj);
     AreaShape_Delete((AreaShape *)shape);
 }
 

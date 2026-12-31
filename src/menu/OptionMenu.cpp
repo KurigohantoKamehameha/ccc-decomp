@@ -300,7 +300,7 @@ void OptionMenu_SetStageParts(OptionMenu *optionMenu)
 
 void OptionMenu_ApplyVolume(OptionMenu *optionMenu, SaveConfig *saveConfig)
 {
-    int unused = (Addr)optionMenu;
+    Addr unused = (Addr)optionMenu;
     SaveConfig *config = saveConfig;
     Sound_SetBgmLevel(g_Sound, ((config->bgmVolume & 0xFF) & 0xFF));
     Sound_SetVoiceLevel(g_Sound, ((config->voiceVolume & 0xFF) & 0xFF));

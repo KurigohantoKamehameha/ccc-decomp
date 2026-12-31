@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/cha_data_funcs.h"
 #include "game/cha_data_globals.h"
@@ -25,12 +26,12 @@ void CharaTable_Load(void)
     }
 }
 
-char *ChaData_Text0(int index)
+char *ChaData_Text0(Addr index)
 {
     if (index < 0 || index >= 0x212)
         return 0;
     char *text = g_ChaDataText;
-    int count = index * 5;
+    Addr count = index * 5;
     for (; count != 0; count--) {
         while (*text++) {
         }
@@ -77,12 +78,12 @@ char *ChaData_Text3(int i)
     return p;
 }
 
-char *ChaData_Text4(int i)
+char *ChaData_Text4(Addr i)
 {
     if (i < 0 || i >= 0x212)
         return 0;
     char **chaDataText = &g_ChaDataText;
-    int n = i * 5 + 4;
+    Addr n = i * 5 + 4;
     char *p = *chaDataText;
     for (; n != 0; n--)
         while (*p++)

@@ -1,6 +1,8 @@
 #ifndef GAME_EVENT_FUNCS_H
 #define GAME_EVENT_FUNCS_H
 
+#include "game/addr.h"
+
 typedef struct Actor Actor;
 typedef struct Event Event;
 typedef struct EventPicture EventPicture;
@@ -26,7 +28,7 @@ void Event_DrawPictures(Event *o);
 void Event_Dtor(Event *event, int flag);
 EventPicture *Event_FindPicture(Event *event, int id);
 void Event_RequestOutfitPak(Event *e, int kind);
-int Event_Get(void);
+Addr Event_Get(void);
 int Event_HasEffectFile(Event *o, int id);
 void Event_HideActors(Event *event);
 void Event_HidePicture(Event *e, int id);

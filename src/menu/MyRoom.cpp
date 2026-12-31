@@ -186,7 +186,7 @@ int MyRoom_IsReady(void)
     return g_MyRoom->ready;
 }
 
-int MyRoom_Get(void)
+Addr MyRoom_Get(void)
 {
     return (Addr)g_MyRoom;
 }
@@ -402,7 +402,7 @@ int MyRoom_HasFlag7D(MyRoom *myRoom)
     return 0x1;
 }
 
-void MyRoom_StartClose(int room)
+void MyRoom_StartClose(Addr room)
 {
     Layout_PlayMotion((Layout *)(room + 80), 0x5, 0x1, 0);
     MyRoom_SetPhase((MyRoom *)(room + 272), 0x2);
@@ -889,7 +889,7 @@ int MyRoom_IsPlayerItem(MyRoom *myRoom, int costumeId)
 
 int MyRoom_HasAccessory(MyRoom *myRoom)
 {
-    int player = (Addr)Actor_FindById(g_Save.playerId);
+    Addr player = (Addr)Actor_FindById(g_Save.playerId);
     if (player == 0) {
         return 0;
     }
@@ -899,7 +899,7 @@ int MyRoom_HasAccessory(MyRoom *myRoom)
 
 int MyRoom_HasOtherCostume(MyRoom *myRoom)
 {
-    int player = (Addr)Actor_FindById(g_Save.playerId);
+    Addr player = (Addr)Actor_FindById(g_Save.playerId);
     if (player == 0) {
         return 0;
     }
@@ -2367,7 +2367,7 @@ void MyRoom_DrawPage10(MyRoom *myRoom)
             else if (myRoom->legPickerActive)
                 selected = cursor->legColumn * 6 + cursor->legRow;
             bool isWorn = false;
-            int player = (Addr)Actor_FindById(g_Save.playerId);
+            Addr player = (Addr)Actor_FindById(g_Save.playerId);
             if (player) {
                 switch (myRoom->mode) {
                 case 6:

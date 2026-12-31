@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/item_param.h"
 #include "game/command_funcs.h"
 
@@ -11,7 +12,7 @@ extern char D_08A2E2A0[];
 #define BUFFER 0x8a2e2a0
 #endif
 
-unsigned int Command_FormatBoostMp(EquipParam *equip)
+UAddr Command_FormatBoostMp(EquipParam *equip)
 {
     unsigned int maxMp;
 

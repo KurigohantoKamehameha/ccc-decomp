@@ -9,7 +9,7 @@ extern GuState D_08AF2C84;
 static inline void sendCommandf(int cmd, float argument){ union { float f; unsigned int i; } t; t.f = argument; sendCommandi(cmd, t.i >> 8); }
 void* sceGuGetMemory(int size){
  GuCtx* c = gu; unsigned int* orig_ptr = c->current; unsigned int* new_ptr = (unsigned int*)(((UAddr)orig_ptr) + ((size + 3) & ~3) + 8);
- unsigned int hi = (16 << 24) | ((((UAddr)new_ptr) >> 24) & 0xf) << 16;
- unsigned int lo = (8 << 24) | (((UAddr)new_ptr) & 0xffffff);
+ UAddr hi = (16 << 24) | ((((UAddr)new_ptr) >> 24) & 0xf) << 16;
+ UAddr lo = (8 << 24) | (((UAddr)new_ptr) & 0xffffff);
  c->current = new_ptr; orig_ptr[0] = hi; orig_ptr[1] = lo;
  return orig_ptr + 2; }

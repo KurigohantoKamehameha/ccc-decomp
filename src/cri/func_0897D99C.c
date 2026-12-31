@@ -1,3 +1,5 @@
+#include "game/addr.h"
+
 struct Config { int kind; char *name; int f08; int handle; void (*select)(void); };
 extern int D_08AF150C, D_08AF1530, D_08AF1510[8];
 extern char D_08AF1534[0x1000];

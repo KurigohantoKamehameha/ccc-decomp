@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/actor_actions.h"
 #include "game/actor_funcs.h"
 #include "game/area_shape_funcs.h"
@@ -49,7 +50,7 @@ inline void GetPointAt(Actor *actor, int k, Vec3WA &o, float a, float b, float c
     Actor_ResolvePosition(actor, k, &o, a, b, c);
 }
 
-FORCE_INLINE void SetResult(Script *script, int value)
+FORCE_INLINE void SetResult(Script *script, Addr value)
 {
     script->res = value;
     script->res2 = value;

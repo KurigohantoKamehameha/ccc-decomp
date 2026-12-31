@@ -181,7 +181,7 @@ void ActorMgr_EndShadows(void *arg)
 void ActorMgr_DrawBlobShadows(void)
 {
     Mat4 matrix;
-    int saved = (Addr)sceGuGetAllStatus();
+    Addr saved = (Addr)sceGuGetAllStatus();
     sceGuDisable(9);
     sceGuDisable(5);
     sceGuBlendFunc(0, 2, 3, 0, 0);

@@ -257,7 +257,7 @@ int Sound_PlaySe(Sound *sound, int bank, int program, int tone, unsigned char si
     return SeVoice_Play(sound->banks[bank], program, tone, fade, volume, pan, single);
 }
 
-int Sound_PlaySeAtPos(int sound, int id, void *pos, float near, float far, float volNear, float volFar)
+int Sound_PlaySeAtPos(Addr sound, int id, void *pos, float near, float far, float volNear, float volFar)
 {
     int handle = Sound_PlaySeIndex((Sound *)sound, id, 0, 0, FULL_VOLUME, CENTER_PAN);
     if (handle)
@@ -297,7 +297,7 @@ inline void SetVec4(Vec4A &v, float x, float y, float z, float w)
     v.w = w;
 }
 
-void Sound_UpdateSePos(Sound *sound, int handle, const Vec3 *pos, float near, float far, float volNear, float volFar)
+void Sound_UpdateSePos(Sound *sound, Addr handle, const Vec3 *pos, float near, float far, float volNear, float volFar)
 {
     if (!handle)
         return;
@@ -329,7 +329,7 @@ void Sound_UpdateSePos(Sound *sound, int handle, const Vec3 *pos, float near, fl
     Sound_SetSePan(sound, handle, (int)pan);
 }
 
-void Sound_ReleaseSe(int unused, int id, int fade)
+void Sound_ReleaseSe(Addr unused, int id, int fade)
 {
     if (id)
         Sound_StopNote(id, fade);
@@ -365,7 +365,7 @@ void Sound_FadeSeVolume(Sound *sound, void *handle, int volume, int frames)
     }
 }
 
-void Sound_SetSePan(Sound *sound, int handle, int pan)
+void Sound_SetSePan(Sound *sound, Addr handle, int pan)
 {
     int value = pan;
     if (handle) {
@@ -402,7 +402,7 @@ void Sound_StopEffects(Sound *sound)
     sound->queuedPan = CENTER_PAN;
 }
 
-void Sound_StopVoiceById(int sound, int id, int fadeFrames)
+void Sound_StopVoiceById(Addr sound, int id, int fadeFrames)
 {
     if (Sound_IsVoicePlaying((Sound *)sound, id) != 0) {
         Sound_StopVoice((Sound *)sound, ((Sound *)sound)->voiceIds[id], fadeFrames);
@@ -423,7 +423,7 @@ void Sound_StopVoice(Sound *sound, int channel, int fadeFrames)
     }
 }
 
-void Sound_SetStreamVolume(int soundArg, int channel, int fadeFrames, int volume)
+void Sound_SetStreamVolume(Addr soundArg, int channel, int fadeFrames, int volume)
 {
     Sound *sound = (Sound *)soundArg;
     if (Sound_IsStreamPlaying(sound, channel) != 0 && sound->fades[channel].mode == SOUND_FADE_NONE) {
@@ -727,12 +727,12 @@ void Sound_Update(Sound *sound)
     SeVoice_UpdateFinished();
 }
 
-void Sound_PlaySeAt(int p0, int p1, float arg2, float arg3, float arg4, float arg5)
+void Sound_PlaySeAt(int p0, Addr p1, float arg2, float arg3, float arg4, float arg5)
 {
     Sound_PlaySeAtPos((Addr)g_Sound, p0, (void *)p1, arg2, arg3, arg4, arg5);
 }
 
-int SoundBank_FindByName(int name)
+int SoundBank_FindByName(Addr name)
 {
     int *filePtr;
     int index;
@@ -766,7 +766,7 @@ extern "C" {
 extern const struct VoiceEntry D_08A027DC[UNSIZED];
 }
 
-int Sound_PlayVoice(Sound *sound, int id, int channel, unsigned char resume, int fade, int volume)
+int Sound_PlayVoice(Sound *sound, Addr id, int channel, unsigned char resume, int fade, int volume)
 {
     if (id < 0 || id >= VOICE_COUNT)
         return PLAY_VOICE_FAILED;

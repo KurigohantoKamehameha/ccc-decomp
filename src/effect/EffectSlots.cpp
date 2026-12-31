@@ -135,7 +135,7 @@ Effect *EffectSlots_Attach(Actor *actor, int id, int bone, int mode, float range
 
 int EffectSlots_IsEventEffect(void *effect)
 {
-    int event;
+    Addr event;
     int hasFile;
     int result;
 
@@ -235,7 +235,7 @@ void EffectSlots_DeleteEventEffects(void)
     }
 }
 
-void EffectSlots_DeleteByTarget(int target)
+void EffectSlots_DeleteByTarget(Addr target)
 {
     int i;
     EffectSlot *slot;
@@ -312,7 +312,7 @@ Effect *EffectSlots_GetByActor(const char *name, int nth)
 {
     int count = 0;
     Effect *effect = 0;
-    int actor = (Addr)Actor_FindByName(name);
+    Addr actor = (Addr)Actor_FindByName(name);
     int i;
     for (i = 0; i < 0x24; i++) {
         if (g_EffectSlots[i].effect && g_EffectSlots[i].effect->target == (void *)actor) {

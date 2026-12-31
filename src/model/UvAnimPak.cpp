@@ -38,7 +38,7 @@ inline UvAnimPakEntry *NewPool(int c)
 {
     UvAnimPakEntry *element = 0;
     int n;
-    int p = (Addr)New((n = c) * sizeof(UvAnimPakEntry) + g_ArrayHeaderSize);
+    Addr p = (Addr)New((n = c) * sizeof(UvAnimPakEntry) + g_ArrayHeaderSize);
     if (p) {
         int zd = g_ArrayHeaderSize;
         element = (UvAnimPakEntry *)func_0898854C((char *)(p + zd), n, sizeof(UvAnimPakEntry), UvAnimData_Ctor, 0);

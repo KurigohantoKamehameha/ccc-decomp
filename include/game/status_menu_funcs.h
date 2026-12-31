@@ -1,6 +1,7 @@
 #ifndef GAME_STATUS_MENU_FUNCS_H
 #define GAME_STATUS_MENU_FUNCS_H
 
+#include "game/addr.h"
 #include "game/bool.h"
 #include "game/screen_state.h"
 
@@ -31,7 +32,7 @@ int StatusMenu_IsReady(void);
 void StatusMenu_LoadAssets(StatusMenu *menu);
 void StatusMenu_LoadPack(StatusMenu *menu);
 void StatusMenu_PositionSurfaces(StatusMenu *statusMenu);
-void StatusMenu_ReleaseExtraPanel(int unused);
+void StatusMenu_ReleaseExtraPanel(Addr unused);
 void StatusMenu_ReleaseGauges(StatusPlayerPanel *panel);
 void StatusMenu_ReleasePack(StatusMenu *menu);
 void StatusMenu_ReleaseServantGauges(StatusServantPanel *panel);

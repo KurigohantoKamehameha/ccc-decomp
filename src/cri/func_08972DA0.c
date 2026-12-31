@@ -1,8 +1,9 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 struct Binder { char pad00[0x18]; int kind; char pad1C[0xC]; const char *dir; };
 struct Info { int f[5]; int size; int f18; int found; };
 extern const char D_08A22000[UNSIZED];
-extern void *memset(void *, int, unsigned);
+extern void *memset(void *, int, UAddr);
 extern void func_08984A78(int, const char *, int);
 extern int func_0896EB50(void);
 extern void func_08972A78(struct Binder *, const char *, struct Info *, int *);

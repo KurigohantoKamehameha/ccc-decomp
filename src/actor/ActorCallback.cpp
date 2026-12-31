@@ -26,7 +26,7 @@ void ActorCallback_Dtor(ActorCallback *callback, int f)
     }
 }
 
-void ActorCallback_Set(ActorCallback *callback, Actor *owner, int handler)
+void ActorCallback_Set(ActorCallback *callback, Actor *owner, Addr handler)
 {
     callback->owner = (Addr)owner;
     callback->handler = handler;

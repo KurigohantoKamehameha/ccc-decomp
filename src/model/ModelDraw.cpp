@@ -39,7 +39,7 @@ void Model_SetUvAnim(Model *model, int *anim)
     model->uvAnim = anim;
 }
 
-void Model_SetColorAnim(Model *model, int anim)
+void Model_SetColorAnim(Model *model, Addr anim)
 {
     model->colorAnim = (void *)anim;
 }
@@ -120,27 +120,27 @@ void Model_CopyAnims(Model *model, Model *model2)
     model->materialAnim = model2->materialAnim;
 }
 
-int Model_FindTexture(void *model, int name)
+Addr Model_FindTexture(void *model, Addr name)
 {
     return Model_GetTexture((Model *)model, Model_FindTextureIndex((Model *)model, (const char *)name));
 }
 
-int Model_FindTextureLike(Model *model, const char *name)
+Addr Model_FindTextureLike(Model *model, const char *name)
 {
     return Model_GetTexture(model, Model_FindTextureIndexLike(model, name));
 }
 
-int Model_GetTexture(Model *model, int i)
+Addr Model_GetTexture(Model *model, int i)
 {
-    int result = 0;
+    Addr result = 0;
     if (((ModelData *)model->data) && i >= 0 && i < ((ModelData *)model->data)->textureCount)
         result = (Addr)TexRef_GetTexture(&((TexRef *)model->textures)[i]);
     return result;
 }
 
-int Model_GetTextureAt(Model *model, int i)
+Addr Model_GetTextureAt(Model *model, int i)
 {
-    int result = 0;
+    Addr result = 0;
     if (((ModelData *)model->data) && i >= 0 && i < ((ModelData *)model->data)->textureCount)
         result = (Addr)TexRef_GetTexture(&((TexRef *)model->textures)[i]);
     return result;
@@ -232,7 +232,7 @@ void Model_SetMaterialAlpha(Model *model, int i, unsigned char alpha)
         ((ModelMaterialCmds *)model->materials)[i].alpha = alpha;
 }
 
-void Model_SetMaterialAlphaByName(Model *model, int name, unsigned char alpha)
+void Model_SetMaterialAlphaByName(Model *model, Addr name, unsigned char alpha)
 {
     Model_SetMaterialAlpha(model, Model_FindMaterialIndex(model, (const char *)name), alpha);
 }
@@ -295,7 +295,7 @@ void Model_CreateTextures(Model *model)
         }
         int i;
         int b;
-        int r;
+        Addr r;
         i = 0;
         if (i < data->textureCount) {
             b = 0;
@@ -304,7 +304,7 @@ void Model_CreateTextures(Model *model)
                 r = ((Addr)((ModelTexture *)((char *)data->textures + b))->texture);
                 if (r && !*(int *)((char *)((int *)data->textureResources) + c)) {
                     h.Loop(i, b, c);
-                    int v = (Addr)TexBank_CreateResource((Texture *)r);
+                    Addr v = (Addr)TexBank_CreateResource((Texture *)r);
                     data = ((ModelData *)model->data);
                     c = h.c;
                     *(int *)((char *)((int *)data->textureResources) + c) = v;
@@ -362,7 +362,7 @@ int Model_GetPaletteKind(Model *model, int i)
     return r;
 }
 
-int Model_GetPaletteFormat(Model *model, int i)
+Addr Model_GetPaletteFormat(Model *model, int i)
 {
     int r = -1;
     Texture *texture = (Texture *)Model_GetTextureAt(model, i);
@@ -377,7 +377,7 @@ void Model_MakePaletteGray(Model *model, int i)
     if (i >= 0 && i < n) {
         Texture *texture = (Texture *)Model_GetTexture(model, i);
         if (texture && ((Palette *)texture->palette)) {
-            int a = Model_GetPaletteKind(model, i);
+            Addr a = Model_GetPaletteKind(model, i);
             Palette_ToGray(
                 (void *)a, (void *)Model_GetPaletteFormat(model, i), (*(int *)&((Palette *)texture->palette)->colors));
         }
@@ -535,7 +535,7 @@ int Model_EmitMaterial(Model *model, int idx)
 {
     Mat44 uvMat;
     unsigned int color;
-    unsigned int texture;
+    UAddr texture;
     unsigned char hasAlpha = 0;
     ModelMaterial *mat = &((ModelData *)model->data)->materials[idx];
     model->alpha = 0xFF;
@@ -660,7 +660,7 @@ static inline void PutFog(float n, float f, int color)
     *(int *)*g_RenderQueue = 0;
 }
 
-static inline void PutCall(int list)
+static inline void PutCall(Addr list)
 {
     CallCmd *cmd = (CallCmd *)*g_RenderQueue;
     cmd->op = QUEUE_CALL_LIST;
@@ -872,12 +872,12 @@ int Model_PatchMaterialCmd(Model *o, unsigned int *cmd, int idx, unsigned char *
         int tex = material->texture;
         if (tex != -1) {
             if (o->materialAnim) {
-                int id;
+                Addr id;
                 data = (ModelData *)o->data;
                 ModelTexture *nm = &data->textures[tex];
                 float texTime = o->materialTime;
                 id = 0;
-                if (MaterialAnim_GetValue((ModelTexture *)o->materialAnim, nm, (unsigned int *)(&id), texTime)) {
+                if (MaterialAnim_GetValue((ModelTexture *)o->materialAnim, nm, (UAddr *)(&id), texTime)) {
                     TexRef_SetTexture(&((TexRef *)o->textures)[material->texture], (void *)id);
                     cmd = TexRef_WriteImageCmds(&((TexRef *)o->textures)[material->texture], cmd, 0);
                     TexRef_WriteClutCmds(&((TexRef *)o->textures)[material->texture], cmd);
@@ -1030,7 +1030,7 @@ void Model_StartBoneTween(
     model->flags |= MODEL_BONE_TWEENS;
 }
 
-void Model_StartUvTween(int model, int name, int mode, int duration, Vec2W *from, Vec2W *to, Vec2W *step,
+void Model_StartUvTween(Addr model, Addr name, int mode, int duration, Vec2W *from, Vec2W *to, Vec2W *step,
     float angleFrom, float angleTo, float angleStep)
 {
     MaterialTween *matTween = Model_GetMaterialTween((Model *)model, (const char *)name);
@@ -1049,7 +1049,7 @@ void Model_StartUvTween(int model, int name, int mode, int duration, Vec2W *from
     }
 }
 
-void Model_StartColorTween(int model, int name, int mode, int duration, int from, int to, int step)
+void Model_StartColorTween(Addr model, Addr name, int mode, int duration, int from, int to, int step)
 {
     MaterialTween *matTween = Model_GetMaterialTween((Model *)model, (const char *)name);
     if (matTween == 0) {
@@ -1068,7 +1068,7 @@ void Model_EnableMaterialTween(Model *model, const char *name)
 {
     char buf[0x21];
     int i;
-    int v = 0;
+    Addr v = 0;
     for (i = 0; i < ((ModelData *)model->data)->materialCount; i++) {
         const char *src = ((ModelData *)model->data)->materials[i].name;
         memset(buf, 0, 0x21);

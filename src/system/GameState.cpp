@@ -33,9 +33,9 @@ int GameState_GetAiValue(void)
     return g_GameState.aiValue;
 }
 
-int GameState_Reset(void)
+Addr GameState_Reset(void)
 {
-    int result = (Addr)memset(&g_GameState, 0, 0x64);
+    Addr result = (Addr)memset(&g_GameState, 0, 0x64);
     g_GameState.nextArea = -1;
     g_GameState.fC = -1;
     return result;

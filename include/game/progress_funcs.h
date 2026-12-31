@@ -1,6 +1,7 @@
 #ifndef GAME_PROGRESS_FUNCS_H
 #define GAME_PROGRESS_FUNCS_H
 
+#include "game/addr.h"
 #include "game/bool.h"
 #include "game/screen_state.h"
 
@@ -12,7 +13,7 @@ extern "C" {
 #endif
 void Progress_CallState(const Progress *state, Progress *owner);
 void Progress_Close(void);
-int Progress_Ctor(Progress *progress, unsigned int kind);
+Addr Progress_Ctor(Progress *progress, unsigned int kind);
 void Progress_Draw(Progress *progress);
 void Progress_Dtor(Progress *progress, int flags);
 void Progress_Finish(Progress *progress);

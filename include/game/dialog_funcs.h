@@ -1,16 +1,18 @@
 #ifndef GAME_DIALOG_FUNCS_H
 #define GAME_DIALOG_FUNCS_H
 
+#include "game/addr.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
 void Dialog_Create(void);
 void Dialog_Destroy(void);
-int Dialog_GetError(void);
+Addr Dialog_GetError(void);
 int Dialog_GetYesNoResult(void);
 int Dialog_LoadAssets(void);
 void Dialog_Open(int text, int noPause, int mode);
-void Dialog_OpenItem(int text, int noPause, int mode);
+void Dialog_OpenItem(Addr text, int noPause, int mode);
 void Dialog_OpenMode1(int text, int noPause);
 void Dialog_OpenMode2(int text1, int text2, int noPause);
 void Dialog_OpenMode3(int text);

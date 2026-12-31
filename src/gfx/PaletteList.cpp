@@ -100,7 +100,7 @@ inline PaletteListEntry *NewPool(int count)
 {
     PaletteListEntry *entry = 0;
     int n;
-    int mem = (Addr)Heap3_NewArrayTagged((n = count) * 8 + g_ArrayHeaderSize, 1);
+    Addr mem = (Addr)Heap3_NewArrayTagged((n = count) * 8 + g_ArrayHeaderSize, 1);
     if (mem) {
         int zd = g_ArrayHeaderSize;
         entry = (PaletteListEntry *)func_0898854C((char *)(mem + zd), n, 8, (void (*)())PaletteSlot_Ctor, 0);

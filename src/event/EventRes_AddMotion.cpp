@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/event_res.h"
 #include "game/event_file.h"
 #include "game/actor_funcs.h"

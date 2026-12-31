@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/actor.h"
 #include "game/actor_params.h"
 #include "game/chara_funcs.h"
@@ -86,7 +87,7 @@ int Master_CountEquipSkills(Actor *actor, int scope)
     return count;
 }
 
-int Master_GetEquipSkill(Actor *actor, int index, int scope)
+Addr Master_GetEquipSkill(Actor *actor, int index, int scope)
 {
     int skills[4] = {-1, -1, -1, -1};
     int seen = 0, i;

@@ -254,15 +254,15 @@ void Equip_ClearSlot1(void)
         Master_ClearEquip(player, 1, (g_GameState.flags & GAME_DUNGEON) != 0);
 }
 
-int Equip_GetSlot0(void)
+Addr Equip_GetSlot0(void)
 {
-    int result = (Addr)Equip_Find(g_Save.equip0Category, g_Save.equip0Id);
+    Addr result = (Addr)Equip_Find(g_Save.equip0Category, g_Save.equip0Id);
     return result;
 }
 
-int Equip_GetSlot1(void)
+Addr Equip_GetSlot1(void)
 {
-    int result = (Addr)Equip_Find(g_Save.equip1Category, g_Save.equip1Id);
+    Addr result = (Addr)Equip_Find(g_Save.equip1Category, g_Save.equip1Id);
     return result;
 }
 
@@ -281,8 +281,8 @@ int Equip_IsNotEquipped(EquipEntry *equipEntry)
     if (equipEntry == 0) {
         return 0;
     }
-    int slot0 = Equip_GetSlot0();
-    int slot1 = Equip_GetSlot1();
+    Addr slot0 = Equip_GetSlot0();
+    Addr slot1 = Equip_GetSlot1();
     int isInSlot0 = Equip_IsSame((EquipParam *)slot0, (int *)equipEntry);
     if (isInSlot0 != 0) {
         return 0;
@@ -325,12 +325,12 @@ int Equip_IsSlot1Locked(void)
     return 1;
 }
 
-int Equip_GetSkillName(EquipParam *equip)
+Addr Equip_GetSkillName(EquipParam *equip)
 {
     if (equip == 0) {
         return 0;
     }
-    int result = (Addr)ChaData_Text0(equip->skill1);
+    Addr result = (Addr)ChaData_Text0(equip->skill1);
     return result;
 }
 
@@ -351,11 +351,11 @@ void Equip_GetSkillTexts(EquipParam *equip, const char **name, const void *line1
     if (equip == 0) {
         return;
     }
-    int nameText = (Addr)ChaData_Text2(equip->skill1);
+    Addr nameText = (Addr)ChaData_Text2(equip->skill1);
     ((S2 *)name)->text = nameText;
-    int text1 = (Addr)ChaData_Text3(equip->skill1);
+    Addr text1 = (Addr)ChaData_Text3(equip->skill1);
     ((S3 *)line1)->text = text1;
-    int text2 = (Addr)ChaData_Text4(equip->skill1);
+    Addr text2 = (Addr)ChaData_Text4(equip->skill1);
     ((S4 *)line2)->text = text2;
 }
 
@@ -405,7 +405,7 @@ int Equip_GetSkillId(EquipParam *equip)
     return equip->skill1;
 }
 
-int Equip_GetSkillData08(EquipParam *equipParam)
+Addr Equip_GetSkillData08(EquipParam *equipParam)
 {
     int skillId = Equip_GetSkillId(equipParam);
     if (skillId < 0) {
@@ -480,10 +480,10 @@ int Equip_CountOwnedAll(void)
     return Equip_CountOwned();
 }
 
-int Equip_GetOwned(int index, const EquipParam **equipParam, int count)
+int Equip_GetOwned(int index, const EquipParam **equipParam, Addr count)
 {
     EquipParam *equip = (EquipParam *)equipParam;
-    int result = (Addr)Equip_GetOwnedAt(index, (int *)count);
+    Addr result = (Addr)Equip_GetOwnedAt(index, (int *)count);
     if (result == 0) {
         return 0;
     }

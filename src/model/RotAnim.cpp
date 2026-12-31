@@ -23,7 +23,7 @@ void RotAnim_Interpolate(RotKeyAnim *rotKeyAnim, Vec3 *out, void *keys, unsigned
     }
 }
 
-void RotAnim_Update(RotKeyAnim *rotKeyAnim, int keys)
+void RotAnim_Update(RotKeyAnim *rotKeyAnim, Addr keys)
 {
     void *key = KeyAnim_Advance((KeyAnim *)rotKeyAnim, (void *)keys, 0x14, g_ParticleStep);
     float ratio;
@@ -39,7 +39,7 @@ void RotAnim_Update(RotKeyAnim *rotKeyAnim, int keys)
         Vfpu_Vec3Scale(&rotKeyAnim->angles, &rotKeyAnim->angles, rotKeyAnim->scale);
 }
 
-void RotAnim_Init(RotKeyAnim *rotKeyAnim, int keys)
+void RotAnim_Init(RotKeyAnim *rotKeyAnim, Addr keys)
 {
     VecKey *firstKey;
     KeyAnim_Clear((KeyAnim *)rotKeyAnim);

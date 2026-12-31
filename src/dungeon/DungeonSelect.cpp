@@ -84,7 +84,7 @@ void DungeonSelect_Detach(void)
     }
 }
 
-int DungeonSelect_Get(void)
+Addr DungeonSelect_Get(void)
 {
     return (Addr)g_DungeonSelect;
 }
@@ -285,7 +285,7 @@ void DungeonSelect_RefreshFloors(char *screen, int selected)
     }
     Layout_SetPartNamed((Layout *)(screen + 0xB0), "floor_name", g_DungeonSelectFloorImages[selected].b);
     for (i = 0; i < 7; i++) {
-        int part = g_DungeonSelectFloorParts[i];
+        Addr part = g_DungeonSelectFloorParts[i];
         if (!DungeonSelect_GetFloor((DungeonSelect *)screen, start))
             Layout_ClearPartImageNamed((Layout *)(screen + 0xB0), (const char *)part);
         else if ((int)i < empty)
@@ -322,7 +322,7 @@ int DungeonSelect_CountOpenFloors(DungeonSelect *dungeonSelect)
     return count;
 }
 
-int DungeonSelect_GetFloorName(DungeonSelect *dungeonSelect, int index)
+Addr DungeonSelect_GetFloorName(DungeonSelect *dungeonSelect, int index)
 {
     DungeonFloor *floor = DungeonSelect_GetFloor(dungeonSelect, index);
     if (floor == 0)
@@ -368,7 +368,7 @@ struct S {
     char v[4];
 };
 
-void *DungeonSelect_GetNewFloorChapter(int screen)
+void *DungeonSelect_GetNewFloorChapter(Addr screen)
 {
     S *newFloor = (S *)DungeonSelect_FindNewFloor((DungeonSelect *)screen);
     if (!newFloor)
@@ -693,7 +693,7 @@ void DungeonSelect_Draw(DungeonSelect *dungeonSelect)
             partPos.x = 0.0f;
             partPos.y = 0.0f;
             Vec2WA *posPtr = &partPos;
-            int id = Layout_FindPart(&dungeonSelect->main, "sent_font");
+            Addr id = Layout_FindPart(&dungeonSelect->main, "sent_font");
             Layout_GetPartPos(&dungeonSelect->main, id, (Vec2 *)posPtr);
             V2 textPos;
             V2 *textPosPtr = &textPos;
@@ -713,7 +713,7 @@ void DungeonSelect_Draw(DungeonSelect *dungeonSelect)
         Layout_Draw(&dungeonSelect->background);
         Layout_Draw(&dungeonSelect->main);
         {
-            int id = Layout_FindPart(&dungeonSelect->main, "point_select01");
+            Addr id = Layout_FindPart(&dungeonSelect->main, "point_select01");
             Vec2WA cursorPos;
             cursorPos.x = 0.0f;
             cursorPos.y = 0.0f;

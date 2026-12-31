@@ -1,6 +1,8 @@
 #ifndef GAME_COLOR_ANIM_FUNCS_H
 #define GAME_COLOR_ANIM_FUNCS_H
 
+#include "game/addr.h"
+
 typedef struct ColorAnim ColorAnim;
 typedef struct ColorKeyAnim ColorKeyAnim;
 typedef struct Rgba Rgba;
@@ -19,7 +21,7 @@ void ColorAnim_Load(ColorAnim *colorAnim, char *src);
 void ColorAnim_LoadAtHeapEnd(ColorAnim *colorAnim, char *src);
 void ColorAnim_Relocate(ColorAnim *colorAnim);
 void ColorAnim_Unload(ColorAnim *colorAnim);
-void ColorAnim_Update(void *anim, int frame);
+void ColorAnim_Update(void *anim, Addr frame);
 void ColorAnim_WriteColor(ColorAnim *colorAnim, int id, unsigned int *dst, float time);
 #ifdef __cplusplus
 }

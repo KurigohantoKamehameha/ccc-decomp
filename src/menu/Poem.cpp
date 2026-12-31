@@ -66,10 +66,10 @@ int Poem_IsOpen(void)
     return g_PoemCurrent != 0;
 }
 
-int Poem_Ctor(int param_1, unsigned int param_2)
+Addr Poem_Ctor(Addr param_1, unsigned int param_2)
 
 {
-    int iVar1;
+    Addr iVar1;
     unsigned int uVar2;
 
     Task_Ctor((Task *)param_1, 0);
@@ -149,7 +149,7 @@ void Poem_Draw(int poem)
     Layout_Draw((Layout *)(poem + 176));
 }
 
-void Poem_GetPartPos(Vec2W *out, Poem *poem, int name)
+void Poem_GetPartPos(Vec2W *out, Poem *poem, Addr name)
 {
     struct Vec2W pos;
     Layout *layout;
@@ -160,7 +160,7 @@ void Poem_GetPartPos(Vec2W *out, Poem *poem, int name)
     *out = pos;
 }
 
-Vec2W Poem_GetLightPos(int poem)
+Vec2W Poem_GetLightPos(Addr poem)
 {
     struct Vec2W pos;
     Poem_GetPartPos(&pos, (Poem *)(void *)poem, (Addr) "light");

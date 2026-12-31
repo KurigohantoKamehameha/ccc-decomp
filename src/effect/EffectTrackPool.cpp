@@ -66,7 +66,7 @@ void EffectTrackPool_FreeIndex(int index)
     }
 }
 
-int EffectTrackPool_Init(int base, int capacity)
+Addr EffectTrackPool_Init(Addr base, int capacity)
 {
     return (Addr)EffectTrackPool_InitList((char *)base, capacity);
 }
@@ -74,10 +74,10 @@ int EffectTrackPool_Init(int base, int capacity)
 struct I {
     int v;
 
-    I(int x) : v(x) {}
+    I(Addr x) : v(x) {}
 };
 
-int EffectTrackPool_New(int data, int entry)
+int EffectTrackPool_New(Addr data, Addr entry)
 {
     I hb(entry);
     I ha(data);
@@ -96,9 +96,9 @@ void EffectTrackPool_Free(int index)
     EffectTrackPool_FreeIndex(((index << 16) >> 16));
 }
 
-int EffectTrackPool_Get(int index)
+Addr EffectTrackPool_Get(int index)
 {
-    int result;
+    Addr result;
     int offset;
     offset = ((short)index) * 0x4C;
     result = 0;

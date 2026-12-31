@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/actor.h"
 #include "game/battle_unit.h"
 #include "game/chara_funcs.h"
@@ -16,7 +17,7 @@ extern "C" {
 extern int g_BlockedSkills[6];
 }
 
-int Skill_IsBlocked(int skillId)
+int Skill_IsBlocked(Addr skillId)
 {
     if (Flag_Get(FLAG_SKILLS_BLOCKED)) {
         for (unsigned int i = 0; i < 6; i++) {
@@ -27,7 +28,7 @@ int Skill_IsBlocked(int skillId)
     return 0;
 }
 
-int Skill_GetMpCost(int id, Actor *actor, unsigned char force)
+int Skill_GetMpCost(Addr id, Actor *actor, unsigned char force)
 {
     int type, value, cost, maximum, current;
     if (id < 0 || id >= 0x212)
@@ -59,7 +60,7 @@ int Skill_GetMpCost(int id, Actor *actor, unsigned char force)
     return Master_ScaleMpCost(cost, actor);
 }
 
-int Skill_TryPayMp(int id, void *actor, unsigned char apply)
+int Skill_TryPayMp(Addr id, void *actor, unsigned char apply)
 {
     int cost, result;
     if (id < 0 || id >= 0x212)
@@ -71,7 +72,7 @@ int Skill_TryPayMp(int id, void *actor, unsigned char apply)
     return result;
 }
 
-int Skill_GetIcon(int id)
+int Skill_GetIcon(Addr id)
 {
     int icon;
     if (id == 999) {

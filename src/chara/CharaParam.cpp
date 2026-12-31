@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/actor_params.h"
 #include "game/chara_id_funcs.h"
 #include "game/chara_param_funcs.h"
@@ -9,7 +10,7 @@
 #include "game/save.h"
 #include "game/servant_param_funcs.h"
 
-int EnemyParam_Copy(EnemyParam *enemyParam, int id, int unused)
+int EnemyParam_Copy(EnemyParam *enemyParam, Addr id, int unused)
 {
     short size;
     if (id < 0x96) {
@@ -57,7 +58,7 @@ int CharaParam_GetId(int id)
     return result;
 }
 
-int CharaParam_FindIndex(int id)
+Addr CharaParam_FindIndex(int id)
 {
     int found = -1;
     for (int i = 0; i < 0x100; i++) {
@@ -85,7 +86,7 @@ struct H {
     }
 };
 
-void CharaParam_SetLevel(int level, int servantParam, CharaParamView *charaParam)
+void CharaParam_SetLevel(int level, Addr servantParam, CharaParamView *charaParam)
 {
     ServantParam_SetLevel(level, (ServantParam *)servantParam);
     if (charaParam) {

@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/trail.h"
 #include "game/color.h"
 #include "game/effect_heap_funcs.h"
@@ -164,7 +165,7 @@ void Trail_DropOldest(Trail *trail, float arg1)
     }
 }
 
-void Trail_Draw(void *trail, unsigned char count, int matrix, int typeArg, void *color, float width, float maxLen)
+void Trail_Draw(void *trail, unsigned char count, Addr matrix, int typeArg, void *color, float width, float maxLen)
 {
     unsigned char type = typeArg;
     Trail_AddPoint((Trail *)trail, (float *)matrix, width, maxLen);

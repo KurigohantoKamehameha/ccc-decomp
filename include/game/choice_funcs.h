@@ -1,6 +1,8 @@
 #ifndef GAME_CHOICE_FUNCS_H
 #define GAME_CHOICE_FUNCS_H
 
+#include "game/addr.h"
+
 typedef struct Choice Choice;
 
 #ifdef __cplusplus
@@ -12,7 +14,7 @@ void Choice_Commit(int row);
 Choice *Choice_Ctor(Choice *choice);
 void Choice_Draw(Choice *s, int row);
 void Choice_DrawAll(Choice *choice, int unused, int unused2, int unused3);
-void Choice_DrawTask(int choice, int x, int y, int alpha);
+void Choice_DrawTask(Addr choice, int x, int y, int alpha);
 void Choice_Dtor(Choice *t, int flags);
 int Choice_IsActive(void);
 int Choice_IsDone(void);

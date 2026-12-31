@@ -77,7 +77,7 @@ void CharaPack_SaveTransformById(int);
 void CharaPack_UnloadByCharaId(int);
 void CharaPack_ReloadByName(const void *);
 
-void CharaPack_Spawn(int, int, int, int, int, int, int, void *, int, int, int, int, int, int, int, int, int, int, int);
+void CharaPack_Spawn(int, int, int, int, int, Addr, int, void *, int, int, int, int, int, int, int, int, int, int, int);
 }
 
 FORCE_INLINE void SkipName(Script *script)
@@ -101,7 +101,7 @@ FORCE_INLINE void SkipGivenName(Script *script, const int *name)
     script->pc = start + STRING_WORDS(size);
 }
 
-FORCE_INLINE void SetResult(Script *script, int value)
+FORCE_INLINE void SetResult(Script *script, Addr value)
 {
     script->res = value;
     script->res2 = value;
@@ -1001,7 +1001,7 @@ FORCE_INLINE void RespawnServant(Script *script)
 {
     int charaId = g_Save.servantId;
     if (charaId != -1) {
-        int paramIndex = CharaParam_FindIndex(charaId);
+        Addr paramIndex = CharaParam_FindIndex(charaId);
         void *param = g_Save.servantParam;
         Actor *servant = Actor_FindById(charaId);
         if (servant)
@@ -1091,8 +1091,8 @@ FORCE_INLINE void SpawnPartyPacks(Script *script, int *pc)
             g_ScriptServantId = servantId;
         async = 1;
     }
-    int playerIndex = CharaParam_FindIndex(playerId);
-    int servantIndex = CharaParam_FindIndex(servantId);
+    Addr playerIndex = CharaParam_FindIndex(playerId);
+    Addr servantIndex = CharaParam_FindIndex(servantId);
     if (playerId != -1) {
         FieldScene *fieldScene = (FieldScene *)Field_Get();
         if (!fieldScene) {
@@ -1199,7 +1199,7 @@ FORCE_INLINE void ChangeOutfit(Script *script, int *pc)
         int kind = actor->kind;
         int charaId = actor->id;
         int linkId = actor->linkId;
-        int paramIndex = CharaParam_FindIndex(charaId);
+        Addr paramIndex = CharaParam_FindIndex(charaId);
         int slot = -1;
         void *param = 0;
         Pos3W position, rotation;
@@ -1401,7 +1401,7 @@ FORCE_INLINE void ReplaceActor(Script *script, int *pc)
         int kind = actor->kind;
         int charaId = actor->id;
         int linkId = actor->linkId;
-        int paramIndex = CharaParam_FindIndex(charaId);
+        Addr paramIndex = CharaParam_FindIndex(charaId);
         int level = Chara_GetLevel(actor);
         unsigned char async = actor->async;
         Pos3W position, rotation;
@@ -1535,7 +1535,7 @@ FORCE_INLINE void FinishSubMapChange(Script *script, Pos3W &servantPosition, Pos
 {
     Field_LoadMapTextures(BgField_GetId());
     int servantId = g_Save.servantId;
-    int paramIndex = CharaParam_FindIndex(servantId);
+    Addr paramIndex = CharaParam_FindIndex(servantId);
     int kind = ACTOR_KIND_SERVANT;
     int none = -1;
     int costume = g_Save.servantCostume;
@@ -2192,8 +2192,8 @@ int *ScriptOp_Chara(Script *script)
             playerId = *c;
             servantId = *d;
         }
-        int playerIndex = CharaParam_FindIndex(playerId);
-        int servantIndex = CharaParam_FindIndex(servantId);
+        Addr playerIndex = CharaParam_FindIndex(playerId);
+        Addr servantIndex = CharaParam_FindIndex(servantId);
         if (playerId != -1) {
             cur = Chara_LoadModel(
                 *a, *a * 2, playerId, -1, playerIndex, 1, (Addr)playerParam, 1, 1, outfit, 1, 0, 0, 0, 0);

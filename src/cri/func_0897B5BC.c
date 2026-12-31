@@ -1,3 +1,5 @@
+#include "game/addr.h"
+
 struct Info { int handle; int pad4; long long offset; long long size; long long extractSize; char *path; int crc; int user; int subHandle; char *subPath; int pad34; long long subOffset; };
 struct Status { int state; int count; int pad[2]; };
 struct Loader { int f00; int f04; int f08; int pad0C[40]; int fAC; int fB0; int state; unsigned device; int fBC; int padC0[3]; unsigned char fCC; unsigned char padCD[4]; unsigned char fD1; int padD4[4]; void *binder; int crc; char *path; int id; int padF4; long long extractSize; char *openPath; int pad104; long long offset; long long size; int handle; int pad11C; long long f120; int user; int f12C; char *rootPath; int rootHandle; long long rootOffset; };

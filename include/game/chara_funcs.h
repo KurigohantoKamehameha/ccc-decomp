@@ -1,6 +1,7 @@
 #ifndef GAME_CHARA_FUNCS_H
 #define GAME_CHARA_FUNCS_H
 
+#include "game/addr.h"
 #include "game/bool.h"
 
 typedef struct Actor Actor;
@@ -17,7 +18,7 @@ void Chara_AddHp(Actor *actor, int change);
 void Chara_AddHpRatio(Actor *actor, float ratio);
 void Chara_AddMp(Actor *actor, int change);
 void Chara_AddMpRatio(Actor *actor, float ratio);
-int Chara_CountSkills(int actor);
+int Chara_CountSkills(Addr actor);
 void Chara_FillHp(Actor *actor, unsigned char skips, int unused);
 void Chara_FillMp(Actor *actor, unsigned char skips, int unused);
 int Chara_FindIdByName(const char *name);
@@ -82,7 +83,7 @@ void Chara_SetCharaId(Actor *actor, int charaId);
 void Chara_SetTaskEnabled(unsigned char isEnabled);
 #ifdef __cplusplus
 void Chara_InitParams(Actor *actor, int level, void *data, bool ownsData);
-Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool player, int params, int arg7, int unused, int variantIndex, int variant, bool quiet, bool force, bool isEx, bool async);
+Actor *Chara_LoadModel(int side, int kind, int id, int slot, Addr charaId, bool player, Addr params, int arg7, int unused, int variantIndex, int variant, bool quiet, bool force, bool isEx, bool async);
 }
 #endif
 

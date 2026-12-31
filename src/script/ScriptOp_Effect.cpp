@@ -42,7 +42,7 @@ inline void Scale(void *matrix, const Vec4A *scale)
     Vfpu_Mat4Mul(matrix, matrix, &scaling);
 }
 
-FORCE_INLINE void SetResult(Script *script, int value)
+FORCE_INLINE void SetResult(Script *script, Addr value)
 {
     script->res = value;
     script->res2 = value;

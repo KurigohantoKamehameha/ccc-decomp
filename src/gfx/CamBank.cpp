@@ -9,17 +9,17 @@
 #include "game/pack_file_funcs.h"
 #include "game/obj_file.h"
 
-void *CamBank_Load(int path)
+void *CamBank_Load(Addr path)
 {
     CamBank *camBank = (CamBank *)Mem_New(0xC);
     if (camBank == 0) {
         return camBank;
     }
-    int file = (Addr)PackFile_Load((const char *)path, 0, 0, -1, 0, 0, 0);
+    Addr file = (Addr)PackFile_Load((const char *)path, 0, 0, -1, 0, 0, 0);
     camBank->file = (void *)file;
     int count = PackFile_GetCount((ObjFilePack *)file);
     camBank->count = count;
-    int items = (Addr)Mem_NewArray((count << 3));
+    Addr items = (Addr)Mem_NewArray((count << 3));
     camBank->items = (void *)items;
     CamBank_Relocate(camBank);
     return camBank;

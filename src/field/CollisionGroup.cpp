@@ -36,7 +36,7 @@ struct CollisionInit : Collision {
     CollisionInit() {}
 };
 
-void *CollisionGroup_Add(int data, char *list, int useGrid, void *matrix)
+void *CollisionGroup_Add(Addr data, char *list, Addr useGrid, void *matrix)
 {
     Collision *collision = new CollisionInit;
     if (collision) {
@@ -55,19 +55,19 @@ void *CollisionGroup_Add(int data, char *list, int useGrid, void *matrix)
     return collision;
 }
 
-int CollisionGroup_RayCast(
-    CollisionGroup *collisionGroup, Vec3WA *a, Vec3WA *b, int mask, Vec4A *out, Vec3WA *outNormal, int attr)
+Addr CollisionGroup_RayCast(
+    CollisionGroup *collisionGroup, Vec3WA *a, Vec3WA *b, int mask, Vec4A *out, Vec3WA *outNormal, Addr attr)
 {
     Vec3WA normal;
     Vec4A hit;
     Vec4A best;
-    int result = 0;
+    Addr result = 0;
     best.w = -999999.9f;
     for (DListNode *it = collisionGroup->list.next; it != &collisionGroup->list; it = it->next) {
         Collision *collision = (Collision *)it->data;
         if (collision->flags & COLLISION_ENABLED) {
             if (collision->flags & COLLISION_HAS_MATRIX) {
-                int hitTri = (Addr)CollisionData_RayCast((CollisionMesh *)collision->data, a, b, mask,
+                Addr hitTri = (Addr)CollisionData_RayCast((CollisionMesh *)collision->data, a, b, mask,
                     (Addr)collision->useGrid, &hit, &normal, (int *)attr, &collision->matrix);
                 if (hitTri && best.w <= hit.w) {
                     result = hitTri;
@@ -76,7 +76,7 @@ int CollisionGroup_RayCast(
                     best = hit;
                 }
             } else {
-                int hitTri = (Addr)CollisionData_RayCast((CollisionMesh *)collision->data, a, b, mask,
+                Addr hitTri = (Addr)CollisionData_RayCast((CollisionMesh *)collision->data, a, b, mask,
                     (Addr)collision->useGrid, &hit, &normal, (int *)attr, 0);
                 if (hitTri && best.w <= hit.w) {
                     result = hitTri;
@@ -92,19 +92,19 @@ int CollisionGroup_RayCast(
     return result;
 }
 
-int CollisionGroup_SphereCast(CollisionGroup *collisionGroup, Vec3WA *a, float radius, int mask, int, Vec4A *out,
+Addr CollisionGroup_SphereCast(CollisionGroup *collisionGroup, Vec3WA *a, float radius, int mask, int, Vec4A *out,
     Vec3WA *outNormal, Vec3WA *count)
 {
     Vec3WA normal;
     Vec4A hit;
     Vec4A best;
-    int result = 0;
+    Addr result = 0;
     best.w = -999999.9f;
     for (DListNode *it = collisionGroup->list.next; it != &collisionGroup->list; it = it->next) {
         Collision *collision = (Collision *)it->data;
         if (collision->flags & COLLISION_ENABLED) {
             if (collision->flags & COLLISION_HAS_MATRIX) {
-                int hitTri = (Addr)CollisionData_SphereCast((CollisionMesh *)collision->data, a, mask,
+                Addr hitTri = (Addr)CollisionData_SphereCast((CollisionMesh *)collision->data, a, mask,
                     (Addr)collision->useGrid, &hit, &normal, (int *)count, &collision->matrix, radius);
                 if (hitTri && best.w <= hit.w) {
                     result = hitTri;
@@ -113,7 +113,7 @@ int CollisionGroup_SphereCast(CollisionGroup *collisionGroup, Vec3WA *a, float r
                     best = hit;
                 }
             } else {
-                int hitTri = (Addr)CollisionData_SphereCast((CollisionMesh *)collision->data, a, mask,
+                Addr hitTri = (Addr)CollisionData_SphereCast((CollisionMesh *)collision->data, a, mask,
                     (Addr)collision->useGrid, &hit, &normal, (int *)count, 0, radius);
                 if (hitTri && best.w <= hit.w) {
                     result = hitTri;

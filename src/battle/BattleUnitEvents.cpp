@@ -119,7 +119,7 @@ int BattleUnit_RunShotEvents(BattleUnit *unit)
     return 0;
 }
 
-inline void Set(GameCamera *self, int id, bool camAnimLoop, const Vec3W &pos, float ang)
+inline void Set(GameCamera *self, Addr id, bool camAnimLoop, const Vec3W &pos, float ang)
 {
     GameCamera_SetMode(self, 12, 0);
     self->camAnim = id;
@@ -150,7 +150,7 @@ int BattleUnit_StartShot(BattleUnit *unit, int id, int priority, int cond, int p
                 Pos3 dir;
                 Pos3 pos(0.0f, 0.0f, 1.0f);
                 GameCamera *camera = g_Camera;
-                int camAnim = (Addr)CamBank_Find((CamBank *)unit->camBank, id);
+                Addr camAnim = (Addr)CamBank_Find((CamBank *)unit->camBank, id);
                 BattleUnit_GetForward(unit, (Vec3 *)&dir);
                 Set(camera, camAnim, false, *(Vec3W *)&unit->position, Vec3_YawDiff(&pos, &dir));
                 if (unit->side >= 2)
@@ -1545,7 +1545,7 @@ int BattleUnit_RunTextEvents(BattleUnit *owner)
     return 0;
 }
 
-int BattleUnit_ShowText(BattleUnit *unit, int text, int frames, int cond)
+int BattleUnit_ShowText(BattleUnit *unit, Addr text, int frames, int cond)
 {
     if (BattleUnit_CheckCond(unit, cond)) {
         BattleHud *hud = Battle_GetHud();

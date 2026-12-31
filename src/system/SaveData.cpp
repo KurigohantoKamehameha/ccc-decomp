@@ -65,7 +65,7 @@ unsigned char SaveData_GetNameShift(void)
     return g_NameShift;
 }
 
-void SaveData_SetSystemParams(int dialog, Param *param)
+void SaveData_SetSystemParams(Addr dialog, Param *param)
 {
     SaveDataParams *p1 = (SaveDataParams *)param;
     p1->language = 0;
@@ -81,7 +81,7 @@ void *SaveData_LoadIconFile(SaveDialog *saveDialog, int index, int *outSize)
     return File_Load(g_SaveIconPaths + index * 0xff, 0, outSize, 0xffffffff, 0, 0);
 }
 
-void SaveData_FormatSfo(int *dataPtr, int outParams)
+void SaveData_FormatSfo(int *dataPtr, Addr outParams)
 {
     int saveData;
     unsigned char unused[4];
@@ -194,7 +194,7 @@ extern Pair g_SaveTitleNames[86];
 extern const Pair D_08A1C588[86];
 }
 
-void SaveData_FormatTitle(int unused, char *out, void *save)
+void SaveData_FormatTitle(Addr unused, char *out, void *save)
 {
     const char *fc, *fa, *fb, *fd;
     const char *names[9];

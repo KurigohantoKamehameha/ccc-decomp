@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/res_table.h"
 #include "game/file_funcs.h"
 #include "game/libc_funcs.h"
@@ -13,7 +14,7 @@ extern "C" {
 extern void __vec_new(void *, int, int, void (*)(void));
 }
 
-int ResTable_LoadFile(const char *path, ResTableEntry *resTableEntry, int id)
+Addr ResTable_LoadFile(const char *path, ResTableEntry *resTableEntry, int id)
 {
     int i;
     MobAnimEntry *items;

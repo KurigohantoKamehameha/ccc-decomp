@@ -377,7 +377,7 @@ void Battle_RestoreClip(Battle *battle)
     GameCamera_SetFar(g_Camera, battle->savedFar);
 }
 
-void Battle_OpenEffects(int a)
+void Battle_OpenEffects(Addr a)
 {
     EffectSystem_OpenBattle(a);
 }

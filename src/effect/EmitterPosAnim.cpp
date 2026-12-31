@@ -48,7 +48,7 @@ void EmitterPosAnim_Interpolate(
     }
 }
 
-void EmitterPosAnim_Update(PosKeyAnim *posKeyAnim, int keys)
+void EmitterPosAnim_Update(PosKeyAnim *posKeyAnim, Addr keys)
 {
     void *current = KeyAnim_Advance((KeyAnim *)posKeyAnim, (void *)keys, 0x14, g_EffectStep);
     float ratio;

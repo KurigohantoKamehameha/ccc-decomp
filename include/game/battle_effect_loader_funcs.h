@@ -1,19 +1,21 @@
 #ifndef GAME_BATTLE_EFFECT_LOADER_FUNCS_H
 #define GAME_BATTLE_EFFECT_LOADER_FUNCS_H
 
+#include "game/addr.h"
+
 typedef struct BattleEffectLoader BattleEffectLoader;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-short BattleEffectLoader_FindHouguFieldId(int unused, int slot);
+short BattleEffectLoader_FindHouguFieldId(Addr unused, int slot);
 int BattleEffectLoader_GetBaseFieldSlot(BattleEffectLoader *loader);
-int BattleEffectLoader_GetField(BattleEffectLoader *loader, int slot, int unused);
+Addr BattleEffectLoader_GetField(BattleEffectLoader *loader, Addr slot, Addr unused);
 unsigned int BattleEffectLoader_GetFieldId(BattleEffectLoader *loader);
 int BattleEffectLoader_GetFieldSlot(BattleEffectLoader *loader);
 unsigned char BattleEffectLoader_IsCommonLoaded(BattleEffectLoader *loader);
 int BattleEffectLoader_IsUnitPacksLoaded(BattleEffectLoader *loader);
-int BattleEffectLoader_IsVsLoaded(int a);
+int BattleEffectLoader_IsVsLoaded(Addr a);
 void BattleEffectLoader_LoadHouguFields(BattleEffectLoader *loader);
 void BattleEffectLoader_ReleaseField(BattleEffectLoader *loader);
 void BattleEffectLoader_ReleaseHouguFields(BattleEffectLoader *loader);

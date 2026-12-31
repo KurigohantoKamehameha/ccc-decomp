@@ -1,12 +1,14 @@
 #ifndef GAME_MODE_SELECT_FUNCS_H
 #define GAME_MODE_SELECT_FUNCS_H
 
+#include "game/addr.h"
+
 typedef struct ModeSelect ModeSelect;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-int ModeSelect_Ctor(int menu);
+Addr ModeSelect_Ctor(Addr menu);
 void ModeSelect_Draw(ModeSelect *select);
 void ModeSelect_DrawText(ModeSelect *select);
 void ModeSelect_Dtor(ModeSelect *select, int flags);

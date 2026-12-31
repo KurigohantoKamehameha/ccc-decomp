@@ -6,7 +6,7 @@ typedef struct { int f0, f4; ll f8; unsigned long long f10, f18; int f20, f24, f
 typedef struct { A a; int f20[112]; char *f1E0; char *f1E4; int f1E8; int f1EC; int f1F0; int f1F4; char f1F8[1]; } K;
 typedef struct { int a[5]; int f14, f18, f1C, f20, f24; int c[5]; K *f3C; } B;
 extern int D_08AF0D5C, D_08AF0D54; extern const char D_08A21C38[], D_08A21C44[];
-extern int func_0896EB50(void); extern void *memset(void *, int, unsigned); extern unsigned strlen(const char *);
+extern int func_0896EB50(void); extern void *memset(void *, int, UAddr); extern unsigned strlen(const char *);
 extern void criCs_Enter(int), criCs_Leave(int);
 extern B *func_0896FF9C(int, const char *, char *, char *, int, int);
 extern int func_089733A8(int, int, O *, int, int, int *), func_08970240(int, const char *, A *, int, char *, int), func_089702B8(int);

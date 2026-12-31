@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/bust_tex_funcs.h"
 
 struct R {
@@ -16,7 +17,7 @@ inline void BustTex_FindById(R *out, int id)
 extern "C" void BustTex_FindById(struct R *, int);
 #endif
 
-int BustTex_GetPath(int id)
+Addr BustTex_GetPath(int id)
 {
     struct R entry;
     BustTex_FindById(&entry, id);

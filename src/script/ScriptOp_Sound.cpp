@@ -173,7 +173,7 @@ FORCE_INLINE void FadeSeVolume(Script *script, int *&a, int *&b, int *&c)
 {
     script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
     script->pc = Script_ReadOperand(script, script->pc, &c);
-    int handle = *a;
+    Addr handle = *a;
     int volume = *b;
     int frames = *c;
     Sound_FadeSeVolume(g_Sound, (void *)handle, volume, frames);

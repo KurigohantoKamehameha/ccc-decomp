@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/mob.h"
 #include "game/effect.h"
 #include "game/rng.h"
@@ -15,7 +16,7 @@ struct Ent {
 
 extern "C" {
 extern const Ent g_TitleEffects[6];
-Effect *EffectSystem_Create(int, bool);
+Effect *EffectSystem_Create(Addr, bool);
 }
 
 void Title_Update(Title *title)

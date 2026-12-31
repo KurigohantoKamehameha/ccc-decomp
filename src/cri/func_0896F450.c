@@ -1,2 +1,4 @@
-extern int D_08AF0D54, D_08AF0D58, D_08AF0D5C, D_08AF0D60; void func_08984744(int);
+#include "game/addr.h"
+
+extern int D_08AF0D54, D_08AF0D58, D_08AF0D5C, D_08AF0D60; void func_08984744(Addr);
 void func_0896F450(void){ if (D_08AF0D54) { func_08984744(D_08AF0D54); D_08AF0D54 = 0; } if (D_08AF0D58) { func_08984744(D_08AF0D58); D_08AF0D58 = 0; } if (D_08AF0D5C) { func_08984744(D_08AF0D5C); D_08AF0D5C = 0; } if (D_08AF0D60) { func_08984744(D_08AF0D60); D_08AF0D60 = 0; } }

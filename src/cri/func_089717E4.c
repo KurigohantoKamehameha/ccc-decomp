@@ -1,10 +1,12 @@
+#include "game/addr.h"
+
 struct Binder { char pad00[0x20]; int status; };
 extern const char D_08A21EC4[];
-extern struct Binder *func_08974404(int);
-extern void func_08971754(int, struct Binder *);
+extern struct Binder *func_08974404(Addr);
+extern void func_08971754(Addr, struct Binder *);
 extern int func_08984A78(int, const char *, int);
 
-int func_089717E4(int id, int *status)
+int func_089717E4(Addr id, int *status)
 {
     struct Binder *binder;
     if (id == 0 || status == 0) {

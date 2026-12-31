@@ -69,7 +69,7 @@ void InfoMatrixEx_UpdateIcons(InfoMatrix *matrix)
     }
 }
 
-int InfoMatrixEx_GetResourceId(InfoMatrix *matrix, int chara)
+int InfoMatrixEx_GetResourceId(InfoMatrix *matrix, Addr chara)
 {
     int isComplete = InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 4, chara);
     int isPartial = InfoMatrix_CheckRule((MenuGroupData *)matrix->rules, 5, chara);

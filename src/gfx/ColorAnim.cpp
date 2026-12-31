@@ -93,13 +93,13 @@ void ColorAnim_Relocate(ColorAnim *colorAnim)
     if (!(((AnimTiming *)colorAnim->data)->flags & ANIM_TIMING_RELOCATED)) {
         ColorAnimTrack *entry;
         int i;
-        int tracks = 0;
+        Addr tracks = 0;
         if (((AnimTiming *)colorAnim->data)->tracks)
             tracks = (Addr)((AnimTiming *)colorAnim->data)->tracks + (Addr) & ((AnimTiming *)colorAnim->data)->tracks;
         ((AnimTiming *)colorAnim->data)->tracks = (void *)tracks;
         entry = (ColorAnimTrack *)((AnimTiming *)colorAnim->data)->tracks;
         for (i = 0; i < ((AnimTiming *)colorAnim->data)->trackCount; i++) {
-            int keys = 0;
+            Addr keys = 0;
             if (entry[i].keys)
                 keys = (Addr)entry[i].keys + (Addr)&entry[i].keys;
             entry[i].keys = (ColorAnimKey *)keys;
@@ -169,7 +169,7 @@ static inline void SetColor(ColorKeyAnim *object, float r, float g, float b, flo
     object->alpha = ToByte(a);
 }
 
-void ColorAnim_Update(void *anim, int frame)
+void ColorAnim_Update(void *anim, Addr frame)
 {
     ColorKey *key = (ColorKey *)KeyAnim_Advance((KeyAnim *)anim, (void *)frame, 0x10, g_ParticleStep);
     float ratio;

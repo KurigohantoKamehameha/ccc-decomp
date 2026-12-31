@@ -1,3 +1,5 @@
+#include "game/addr.h"
+
 struct Loader { int f00; int f04; int f08; int sync[39]; int stream; int fAC; int fB0; int state; int device; int fBC; int task; int padC4[2]; signed char hasHandle; signed char skipClamp; signed char fCE; signed char fCF; signed char fD0; signed char fD1; int padD4[4]; void *binder; int crc; char *path; int id; int padF4; long long extractSize; char *openPath; int pad104; long long offset; long long size; int handle; int pad11C; long long position; int user; int f12C; };
 typedef void (*Trace)(void *, int, int, int, const char *, long long, long long, const char *, long long, void *, int);
 extern Trace D_08AF14F0;

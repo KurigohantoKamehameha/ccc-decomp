@@ -53,7 +53,7 @@ Vec2W PoemTask_GetLightPos(char *poemTask)
     return pos;
 }
 
-int PoemTask_Ctor(PoemTask *poemTask)
+Addr PoemTask_Ctor(PoemTask *poemTask)
 {
     Task_Ctor((Task *)poemTask, 0);
     poemTask->vtable = PoemTask_vtable;

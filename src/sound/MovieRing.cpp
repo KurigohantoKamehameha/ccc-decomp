@@ -1,10 +1,11 @@
+#include "game/addr.h"
 #include "game/movie_ring.h"
 #include "game/movie_funcs.h"
 #include "game/movie_ring_funcs.h"
 #include "game/movie_sync_funcs.h"
 #include "game/movie_sync.h"
 
-int MovieRing_Setup(MovieRing *movieRing, int ring, int sync)
+int MovieRing_Setup(MovieRing *movieRing, Addr ring, Addr sync)
 {
     movieRing->ring = (void *)ring;
     movieRing->sync = sync;

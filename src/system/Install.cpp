@@ -27,7 +27,7 @@ extern int sceUtilityGamedataInstallInitStart(Install *);
 void MsgDialogTask_Request(void *, MsgDialogInfo *);
 }
 
-int Install_SetMessage(int name, unsigned char off)
+int Install_SetMessage(Addr name, unsigned char off)
 {
     Binder *binder = Binder_Get();
     SystemDialog *systemDialog = g_SystemDialog;
@@ -201,35 +201,35 @@ int Install_Start(Install *install)
     return 0x1;
 }
 
-void Install_SetTitleId(int install, int titleId)
+void Install_SetTitleId(Addr install, Addr titleId)
 {
     if (titleId != 0) {
         memcpy((void *)(install + 0x34), (const void *)titleId, strlen((const char *)titleId));
     }
 }
 
-void Install_SetDirName(int install, int dirName)
+void Install_SetDirName(Addr install, Addr dirName)
 {
     if (dirName != 0) {
         memcpy((void *)(install + 0x44), (const void *)dirName, strlen((const char *)dirName));
     }
 }
 
-void Install_SetTitle(int install, int title)
+void Install_SetTitle(Addr install, Addr title)
 {
     if (title != 0) {
         memcpy((void *)(install + 0x58), (const void *)title, strlen((const char *)title));
     }
 }
 
-void Install_SetSaveTitle(int install, int saveTitle)
+void Install_SetSaveTitle(Addr install, Addr saveTitle)
 {
     if (saveTitle != 0) {
         memcpy((void *)(install + 0xD8), (const void *)saveTitle, strlen((const char *)saveTitle));
     }
 }
 
-void Install_SetDetail(int install, int detail)
+void Install_SetDetail(Addr install, Addr detail)
 {
     if (detail != 0) {
         memcpy((void *)(install + 0x158), (const void *)detail, strlen((const char *)detail));

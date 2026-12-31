@@ -116,7 +116,7 @@ void Chara_LoadModelFiles(CharacterData *model, int flags, int unused, int motio
             }
         }
         if (motion) {
-            int zero = 0;
+            Addr zero = 0;
             bool on = (model->flags & CHARA_DATA_EX_VERSION) != 0;
             if (Portrait_Load(model->id, (void *)zero, model->costume, on, async))
                 model->flags |= CHARA_DATA_PORTRAIT_LOADED;

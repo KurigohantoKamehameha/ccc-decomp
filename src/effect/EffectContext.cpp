@@ -9,7 +9,7 @@
 #include "game/vec.h"
 #include "game/vfpu_funcs.h"
 
-void EffectContext_SetEffect(int effect)
+void EffectContext_SetEffect(Addr effect)
 {
     g_EffectContext.effect = effect;
 }
@@ -164,7 +164,7 @@ void *EffectContext_GetRotY(void)
     return &g_EffectContext.rotY;
 }
 
-int EffectContext_GetEffect(void)
+Addr EffectContext_GetEffect(void)
 {
     return g_EffectContext.effect;
 }

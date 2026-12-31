@@ -1,6 +1,7 @@
 #ifndef GAME_AREA_TITLE_FUNCS_H
 #define GAME_AREA_TITLE_FUNCS_H
 
+#include "game/addr.h"
 #include "game/bool.h"
 
 typedef struct AreaTitle AreaTitle;
@@ -12,7 +13,7 @@ void AreaTitle_Close(void);
 AreaTitle *AreaTitle_Ctor(AreaTitle *title, int index);
 void AreaTitle_Draw(AreaTitle *areaTitle);
 void AreaTitle_Dtor(AreaTitle *areaTitle, int flags);
-int AreaTitle_Get(void);
+Addr AreaTitle_Get(void);
 void AreaTitle_Update(AreaTitle *areaTitle);
 #ifdef __cplusplus
 bool AreaTitle_Open(int area);

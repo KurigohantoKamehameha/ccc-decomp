@@ -1,6 +1,8 @@
 #ifndef GAME_EVENT_RES_FUNCS_H
 #define GAME_EVENT_RES_FUNCS_H
 
+#include "game/addr.h"
+
 typedef struct Actor Actor;
 typedef struct EventEffectFile EventEffectFile;
 typedef struct EventFile EventFile;
@@ -15,19 +17,19 @@ typedef struct EventRes EventRes;
 extern "C" {
 #endif
 void EventRes_AddActor(EventRes *eventRes, int kind, int variant, int ownerId);
-void EventRes_AddCamBank(EventRes *eventRes, int path, int id);
+void EventRes_AddCamBank(EventRes *eventRes, Addr path, int id);
 void EventRes_AddEffectFile(EventRes *eventRes, char *name, int id);
-void EventRes_AddModel(EventRes *eventRes, int a, int b);
+void EventRes_AddModel(EventRes *eventRes, Addr a, int b);
 int EventRes_AddMotion(EventRes *eventRes, const char *name, int arg);
 void EventRes_AddMotionStart(EventRes *res, int actorId, int slot, int motionId, unsigned char loop);
 void EventRes_AddPak(EventRes *eventRes, EventLoadList *eventLoadList, int id);
 void EventRes_AddPicture(EventRes *eventRes, char *path, int id);
-void EventRes_AddSoundBank(EventRes *eventRes, int id, int tag);
+void EventRes_AddSoundBank(EventRes *eventRes, Addr id, int tag);
 void EventRes_AddTexture(EventRes *eventRes, const char *path, int id);
 void EventRes_AttachMotions(EventRes *eventRes, Actor *a);
 void EventRes_ClearMotionStarts(EventRes *eventRes);
-int EventRes_ClearName(EventRes *eventRes, EventFile *eventFile);
-int EventRes_CopyName(EventRes *eventRes, EventFile *dest, EventFile *source);
+Addr EventRes_ClearName(EventRes *eventRes, EventFile *eventFile);
+Addr EventRes_CopyName(EventRes *eventRes, EventFile *dest, EventFile *source);
 EventRes *EventRes_Ctor(EventRes *eventRes);
 void EventRes_DisableActors(EventRes *eventRes);
 void EventRes_Dtor(EventRes *eventRes, int flags);

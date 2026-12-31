@@ -51,7 +51,7 @@ void LoadWait_Update(void)
     if (pending != 0) {
         return;
     }
-    int gameFlow = (Addr)GameFlow_Get();
+    Addr gameFlow = (Addr)GameFlow_Get();
     GameFlow_CloseLoadState((GameFlow *)gameFlow);
 }
 

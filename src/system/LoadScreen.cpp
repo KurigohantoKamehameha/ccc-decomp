@@ -22,10 +22,10 @@ extern char s_interface_cmn_i_load_txb[UNSIZED], s_interface_cmn_i_load_dat[UNSI
 
 void LoadScreen_LoadAssets(void)
 {
-    int layoutId;
+    Addr layoutId;
     void *resource;
     void *memory;
-    unsigned int layoutIdForMob;
+    UAddr layoutIdForMob;
     Mob *mob;
     float position[4];
 
@@ -95,7 +95,7 @@ void LoadScreen_Dtor(LoadScreen *screen, int flag)
     }
 }
 
-void LoadScreen_AddTask(int screen)
+void LoadScreen_AddTask(Addr screen)
 {
     Task_AddChild(g_RootTask, (Task *)screen);
     Task_SetPriority((Task *)screen, 7);

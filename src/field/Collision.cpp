@@ -24,7 +24,7 @@ void Collision_Delete(Collision *collision)
     Mem_Free(collision);
 }
 
-void *Collision_RayCast(Collision *collision, Vec3WA *a, Vec3WA *b, int mask, Vec4A *out, Vec3WA *outNormal, int attr)
+void *Collision_RayCast(Collision *collision, Vec3WA *a, Vec3WA *b, int mask, Vec4A *out, Vec3WA *outNormal, Addr attr)
 {
     Vec3WA normal;
     Vec4A hit;
@@ -64,7 +64,7 @@ void *Collision_RayCast(Collision *collision, Vec3WA *a, Vec3WA *b, int mask, Ve
 }
 
 void *Collision_SphereCast(
-    Collision *collision, Vec3WA *a, int mask, int unused, Vec4A *out, Vec3WA *outNormal, int count, float radius)
+    Collision *collision, Vec3WA *a, int mask, int unused, Vec4A *out, Vec3WA *outNormal, Addr count, float radius)
 {
     Vec3WA normal;
     Vec4A hit;

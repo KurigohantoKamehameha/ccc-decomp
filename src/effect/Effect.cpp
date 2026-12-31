@@ -23,8 +23,8 @@
 #include "game/key_anim.h"
 
 extern "C" {
-unsigned char func_089560A4(int);
-void EffectLists_Delete(int);
+unsigned char func_089560A4(Addr);
+void EffectLists_Delete(Addr);
 }
 
 unsigned int Effect_NeedsUnitMatrix(int id, int kind)
@@ -184,9 +184,9 @@ void Effect_ResetTransform(Effect *effect)
     effect->drawArg = 0;
 }
 
-int Effect_ClearTracks(Effect *effect)
+Addr Effect_ClearTracks(Effect *effect)
 {
-    int result = (Addr)sceVfpuMemset((unsigned char *)effect->trackIds, -1, sizeof(effect->trackIds));
+    Addr result = (Addr)sceVfpuMemset((unsigned char *)effect->trackIds, -1, sizeof(effect->trackIds));
     effect->trackCount = 0;
     effect->lights = 0;
     return result;
@@ -211,16 +211,16 @@ void Effect_FreeTracks(Effect *effect)
     }
 }
 
-int Effect_Init(Effect *effect)
+Addr Effect_Init(Effect *effect)
 {
     EffectRef_Clear(effect);
     Effect_ResetTransform(effect);
     Effect_ClearTracks(effect);
-    int skeleton = EffectHandle_New();
+    Addr skeleton = EffectHandle_New();
     effect->skeleton = skeleton;
-    int handleFC = EffectHandle_New();
+    Addr handleFC = EffectHandle_New();
     effect->fFC = handleFC;
-    int handle100 = EffectHandle_New();
+    Addr handle100 = EffectHandle_New();
     effect->f100 = handle100;
     return handle100;
 }
@@ -269,7 +269,7 @@ struct EffectSetupView {
     int tag;
 };
 
-int Effect_Setup(Effect *effect, int data, int list, int id, int flag)
+int Effect_Setup(Effect *effect, Addr data, Addr list, Addr id, int flag)
 {
     EffectSetupView *view = (EffectSetupView *)effect;
     if (data == 0 || list == 0)
@@ -337,7 +337,7 @@ void Effect_Draw(Effect *effect)
         ok = (*(int (**)(Effect *, int))&effect->drawCallback)(effect, effect->drawArg);
     if (ok && (effect->flags & EFFECT_VISIBLE) && effect->trackCount) {
         int i = 0;
-        int status = (Addr)sceGuGetAllStatus();
+        Addr status = (Addr)sceGuGetAllStatus();
         sceGuSetStatus(GU_ALPHA_TEST, 1);
         sceGuAlphaFunc(GU_GREATER_EQUAL, 0, 0xFF);
         sceGuSetStatus(GU_DEPTH_TEST, 1);
@@ -451,7 +451,7 @@ float Effect_GetMaxLife(Effect *effect)
     int i;
     if (effect->trackCount > 0) {
         for (i = 0; i < 0x20; i++) {
-            int track = EffectTrackPool_Get(effect->trackIds[i]);
+            Addr track = EffectTrackPool_Get(effect->trackIds[i]);
             if (track) {
                 float life = EffectTrack_GetMaxLife((void *)track);
                 if (!(life <= maxLife))

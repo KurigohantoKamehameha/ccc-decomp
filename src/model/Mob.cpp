@@ -127,9 +127,9 @@ void Mob_LerpShortKey(Mob *self, MobKey *out, const MobKey *prev, const MobKey *
     out->color2 = 0;
 }
 
-int Mob_Play(Mob *mob, int pack, int id, int backwards)
+Addr Mob_Play(Mob *mob, int pack, int id, int backwards)
 {
-    int result;
+    Addr result;
     if (backwards) {
         mob->flags |= MOB_BACKWARDS;
         backwards = 0;
@@ -409,7 +409,7 @@ void Mob_SetFrame(Script *script, int frame)
     }
 }
 
-void Mob_SetPartFrame(Script *script, int part, int frame)
+void Mob_SetPartFrame(Script *script, Addr part, Addr frame)
 {
     if (script && script->tasks && part >= 0 && part < script->taskCount) {
         RenderTask *task = &script->tasks[part];
@@ -458,13 +458,13 @@ void Mob_RestorePriorities(Script *script)
     }
 }
 
-void Mob_SetPartPriority(Script *script, int part, int priority)
+void Mob_SetPartPriority(Script *script, Addr part, int priority)
 {
     if (script && script->tasks && part >= 0)
         script->tasks[part].priority = priority;
 }
 
-int Mob_GetPartPriority(Script *script, int part)
+int Mob_GetPartPriority(Script *script, Addr part)
 {
     if (!script || !script->tasks || part < 0)
         return -1;
@@ -478,7 +478,7 @@ int Mob_GetPartCount(Script *script)
     return 0;
 }
 
-void Mob_GetPartPos(Script *script, int part, void *pos)
+void Mob_GetPartPos(Script *script, Addr part, void *pos)
 {
     Vec3 *out = (Vec3 *)pos;
     RenderTask *task = &script->tasks[part];
@@ -487,7 +487,7 @@ void Mob_GetPartPos(Script *script, int part, void *pos)
     out->z = task->matrix.m[14];
 }
 
-void Mob_SetPartPos(Script *script, int part, const void *pos)
+void Mob_SetPartPos(Script *script, Addr part, const void *pos)
 {
     if (script && script->tasks && part >= 0 && pos) {
         const Vec3 *src = (const Vec3 *)pos;
@@ -498,7 +498,7 @@ void Mob_SetPartPos(Script *script, int part, const void *pos)
     }
 }
 
-void Mob_SetPartOffset(Script *script, int part, const void *offset)
+void Mob_SetPartOffset(Script *script, Addr part, const void *offset)
 {
     const Vec2 *src = (const Vec2 *)offset;
     if (script && script->tasks && part >= 0) {
@@ -528,7 +528,7 @@ void Mob_MoveRootParts(Script *script, const Vec3A *offset)
     }
 }
 
-void Mob_SetPartImage(Script *script, int part, int index, int image)
+void Mob_SetPartImage(Script *script, Addr part, int index, Addr image)
 {
     if (script && script->tasks && part >= 0 && part < script->taskCount) {
         RenderTask *task = &script->tasks[part];
@@ -539,7 +539,7 @@ void Mob_SetPartImage(Script *script, int part, int index, int image)
     }
 }
 
-int Mob_GetPartImage(Script *script, int part, int index)
+int Mob_GetPartImage(Script *script, Addr part, int index)
 {
     RenderTask *task;
     int n;
@@ -594,7 +594,7 @@ int Mob_FindPart(Script *script, const char *name)
     return -1;
 }
 
-LayoutColor Mob_GetPartColor(Script *script, int part)
+LayoutColor Mob_GetPartColor(Script *script, Addr part)
 {
     LayoutColor none;
     if (!script || !script->tasks || part < 0 || part >= script->taskCount) {
@@ -604,7 +604,7 @@ LayoutColor Mob_GetPartColor(Script *script, int part)
     return script->tasks[part].color.current;
 }
 
-void Mob_SetPartColor(Script *script, int part, LayoutColor color)
+void Mob_SetPartColor(Script *script, Addr part, LayoutColor color)
 {
     if (script && script->tasks && part >= 0 && part < script->taskCount) {
         RenderTask *task = &script->tasks[part];
@@ -612,7 +612,7 @@ void Mob_SetPartColor(Script *script, int part, LayoutColor color)
     }
 }
 
-void Mob_SetPartScale(Script *script, int part, const Vec2A *scale)
+void Mob_SetPartScale(Script *script, Addr part, const Vec2A *scale)
 {
     if (script && script->tasks && part >= 0 && part < script->taskCount) {
         RenderTask *task = &script->tasks[part];
@@ -621,7 +621,7 @@ void Mob_SetPartScale(Script *script, int part, const Vec2A *scale)
     }
 }
 
-void Mob_SetVar(LayoutRes *res, int var, int value)
+void Mob_SetVar(LayoutRes *res, int var, Addr value)
 {
     if (res->vars)
         res->vars[var] = value;

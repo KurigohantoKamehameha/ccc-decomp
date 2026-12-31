@@ -68,7 +68,7 @@ static inline void QueueTexMode(int a, int b, int c, int d)
     *((CmdBuf *)g_RenderQueue)->cur = 0;
 }
 
-static inline void QueueTexImage(int a, int b, int c, int d, int e)
+static inline void QueueTexImage(int a, int b, int c, int d, Addr e)
 {
     unsigned int *p = ((CmdBuf *)g_RenderQueue)->cur;
     p[0] = QUEUE_TEX_IMAGE;
@@ -121,9 +121,9 @@ void TexRef_BindImage(TexRef *texRef, int arg1)
                 texRef->texture->image->bufferWidth, texRef->texture->image->data);
         }
     } else if (texRef->flags & TEX_REF_SCREEN) {
-        int vram = (Addr)sceGeEdramGetAddr();
+        Addr vram = (Addr)sceGeEdramGetAddr();
         int off = (((*(int *)&g_FrameIndex) % 2) ^ 1) * VRAM_FRAME1;
-        int texturePtr = vram + off;
+        Addr texturePtr = vram + off;
         sceGuTexMode(GU_FORMAT_5551, 0, 0, 0);
         sceGuTexImage(0, 0x200, 0x200, 0x200, (void *)texturePtr);
     } else if (texRef->flags & TEX_REF_PRIM_FILTER) {
@@ -137,7 +137,7 @@ unsigned int *TexRef_WriteImageCmds(TexRef *texRef, unsigned int *cursor, int un
     *cursor++ = texRef->texture->image->swizzled | 0xC2000000;
     *cursor++ = 0xC3000000 | (((texRef->texture->image->format >> 8) & 1) << 8) | texRef->texture->image->format;
     int hb = __builtin_allegrex_clz(texRef->texture->image->height);
-    unsigned int dataAddr = (UAddr)texRef->texture->image->data;
+    UAddr dataAddr = (UAddr)texRef->texture->image->data;
     int wb = __builtin_allegrex_clz(texRef->texture->image->width);
     int logWidth = 31 - wb;
     int logHeight = 31 - hb;

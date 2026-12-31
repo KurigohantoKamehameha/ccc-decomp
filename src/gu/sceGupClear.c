@@ -29,7 +29,7 @@ typedef struct
   short y;
   short z;
 } V;
-inline static void sc(GuCtx *c, unsigned cmd)
+inline static void sc(GuCtx *c, UAddr cmd)
 {
   *(c->current++) = cmd;
 }
@@ -39,7 +39,7 @@ inline static void s2(GuCtx *c, int cmd, int a)
   *(c->current++) = (cmd << 24) | a;
 }
 
-inline static void sa(GuCtx *c, unsigned op, unsigned a)
+inline static void sa(GuCtx *c, unsigned op, UAddr a)
 {
   sc(c, 0x10000000 | (((a >> 24) & 15) << 16));
   sc(c, op | (a & 0xFFFFFF));

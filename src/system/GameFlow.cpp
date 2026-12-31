@@ -38,12 +38,12 @@ void *GameFlow_Get(void)
     return ((char *)&g_GameFlow);
 }
 
-void GameFlow_SetOnClose(GameFlow *gameFlow, int callback)
+void GameFlow_SetOnClose(GameFlow *gameFlow, Addr callback)
 {
     gameFlow->onClose = callback;
 }
 
-void GameFlow_SetOnOpened(GameFlow *gameFlow, int callback)
+void GameFlow_SetOnOpened(GameFlow *gameFlow, Addr callback)
 {
     gameFlow->onOpened = callback;
 }

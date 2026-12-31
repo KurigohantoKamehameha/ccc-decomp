@@ -3,14 +3,14 @@
 #include "game/file_funcs.h"
 #include "game/string_list_funcs.h"
 
-int StringList_Load(char *name)
+Addr StringList_Load(char *name)
 {
     int *r = (int *)File_Load(name, 0, 0, -1, 0, 0);
     r[1] = (Addr)(r + 2);
     return (Addr)r;
 }
 
-void StringList_Free(int ptr)
+void StringList_Free(Addr ptr)
 {
     File_Free((void *)ptr);
 }

@@ -40,7 +40,7 @@ bool TimeIcon_Create(void)
     return g_TimeIcon != 0;
 }
 
-int TimeIcon_Get(void)
+Addr TimeIcon_Get(void)
 {
     return (Addr)g_TimeIcon;
 }

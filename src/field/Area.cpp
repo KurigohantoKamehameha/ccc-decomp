@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/area_funcs.h"
 #include "game/field_effect_funcs.h"
 #include "game/save.h"
@@ -546,7 +547,7 @@ int Area_UsesSecondAnkle(int areaId)
     return 0;
 }
 
-int Area_IsDungeon(int id)
+int Area_IsDungeon(Addr id)
 {
     switch (id) {
     case 0x33:

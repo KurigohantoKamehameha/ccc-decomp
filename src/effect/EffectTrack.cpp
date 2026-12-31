@@ -16,7 +16,7 @@ static inline short Get(struct EffectTrack *track, struct EmitterEntry *entry)
     return h;
 }
 
-void EffectTrack_CreateEmitters(EffectTrack *effectTrack, int data)
+void EffectTrack_CreateEmitters(EffectTrack *effectTrack, Addr data)
 {
     int i = 0;
     EmitterEntry *entry = ((struct EmitterEntry *)effectTrack->data);
@@ -97,10 +97,10 @@ void EffectTrack_Clear(EffectTrack *effectTrack)
     sceVfpuMemset((unsigned char *)effectTrack->emitterIds, -1, sizeof(effectTrack->emitterIds));
 }
 
-void EffectTrack_Setup(EffectTrack *effectTrack, int base, unsigned short *entry)
+void EffectTrack_Setup(EffectTrack *effectTrack, Addr base, unsigned short *entry)
 {
     effectTrack->startFrame = entry[0];
-    int data = 0;
+    Addr data = 0;
     if (entry[1])
         data = base + entry[1];
     effectTrack->data = data;
@@ -115,7 +115,7 @@ struct EffectTrackView {
     unsigned char liveCount;
 };
 
-int EffectTrack_Update(EffectTrackView *effectTrack, unsigned int frame, int data, float dt)
+int EffectTrack_Update(EffectTrackView *effectTrack, unsigned int frame, Addr data, float dt)
 {
     if (frame >= effectTrack->startFrame) {
         if (!(effectTrack->flags & EFFECT_TRACK_STARTED)) {
@@ -174,7 +174,7 @@ float EffectTrack_GetMaxLife(void *trackArg)
     float maxLife = 0.0f;
     int index;
     for (index = 0; index < 0x20; index++) {
-        int emitter = EmitterPool_Get(track->emitterIds[index]);
+        Addr emitter = EmitterPool_Get(track->emitterIds[index]);
         if (emitter != 0) {
             float life = Emitter_GetMaxLife((Emitter *)emitter);
             if (!(life <= maxLife))

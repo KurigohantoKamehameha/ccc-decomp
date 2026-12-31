@@ -1,8 +1,9 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 extern char D_08A23A10[UNSIZED];
 void func_08984A78(int, const char *, int);
-int func_0897B318(int, int, int, int, int);
-int func_0897B3D0(int, long long, long long, int, long long);
+int func_0897B318(int, int, Addr, int, int);
+int func_0897B3D0(int, long long, long long, Addr, long long);
 int func_0897B06C(int h, int a, int b, long long x, long long y, int z, long long w)
 {
   int r;

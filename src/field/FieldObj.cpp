@@ -75,7 +75,7 @@ extern void __record_needed_destruction(void *);
 int FieldObj_InitLists(void)
 {
     int *listPtr;
-    int list;
+    Addr list;
     int index;
 
     g_FieldObjPool = (Addr)FixedPool_New(0x420, 0x80);
@@ -1318,8 +1318,8 @@ int FieldObj_IsTouching(FieldObj *fieldObj, FieldObj *fieldObj2)
 
 void FieldObj_Draw(FieldObj *fieldObj)
 {
-    int drawCode;
-    int subDrawCode;
+    Addr drawCode;
+    Addr subDrawCode;
     int index;
 
     g_ScriptContext.object = fieldObj;
@@ -1354,9 +1354,9 @@ void FieldObj_DrawFirstUnlessBarrier(FieldObj *fieldObj)
 {
     // Original bug: searches the short name for the full one, so "gpwall_01" is no barrier.
     if (!(fieldObj->name[0] == 0)) {
-        int match1 = (Addr)strstr((const char *)("roadclosed"), fieldObj->name);
+        Addr match1 = (Addr)strstr((const char *)("roadclosed"), fieldObj->name);
         if (!(match1 != 0)) {
-            int match2 = (Addr)strstr((const char *)("gpwall"), fieldObj->name);
+            Addr match2 = (Addr)strstr((const char *)("gpwall"), fieldObj->name);
             if (!(match2 != 0)) {
                 fieldObj->drawFlags = (fieldObj->drawFlags | FIELD_OBJ_DRAWN_FIRST);
             }

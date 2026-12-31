@@ -1,3 +1,5 @@
+#include "game/addr.h"
+
 typedef unsigned int size_t;
 extern int (*D_08AF149C)(void);
 extern char *D_08AF14A0;

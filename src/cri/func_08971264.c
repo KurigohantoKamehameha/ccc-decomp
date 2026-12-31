@@ -1,9 +1,11 @@
+#include "game/addr.h"
+
 typedef struct { int f0; int f4; int f8; int fC; int f10, f14, f18, f1C, f20, f24, f28, f2C, f30, f34; } H;
 typedef struct { int n; H *e; int ctx; int idx; } G;
 typedef struct { int f0; int a[5]; int f18; int f1C; int f20[105]; int f1C4; int b[9]; int f1EC; H *f1F0; } K;
 typedef struct { int a[5]; int f14, f18, f1C, f20; int c[6]; union { G *g; K *k; } f3C; } B;
 extern void func_0897109C(int, int *, int, H *); extern void func_0897AEAC(int, int, int);
-extern void func_0897AF9C(int, int, int, long long, long long, int, long long);
+extern void func_0897AF9C(int, int, Addr, long long, long long, Addr, long long);
 extern int func_0897524C(int *), func_08975774(int *), func_08975F3C(int *), func_08975F98(int *), func_089711C8(K *), func_08970888(B *);
 extern void func_08970EB4(int, int);
 void func_08971264(B *b)

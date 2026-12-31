@@ -19,8 +19,8 @@ extern int s_interface_logo_0000_txb;
 
 void Logo_LoadAssets(void)
 {
-    int mem;
-    int logo;
+    Addr mem;
+    Addr logo;
 
     if (g_Logo == 0) {
         TexBank_Load((char *)&s_interface_logo_0000_txb, 0x195, 0);

@@ -1181,7 +1181,7 @@ inline Script *NewSubScripts(Actor *actor)
 {
     Script *subs = 0;
     int count = actor->script2.subCount;
-    int block = (Addr)Heap3_NewArrayTagged(count * sizeof(Script) + g_ArrayHeaderSize, 1);
+    Addr block = (Addr)Heap3_NewArrayTagged(count * sizeof(Script) + g_ArrayHeaderSize, 1);
     if (block) {
         int header = g_ArrayHeaderSize;
         subs = (Script *)func_0898854C((void *)(block + header), count, sizeof(Script), Script_Init, 0);
@@ -1322,7 +1322,7 @@ int Actor_IsOnPath(Actor *actor)
         if (i >= count - 1)
             break;
         SetPoint(end, points, i + 1);
-        int field = BgField_Get();
+        Addr field = BgField_Get();
         if (field && DungeonMap_IsBetween((DungeonMap *)field, (Vec3 *)&result, (Vec3 *)&start, (Vec3 *)&end))
             return 1;
     }
@@ -1474,7 +1474,7 @@ static inline void LeaveCurrentZone(Actor *actor, int force, Script *script, Vec
         if (current) {
             AreaShape *area = AreaShape_FindByShape(current);
             if (!area || !IsInside(area, current, &position)) {
-                int leaveScript = FieldTrigger_GetLeaveScript();
+                Addr leaveScript = FieldTrigger_GetLeaveScript();
                 if (leaveScript)
                     Script_RunAt(script, (int *)leaveScript);
                 FieldTrigger_ClearCurrent();
@@ -1494,7 +1494,7 @@ static inline void EnterZone(Actor *actor, Script *script, TriggerZone *best, Ve
     AreaShape *area = AreaShape_FindByShape(current);
     if (area && IsInside(area, current, &position))
         return;
-    int leaveScript = FieldTrigger_GetZoneLeaveScript();
+    Addr leaveScript = FieldTrigger_GetZoneLeaveScript();
     if (leaveScript) {
         ClearPadToggle();
         Script_RunAt(script, (int *)leaveScript);
@@ -1525,7 +1525,7 @@ void Actor_UpdateTriggerZone(Actor *actor, int force)
 {
     using namespace vec_ops;
     Script *script = Field_GetScript();
-    int hasDesign = BgField_GetDesign();
+    Addr hasDesign = BgField_GetDesign();
     TriggerZone *best = 0;
     float nearest = 999999.9f;
     if (actor->stateFlags & ACTOR_STATE_BUSY)
@@ -1627,7 +1627,7 @@ void Actor_UpdateTriggerZone(Actor *actor, int force)
 void Actor_EnterTriggerZone(Actor *actor)
 {
     Script *script = Field_GetScript();
-    int hasDesign = BgField_GetDesign();
+    Addr hasDesign = BgField_GetDesign();
     if (actor->stateFlags & ACTOR_STATE_BUSY)
         return;
     if ((actor->flags & ACTOR_USES_AI) && !(actor->flags & ACTOR_IS_MASTER))

@@ -39,7 +39,7 @@ void AreaTitle_Close(void)
     g_AreaTitle = 0;
 }
 
-int AreaTitle_Get(void)
+Addr AreaTitle_Get(void)
 {
     return (Addr)g_AreaTitle;
 }

@@ -1,3 +1,5 @@
+#include "game/addr.h"
+
 struct Table
 {
   int f00;

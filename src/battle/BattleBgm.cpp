@@ -10,7 +10,7 @@ extern int g_BattleBgmPath;
 
 int BattleBgm_LoadTable(void)
 {
-    int result = (Addr)File_Load((const char *)g_BattleBgmPath, 0, (int *)&g_BattleBgmTableSize, -1, 0, 0);
+    Addr result = (Addr)File_Load((const char *)g_BattleBgmPath, 0, (int *)&g_BattleBgmTableSize, -1, 0, 0);
     g_BattleBgmTable = (BattleBgmEntry *)result;
     return 1;
 }

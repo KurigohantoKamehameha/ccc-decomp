@@ -66,12 +66,12 @@ int EventUI_IsReady(void)
     return 0;
 }
 
-int EventUI_Get(void)
+Addr EventUI_Get(void)
 {
     return (Addr)g_EventUI;
 }
 
-void EventUI_Update(int eventUi)
+void EventUI_Update(Addr eventUi)
 {
     EventUI_CallState((const void *)(eventUi + 176), (void *)eventUi);
     Layout_Update((Layout *)(eventUi + 80));
@@ -133,7 +133,7 @@ void EventUI_UpdateLoading(EventUI *event)
 {
     switch (event->state.phase) {
     case 0: {
-        int loaded = (Addr)LayoutRes_Load(s_interface_event_event_01_dat, 0x438, (int)1);
+        Addr loaded = (Addr)LayoutRes_Load(s_interface_event_event_01_dat, 0x438, (int)1);
         void *state = &event->state;
         if (!loaded || !ResTable_Add(s_interface_event_event01_mob, 0x438)) {
             EventUI_SetState((ScreenState *)state, EventUI_Unload_method, 0);

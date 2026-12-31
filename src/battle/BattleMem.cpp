@@ -59,19 +59,19 @@ void BattleMem_Unlock(void)
     VolatileMem_Unlock();
 }
 
-inline unsigned int BattleMem_Take(BattleMem *pool, unsigned int size)
+inline UAddr BattleMem_Take(BattleMem *pool, unsigned int size)
 {
     if (size == 0)
         return 0;
     unsigned int end = pool->used + size;
     if (end >= pool->size)
         return 0;
-    unsigned int address = (UAddr)pool->data + pool->used;
+    UAddr address = (UAddr)pool->data + pool->used;
     pool->used = end;
     return address;
 }
 
-extern "C" unsigned int BattleMem_New(unsigned int size, unsigned int align)
+extern "C" UAddr BattleMem_New(unsigned int size, unsigned int align)
 {
     unsigned int want = (align + size - 1) & ~(align - 1);
     if (g_BattleMem.data == 0) {

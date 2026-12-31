@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 struct Heap { int f00, f04, f08; };
 struct Column { char pad00[0xA]; short f0A; char pad0C[0x1C]; };
@@ -7,7 +8,7 @@ struct Header { short f00; unsigned short f02; int f04, f08, f0C; unsigned short
 struct Iff { int magic; unsigned size; };
 extern const char *D_08AF2A84;
 extern const char D_08A25D2C[UNSIZED], D_08A25D88[UNSIZED], D_08A25DBC[UNSIZED], D_08A25DC8[UNSIZED];
-extern void *memset(void *, int, unsigned);
+extern void *memset(void *, int, UAddr);
 extern void func_08984A78(int, const char *, int);
 extern void func_089848EC(int, const char *);
 extern int func_08987544(char *, struct Iff *);

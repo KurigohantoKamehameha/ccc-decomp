@@ -54,8 +54,7 @@ void Shadow_DrawTriangle(Vec4 *points, int a, unsigned int color)
     sceGuDrawArray(GU_TRIANGLE_STRIP, (void *)GU_VERTEX_TEXTURED, 3, 0, vertex);
 }
 
-unsigned int *Shadow_WriteAddress(
-    unsigned int *cursor, int highCmd, int lowCmd, unsigned int param, unsigned int address)
+unsigned int *Shadow_WriteAddress(unsigned int *cursor, int highCmd, int lowCmd, unsigned int param, UAddr address)
 {
     *cursor++ = (highCmd << 24) | (((address >> 24) & 0xF) << 16) | param;
     *cursor++ = (lowCmd << 24) | (address & 0xFFFFFF);
@@ -307,7 +306,7 @@ extern "C" {
 extern Off g_ShadowCellOffsets[21];
 }
 
-void Shadow_DrawOnGround(Shadow *shadow, CollisionMesh *collisionMesh, int *seen, int unused, void *actor, float alpha)
+void Shadow_DrawOnGround(Shadow *shadow, CollisionMesh *collisionMesh, int *seen, Addr unused, void *actor, float alpha)
 {
     Vec3WA v[3];
     Mat4A matrix;
@@ -401,9 +400,9 @@ static inline int ilog2(int x)
     return 31 - __builtin_allegrex_clz(x);
 }
 
-void *Shadow_BuildCopyList(int arg0)
+void *Shadow_BuildCopyList(Addr arg0)
 {
-    unsigned int edram = (UAddr)sceGeEdramGetAddr();
+    UAddr edram = (UAddr)sceGeEdramGetAddr();
     unsigned int size = 0xA8;
     unsigned int *cmdBuf = (unsigned int *)Mem_NewArray(size);
     unsigned int *cursor = cmdBuf;

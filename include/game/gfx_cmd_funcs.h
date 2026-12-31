@@ -1,6 +1,8 @@
 #ifndef GAME_GFX_CMD_FUNCS_H
 #define GAME_GFX_CMD_FUNCS_H
 
+#include "game/addr.h"
+
 typedef struct GfxCircleCmd GfxCircleCmd;
 typedef struct GfxCmd GfxCmd;
 typedef struct GfxPolyCmd GfxPolyCmd;
@@ -19,10 +21,10 @@ void GfxCmd_FlushFront(void);
 void GfxCmd_FlushStub(void);
 int GfxCmd_Init(int bufferSize, int layerCount, int priorityCount);
 void *GfxCmd_New(int size);
-int GfxCmd_Push(GfxCmd *gfxCmd, int layer, int priority);
-int GfxCmd_PushCallback(int value, int layer, int priority);
+int GfxCmd_Push(GfxCmd *gfxCmd, Addr layer, Addr priority);
+int GfxCmd_PushCallback(Addr value, int layer, int priority);
 int GfxCmd_PushRecolor(int value, int layer, int priority);
-int GfxCmd_PushScissor(float dx, float dy, Rect *rect, int layer, int priority);
+int GfxCmd_PushScissor(float dx, float dy, Rect *rect, Addr layer, Addr priority);
 int GfxCmd_PushSprite(float centerX, float centerY, float scaleX, float scaleY, float rotation, int color, int blend, int flip, int texture, int layer, int priority);
 void GfxCmd_ResetLists(void);
 int GfxCmd_RunCallback(void *callback);

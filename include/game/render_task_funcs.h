@@ -1,6 +1,8 @@
 #ifndef GAME_RENDER_TASK_FUNCS_H
 #define GAME_RENDER_TASK_FUNCS_H
 
+#include "game/addr.h"
+
 typedef struct Mat4A Mat4A;
 typedef struct MobLayout MobLayout;
 typedef struct MobPart MobPart;
@@ -17,7 +19,7 @@ void RenderTask_ApplyCamera(Mat4A *matrix, RenderTask *task);
 void RenderTask_BuildMatrix(MobLayout *mobLayout, int i, RenderTask *renderTask, Mat4A *parentMatrix);
 void RenderTask_Clear(void *renderTask);
 void RenderTask_Draw(MobLayout *mobLayout, RenderTask *element);
-void RenderTask_DrawAll(int layoutPtr);
+void RenderTask_DrawAll(Addr layoutPtr);
 int RenderTask_DrawCircle(MobLayout *mobLayout, RenderTask *task);
 int RenderTask_DrawDialogMob(void *o, RenderTask *renderTask);
 int RenderTask_DrawImage(MobLayout *mobLayout, RenderTask *item);

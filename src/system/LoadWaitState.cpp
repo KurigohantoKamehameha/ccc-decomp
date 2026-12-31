@@ -51,7 +51,7 @@ int **LoadWaitState_Ctor(int **state)
 
 void LoadWaitState_Dtor(unsigned int *state, unsigned int flag)
 {
-    unsigned int heap;
+    UAddr heap;
 
     if (state != (unsigned int *)0x0) {
         *state = (UAddr)&LoadWaitState_vtable;

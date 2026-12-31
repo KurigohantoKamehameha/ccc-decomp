@@ -8,7 +8,7 @@ extern "C" {
 extern char s_fmt_s[UNSIZED];
 }
 
-void Portrait_LoadTexture(int bank, int path, int unused, int option)
+void Portrait_LoadTexture(int bank, Addr path, Addr unused, int option)
 {
     TexBank_Load((char *)path, bank, (option & 0xFF));
 }
@@ -25,7 +25,7 @@ extern struct PortraitEntry g_PortraitExTable[UNSIZED];
 extern struct PortraitEntry g_PortraitEventTable[UNSIZED];
 }
 
-void *Portrait_Find(int id)
+void *Portrait_Find(Addr id)
 {
     PortraitEntry *entry = g_PortraitTable;
     for (unsigned i = 0; i < 4; i++, entry++)

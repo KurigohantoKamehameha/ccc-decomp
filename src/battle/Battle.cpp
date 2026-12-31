@@ -1118,7 +1118,7 @@ static inline void SetupSlotCharacters(Battle *battle, bool &usesPreset)
         usesPreset = 1;
 }
 
-Battle *Battle_Ctor(Battle *battle, int arg)
+Battle *Battle_Ctor(Battle *battle, Addr arg)
 {
     Task_Ctor(battle, 0);
     *(void **)((char *)battle + 0x44) = Battle_vtable;
@@ -1425,11 +1425,11 @@ FORCE_INLINE void FreezeAndStopUnits(Battle *battle, const BattleCameraView &vie
     }
 }
 
-FORCE_INLINE void UpdateRunningBattle(Battle *battle, int fieldSlot)
+FORCE_INLINE void UpdateRunningBattle(Battle *battle, Addr fieldSlot)
 {
     Script_Update((Script *)battle->script, 1);
     if (fieldSlot != 3) {
-        int field = BattleEffect_GetField(fieldSlot);
+        Addr field = BattleEffect_GetField(fieldSlot);
         if (field)
             FieldMap_Update((FieldMapView *)field);
     }
@@ -1534,7 +1534,7 @@ void Battle_Update(Battle *battle)
         if (battle->stateFlags & BATTLE_STEP_HOUGU_FIELD_END)
             Battle_EndHouguField(battle);
         BattleFade_Update(g_BattleFadeEffect);
-        int fieldSlot = BattleEffect_GetFieldSlot();
+        Addr fieldSlot = BattleEffect_GetFieldSlot();
         if (isPaused) {
             if (!((unsigned char *)battle)[0x34] && fieldSlot != 3 && !Game_IsCatchUpStep()) {
                 fieldSlot = BattleEffect_GetField(fieldSlot);
@@ -1772,14 +1772,14 @@ int Battle_Load(Battle *battle)
             if (i == 0) {
                 BattleUnit_SetMaster(battle->unitArray.At(i), 2);
                 if (battle->unitArray.At(2)) {
-                    int leader = (Addr)battle->unitArray.At(2)->actor;
+                    Addr leader = (Addr)battle->unitArray.At(2)->actor;
                     unit = battle->unitArray.At(i);
                     unit->actor->leader = (Actor *)leader;
                 }
             } else if (i == 1) {
                 BattleUnit_SetMaster(battle->unitArray.At(i), 3);
                 if (battle->unitArray.At(3)) {
-                    int leader = (Addr)battle->unitArray.At(3)->actor;
+                    Addr leader = (Addr)battle->unitArray.At(3)->actor;
                     unit = battle->unitArray.At(i);
                     unit->actor->leader = (Actor *)leader;
                 }
@@ -2026,7 +2026,7 @@ void BattleEvent_UpdateDisplay(BattleUnit *unit, bool submit)
         ((EventActor *)unit->actor)->Draw();
         if (submit && BattleUnit_HasShadow(unit->state, unit->kind)) {
             RenderQueue_Select(1);
-            int actor = (Addr)unit->actor;
+            Addr actor = (Addr)unit->actor;
             DrawCommand *cmd = (DrawCommand *)*g_RenderQueue;
             cmd->op = 27;
             cmd->callback = (void (*)(int))BattleUnit_DrawShadow;

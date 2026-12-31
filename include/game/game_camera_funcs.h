@@ -1,6 +1,7 @@
 #ifndef GAME_GAME_CAMERA_FUNCS_H
 #define GAME_GAME_CAMERA_FUNCS_H
 
+#include "game/addr.h"
 #include "game/bool.h"
 
 typedef struct CamN CamN;
@@ -48,24 +49,24 @@ unsigned int GameCamera_IsShaking(GameCamera *camera);
 void GameCamera_OrbitX(GameCamera *orbit, float angle);
 void GameCamera_OrbitY(GameCamera *orbit, float angle);
 void GameCamera_PlaceAround(Camera *camera, Vec3WA *out, const Vec3WA *at, const Vec3WA *dir, float distance, float pitch, float yaw, float fov);
-void GameCamera_Register(int camera);
+void GameCamera_Register(Addr camera);
 void GameCamera_Reset(void *cameraPtr);
 int GameCamera_ReturnFalse(void);
 void GameCamera_SetBattleMode(GameCamera *camera, int mode);
 void GameCamera_SetFar(GameCamera *camera, float zFar);
 void GameCamera_SetFov(GameCamera *camera, float fov);
-void GameCamera_SetFovNow(int camera, float fov);
+void GameCamera_SetFovNow(Addr camera, float fov);
 void GameCamera_SetNear(GameCamera *camera, float zNear);
 void GameCamera_SetRoll(GameCamera *camera, float roll);
-void GameCamera_SetRollNow(int camera, float arg1);
+void GameCamera_SetRollNow(Addr camera, float arg1);
 void GameCamera_SetShotBlend(GameCamera *camera, int index, float blendRates, int blendShots);
 void GameCamera_SetShotSide(GameCamera *view, int side);
 int GameCamera_SetViewMode(GameCamera *view, int mode, unsigned char force);
 void GameCamera_SmoothYaw(GameCamera *motion);
 void GameCamera_StartFovStep(GameCamera *camera, int fovFrames, float fovStep);
 void GameCamera_StartKeyMove(CamN *cam, int alt);
-void GameCamera_StartKeyMove0(int camera, int arg1);
-void GameCamera_StartKeyMove1(int camera, int arg1);
+void GameCamera_StartKeyMove0(Addr camera, int arg1);
+void GameCamera_StartKeyMove1(Addr camera, int arg1);
 void GameCamera_StartKeyShot(GameCameraView *view, int kind);
 void GameCamera_StartOrbit(GameCamera *camera, int orbitXFrames, float orbitXStep, int orbitYFrames, float orbitYStep, int dollyFrames, float dollyStep);
 void GameCamera_StartRollStep(GameCamera *camera, int rollFrames, float rollStep);

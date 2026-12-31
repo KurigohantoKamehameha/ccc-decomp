@@ -98,7 +98,7 @@ typedef struct MaterialAnimRequest {
 void Chara_SetMaterialAnimById(Actor *owner, Model *model, void *request)
 {
     MaterialAnim *anim;
-    unsigned int mask;
+    UAddr mask;
     unsigned char loop;
 
     if (!owner || !model || !request)
@@ -278,7 +278,7 @@ inline Script *NewScripts(int count)
 {
     Script *script = 0;
     int scriptCount = count;
-    int memory = (Addr)Heap3_NewArrayTagged((Addr)(g_ArrayHeaderSize + 0x1C0), 1);
+    Addr memory = (Addr)Heap3_NewArrayTagged((Addr)(g_ArrayHeaderSize + 0x1C0), 1);
     if (memory)
         script = (Script *)func_0898854C((char *)(memory + (Addr)g_ArrayHeaderSize), scriptCount, 0xE0, Script_Init, 0);
     return script;
@@ -477,8 +477,8 @@ static inline void HideGlasses(int id, Actor *actor)
     }
 }
 
-Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool player, int params, int arg7, int unused,
-    int variantIndex, int variant, bool quiet, bool force, bool isEx, bool async)
+Actor *Chara_LoadModel(int side, int kind, int id, int slot, Addr charaId, bool player, Addr params, int arg7,
+    int unused, int variantIndex, int variant, bool quiet, bool force, bool isEx, bool async)
 {
     int mode = 0, flags = 0;
     GameState *gameState = &g_GameState;
@@ -634,7 +634,7 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
     actor->groundNormal.z = 0.0f;
     for (int i = 0; i < 4; i++) {
         if (paletteParams[i]->texture != -1) {
-            int key = Model_GetTexture(&actor->model, paletteParams[i]->texture);
+            Addr key = Model_GetTexture(&actor->model, paletteParams[i]->texture);
             if (key) {
                 Eq *palette = paletteParams[i];
                 PaletteAnim_SetParams(actor->paletteAnims + i, palette->row, palette->start, palette->backwards,
@@ -653,7 +653,7 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
             sprintf(buf, s_chr_s_0000_d_fcb, Chara_GetName(id), data->scriptSlot);
         else
             sprintf(buf, s_chr_s_0000_fcb, Chara_GetName(id));
-        int file = (Addr)File_Load(buf, 0, 0, -1, 0, 0);
+        Addr file = (Addr)File_Load(buf, 0, 0, -1, 0, 0);
         if (file) {
             actor->file = file;
             CharaAnimPaks_Load(&actor->animPaks, (void *)file, 0);
@@ -2119,7 +2119,7 @@ void Chara_LoadCamBank(BattleUnit *unit)
     unit->camBank = (Addr)CamBank_Load((Addr)path);
 }
 
-int Chara_CountSkills(int actor)
+int Chara_CountSkills(Addr actor)
 {
     int count = 0;
     for (int i = 0; i < 0xB; i++) {

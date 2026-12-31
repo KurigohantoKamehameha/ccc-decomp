@@ -228,7 +228,7 @@ void BattleHud_DrawPercentBar(int origin, int y, unsigned int color, int texture
         overlay, -1, 0, priority, (int)((unsigned)x + width), y, (int)(0u - (int)(change / 100.0f * maxWidth)), height);
 }
 
-int BattleHud_CountSupport(int k)
+int BattleHud_CountSupport(Addr k)
 {
     int r = 0;
     switch (k) {
@@ -376,7 +376,7 @@ void BattleHud_DrawFourDigits(int value, int origin, int y, unsigned int color, 
     }
 }
 
-void BattleHud_DrawSkillRow(int iconX, int iconY, int nameX, int nameY, int costX, int costY, int skill,
+void BattleHud_DrawSkillRow(int iconX, int iconY, int nameX, int nameY, int costX, int costY, Addr skill,
     unsigned int color, int row, Actor *actor, unsigned char selected, unsigned int iconColor)
 {
     int icon = Skill_GetIcon(skill);
@@ -816,7 +816,7 @@ void BattleHud_ShowRecovery(BattleHud *hud, int idx, int cur, int max, int x, in
     }
 }
 
-void BattleHud_ProjectBone(int unused, BattleUnit *battleUnit, int kind, int x, int y, Vec3W *out)
+void BattleHud_ProjectBone(Addr unused, BattleUnit *battleUnit, int kind, int x, int y, Vec3W *out)
 {
     Vec3W scratch, pos, center;
     BattleUnit_GetBonePos(battleUnit, (Vec3 *)&pos, kind, &scratch);
@@ -948,7 +948,7 @@ void BattleHud_ShowActionHelp(BattleHud *hud, BattleUnit *unit)
     g_BattleHelpSide = on;
 }
 
-void BattleHud_ShowText(BattleHud *hud, int p1, int frames)
+void BattleHud_ShowText(BattleHud *hud, Addr p1, int frames)
 {
     HudText_Clear((HudText *)&hud->message);
     HudText_Set((HudText *)&hud->message, p1, frames);
@@ -1898,7 +1898,7 @@ void BattleHud_DrawLog(BattleHud *hud)
             texture = hud->logLevel + 0x1F4003D;
         int alpha = g_BattleLogAlpha[hud->logFrame];
         float size = g_BattleLogScale[hud->logFrame];
-        int part = Layout_FindPart(&hud->cmdLayout, s_act_no_00);
+        Addr part = Layout_FindPart(&hud->cmdLayout, s_act_no_00);
         if (texture != -1) {
             textColorPart = Layout_GetPartColor(&hud->cmdLayout, part);
             textColorPart.a = alpha;
@@ -1936,7 +1936,7 @@ void BattleHud_DrawLog(BattleHud *hud)
             textPos.y = 0.0f;
             iconPos.x = 0.0f;
             iconPos.y = 0.0f;
-            int textPart, iconPart, textColorPart, iconColorPart;
+            Addr textPart, iconPart, textColorPart, iconColorPart;
             bool on = true;
             if (i == 0) {
                 textPart = Layout_FindPart(&hud->helpLayout, s_bst_font_pc);
@@ -2134,7 +2134,7 @@ void BattleHud_DrawSkillList(BattleHud *hud)
         unsigned int color = (partColor.a << 24) | 0xF0F0F0;
         int index = top;
         index += i;
-        int equipSkill = Master_GetEquipSkill(master->actor, (int)((unsigned int)top + i), 0);
+        Addr equipSkill = Master_GetEquipSkill(master->actor, (int)((unsigned int)top + i), 0);
         if (equipSkill != -1) {
             if (hud->supportKind[hud->supportRow] == i)
                 color = (partColor.a << 24) | 0x48300D;
@@ -2480,7 +2480,7 @@ inline int Digits(int n)
 static inline void DrawHelpTexts(Hud *hud, Layout *l480, Layout *layout, const char *nm)
 {
     if (hud->msg.frame >= 0 && hud->msg.kind != 2) {
-        int part = Layout_FindPart(l480, (const char *)(Addr)(hud->msg.side == 0 ? s_skl_font_pc : s_skl_font_enm));
+        Addr part = Layout_FindPart(l480, (const char *)(Addr)(hud->msg.side == 0 ? s_skl_font_pc : s_skl_font_enm));
         Pos2 pos(0.0f, 0.0f);
         Layout_GetPartPos(l480, part, (Vec2 *)&pos);
         if (hud->msg.side == 1) {
@@ -2494,7 +2494,7 @@ static inline void DrawHelpTexts(Hud *hud, Layout *l480, Layout *layout, const c
     }
     Layout_ShowPartNamed(layout, nm, false);
     if (g_BattleHelpMode & 2) {
-        int part = Layout_FindPart(layout, s_help_font);
+        Addr part = Layout_FindPart(layout, s_help_font);
         LayoutColor color = Layout_GetPartColor(layout, part);
         int cv = color.word;
         Pos2 pos(0.0f, 0.0f);
@@ -3330,7 +3330,7 @@ void BattleHud_UpdateLog(BattleHud *hud)
     }
 }
 
-inline void UseSupport(Battle *battle, int kind, int category, int item, int skill)
+inline void UseSupport(Battle *battle, int kind, int category, int item, Addr skill)
 {
     int action = battle->actionIdx;
     battle->side[0].support.kind = kind;
@@ -3372,7 +3372,7 @@ inline int IntAt(int *values, int i)
     return values[i];
 }
 
-static inline void FindSkillSlotOfRow(BattleHud *hud, int rows, unsigned int &offset, const int act)
+static inline void FindSkillSlotOfRow(BattleHud *hud, int rows, unsigned int &offset, const Addr act)
 {
     for (int i = 0; i < rows; offset++) {
         int top = hud->supportCursor[hud->supportKind] - hud->supportRow[hud->supportKind];
@@ -3400,7 +3400,7 @@ static inline void MoveSupportCursor(BattleHud *hud, const int &old)
         Battle *battle = Battle_Get();
         if (battle)
             unit = RawUnit(battle->units, 0);
-        const int act = unit ? (Addr)unit->actor : 0;
+        const Addr act = unit ? (Addr)unit->actor : 0;
         FindSkillSlotOfRow(hud, rows, offset, act);
     }
     int last = BattleHud_CountSupport(hud->supportKind) - 1;
@@ -3506,7 +3506,7 @@ FORCE_INLINE void ConfirmSupport(BattleHud *hud)
             if (battle) {
                 BattleUnit *unit = RawUnit(battle->units, 2);
                 if (unit) {
-                    int id = Master_GetEquipSkill(unit->actor, hud->supportCursor[hud->supportKind], 0);
+                    Addr id = Master_GetEquipSkill(unit->actor, hud->supportCursor[hud->supportKind], 0);
                     if (id != -1 && Skill_TryPayMp(id, unit->actor, false) && !Skill_IsBlocked(id)) {
                         UseSupport(battle, 1, -1, -1, id);
                         done = true;

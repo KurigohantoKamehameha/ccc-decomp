@@ -1,6 +1,7 @@
 #ifndef GAME_MISSION_FUNCS_H
 #define GAME_MISSION_FUNCS_H
 
+#include "game/addr.h"
 #include "game/bool.h"
 #include "game/screen_state.h"
 
@@ -11,7 +12,7 @@ extern "C" {
 #endif
 void Mission_CallState(const Mission *state, Mission *owner);
 void Mission_Close(void);
-int Mission_Ctor(Mission *mission, unsigned int kind);
+Addr Mission_Ctor(Mission *mission, unsigned int kind);
 void Mission_Draw(Mission *mission);
 void Mission_Dtor(Mission *mission, int flags);
 void Mission_Finish(Mission *mission);

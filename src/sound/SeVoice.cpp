@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/heap_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/psp_funcs.h"
@@ -106,7 +107,7 @@ int SeVoice_Shutdown(void)
     return 0;
 }
 
-int SeVoice_BindBank(int bank, int header, int body)
+int SeVoice_BindBank(Addr bank, Addr header, Addr body)
 {
     return sceSsBindSoundData(bank, header, body);
 }
@@ -116,7 +117,7 @@ void SeVoice_UnbindBank(int id)
     func_0899AF00(id);
 }
 
-void SeVoice_SetVolume(int id, unsigned int volume)
+void SeVoice_SetVolume(Addr id, unsigned int volume)
 {
     int index = SeVoice_Find(id);
     if (index != -1) {
@@ -126,7 +127,7 @@ void SeVoice_SetVolume(int id, unsigned int volume)
     }
 }
 
-void SeVoice_FadeVolume(int id, int volume, int frames)
+void SeVoice_FadeVolume(Addr id, int volume, int frames)
 {
     int index = SeVoice_Find(id);
     if (index == -1)
@@ -152,7 +153,7 @@ void SeVoice_FadeVolume(int id, int volume, int frames)
     }
 }
 
-void SeVoice_SetPan(int id, int pan, int arg2, int arg3)
+void SeVoice_SetPan(Addr id, int pan, int arg2, int arg3)
 {
     int index = SeVoice_Find(id);
     if (index != -1) {
@@ -233,7 +234,7 @@ void SeVoice_Clear(void)
     } while (index < SE_VOICE_COUNT);
 }
 
-int SeVoice_Find(int key)
+int SeVoice_Find(Addr key)
 {
     int i;
     int result = -1;

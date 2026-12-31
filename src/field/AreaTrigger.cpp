@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/area_trigger_funcs.h"
 #include "game/field_trigger_globals.h"
 
@@ -23,7 +24,7 @@ void AreaTrigger_ClearCurrent(void)
     g_TriggerScripts = 0;
 }
 
-void AreaTrigger_SetZone(int zone)
+void AreaTrigger_SetZone(Addr zone)
 {
     g_TriggerZone = zone;
 }

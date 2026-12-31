@@ -55,7 +55,7 @@ int SgAsset_IsLoaded(SgAsset *asset)
     if (!(asset->bank >= 0)) {
         return ((unsigned int)asset->kind < 1);
     }
-    int result = (Addr)TexBank_Get(asset->bank);
+    Addr result = (Addr)TexBank_Get(asset->bank);
     return (result != 0);
 }
 

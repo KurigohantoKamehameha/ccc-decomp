@@ -49,7 +49,7 @@ void EmitterShapeAnim_Interpolate(ShapeKeyAnim *shapeKeyAnim, void *outSize, voi
     }
 }
 
-void EmitterShapeAnim_Update(ShapeKeyAnim *shapeKeyAnim, int keys)
+void EmitterShapeAnim_Update(ShapeKeyAnim *shapeKeyAnim, Addr keys)
 {
     void *current = KeyAnim_Advance((KeyAnim *)shapeKeyAnim, (void *)keys, 0x20, g_EffectStep);
     float ratio;

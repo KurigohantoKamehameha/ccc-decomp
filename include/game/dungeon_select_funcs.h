@@ -1,6 +1,7 @@
 #ifndef GAME_DUNGEON_SELECT_FUNCS_H
 #define GAME_DUNGEON_SELECT_FUNCS_H
 
+#include "game/addr.h"
 #include "game/bool.h"
 #include "game/screen_state.h"
 
@@ -19,10 +20,10 @@ void DungeonSelect_Detach(void);
 void DungeonSelect_Draw(DungeonSelect *dungeonSelect);
 void DungeonSelect_Dtor(DungeonSelect *dungeonSelect, int flag);
 void *DungeonSelect_FindNewFloor(DungeonSelect *dungeonSelect);
-int DungeonSelect_Get(void);
-int DungeonSelect_GetFloorName(DungeonSelect *dungeonSelect, int index);
+Addr DungeonSelect_Get(void);
+Addr DungeonSelect_GetFloorName(DungeonSelect *dungeonSelect, int index);
 int DungeonSelect_GetMaxChapter(DungeonSelect *dungeonSelect);
-void *DungeonSelect_GetNewFloorChapter(int screen);
+void *DungeonSelect_GetNewFloorChapter(Addr screen);
 bool DungeonSelect_IsFloorCleared(DungeonSelect *dungeonSelect, int index);
 void DungeonSelect_LoadAssets(DungeonSelect *dungeonSelect);
 void DungeonSelect_LoadPack(DungeonSelect *dungeonSelect);

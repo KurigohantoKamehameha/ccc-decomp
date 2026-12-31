@@ -88,7 +88,7 @@ void GameCamera_Dtor(GameCamera *camera, int flag)
     }
 }
 
-void GameCamera_Register(int camera)
+void GameCamera_Register(Addr camera)
 {
     Task_AddChild((Task *)g_RootTask, (Task *)camera);
     Task_SetPriority((Task *)camera, 1);
@@ -280,7 +280,7 @@ void GameCamera_SetFov(GameCamera *camera, float fov)
     Camera_SetFov(&camera->camera, fov);
 }
 
-void GameCamera_SetFovNow(int camera, float fov)
+void GameCamera_SetFovNow(Addr camera, float fov)
 {
     GameCamera_SetFov((GameCamera *)camera, fov);
     GameCamera_StepFov((GameCamera *)camera);
@@ -710,12 +710,12 @@ void GameCamera_PlaceAround(
     GameCamera_SetFov((GameCamera *)camera, fov * 0.0174532924f);
 }
 
-void GameCamera_StartKeyMove1(int camera, int arg1)
+void GameCamera_StartKeyMove1(Addr camera, int arg1)
 {
     GameCamera_StartKeyMove((CamN *)camera, 1);
 }
 
-void GameCamera_StartKeyMove0(int camera, int arg1)
+void GameCamera_StartKeyMove0(Addr camera, int arg1)
 {
     GameCamera_StartKeyMove((CamN *)camera, 0);
 }
@@ -761,7 +761,7 @@ inline void Calc(GameCameraView *camera, Vec3WA *eye, Vec3WA *at, const BattleCa
 void GameCamera_StartKeyShot(GameCameraView *view, int kind)
 {
     using namespace vec_ops;
-    int battle = (Addr)Battle_Get();
+    Addr battle = (Addr)Battle_Get();
     if (!battle)
         return;
     Vec3WA t;
@@ -902,7 +902,7 @@ void GameCamera_SetRoll(GameCamera *camera, float roll)
     camera->camera.dirty = (camera->camera.dirty | 2);
 }
 
-void GameCamera_SetRollNow(int camera, float arg1)
+void GameCamera_SetRollNow(Addr camera, float arg1)
 {
     GameCamera_SetRoll((GameCamera *)camera, arg1);
     GameCamera_StepRoll((GameCamera *)camera);
@@ -1253,7 +1253,7 @@ inline void Nrm(Vec3WA &o, const Vec3WA &a)
 void GameCamera_UpdateBattleKey(GameCameraView *view)
 {
     using namespace vec_ops;
-    int battle = (Addr)Battle_Get();
+    Addr battle = (Addr)Battle_Get();
     if (!battle)
         return;
     Vec3WA t;
@@ -1978,7 +1978,7 @@ void GameCamera_UpdateShake(GameCamera *camera)
         break;
     case CAMERA_SHAKE_RANDOM:
     case CAMERA_SHAKE_RANDOM_NO_RETURN: {
-        int event = Event_Get();
+        Addr event = Event_Get();
         alt = 0;
         eye = (*(Vec3A *)&camera->eye);
         target = (*(Vec3A *)&camera->target);

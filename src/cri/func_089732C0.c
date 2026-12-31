@@ -1,3 +1,5 @@
+#include "game/addr.h"
+
 struct Key
 {
   int kind;
@@ -7,7 +9,7 @@ struct Key
 };
 extern int func_0896FE88(const char *, int *);
 extern int func_08972014(const char *) __attribute__((pure));
-extern int func_08974404(int);
+extern int func_08974404(Addr);
 extern int func_0897313C(int, struct Key *, int);
 extern int func_08973284(int, int, int);
 extern int func_08973368(int, int, int);

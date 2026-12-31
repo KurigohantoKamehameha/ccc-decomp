@@ -15,7 +15,7 @@ float *Bone_GetRotation(Model **bone, float *out, int id)
     return out;
 }
 
-Vec4 *Bone_GetPosition(Model **bone, Vec4 *out, int id, int unused)
+Vec4 *Bone_GetPosition(Model **bone, Vec4 *out, int id, Addr unused)
 {
     Vec4 matrix[4];
 

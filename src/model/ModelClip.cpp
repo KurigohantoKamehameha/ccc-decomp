@@ -155,14 +155,14 @@ typedef struct Dist {
 #define VCopy(d, s)                                                                                                    \
     ((d)->u = (s)->u, (d)->v = (s)->v, (d)->x = (s)->x, (d)->y = (s)->y, (d)->z = (s)->z, (d)->color = (s)->color)
 
-int ModelClip_ClipTriangle(int fmt, Plane *plane, int n, TexColorVertex *src)
+int ModelClip_ClipTriangle(Addr fmt, Plane *plane, int n, TexColorVertex *src)
 {
     Dist dist[18];
     unsigned int count = 0;
     int buf = 0;
     unsigned int num = 3;
     int clipped = 0;
-    int vtype = Model_GetVertexFormat((Model *)fmt, 0, 7);
+    Addr vtype = Model_GetVertexFormat((Model *)fmt, 0, 7);
     while (n-- > 0) {
         TexColorVertex *first = src;
         TexColorVertex *prev = 0;

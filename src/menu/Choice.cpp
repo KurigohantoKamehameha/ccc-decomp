@@ -186,7 +186,7 @@ void Choice_Update(Choice *choice)
     choice->surface.pos = target;
 }
 
-void Choice_DrawTask(int choice, int x, int y, int alpha)
+void Choice_DrawTask(Addr choice, int x, int y, int alpha)
 {
     Choice_DrawAll((Choice *)choice, x, y, alpha);
 }

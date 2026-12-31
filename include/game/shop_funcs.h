@@ -1,6 +1,7 @@
 #ifndef GAME_SHOP_FUNCS_H
 #define GAME_SHOP_FUNCS_H
 
+#include "game/addr.h"
 #include "game/bool.h"
 #include "game/screen_state.h"
 
@@ -39,7 +40,7 @@ void Shop_DrawMoney(Shop *menu);
 void Shop_DrawOwnedCount(Shop *shop);
 void Shop_DrawTopMenu(Shop *shop);
 void *Shop_GetEquipAt(Shop *cat, int n);
-int Shop_GetInstance(void);
+Addr Shop_GetInstance(void);
 void *Shop_GetItemAt(Shop *cat, int n);
 int Shop_GetSoldOutFlag(int a, int b);
 int Shop_IsEntryAvailable(void *self, int index);

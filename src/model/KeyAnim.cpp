@@ -11,7 +11,7 @@ void KeyAnim_Clear(KeyAnim *keyAnim)
     keyAnim->key = 0;
 }
 
-int KeyAnim_GetKey(int keys, int stride, int index)
+Addr KeyAnim_GetKey(Addr keys, int stride, int index)
 {
     return (keys + ((stride & 0xFF) * index));
 }
@@ -62,10 +62,10 @@ float KeyAnim_GetRatio(KeyAnim *keyAnim, void *keys, unsigned char stride)
     return ratio;
 }
 
-void KeyAnim_GetSplineKeys(int keyAnim, unsigned int keys, unsigned char stride, unsigned int *out0, unsigned int *out1,
+void KeyAnim_GetSplineKeys(Addr keyAnim, UAddr keys, unsigned char stride, unsigned int *out0, unsigned int *out1,
     unsigned int *out2, unsigned int *out3)
 {
-    unsigned int uVar1;
+    UAddr uVar1;
 
     uVar1 = KeyAnim_GetKey(keys, stride, ((KeyAnim *)keyAnim)->key - 1);
     *out0 = uVar1;
@@ -166,7 +166,7 @@ int KeyAnim_IsConstant(KeyAnim *keyAnim)
     return ((unsigned int)(keyAnim->flags & KEY_ANIM_CONSTANT) >> 4);
 }
 
-void KeyAnim_CheckKeys(KeyAnim *keyAnim, int keys, unsigned char stride)
+void KeyAnim_CheckKeys(KeyAnim *keyAnim, Addr keys, unsigned char stride)
 {
     if (*(unsigned short *)KeyAnim_GetKey(keys, stride, 1) != KEY_FRAME_END)
         keyAnim->flags |= KEY_ANIM_ACTIVE;

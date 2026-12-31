@@ -1,3 +1,5 @@
+#include "game/addr.h"
+
 struct File
 {
   int fd;
@@ -18,7 +20,7 @@ extern unsigned func_08978BF8(void) __attribute__((const));
 extern void func_08978C10(const char *, int *);
 extern short func_08978C68(const char *, int *);
 extern void func_08978750(struct File *);
-extern void *memset(void *, int, unsigned);
+extern void *memset(void *, int, UAddr);
 extern void func_089848EC(int, const char *);
 extern DecryptOpen func_0897A0E8(void) __attribute__((pure));
 extern int func_0897A0F4(const char *);

@@ -45,7 +45,7 @@ FORCE_INLINE void LoadEventMotions(Script *script, char *path)
         else
             sprintf(path, "chr/%s/0006.mob", Chara_GetName(actor->id));
         CharaData_Find(actor->id);
-        int pak = (Addr)MotionPak_Load(path, 0);
+        Addr pak = (Addr)MotionPak_Load(path, 0);
         MotionSet_SetPak(actor->motionSet, 5, pak);
     }
     SkipStringAt(script, 1);

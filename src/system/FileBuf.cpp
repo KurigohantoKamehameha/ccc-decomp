@@ -13,7 +13,7 @@ FileRef *FileBuf_Ctor(FileRef *ref)
     return ref;
 }
 
-void FileBuf_Dtor(int fileBuf, int flag)
+void FileBuf_Dtor(Addr fileBuf, int flag)
 {
     if (fileBuf == 0) {
         return;
@@ -25,7 +25,7 @@ void FileBuf_Dtor(int fileBuf, int flag)
     Mem_Free((void *)fileBuf);
 }
 
-void FileBuf_Load(FileRef *ref, int name)
+void FileBuf_Load(FileRef *ref, Addr name)
 {
     if (!(ref->data != 0)) {
         FileRef_Load(name, ref, (Addr)((char *)&ref->size));

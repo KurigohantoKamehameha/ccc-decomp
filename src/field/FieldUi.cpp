@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/bg_field_funcs.h"
 #include "game/dungeon_hud_funcs.h"
 #include "game/field_ui_funcs.h"
@@ -5,8 +6,8 @@
 
 void FieldUi_Show(void)
 {
-    int timeIcon;
-    int bgField;
+    Addr timeIcon;
+    Addr bgField;
 
     bgField = BgField_Get();
     if (bgField != 0) {

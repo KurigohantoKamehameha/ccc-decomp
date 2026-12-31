@@ -27,7 +27,7 @@ void StatusList_Create(void)
     if (g_StatusPool != 0) {
         return;
     }
-    int fixedPool = (Addr)FixedPool_New(0x20, 0xB);
+    Addr fixedPool = (Addr)FixedPool_New(0x20, 0xB);
     g_StatusPool = fixedPool;
     DList_Init(&g_StatusList);
 }
@@ -42,7 +42,7 @@ void StatusList_Destroy(void)
     g_StatusPool = 0;
 }
 
-void StatusList_Remove(int status)
+void StatusList_Remove(Addr status)
 {
     DList_Remove((DListNode *)(status + 20));
     FixedPool_Return((char *)g_StatusPool, (FileTask *)status);
@@ -60,7 +60,7 @@ void StatusList_RemoveByKey(int kind)
     }
 }
 
-FieldStatus *StatusList_Add(int charaMsg, int id, int count, int flags)
+FieldStatus *StatusList_Add(Addr charaMsg, int id, Addr count, int flags)
 {
     FieldStatus *fieldStatus = 0;
     DListNode *node;

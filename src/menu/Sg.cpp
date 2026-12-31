@@ -101,7 +101,7 @@ extern const ScreenStateFunc Sg_UpdateOpen_method, Sg_LoadAssets_method, Sg_Unlo
 void *Sg_MakeDatPath(Osioki *osioki, int unused)
 {
     Osioki *sg = osioki;
-    int charaCode = (Addr)Osioki_GetCharaCode(sg, sg->charaId);
+    Addr charaCode = (Addr)Osioki_GetCharaCode(sg, sg->charaId);
     if (charaCode == 0) {
         return 0;
     }
@@ -113,7 +113,7 @@ void *Sg_MakeDatPath(Osioki *osioki, int unused)
 void *Sg_MakeTxbPath(Osioki *osioki, int unused)
 {
     Osioki *sg = osioki;
-    int charaCode = (Addr)Osioki_GetCharaCode(sg, sg->charaId);
+    Addr charaCode = (Addr)Osioki_GetCharaCode(sg, sg->charaId);
     if (charaCode == 0) {
         return 0;
     }
@@ -358,7 +358,7 @@ void Sg_SetupListParts(Sg *sg)
 
 void Sg_RefreshListParts(Sg *sg)
 {
-    int part;
+    Addr part;
     unsigned int i;
     for (i = 0; i < 10; i++) {
         int image = -1;
@@ -467,7 +467,7 @@ int Sg_CountUnlocked(Sg *sg)
     return count;
 }
 
-int Sg_IsUnlocked(int state, int id)
+int Sg_IsUnlocked(Addr state, int id)
 {
     if (Sg_GetUnlockedEntryLayout((Sg *)state, id))
         return 1;
@@ -483,7 +483,7 @@ SgItem *Sg_GetUnlockedEntryLayout(Sg *state, int id)
     if (Flag_Get(FLAG_GAME_CLEARED)) {
         int group = 9;
         if (id >= 0 && id < state->list.count) {
-            unsigned int listAddress = (UAddr)&state->list.ids;
+            UAddr listAddress = (UAddr)&state->list.ids;
             unsigned int offset = (unsigned int)id << 2;
             group = *(int *)(listAddress + offset);
         }
@@ -583,13 +583,13 @@ found:
     return entry;
 }
 
-int Sg_FindEntryText(int sg, int row)
+Addr Sg_FindEntryText(Addr sg, int row)
 {
-    int first = (Addr)Sg_GetEntryText(sg, row, 0);
+    Addr first = (Addr)Sg_GetEntryText(sg, row, 0);
     if (first != 0) {
         return first;
     }
-    int second = (Addr)Sg_GetEntryText(sg, row, 1);
+    Addr second = (Addr)Sg_GetEntryText(sg, row, 1);
     return second;
 }
 
@@ -598,7 +598,7 @@ struct S {
     char v[4];
 };
 
-void *Sg_GetEntryText(int sg, int row, int column)
+void *Sg_GetEntryText(Addr sg, int row, int column)
 {
     S *entry = (S *)Sg_GetAvailableEntry((Sg *)sg, row, column);
     if (!entry)
@@ -724,7 +724,7 @@ void Sg_PositionProfileIcons(Sg *sg)
     }
 }
 
-int Sg_GetVoiceGroup(int unused, int kind)
+int Sg_GetVoiceGroup(Addr unused, int kind)
 {
     switch (kind) {
     case 0:
@@ -834,7 +834,7 @@ char *Sg_GetCharaPakName(Sg *sg, int entry)
     return 0;
 }
 
-char *Sg_GetCharaCode(int sg, int index)
+char *Sg_GetCharaCode(Addr sg, int index)
 {
     char *code;
     if (!Sg_IsUnlocked(sg, index))
@@ -1448,7 +1448,7 @@ bool Sg_IsState(ScreenState *state, ScreenStateFunc method)
 
 extern const ScreenStateFunc Sg_LoadPack_method;
 
-int Sg_Ctor(Sg *sg, unsigned int mode, unsigned int chara)
+Addr Sg_Ctor(Sg *sg, unsigned int mode, unsigned int chara)
 {
     Task_Ctor((Task *)sg, 0);
     sg->vtable = &Sg_vtable;

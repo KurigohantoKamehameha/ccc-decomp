@@ -43,7 +43,7 @@ void TrailTask_Update(void *taskArg)
         TrailStrip_AddPoint(&task->strip, task->target);
 }
 
-void TrailTask_Draw(int task)
+void TrailTask_Draw(Addr task)
 {
     int *cmd;
     int *colorCmd;

@@ -1,8 +1,10 @@
+#include "game/addr.h"
+
 typedef int s32;
 typedef signed char s8;
 void func_0896ED08(void *);
 extern void *D_08AF0D30;
-void func_0896F2B0(s32 arg0)
+void func_0896F2B0(Addr arg0)
 {
   void *temp_a0;
   s8 *new_var;

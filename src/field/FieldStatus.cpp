@@ -13,7 +13,7 @@ void FieldStatus_Exit(void)
     StatusList_Destroy();
 }
 
-void FieldStatus_Add(int owner, int type, int a2, int a3)
+void FieldStatus_Add(Addr owner, int type, int a2, int a3)
 {
     switch (type) {
     case FIELD_STATUS_POISON:

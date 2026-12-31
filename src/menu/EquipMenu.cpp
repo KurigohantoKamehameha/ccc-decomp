@@ -124,7 +124,7 @@ unsigned char EquipMenu_IsReady(void)
     return r;
 }
 
-int EquipMenu_Ctor(EquipMenu *menu, unsigned int savedScroll, unsigned int savedRow)
+Addr EquipMenu_Ctor(EquipMenu *menu, unsigned int savedScroll, unsigned int savedRow)
 {
     Task_Ctor((Task *)menu, 0);
     menu->vtable = EquipMenu_vtable;
@@ -569,8 +569,8 @@ void EquipMenu_UpdateMain(EquipMenu *menu)
                 int count = Equip_ListOwned(items, 5, args->scroll);
                 if (count > 0 && args->row < count) {
                     EquipEntry *entry = &items[args->row];
-                    int slot0 = Equip_GetSlot0();
-                    int slot1 = Equip_GetSlot1();
+                    Addr slot0 = Equip_GetSlot0();
+                    Addr slot1 = Equip_GetSlot1();
                     if (Equip_IsSame((EquipParam *)entry, (int *)slot0)) {
                         Equip_ClearSlot0();
                         se = 5;
@@ -690,7 +690,7 @@ void EquipMenu_DrawDetail(EquipMenu *equipMenu, EquipParam *equipParam)
         }
         if (equipMenu->helpTab == 0 && text) {
             Layout_ShowPart(&equipMenu->layout, 0x2A, true);
-            int skillData08 = Equip_GetSkillData08(equipParam);
+            Addr skillData08 = Equip_GetSkillData08(equipParam);
             P2 pos(0.0f, 0.0f);
             Layout_ReadPartPos(&equipMenu->layout, g_EquipMenuMpNoPart, pos);
             pos.x -= g_LayoutTextScale.x * 0.5f;
@@ -774,7 +774,7 @@ void EquipMenu_BindMotionParts(EquipMenu *menu)
     if (params->slot == 1) {
         const char **ids = g_EquipMotionParts;
         const char *id = g_EquipMotionParts[0];
-        int a = Layout_FindPart(layout, ids[1]), b = Layout_FindPart(layout, id);
+        Addr a = Layout_FindPart(layout, ids[1]), b = Layout_FindPart(layout, id);
         Layout_BindSwapX(layout, a, b);
         id = ids[2];
         a = Layout_FindPart(layout, ids[3]);
@@ -798,7 +798,7 @@ inline void SetAlpha(Surface *surface, const LayoutColor &c)
         ((((int)c.word >> 24) & 0xFF) << 24) | (((v >> 16) & 0xFF) << 16) | (((v >> 8) & 0xFF) << 8) | (v & 0xFF);
 }
 
-inline void SetAlphaIf(Surface *surface, int shown, const LayoutColor &color)
+inline void SetAlphaIf(Surface *surface, Addr shown, const LayoutColor &color)
 {
     int old = surface->color;
     int red = ((old >> 16) & 0xFF) << 16, green = ((old >> 8) & 0xFF) << 8, blue = old & 0xFF;

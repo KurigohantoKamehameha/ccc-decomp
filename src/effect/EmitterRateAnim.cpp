@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/effect_globals.h"
 #include "game/emitter_rate_anim_funcs.h"
 #include "game/key_anim.h"
@@ -35,7 +36,7 @@ struct E {
     float nextInterval;
 };
 
-void EmitterRateAnim_Update(RateKeyAnim *rateKeyAnim, int keys)
+void EmitterRateAnim_Update(RateKeyAnim *rateKeyAnim, Addr keys)
 {
     struct E *current = (E *)KeyAnim_Advance((KeyAnim *)rateKeyAnim, (void *)keys, 0x10, g_EffectStep);
     float ratio;

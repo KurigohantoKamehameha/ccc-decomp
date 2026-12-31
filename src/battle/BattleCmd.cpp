@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/battle_hud.h"
 #include "game/battle_cmd_funcs.h"
 #include "game/pad.h"
@@ -172,22 +173,22 @@ int BattleCmd_GetHitKind(int cmd)
     return kind;
 }
 
-int BattleCmd_IsAttack(int cmd)
+int BattleCmd_IsAttack(Addr cmd)
 {
     return cmd == BATTLE_CMD_ATTACK;
 }
 
-int BattleCmd_IsBreak(int cmd)
+int BattleCmd_IsBreak(Addr cmd)
 {
     return cmd == BATTLE_CMD_BREAK;
 }
 
-int BattleCmd_IsGuard(int cmd)
+int BattleCmd_IsGuard(Addr cmd)
 {
     return cmd == BATTLE_CMD_GUARD;
 }
 
-int BattleCmd_IsSkill(int cmd)
+int BattleCmd_IsSkill(Addr cmd)
 {
     return cmd >= 21 && cmd < 34;
 }

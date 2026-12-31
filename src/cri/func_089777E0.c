@@ -1,3 +1,5 @@
+#include "game/addr.h"
+
 typedef struct G G;
 typedef struct T T;
 struct G
@@ -13,7 +15,7 @@ struct T
   int f8;
   int fC;
 };
-unsigned int func_0897C1E8(int);
+unsigned int func_0897C1E8(Addr);
 void func_0897C300(int, int *);
 void func_0897AC98(int);
 void func_08984F9C(int, struct T *);

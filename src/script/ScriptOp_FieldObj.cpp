@@ -240,7 +240,7 @@ FORCE_INLINE void SetObjectId(Script *script, int *&address, int *&id)
 FORCE_INLINE void LoadModel(Script *script, int *&instanceCount, int *&loadFlags)
 {
     script->pc = Script_ReadOpOperands2(script, script->pc, &instanceCount, &loadFlags);
-    int model = (Addr)FieldModel_New((char *)script->pc, *instanceCount, (short)*loadFlags, 0, 1.0f);
+    Addr model = (Addr)FieldModel_New((char *)script->pc, *instanceCount, (short)*loadFlags, 0, 1.0f);
     script->res2 = script->res = model;
     SkipString(script);
 }
@@ -248,7 +248,7 @@ FORCE_INLINE void LoadModel(Script *script, int *&instanceCount, int *&loadFlags
 FORCE_INLINE void AcquireModelInstance(Script *script, int *&slot)
 {
     script->pc = Script_ReadOpOperand(script, script->pc, &slot);
-    int instance = (Addr)FieldModel_AcquireInstance(((FieldModel **)g_FieldObjScripts[SELF->scriptId].vars)[*slot]);
+    Addr instance = (Addr)FieldModel_AcquireInstance(((FieldModel **)g_FieldObjScripts[SELF->scriptId].vars)[*slot]);
     script->res = instance;
     script->res2 = instance;
 }
@@ -404,7 +404,7 @@ FORCE_INLINE void HasReachedTarget(Script *script, Vec3WA &difference, Vec3WA &t
 FORCE_INLINE void NewModelInstance(Script *script, int *&modelId)
 {
     script->pc = Script_ReadOpOperand(script, script->pc, &modelId);
-    int instance = (Addr)FieldModel_NewInstance((int **)(void *)FieldAsset_GetModel(*modelId));
+    Addr instance = (Addr)FieldModel_NewInstance((int **)(void *)FieldAsset_GetModel(*modelId));
     script->res2 = script->res = instance;
 }
 
@@ -454,7 +454,7 @@ FORCE_INLINE void FollowTargetActor(Script *script, int *&address)
 {
     void *actor;
     script->pc = Script_ReadOpOperand(script, script->pc, &address);
-    int model = *address;
+    Addr model = *address;
     if (SELF->flags & FIELD_OBJ_TOUCHED_BY_PLAYER)
         actor = Actor_FindByKind(ACTOR_KIND_PLAYER);
     else

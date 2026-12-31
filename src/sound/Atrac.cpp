@@ -41,7 +41,7 @@ extern "C" {
 extern int sceAtracGetBufferInfoForResetting(int, int, BufInfo *);
 }
 
-int Atrac_Rewind(Atrac *atrac, int u, int id, int sample)
+int Atrac_Rewind(Atrac *atrac, Addr u, int id, int sample)
 {
     int result = 0;
     int readSize = 0;

@@ -1,6 +1,7 @@
 #ifndef GAME_SG_FUNCS_H
 #define GAME_SG_FUNCS_H
 
+#include "game/addr.h"
 #include "game/bool.h"
 #include "game/screen_state.h"
 
@@ -17,26 +18,26 @@ void Sg_BuildRings(Sg *sg);
 void Sg_CallState(const void *state, Sg *sg);
 void Sg_Close(void);
 int Sg_CountUnlocked(Sg *sg);
-int Sg_Ctor(Sg *sg, unsigned int mode, unsigned int chara);
+Addr Sg_Ctor(Sg *sg, unsigned int mode, unsigned int chara);
 void Sg_DrawProfile(Sg *screen);
 void Sg_Dtor(Sg *sg, int mode);
-int Sg_FindEntryText(int sg, int row);
+Addr Sg_FindEntryText(Addr sg, int row);
 void Sg_Finish(Sg *sg);
 void *Sg_GetAvailableEntry(Sg *menu, int row, int column);
-char *Sg_GetCharaCode(int sg, int index);
+char *Sg_GetCharaCode(Addr sg, int index);
 char *Sg_GetCharaPakName(Sg *sg, int entry);
 int Sg_GetEntryImage(Sg *sg, int index);
 Layout *Sg_GetEntryLayout(Sg *sg, int kind);
-void *Sg_GetEntryText(int sg, int row, int column);
+void *Sg_GetEntryText(Addr sg, int row, int column);
 int Sg_GetSelectedEntry(Sg *sg);
 int Sg_GetSelectedUnlockedIndex(Sg *sg);
 int Sg_GetServantImage(Sg *sg);
 SgItem *Sg_GetUnlockedEntryLayout(Sg *state, int id);
-int Sg_GetVoiceGroup(int unused, int kind);
+int Sg_GetVoiceGroup(Addr unused, int kind);
 int Sg_IsAllUnlocked(Sg *sg);
 int Sg_IsDone(void);
 unsigned char Sg_IsReady(void);
-int Sg_IsUnlocked(int state, int id);
+int Sg_IsUnlocked(Addr state, int id);
 void Sg_LoadAssets(Sg *sg);
 void Sg_LoadPack(Sg *sg);
 void *Sg_MakeDatPath(Osioki *osioki, int unused);

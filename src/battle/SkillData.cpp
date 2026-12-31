@@ -1,8 +1,9 @@
+#include "game/addr.h"
 #include "game/skill_data_funcs.h"
 #include "game/skill_data_globals.h"
 #include "game/skill_entry_funcs.h"
 
-short SkillData_Get04(int i)
+short SkillData_Get04(Addr i)
 {
     if (i < 0 || i >= 0x212)
         return -1;
@@ -18,7 +19,7 @@ short SkillData_Get04(int i)
     return (short)u.s;
 }
 
-short SkillData_Get06(int i)
+short SkillData_Get06(Addr i)
 {
     if (i < 0 || i >= 0x212)
         return -1;
@@ -34,7 +35,7 @@ short SkillData_Get06(int i)
     return (short)u.s;
 }
 
-short SkillData_Get08(int i)
+short SkillData_Get08(Addr i)
 {
     if (i < 0 || i >= 0x212)
         return -1;
@@ -66,7 +67,7 @@ short SkillData_Get0A(int i)
     return (short)u.s;
 }
 
-short SkillData_Get0C(int i)
+short SkillData_Get0C(Addr i)
 {
     if (i < 0 || i >= 0x212)
         return -1;
@@ -82,7 +83,7 @@ short SkillData_Get0C(int i)
     return (short)u.s;
 }
 
-short SkillData_Get0E(int i)
+short SkillData_Get0E(Addr i)
 {
     if (i < 0 || i >= 0x212)
         return -1;
@@ -114,7 +115,7 @@ int SkillData_Get10(int i)
     return (short)u.s;
 }
 
-short SkillData_Get12(int i)
+short SkillData_Get12(Addr i)
 {
     if (i < 0 || i >= 0x212)
         return -1;
@@ -162,7 +163,7 @@ short SkillData_Get16(int i)
     return (short)u.s;
 }
 
-short SkillData_Get18(int i)
+short SkillData_Get18(Addr i)
 {
     if (i < 0 || i >= 0x212)
         return -1;
@@ -274,7 +275,7 @@ short SkillData_Get24(int i)
     return (short)u.s;
 }
 
-short SkillData_Get26(int i)
+short SkillData_Get26(Addr i)
 {
     if (i < 0 || i >= 0x212)
         return -1;

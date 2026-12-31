@@ -135,7 +135,7 @@ void Actor_DrawBlobShadow(Actor *actor, int setState, float y)
         return;
     if (areaColor)
         color = areaColor;
-    int status = 0;
+    Addr status = 0;
     Vec3WA position;
     Mat4A matrix;
     if (setState) {
@@ -179,8 +179,8 @@ void Actor_MakeGray(Actor *actor)
             Texture *texture = (Texture *)(((TexRef *)((ActorTextures *)actor->textureSet)->textures)[j].texture);
             if (texture && texture->palette) {
                 Palette *palette = texture->palette;
-                int kind = Palette_GetKind(palette);
-                int format = Palette_GetFormat(texture->palette);
+                Addr kind = Palette_GetKind(palette);
+                Addr format = Palette_GetFormat(texture->palette);
                 Palette_ToGray((void *)kind, (void *)format, (Addr)texture->palette->colors);
             }
         }
@@ -854,7 +854,7 @@ void Actor_BlinkBone(Actor *actor)
                 closed = 1;
                 break;
             }
-            int bone = Model_FindBone(&actor->model, 0x320);
+            Addr bone = Model_FindBone(&actor->model, 0x320);
             if (bone < 0)
                 return;
             Matrix *matrix = (Matrix *)Model_GetBoneMatrix(&actor->model, bone);

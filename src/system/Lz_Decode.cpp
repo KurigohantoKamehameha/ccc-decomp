@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/heap_funcs.h"
 #include "game/lz_funcs.h"
 
@@ -9,7 +10,7 @@ static inline void ReadByte(const unsigned char *src, int *out)
     *out = *src;
 }
 
-unsigned char *Lz_Decode(unsigned char *src, int size, int *outSize, void *(*create)(int, int), int arg4)
+unsigned char *Lz_Decode(unsigned char *src, int size, int *outSize, void *(*create)(int, int), Addr arg4)
 {
     int i, j, k, ringPos, byte;
     unsigned int flags;

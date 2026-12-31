@@ -1,3 +1,5 @@
+#include "game/addr.h"
+
 struct Item
 {
   int f[1];

@@ -33,7 +33,7 @@ int IntRing_NewOrFail(IntRing *intRing, int size)
         return 0;
     }
     intRing->size = size;
-    int data = (Addr)Mem_NewArray((size << 2));
+    Addr data = (Addr)Mem_NewArray((size << 2));
     (*(int *)&intRing->data) = data;
     return (data != 0);
 }

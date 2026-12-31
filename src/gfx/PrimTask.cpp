@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/gfx_cmd_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/prim_task_funcs.h"
@@ -24,7 +25,7 @@ void PrimTask_Create(void)
     g_PrimTask = result;
 }
 
-void PrimTask_Dtor(int task, unsigned int flag)
+void PrimTask_Dtor(Addr task, unsigned int flag)
 {
     if (task != 0) {
         *(unsigned char **)(task + 0x44) = (unsigned char *)&D_08A2D4B0;

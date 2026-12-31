@@ -1,3 +1,5 @@
+#include "game/addr.h"
+
 typedef struct { char a[0x18]; int f18; } J;
 typedef struct { char a[0x14]; int f14; int f18; int c[2]; const char *f24; const char *f28; int d[4]; J *f3C; } N;
 typedef struct { int f0; long long f8; int f10, f14, f18, f1C; } O;

@@ -23,7 +23,7 @@ struct Server
   char pad38[0x10];
   char work[0x48];
 };
-extern void *memset(void *, int, unsigned);
+extern void *memset(void *, int, UAddr);
 extern int func_089855C0(void);
 extern void *criThread_Create(void *, int, int, int (*)(void), void *, int);
 struct Server *func_089853F4(void *work, int size, struct Config *in)

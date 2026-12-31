@@ -1,3 +1,5 @@
+#include "game/addr.h"
+
 struct Config
 {
   int f00;
@@ -13,8 +15,8 @@ extern int func_0897A608(struct Config *, int *);
 extern int func_08984BB0(int, int);
 extern void *func_08984BEC(int, int, int, int);
 extern int func_08984A78(int, char *, int);
-extern void *memset(void *, int, unsigned);
-int func_0897A7CC(struct Config *config, int buf, int size)
+extern void *memset(void *, int, UAddr);
+int func_0897A7CC(struct Config *config, Addr buf, int size)
 {
   struct Config copy;
   int r;

@@ -13,22 +13,22 @@ void FieldAsset_Create(int count)
     AssetTable_Create(count);
 }
 
-void FieldAsset_SetModel(int model, int index)
+void FieldAsset_SetModel(Addr model, int index)
 {
     AssetTable_SetModel(model, index);
 }
 
-int FieldAsset_GetModel(int index)
+Addr FieldAsset_GetModel(int index)
 {
     return AssetTable_GetModel(index);
 }
 
-void FieldAsset_SetCollision(int collision, int index)
+void FieldAsset_SetCollision(Addr collision, int index)
 {
     AssetTable_SetCollision(collision, index);
 }
 
-int FieldAsset_GetCollision(int index)
+Addr FieldAsset_GetCollision(int index)
 {
     return AssetTable_GetCollision(index);
 }
@@ -63,7 +63,7 @@ void FieldAsset_DestroyProps(void)
     PropTable_Destroy();
 }
 
-void FieldAsset_LoadProp(int id, int slot, int instanceCount, int loadFlags)
+void FieldAsset_LoadProp(Addr id, int slot, int instanceCount, int loadFlags)
 {
     PropTable_Load(id, slot, instanceCount, loadFlags);
 }
@@ -86,7 +86,7 @@ int FieldAsset_GetPropCount(void)
     return g_PropCount;
 }
 
-int FieldAsset_GetProp(int index)
+Addr FieldAsset_GetProp(int index)
 {
     if (index < g_PropCount) {
         return (Addr)PropTable_Get(index);
@@ -121,8 +121,8 @@ void FieldAsset_RestorePropColors(void)
     }
 }
 
-int FieldAsset_AddCollision(int data, int arg1, void *matrix)
+Addr FieldAsset_AddCollision(Addr data, int arg1, void *matrix)
 {
-    int result = CollisionList_Add(data, 0, (Addr)matrix);
+    Addr result = CollisionList_Add(data, 0, (Addr)matrix);
     return result;
 }

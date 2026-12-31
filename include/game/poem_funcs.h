@@ -1,6 +1,7 @@
 #ifndef GAME_POEM_FUNCS_H
 #define GAME_POEM_FUNCS_H
 
+#include "game/addr.h"
 #include "game/bool.h"
 
 typedef struct Poem Poem;
@@ -11,12 +12,12 @@ typedef struct Vec2W Vec2W;
 extern "C" {
 #endif
 void Poem_Close(void);
-int Poem_Ctor(int param_1, unsigned int param_2);
+Addr Poem_Ctor(Addr param_1, unsigned int param_2);
 void Poem_Detach(void);
 void Poem_Draw(int poem);
 void Poem_Dtor(Poem *s, unsigned int flags);
-Vec2W Poem_GetLightPos(int poem);
-void Poem_GetPartPos(Vec2W *out, Poem *o, int name);
+Vec2W Poem_GetLightPos(Addr poem);
+void Poem_GetPartPos(Vec2W *out, Poem *o, Addr name);
 int Poem_GetTextId(Poem *poem);
 void Poem_InitGlobal(void);
 int Poem_IsDone(void);

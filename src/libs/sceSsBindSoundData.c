@@ -1,3 +1,5 @@
+#include "game/addr.h"
+
 struct Sound { void *data; void *size; };
 struct Track { int f0, f4, f8, fC; };
 extern int D_08A2C490;

@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/block_heap_funcs.h"
 #include "game/heap_funcs.h"
 #include "game/heap_globals.h"
@@ -58,17 +59,17 @@ void Heap_Create(void *heap, const char *name, int size, int unused)
     BlockHeap_Create((BlockHeap *)heap, size, 0);
 }
 
-void Heap_InitBlock(int block, int heap, int name, int size, int arg4)
+void Heap_InitBlock(Addr block, Addr heap, Addr name, int size, int arg4)
 {
     BlockHeap_Init((BlockHeap *)heap, (BlockHeapBlock *)block, size, 1);
 }
 
-void *Heap_NewOrFail(void *heap, int size, int x, int align, const char *file, int line)
+void *Heap_NewOrFail(void *heap, Addr size, int x, int align, const char *file, int line)
 {
     return BlockHeap_NewFront((BlockHeap *)heap, size, align, file, line);
 }
 
-void *Heap_NewTaggedOrFail(void *heap, unsigned int size, int x, int align, const char *file, int line)
+void *Heap_NewTaggedOrFail(void *heap, UAddr size, int x, int align, const char *file, int line)
 {
     return BlockHeap_NewBack((BlockHeap *)heap, size, align, file, line);
 }

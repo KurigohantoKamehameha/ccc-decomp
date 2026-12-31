@@ -59,7 +59,7 @@ void *ObjFile_FindDataByName(const char *name, int ref, int *size)
     return 0;
 }
 
-ObjFileEntry *ObjFile_CreateEntry(const char *name, int data, unsigned int flags, int size, int heap)
+ObjFileEntry *ObjFile_CreateEntry(const char *name, Addr data, unsigned int flags, int size, int heap)
 {
     ObjFileEntry *entry = 0;
     void *mem;
@@ -86,7 +86,7 @@ ObjFileEntry *ObjFile_CreateEntry(const char *name, int data, unsigned int flags
     return entry;
 }
 
-ObjFileEntry *ObjFile_CreateBufferEntry(const char *name, int data, unsigned int flags, int size, int heap)
+ObjFileEntry *ObjFile_CreateBufferEntry(const char *name, Addr data, unsigned int flags, int size, int heap)
 {
     ObjFileEntry *entry = 0;
     void *mem;
@@ -158,7 +158,7 @@ ObjFileEntry *ObjFile_CreatePackEntry(const char *name, void *data, unsigned int
     return entry;
 }
 
-ObjFileEntry *ObjFile_ResetPackRefs(ObjFileEntry *objFileEntry, int u, void *data, unsigned int flags, int size,
+ObjFileEntry *ObjFile_ResetPackRefs(ObjFileEntry *objFileEntry, Addr u, void *data, unsigned int flags, int size,
     int heap, void *(*create)(int, int), void (*release)(void *))
 {
     int bytes;
@@ -259,7 +259,7 @@ void ObjFile_InitGlobal(void)
     __record_needed_destruction(D_08A29A0C);
 }
 
-int ObjFile_FindValueByKey(int key)
+int ObjFile_FindValueByKey(Addr key)
 {
     ObjFileEntry *entry;
     for (entry = g_ObjFileList.first; entry != 0; entry = entry->next) {

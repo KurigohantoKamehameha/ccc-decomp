@@ -262,7 +262,7 @@ extern void BattleUnit_ApplySkill(BattleUnit *unit, BattleUnit *target, HitEffec
         b2 = true;
     }
     if (r.applies) {
-        int x = ((Unit *)unit)->actor, y = ((Unit *)target)->actor;
+        Addr x = ((Unit *)unit)->actor, y = ((Unit *)target)->actor;
         a.magicAttackMod = BattleUnit_GetMagicAttackMod(unit);
         a.magicDefenseMod = BattleUnit_GetMagicDefenseMod(target);
         a.attackMod = BattleUnit_GetAttackMod(unit, 0);
@@ -536,7 +536,7 @@ int BattleUnit_Mp(int side)
     if (!unit) {
         return 0;
     }
-    int actor = (Addr)unit->actor;
+    Addr actor = (Addr)unit->actor;
     int cost = Battle_GetCmdMpCost(battle, side, battle->actionIdx);
     int mp = Chara_GetMp((Actor *)actor);
     BattleSide *sides = battle->side;
@@ -549,7 +549,7 @@ float BattleUnit_MpPercent(int side)
     if (battle) {
         BattleUnit *unit = Battle_UnitAt(battle->units, side);
         if (unit) {
-            int actor = (Addr)unit->actor;
+            Addr actor = (Addr)unit->actor;
             int mp = BattleUnit_Mp(side);
             if (mp <= 0 || Chara_GetMaxMp((Actor *)actor) <= 0)
                 return 0.0f;

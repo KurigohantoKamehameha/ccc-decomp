@@ -139,7 +139,7 @@ StateOf<GalleryScreenParams> *GalleryState_Ctor(StateOf<GalleryScreenParams> *s)
 }
 }
 
-int Gallery_Ctor(GalleryScreen *screen)
+Addr Gallery_Ctor(GalleryScreen *screen)
 {
     Task_Ctor((Task *)screen, 0);
     screen->vtable = &Gallery_vtable;
@@ -200,7 +200,7 @@ void Gallery_LoadAssets(GalleryScreen *screen)
     AssetBuffer *assets = &g_GalleryText;
     g_GalleryText.data = 0;
     assets->size = 0;
-    int loaded = (Addr)LayoutRes_Load(s_interface_gallery_gallery_data_dat, 0x448, (int)1);
+    Addr loaded = (Addr)LayoutRes_Load(s_interface_gallery_gallery_data_dat, 0x448, (int)1);
     ScreenState *state = &screen->state;
     if (!loaded || !ResTable_Add(s_interface_gallery_gallery_mot_mob, 0x447) ||
         !TexBank_Load(s_interface_gallery_gallery_tex_txb, 0x2EE, 0))
@@ -475,7 +475,7 @@ void Gallery_SetPage(GalleryScreen *gallery, int page)
     int i;
     for (i = 0; i < count; ++i) {
         GalleryPart *part = &parts[i];
-        int name = part->name;
+        Addr name = part->name;
         int found = 0;
         int j;
         for (j = 0; j < part->count; ++j) {
@@ -528,7 +528,7 @@ int Gallery_GetPageTable(GalleryScreen *gallery, int kind, GalleryPart **list, i
     return 0;
 }
 
-int Gallery_GetEntry(int gallery, unsigned int kind, int index)
+Addr Gallery_GetEntry(Addr gallery, unsigned int kind, int index)
 {
     int pageTable;
     int table[2];
@@ -541,7 +541,7 @@ int Gallery_GetEntry(int gallery, unsigned int kind, int index)
     return table[0] + index * 20;
 }
 
-int Gallery_GetEntryMovie(int gallery, int kind, int index)
+int Gallery_GetEntryMovie(Addr gallery, int kind, int index)
 {
     GalleryPart *entry = (GalleryPart *)Gallery_GetEntry(gallery, kind, index);
     if (!Gallery_CheckEntryFlags(gallery, (GalleryPart *)(Addr)entry))
@@ -554,7 +554,7 @@ struct S1 {
     int path;
 };
 
-int Gallery_GetEntryPath(int gallery, int category, int index)
+Addr Gallery_GetEntryPath(Addr gallery, int category, int index)
 {
     S1 *entry = (S1 *)Gallery_GetEntry(gallery, category, index);
     int isOpen = Gallery_CheckEntryFlags(gallery, (GalleryPart *)(Addr)entry);
@@ -569,7 +569,7 @@ int Gallery_IsEntryUnlocked(GalleryScreen *gallery, int kind, int index)
     return Gallery_CheckEntryFlags((UAddr)gallery, (GalleryPart *)Gallery_GetEntry((Addr)gallery, kind, index));
 }
 
-unsigned int Gallery_CheckEntryFlags(unsigned int unused, GalleryPart *entry)
+unsigned int Gallery_CheckEntryFlags(UAddr unused, GalleryPart *entry)
 {
     if (entry) {
         for (int i = 0; i < entry->count; i++) {

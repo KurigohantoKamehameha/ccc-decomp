@@ -1,3 +1,5 @@
+#include "game/addr.h"
+
 struct Work { int state; void *loader; char pad08[0x144]; int mode; int path; char pad154[0x14]; int buffer; };
 extern void func_0897C424(void *, int);
 extern void func_0897C1E8(void *);

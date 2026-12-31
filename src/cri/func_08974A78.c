@@ -12,7 +12,7 @@ extern "C" {
 void func_089748D0(void *, int);
 void func_08981110(void *);
 int func_08981948(void *);
-int func_0898295C(int);
+int func_0898295C(Addr);
 void func_08974A78(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x14) == 0) {
 

@@ -66,16 +66,16 @@ void EffectScreen_DrawNoise(unsigned char alpha)
     }
 }
 
-int EffectScreen_Init(void)
+Addr EffectScreen_Init(void)
 {
     sceVfpuMemset((unsigned char *)&g_EffectWorkBuffer, 0, sizeof(EffectWork));
     (*(int *)&g_ScreenBreak) = 0;
-    int screenBreak = (Addr)EffectHeap_New(0xBE80);
+    Addr screenBreak = (Addr)EffectHeap_New(0xBE80);
     (*(int *)&g_ScreenBreak) = screenBreak;
     return screenBreak;
 }
 
-void EffectScreen_SetWorkBuffer(int buffer)
+void EffectScreen_SetWorkBuffer(Addr buffer)
 {
     g_EffectWorkBuffer.buffer = (void *)buffer;
 }
@@ -87,7 +87,7 @@ void EffectScreen_UseDrawBuffer(void)
 
 void EffectScreen_SetDrawTexture(int width, int height, int stride)
 {
-    int buffer = (Addr)EffectScreen_GetDrawBuffer();
+    Addr buffer = (Addr)EffectScreen_GetDrawBuffer();
     sceGuTexFunc(GU_MODULATE, GU_RGB);
     sceGuTexFilter(GU_LINEAR, GU_LINEAR);
     sceGuTexMode(GU_FORMAT_5551, 0, 0, 0);
@@ -102,7 +102,7 @@ void EffectScreen_UseShownBuffer(void)
 
 void EffectScreen_SetShownTexture(int width, int height, int stride)
 {
-    int buffer = (Addr)EffectScreen_GetShownBuffer();
+    Addr buffer = (Addr)EffectScreen_GetShownBuffer();
     sceGuTexFunc(GU_MODULATE, GU_RGB);
     sceGuTexFilter(GU_LINEAR, GU_LINEAR);
     sceGuTexMode(GU_FORMAT_5551, 0, 0, 0);
@@ -408,7 +408,7 @@ void EffectScreen_DrawKind9(void *arg)
 {
     Mat44A proj, view, world;
     Vec3WA at, eye, up;
-    int status = (Addr)sceGuGetAllStatus();
+    Addr status = (Addr)sceGuGetAllStatus();
     int n, ny, r, g, b, a;
     float w, h, sp, wx, zoom, wy, hx, hy, zx, zy, t, u, tv, x, y;
     TexColorVertex *vertex, *q;
@@ -537,7 +537,7 @@ FORCE_INLINE void SetCopyState()
 void EffectScreen_CopyToWork(int color)
 {
     void *shownBuffer = EffectScreen_GetShownBuffer();
-    int state = (Addr)sceGuGetAllStatus();
+    Addr state = (Addr)sceGuGetAllStatus();
     void *workBuffer = g_EffectWorkBuffer.buffer;
     if (workBuffer) {
         CopyToWorkVtx *vertex;

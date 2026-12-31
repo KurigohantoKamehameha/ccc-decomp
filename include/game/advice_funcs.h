@@ -1,6 +1,7 @@
 #ifndef GAME_ADVICE_FUNCS_H
 #define GAME_ADVICE_FUNCS_H
 
+#include "game/addr.h"
 #include "game/bool.h"
 #include "game/screen_state.h"
 
@@ -12,7 +13,7 @@ extern "C" {
 #endif
 void Advice_CallState(const Advice *state, Advice *owner);
 void Advice_Close(void);
-int Advice_Ctor(Advice *advice);
+Addr Advice_Ctor(Advice *advice);
 void Advice_Draw(Advice *advice);
 void Advice_Dtor(Advice *advice, int flags);
 void Advice_Finish(Advice *advice);

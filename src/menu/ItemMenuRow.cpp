@@ -1,8 +1,9 @@
+#include "game/addr.h"
 #include "game/item_menu_row_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/surface_funcs.h"
 
-int ItemMenuRow_Ctor(int row)
+Addr ItemMenuRow_Ctor(Addr row)
 {
     Surface_Ctor((Surface *)row);
     Surface_Ctor((Surface *)(void *)(row + 0x50));
@@ -11,7 +12,7 @@ int ItemMenuRow_Ctor(int row)
     return row;
 }
 
-void ItemMenuRow_Dtor(int row, int mode)
+void ItemMenuRow_Dtor(Addr row, int mode)
 {
     if (row != 0) {
         Surface_Dtor((Surface *)(row + 0xF0), 2);

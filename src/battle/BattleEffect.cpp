@@ -18,7 +18,7 @@ extern "C" {
 extern const char s_effect_battle_eb_cmn_efp[25];
 }
 
-bool BattleEffect_Open(int config)
+bool BattleEffect_Open(Addr config)
 {
     if (!g_BattleEffectLoader) {
         BattleEffectLoader *loader = 0;
@@ -137,7 +137,7 @@ void BattleEffect_RestoreFieldBloom(int slot)
     BattleEffectLoader_RestoreFieldBloom(g_BattleEffectLoader, slot, slot);
 }
 
-int BattleEffect_GetField(int slot)
+Addr BattleEffect_GetField(Addr slot)
 {
     if (!g_BattleEffectLoader)
         return 0;
@@ -301,7 +301,7 @@ void BattleEffect_UpdateLoad(BattleEffectLoader *loader)
 {
     int r0 = Pak_PendingCount();
     if (!(r0 != 0)) {
-        int data = (Addr)ObjFile_FindDataByName((const char *)&s_effect_battle_eb_cmn_efp, 0, 0);
+        Addr data = (Addr)ObjFile_FindDataByName((const char *)&s_effect_battle_eb_cmn_efp, 0, 0);
         if (data != 0) {
             EffectSystem_AddPack(data, 0, 0);
         }

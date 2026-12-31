@@ -1,3 +1,5 @@
+#include "game/addr.h"
+
 struct Source {
     int f0;
     char pad04[0x14];
@@ -24,8 +26,8 @@ struct Out {
     char pad14[0x10];
     int f24;
 };
-extern void func_08973B44(int, int *);
-extern struct Node *func_08974404(int);
+extern void func_08973B44(Addr, int *);
+extern struct Node *func_08974404(Addr);
 
 int func_089727A8(struct Node *node, struct Out *out)
 {

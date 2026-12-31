@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/glyph_map.h"
 #include "game/file_funcs.h"
 #include "game/glyph_map_funcs.h"
@@ -67,7 +68,7 @@ typedef struct Tbl {
     Ent e[1];
 } Tbl;
 
-void GlyphMap_GetUtf8(int glyphMap, short id, char *out, int *lengthOut)
+void GlyphMap_GetUtf8(Addr glyphMap, short id, char *out, int *lengthOut)
 {
     Tbl *table = (Tbl *)GlyphMap_GetTable((GlyphMap *)glyphMap);
     int length = 0;

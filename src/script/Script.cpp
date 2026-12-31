@@ -24,7 +24,7 @@ enum {
     STATE_SIZE = 10 * sizeof(int)
 };
 
-int Script_GetCodeAddr(Script *script, int offset)
+Addr Script_GetCodeAddr(Script *script, int offset)
 {
     return (Addr)script->base + offset;
 }
@@ -195,7 +195,7 @@ int Script_LoadFile(Script *script, const char *path)
     return 1;
 }
 
-void Script_PrepareSub(Script *script, int offset)
+void Script_PrepareSub(Script *script, Addr offset)
 {
     script->pc = (int *)(script->base + offset);
     memset(script->regs, 0, STATE_SIZE);

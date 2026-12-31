@@ -611,7 +611,7 @@ void LookAt_ResetTurns(ActorMotion *motion)
 void LookAt_ReadBodyYaw(ActorMotion *motion)
 {
     Mat4 matrix;
-    int bone = Model_FindBoneIndex(motion->model, LOOK_AT_BONE_BODY);
+    Addr bone = Model_FindBoneIndex(motion->model, LOOK_AT_BONE_BODY);
     Model_GetBoneWorldMatrix(motion->model, (void *)bone, &matrix);
     motion->body.origin = Mat4_GetYaw(&matrix) * RAD_TO_DEG;
     motion->body.current = 0.0f;
@@ -845,7 +845,7 @@ void LookAt_ApplyHead(ActorMotion *motion)
 {
     if (LookAt_IsMotionAllowed(motion)) {
         int part = LOOK_AT_BONE_HEAD;
-        int bone = Model_FindBoneIndex(motion->model, part);
+        Addr bone = Model_FindBoneIndex(motion->model, part);
         BoneMatrix matrix;
         Vec4 position;
         Model_GetBoneWorldMatrix(motion->model, (void *)bone, &matrix);

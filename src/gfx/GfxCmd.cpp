@@ -90,7 +90,7 @@ void *GfxCmd_New(int size)
     return ptr;
 }
 
-int GfxCmd_Push(GfxCmd *gfxCmd, int layer, int priority)
+int GfxCmd_Push(GfxCmd *gfxCmd, Addr layer, Addr priority)
 {
     if (priority < 0) {
         int i = abs(priority);
@@ -153,7 +153,7 @@ struct GfxBounds {
     int x0, y0, x1, y1;
 };
 
-int GfxCmd_PushScissor(float dx, float dy, Rect *rect, int layer, int priority)
+int GfxCmd_PushScissor(float dx, float dy, Rect *rect, Addr layer, Addr priority)
 {
     GfxRectCmd *cmd = (GfxRectCmd *)GfxCmd_New(0x18);
     if (cmd) {
@@ -176,7 +176,7 @@ int GfxCmd_PushScissor(float dx, float dy, Rect *rect, int layer, int priority)
     return 0;
 }
 
-int GfxCmd_PushCallback(int value, int layer, int priority)
+int GfxCmd_PushCallback(Addr value, int layer, int priority)
 {
     GfxCmd *cmd = (GfxCmd *)GfxCmd_New(0xC);
     if (!cmd)
@@ -243,7 +243,7 @@ void GfxCmd_FlushStub(void)
 void GfxCmd_FlushBack(int arg0, int arg1, int arg2, int arg3)
 {
     int i;
-    int savedStatus = (Addr)sceGuGetAllStatus();
+    Addr savedStatus = (Addr)sceGuGetAllStatus();
     GfxCmd_BeginState();
     for (i = 0; i < g_GfxLayerCount; i++)
         GfxCmd_RunLayer(i, 1);
@@ -254,7 +254,7 @@ void GfxCmd_FlushBack(int arg0, int arg1, int arg2, int arg3)
 void GfxCmd_FlushFront(void)
 {
     int i;
-    int savedStatus;
+    Addr savedStatus;
     PrimFilter_Capture();
     savedStatus = (Addr)sceGuGetAllStatus();
     GfxCmd_BeginState();
@@ -268,7 +268,7 @@ int GfxCmd_RunPoly(GfxPolyCmd *gfxPolyCmd)
 {
     int texId;
     int texId2;
-    int texRef;
+    Addr texRef;
 
     texRef = (Addr)Gfx_UseTexture(gfxPolyCmd->texture);
     Gfx_BindTexture((TexRef *)texRef, gfxPolyCmd->blend, gfxPolyCmd->texture);
@@ -305,7 +305,7 @@ int GfxCmd_RunScissor(GfxRectCmd *gfxRectCmd)
 int GfxCmd_RunCircle(GfxCircleCmd *gfxCircleCmd)
 {
     TexColorVertex *vertex = sceGuGetMemory((gfxCircleCmd->segments + 2) * sizeof(TexColorVertex));
-    int texRef;
+    Addr texRef;
     float angleStep, theta;
     int i;
     TexColorVertex *p;
@@ -402,7 +402,7 @@ int GfxCmd_RunType9Stub(void)
 
 int GfxCmd_RunTriangle(GfxPolyCmd *gfxPolyCmd)
 {
-    int texRef = (Addr)Gfx_UseTexture(gfxPolyCmd->texture);
+    Addr texRef = (Addr)Gfx_UseTexture(gfxPolyCmd->texture);
     Gfx_BindTexture((TexRef *)texRef, gfxPolyCmd->blend, gfxPolyCmd->texture);
     if (!(texRef != 0)) {
         sceGuDisable(GU_TEXTURE);

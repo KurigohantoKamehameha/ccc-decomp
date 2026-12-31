@@ -59,7 +59,7 @@ void CharTable_ClearRow(CharTable *charTable, unsigned int i)
     }
 }
 
-int CharTable_Set(int charTable, char **valueArg, int row, int col)
+int CharTable_Set(Addr charTable, char **valueArg, int row, int col)
 {
     int *value = (int *)valueArg;
     int *slot = (int *)CharTable_GetSlot((void *)charTable, row, col);
@@ -70,7 +70,7 @@ int CharTable_Set(int charTable, char **valueArg, int row, int col)
     return 1;
 }
 
-int CharTable_Get(int charTable, char **outArg, int row, int col)
+int CharTable_Get(Addr charTable, char **outArg, int row, int col)
 {
     int *out = (int *)outArg;
     int *slot = (int *)CharTable_FindSlot((void *)charTable, row, col);
@@ -95,7 +95,7 @@ int CharTable_GetRowLength(void *charTable, unsigned int row)
     return 0;
 }
 
-int CharTable_GetSlot(void *charTable, unsigned int row, unsigned int col)
+Addr CharTable_GetSlot(void *charTable, unsigned int row, unsigned int col)
 {
     CharTableRow *entries = ((CharTable *)charTable)->entries;
     if (entries && row < (unsigned int)((CharTable *)charTable)->count) {
@@ -107,7 +107,7 @@ int CharTable_GetSlot(void *charTable, unsigned int row, unsigned int col)
     return 0;
 }
 
-int CharTable_FindSlot(void *charTable, unsigned int row, unsigned int col)
+Addr CharTable_FindSlot(void *charTable, unsigned int row, unsigned int col)
 {
     CharTableRow *entries = ((CharTable *)charTable)->entries;
     if (entries && row < (unsigned int)((CharTable *)charTable)->count) {

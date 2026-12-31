@@ -111,7 +111,7 @@ void NameEntry_Close(void)
     g_GameState.flags &= ~GAME_SCREEN_OPEN;
 }
 
-int NameEntry_IsOpen(void)
+Addr NameEntry_IsOpen(void)
 {
     return (Addr)g_NameEntry;
 }
@@ -499,7 +499,7 @@ inline bool Lt(int r)
 
 char *NameEntry_GetTableChar(NameEntry *entry, int mode)
 {
-    int id = (*(int *)&entry->strings);
+    Addr id = (*(int *)&entry->strings);
     if (!id)
         return 0;
     int column = entry->column;
@@ -1491,7 +1491,7 @@ void NameEntry_UpdateFinish(NameEntry *entry)
             save->legColor = 0;
             break;
         }
-        int index = CharaParam_FindIndex(playerId);
+        Addr index = CharaParam_FindIndex(playerId);
         MasterParam_Copy((MasterParam *)&save->masterId, index);
         break;
     }

@@ -34,9 +34,9 @@ void EffectLists_Destroy(int isBattle)
     EffectList_Destroy((EffectList *)&g_FieldEffectList);
 }
 
-void *EffectLists_NewEffect(int data, int list, EffectPack *effectPack, int flag)
+void *EffectLists_NewEffect(Addr data, Addr list, EffectPack *effectPack, int flag)
 {
-    int effectList = (Addr)EffectLists_GetCurrent();
+    Addr effectList = (Addr)EffectLists_GetCurrent();
     Effect *effect = (Effect *)EffectList_New((EffectList *)effectList, data, list, (Addr)effectPack, flag);
     if (effect == 0) {
         return effect;
@@ -47,7 +47,7 @@ void *EffectLists_NewEffect(int data, int list, EffectPack *effectPack, int flag
     return effect;
 }
 
-void EffectLists_Delete(int effect)
+void EffectLists_Delete(Addr effect)
 {
     if (effect == 0) {
         return;
@@ -96,7 +96,7 @@ void EffectLists_DrawOverlay(int isBattle)
     EffectList_DrawOverlay((EffectList *)&g_FieldEffectList);
 }
 
-int EffectLists_Contains(int effect)
+int EffectLists_Contains(Addr effect)
 {
     if (!(effect == 0)) {
         int isBattle = EffectSystem_IsBattle();

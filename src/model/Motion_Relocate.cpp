@@ -10,8 +10,8 @@ void Motion_Relocate(Motion *motion)
     MotionData *header = (MotionData *)motion->data;
     if (!(header->flags & MOTION_DATA_RELOCATED)) {
         {
-            int v = (Addr)header->parts;
-            int r = 0;
+            Addr v = (Addr)header->parts;
+            Addr r = 0;
             if (v)
                 r = v + (Addr)&header->parts;
             header->parts = (MotionPart *)r;
@@ -20,21 +20,21 @@ void Motion_Relocate(Motion *motion)
         item = header->parts;
         for (i = 0; i < header->partCount; i++, header = (MotionData *)motion->data) {
             {
-                int r = 0;
+                Addr r = 0;
                 int v = item[i].positions;
                 if (v)
                     r = v + (Addr)&item[i].positions;
                 item[i].positions = r;
             }
             {
-                int r = 0;
+                Addr r = 0;
                 int v = item[i].rotations;
                 if (v)
                     r = v + (Addr)&item[i].rotations;
                 item[i].rotations = r;
             }
             {
-                int r = 0;
+                Addr r = 0;
                 int v = item[i].scales;
                 if (v)
                     r = v + (Addr)&item[i].scales;
@@ -42,7 +42,7 @@ void Motion_Relocate(Motion *motion)
             }
             if (((MotionData *)motion->data)->flags & MOTION_DATA_FOUR_TRACKS) {
                 {
-                    int r = 0;
+                    Addr r = 0;
                     int v = item[i].d;
                     if (v)
                         r = v + (Addr)&item[i].d;

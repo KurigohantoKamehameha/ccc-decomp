@@ -40,7 +40,7 @@ bool SkillIcon_Create(void)
     return g_SkillIcon != 0;
 }
 
-int SkillIcon_Get(void)
+Addr SkillIcon_Get(void)
 {
     return (Addr)g_SkillIcon;
 }

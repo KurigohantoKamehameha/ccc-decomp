@@ -10,7 +10,7 @@ extern char D_EC000[];
 
 void Edram_Init(void)
 {
-    unsigned int base = (UAddr)sceGeEdramGetAddr();
+    UAddr base = (UAddr)sceGeEdramGetAddr();
     g_EdramHeapBase = (char *)((UAddr)D_EC000 + base);
     Edram_InitHeap();
 }

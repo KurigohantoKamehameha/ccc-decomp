@@ -1,6 +1,8 @@
 #ifndef GAME_HEAP_FUNCS_H
 #define GAME_HEAP_FUNCS_H
 
+#include "game/addr.h"
+
 // The original passes __FILE__ of its own header, so the path is part of the game data
 #define HEAP_FILE "p:/Game2/Fate/Fate//IePSPlib/System/IePSPMemory.h"
 
@@ -22,9 +24,9 @@ void Heap_FreeOrFail(void *heap, void *ptr);
 void *Heap_Get(int index);
 int Heap_GetFreeSize(void *heap);
 void Heap_InitAll(int sysSize, int gameSize, int soundSize, int masterSize, int servantSize, int newWorkSize, int criSize, int arg7);
-void Heap_InitBlock(int block, int heap, int name, int size, int arg4);
-void *Heap_NewOrFail(void *heap, int size, int x, int align, const char *file, int line);
-void *Heap_NewTaggedOrFail(void *heap, unsigned int size, int x, int align, const char *file, int line);
+void Heap_InitBlock(Addr block, Addr heap, Addr name, int size, int arg4);
+void *Heap_NewOrFail(void *heap, Addr size, int x, int align, const char *file, int line);
+void *Heap_NewTaggedOrFail(void *heap, UAddr size, int x, int align, const char *file, int line);
 #ifdef __cplusplus
 }
 #endif

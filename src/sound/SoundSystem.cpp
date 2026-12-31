@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/at3_funcs.h"
 #include "game/psp_funcs.h"
 #include "game/se_voice_funcs.h"
@@ -28,7 +29,7 @@ int SoundSystem_Init(void)
     return result;
 }
 
-int SoundSystem_Shutdown(int arg0)
+int SoundSystem_Shutdown(Addr arg0)
 {
     int result;
 

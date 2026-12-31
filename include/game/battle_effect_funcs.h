@@ -1,6 +1,7 @@
 #ifndef GAME_BATTLE_EFFECT_FUNCS_H
 #define GAME_BATTLE_EFFECT_FUNCS_H
 
+#include "game/addr.h"
 #include "game/bool.h"
 
 typedef struct BattleEffectLoader BattleEffectLoader;
@@ -15,7 +16,7 @@ void BattleEffect_Close(void);
 Owner *BattleEffect_Ctor(Owner *owner, Config *config);
 void BattleEffect_Dtor(BattleEffectLoader *effects, int flags);
 int BattleEffect_GetBaseFieldSlot(void);
-int BattleEffect_GetField(int slot);
+Addr BattleEffect_GetField(Addr slot);
 int BattleEffect_GetFieldId(void);
 int BattleEffect_GetFieldSlot(void);
 int BattleEffect_IsCommonLoaded(void);
@@ -40,7 +41,7 @@ void BattleEffect_UpdateCurrentLoad(void);
 void BattleEffect_UpdateLoad(BattleEffectLoader *loader);
 void BattleEffect_UpdateUnitPacks(void);
 #ifdef __cplusplus
-bool BattleEffect_Open(int config);
+bool BattleEffect_Open(Addr config);
 }
 #endif
 

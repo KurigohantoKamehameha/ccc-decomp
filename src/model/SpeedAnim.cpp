@@ -8,7 +8,7 @@
 #include "game/value_anims.h"
 #include "game/key_anim.h"
 
-void SpeedAnim_Init(SpeedKeyAnim *speedKeyAnim, int keys)
+void SpeedAnim_Init(SpeedKeyAnim *speedKeyAnim, Addr keys)
 {
     KeyAnim_Clear((KeyAnim *)speedKeyAnim);
     if (keys) {
@@ -36,7 +36,7 @@ void SpeedAnim_Interpolate(
     }
 }
 
-void SpeedAnim_Update(SpeedKeyAnim *speedKeyAnim, int keys)
+void SpeedAnim_Update(SpeedKeyAnim *speedKeyAnim, Addr keys)
 {
     void *key = KeyAnim_Advance((KeyAnim *)speedKeyAnim, (void *)keys, 0xC, g_ParticleStep);
     float ratio;

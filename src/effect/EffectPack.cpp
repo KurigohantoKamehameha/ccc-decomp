@@ -41,7 +41,7 @@ void EffectPack_Clear(EffectPack *effectPack)
     EffectTexture_ClearCurrent();
 }
 
-int EffectPack_IsValid(int p0, Chunk *chunk)
+int EffectPack_IsValid(Addr p0, Chunk *chunk)
 {
     if (!chunk) {
         return 0;
@@ -89,7 +89,7 @@ void EffectPack_ReleaseIfUnused(EffectPack *effectPack)
     EffectPack_Release(effectPack);
 }
 
-int EffectPack_FindEffect(EffectPack *effectPack, const char *name)
+Addr EffectPack_FindEffect(EffectPack *effectPack, const char *name)
 {
     int count = effectPack->effectCount;
     int len = strlen(name);
@@ -109,7 +109,7 @@ typedef struct TextureBindCache {
     int wrap;
 } TextureBindCache;
 
-void EffectPack_BindTexture(EffectPack *effectPack, int id, int unused, int wrap)
+void EffectPack_BindTexture(EffectPack *effectPack, int id, int unused, Addr wrap)
 {
     int i;
     TextureBindCache *cache;
@@ -150,7 +150,7 @@ void EffectPack_PrepareModels(EffectPack *effectPack)
     }
 }
 
-unsigned int EffectPack_CloneModel(int effectPackArg, int index)
+UAddr EffectPack_CloneModel(Addr effectPackArg, int index)
 {
     EffectPack *effectPack = (EffectPack *)effectPackArg;
     if (!effectPack->models || !effectPack->models[index])

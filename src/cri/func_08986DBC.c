@@ -1,9 +1,10 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 struct Heap { int f00, f04, f08; };
 struct Object { struct Heap *heap; struct Heap copy; int arg; int f14[8]; int f34; int f38[8]; void *work; int f5C; };
 extern int D_08AF2A60;
 extern const char D_08A2596C[UNSIZED], D_08A25978[UNSIZED], D_08A25980[UNSIZED], D_08A25988[UNSIZED], D_08A25994[UNSIZED];
-extern void *memset(void *, int, unsigned);
+extern void *memset(void *, int, UAddr);
 extern void func_08984A78(int, const char *, int);
 extern void *func_0898707C(struct Heap *, int, const char *, int, int);
 extern void *func_08986D94(void *, int);

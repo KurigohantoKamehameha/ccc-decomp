@@ -1,3 +1,5 @@
+#include "game/addr.h"
+
 typedef void (*Callback)(int, int, int, int);
 extern Callback D_08AF279C;
 extern int D_08AF27A0;
@@ -8,7 +10,7 @@ extern void func_089874CC(void);
 static inline void before(int a, int b, int c, int d)
 {
     Callback second;
-    int first = D_08AF27A0;
+    Addr first = D_08AF27A0;
     if (first == 0)
         return;
     second = D_08AF279C;

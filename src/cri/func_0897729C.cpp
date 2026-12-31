@@ -1,6 +1,8 @@
+#include "game/addr.h"
+
 struct S1;
 struct S1 { int f0; char pad4[0x50]; int f54; };
-extern "C" int memset(S1*, int, int);
+extern "C" int memset(S1*, int, Addr);
 extern "C" int criCs_Create(void*, int);
 extern "C" int func_08977314(S1*);
 extern "C" int func_0897A53C(void*);

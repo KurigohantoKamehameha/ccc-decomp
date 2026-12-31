@@ -1,6 +1,7 @@
 #ifndef GAME_BATTLE_FUNCS_H
 #define GAME_BATTLE_FUNCS_H
 
+#include "game/addr.h"
 #include "game/bool.h"
 
 typedef struct Actor Actor;
@@ -35,7 +36,7 @@ void Battle_ClearGlobal(void);
 void Battle_ClearGlobalStub(void);
 void Battle_CloseEffects(Battle *battle);
 int Battle_CountUnitSkills(int index);
-Battle *Battle_Ctor(Battle *battle, int arg);
+Battle *Battle_Ctor(Battle *battle, Addr arg);
 void Battle_DecideResult(Battle *battle);
 void Battle_Draw(Battle *battle);
 void Battle_DrawPhase(Battle *battle);
@@ -108,7 +109,7 @@ void Battle_NewStub(void);
 int Battle_NextAction(Battle *battle);
 void Battle_OnResume(Battle *battle);
 void Battle_OnSuspend(Battle *battle);
-void Battle_OpenEffects(int a);
+void Battle_OpenEffects(Addr a);
 void Battle_PickCmds(Battle *battle, int side);
 void Battle_PickShownCmds(Battle *battle, int side, int *out, int wanted);
 void Battle_PlaceCamera(Battle *setup);

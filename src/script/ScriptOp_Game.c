@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/script.h"
 #include "game/advice_funcs.h"
 #include "game/area_route_funcs.h"
@@ -231,7 +232,7 @@ FORCE_INLINE void GetMatrixIconState(Script *script, int **a)
 
 FORCE_INLINE void IsEquipped(Script *script)
 {
-    int equip = 0;
+    Addr equip = 0;
     if (script->pc[1] == 0)
         equip = Equip_GetSlot0();
     else if (script->pc[1] == 1)

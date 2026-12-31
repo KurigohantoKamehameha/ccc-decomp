@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/actor.h"
 #include "game/field_funcs.h"
 #include "game/field_obj.h"
@@ -19,7 +20,7 @@ void ScriptContext_SetActor(Actor *actor)
     }
 }
 
-int ScriptContext_GetVarPtrStub(void)
+Addr ScriptContext_GetVarPtrStub(void)
 {
     return 0;
 }

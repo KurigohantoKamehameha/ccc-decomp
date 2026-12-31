@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/actor.h"
 #include "game/actor_funcs.h"
 #include "game/bone_model.h"

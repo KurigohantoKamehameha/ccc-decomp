@@ -100,12 +100,12 @@ void BgField_DestroyInstance(void)
     g_BgField = 0;
 }
 
-int BgField_Get(void)
+Addr BgField_Get(void)
 {
     return (Addr)g_BgField;
 }
 
-int BgField_IsMapPakReady(int a)
+int BgField_IsMapPakReady(Addr a)
 {
     if (!Pak_PendingCount())
         return 1;
@@ -141,14 +141,14 @@ void BgField_ReleaseSubMapPak(FieldMapPack *fieldMapPack)
     FieldDirectory_Dtor(&dir, 2);
 }
 
-int BgField_IsSubMapPakReady(int a)
+int BgField_IsSubMapPakReady(Addr a)
 {
     if (!Pak_PendingCount())
         return 1;
     return 0;
 }
 
-void BgField_LoadTextures(int a, int areaId)
+void BgField_LoadTextures(Addr a, int areaId)
 {
     FieldDirectory dir;
     int i;
@@ -695,7 +695,7 @@ void BgField_Destroy(void)
 
 void BgField_Close(void)
 {
-    int r0 = BgField_Get();
+    Addr r0 = BgField_Get();
     if (!(r0 == 0)) {
         BgField_Unload((void *)r0);
     }
@@ -723,7 +723,7 @@ void BgField_Open(int areaId)
         BgField_Load((BgFieldView *)bgField, areaId);
 }
 
-int BgField_GetCollision(void)
+Addr BgField_GetCollision(void)
 {
     BgField *bgField = (BgField *)BgField_Get();
     if (!bgField)
@@ -731,7 +731,7 @@ int BgField_GetCollision(void)
     return ((Addr)bgField->collision);
 }
 
-int BgField_GetShadowCollision(void)
+Addr BgField_GetShadowCollision(void)
 {
     BgField *bgField = (BgField *)BgField_Get();
     if (!bgField)
@@ -739,7 +739,7 @@ int BgField_GetShadowCollision(void)
     return ((Addr)bgField->shadowCollision);
 }
 
-int BgField_GetShadowSeen(void)
+Addr BgField_GetShadowSeen(void)
 {
     BgField *bgField = (BgField *)BgField_Get();
     if (!bgField)
@@ -755,7 +755,7 @@ void *BgField_GetCollisionList(void)
     return bgField->collisionList;
 }
 
-int BgField_GetDesign(void)
+Addr BgField_GetDesign(void)
 {
     BgField *bgField = (BgField *)BgField_Get();
     if (!bgField)
@@ -763,7 +763,7 @@ int BgField_GetDesign(void)
     return ((Addr)bgField->design);
 }
 
-int BgField_GetNavigation(void)
+Addr BgField_GetNavigation(void)
 {
     BgField *bgField = (BgField *)BgField_Get();
     if (!bgField)
@@ -771,7 +771,7 @@ int BgField_GetNavigation(void)
     return ((Addr)bgField->navigation);
 }
 
-int BgField_GetMap(void)
+Addr BgField_GetMap(void)
 {
     BgField *bgField = (BgField *)BgField_Get();
     if (!bgField)

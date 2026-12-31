@@ -5,7 +5,7 @@ extern const char D_08A257D0[UNSIZED], D_08A25830[UNSIZED], D_08A25824[UNSIZED],
 extern void func_089874F4(void);
 extern void func_08984A78(int, const char *, int);
 extern void func_089848EC(int, const char *);
-extern void *memset(void *, int, unsigned);
+extern void *memset(void *, int, UAddr);
 extern int sceKernelGetThreadCurrentPriority(void);
 extern int sceKernelCreateThread(const char *, void *, int, int, unsigned, void *);
 extern int sceKernelStartThread(int, unsigned, void *);

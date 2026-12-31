@@ -37,7 +37,7 @@ bool DungeonNext_Create(void)
     return g_DungeonNext != 0;
 }
 
-int DungeonNext_Get(void)
+Addr DungeonNext_Get(void)
 {
     return (Addr)g_DungeonNext;
 }
@@ -73,7 +73,7 @@ void DungeonNext_Update(DungeonNext *dungeonNext)
     }
 }
 
-int DungeonNext_Ctor(DungeonNext *dungeonNext)
+Addr DungeonNext_Ctor(DungeonNext *dungeonNext)
 {
     Task_Ctor((Task *)dungeonNext, 0);
     dungeonNext->vtable = DungeonNext_vtable;

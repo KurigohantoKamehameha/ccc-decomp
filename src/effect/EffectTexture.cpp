@@ -17,7 +17,7 @@ struct Mip {
     void *data;
 };
 
-void *EffectTexture_New(int a, signed char id, Texture *textureArg)
+void *EffectTexture_New(Addr a, signed char id, Texture *textureArg)
 {
     EffectTexture *out = (EffectTexture *)EffectHeap_New(0x30);
     struct Texture *texture;
@@ -57,7 +57,7 @@ void *EffectTexture_New(int a, signed char id, Texture *textureArg)
     return out;
 }
 
-void EffectTexture_Delete(int effectTexture)
+void EffectTexture_Delete(Addr effectTexture)
 {
     if (effectTexture == 0) {
         return;

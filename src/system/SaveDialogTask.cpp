@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/save_dialog_task.h"
 #include "game/gfx_funcs.h"
 #include "game/mem_funcs.h"
@@ -100,7 +101,7 @@ void SaveDialogTask_UpdateDialog(SaveDialogTask *saveDialogTask)
         SaveDialog_Update(&saveDialogTask->dialog);
 }
 
-void SaveDialogTask_Draw(int task)
+void SaveDialogTask_Draw(Addr task)
 {
     if (((SaveDialogTask *)task)->locked != 0) {
         Gfx_DrawPoly((TexColorVertex *)&D_08A29AB0, 0.0f, 0.0f, 0, 0, -1, 2, 0);

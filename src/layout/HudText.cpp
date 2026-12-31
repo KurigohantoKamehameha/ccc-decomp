@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/beginning.h"
 #include "game/hud_funcs.h"
 #include "game/hud_help.h"
@@ -21,7 +22,7 @@ void HudText_Clear(HudText *text)
     text->frames = 0;
 }
 
-void HudText_Set(HudText *hudText, int text, int frames)
+void HudText_Set(HudText *hudText, Addr text, int frames)
 {
     hudText->text = text;
     hudText->step = 0;

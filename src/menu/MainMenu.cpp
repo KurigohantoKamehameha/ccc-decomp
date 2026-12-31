@@ -889,7 +889,7 @@ void MainMenu_Draw(MainMenu *menu)
             MainMenu_DrawTextAtPart(menu, text3, emptyText, s_main_sg3);
         }
         {
-            int part = Layout_FindPart(mainLayout, s_main_cgr_01);
+            Addr part = Layout_FindPart(mainLayout, s_main_cgr_01);
             LayoutColor partColor = Layout_GetPartColor(mainLayout, part);
             if (Flag_Get(0x43)) {
                 partColor.rgba[0] = 0x1E;
@@ -1238,7 +1238,7 @@ void MainMenu_PollPacks(void)
 char *MainMenu_MakeSgPakName(AssetSelection *assetSelection)
 {
     AssetSelection *selection = assetSelection;
-    int charaCode = (Addr)SgEntry_GetCharaCode(selection->group);
+    Addr charaCode = (Addr)SgEntry_GetCharaCode(selection->group);
     if (charaCode) {
         int level = selection->level;
         if (level >= 0 && level < 4) {
@@ -1253,7 +1253,7 @@ char *MainMenu_MakeSgPakName(AssetSelection *assetSelection)
 char *MainMenu_MakeSgTxbPath(AssetSelection *assetSelection)
 {
     AssetSelection *selection = assetSelection;
-    int charaCode = (Addr)SgEntry_GetCharaCode(selection->group);
+    Addr charaCode = (Addr)SgEntry_GetCharaCode(selection->group);
     if (charaCode) {
         int level = selection->level;
         if (level >= 0 && level < 4) {
@@ -1373,7 +1373,7 @@ void MainMenu_UpdateDigits(MainMenu *menu)
         short *stats = &g_Save.masterId;
         int value = stats[1];
         Layout *layout = &menu->mainLayout;
-        int part = Layout_FindPart(layout, s_main_no_00_01);
+        Addr part = Layout_FindPart(layout, s_main_no_00_01);
         int tens = value / 10;
         if (tens < 0)
             tens = 0;

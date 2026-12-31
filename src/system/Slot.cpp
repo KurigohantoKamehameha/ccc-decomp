@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/effect_model_funcs.h"
 #include "game/effect_pack.h"
 #include "game/effect_pack_funcs.h"
@@ -51,7 +52,7 @@ static inline void Release(Slot *slot)
         g_EffectPackPool.count--;
 }
 
-void Slot_StopById(int id)
+void Slot_StopById(Addr id)
 {
     Slot *slot = 0;
     unsigned int isBattle = EffectSystem_IsBattle();

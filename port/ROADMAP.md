@@ -7,7 +7,8 @@ owner first. Tick a box only when it works in the running program.
 
 ## Rules for all of it
 
-- Lightweight and portable. The 32-bit PC version is the base of every later port, older consoles included.
+- Lightweight and portable. The 32-bit PC version is the base of every later port, older consoles included. It stays beside the 64-bit one,
+  from the same source, and big-endian ports will be built on it.
 - Operating system and library code only in `platform/<name>/`, behind `platform.h`. A platform that lacks something (a keyboard, a second
   monitor, a renderer) says so, and the option is greyed out or left away.
 - The PSP build stays byte-identical. Changes in `src/` go behind `CCC_PORT`.
@@ -35,7 +36,10 @@ Still to do:
 - [x] A test that compares the sizes and places of the game's structures with the PSP's (`-t layout`). 32-bit PCs need `-malign-double` for
       them, and ARM processors need `-fsigned-char`. On a 64-bit system it names every structure that has to change: half of them.
 - [ ] Files of the game that hold 4-byte pointers: change them while loading, in one place
-- [ ] Pointers kept in `int` in `src/` (about 2,600 lines in 380 files; `check_portable.py --game` counts them), folder by folder, with a type of their own instead of many small exceptions
+- [ ] Pointers kept in `int` in `src/`, as native 64-bit code, no translated or emulated program. `include/game/addr.h` has `Addr`, a number that
+      can hold a pointer and stays an `int` on the PSP.
+  - [x] Casts, arguments, results and variables
+  - [ ] Pointers stored in structures, in tables of the executable and in the numbers of scripts
 - [ ] Renderer behind a small interface, with a simple one for old graphics chips and today's software renderer always as a fallback.
       Shaders in one source for all.
 - [ ] Budgets for memory and processor time, measured now and then, for small machines; settings for texture size and effects to reach them

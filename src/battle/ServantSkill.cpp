@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/servant_skill.h"
 #include "game/chara_param_funcs.h"
 #include "game/flag_funcs.h"
@@ -7,10 +8,10 @@
 #include "game/skill_set.h"
 #include "game/story_flags.h"
 
-int ServantSkill_Get(int character, int set, int group, int index, unsigned char unlock)
+int ServantSkill_Get(int character, Addr set, int group, int index, unsigned char unlock)
 {
     int result = -1;
-    int row = set - 40;
+    Addr row = set - 40;
     if (row >= 26)
         return -1;
     int servant = g_Save.servantLevel;
@@ -54,7 +55,7 @@ int ServantSkill_Count(unsigned char variant, unsigned char includeSpecial)
     int count = 0;
     int character = g_Save.servantId;
     if (UsesSkillSet(character)) {
-        int set = CharaParam_FindIndex(character);
+        Addr set = CharaParam_FindIndex(character);
         for (int i = 0; i < 10; ++i)
             if (ServantSkill_Get(g_Save.servantId, set, 0, i, variant) != -1)
                 ++count;
@@ -72,7 +73,7 @@ int ServantSkill_GetNth(int requested, unsigned char variant)
     int result = -1;
     int character = g_Save.servantId;
     if (UsesSkillSet(character)) {
-        int set = CharaParam_FindIndex(character);
+        Addr set = CharaParam_FindIndex(character);
         unsigned int count = 0;
         for (int i = 0; i < 10; ++i) {
             int skill = ServantSkill_Get(g_Save.servantId, set, 0, i, variant);
@@ -110,7 +111,7 @@ void ServantSkill_List(int *output, unsigned char mode)
     int *skills = output;
     unsigned char variant = mode;
     if (UsesSkillSet(g_Save.servantId)) {
-        int set = CharaParam_FindIndex(g_Save.servantId);
+        Addr set = CharaParam_FindIndex(g_Save.servantId);
 
         for (int i = 0; i < 10; ++i) {
             *skills = ServantSkill_Get(g_Save.servantId, set, 0, i, variant);
@@ -128,7 +129,7 @@ int ServantSkill_GetNew(void)
 {
     int result = -1;
     if (UsesSkillSet(g_Save.servantId)) {
-        int set = CharaParam_FindIndex(g_Save.servantId) - 40;
+        Addr set = CharaParam_FindIndex(g_Save.servantId) - 40;
         int servant = g_Save.servantLevel;
         if (set >= 26)
             return -1;

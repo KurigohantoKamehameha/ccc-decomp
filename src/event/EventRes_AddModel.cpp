@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/dispatch.h"
 #include "game/event_model_funcs.h"
 #include "game/mem_funcs.h"
@@ -26,7 +27,7 @@ struct EventRes {
     int n;
 };
 
-extern "C" void EventRes_AddModel(EventRes *eventRes, int a, int b)
+extern "C" void EventRes_AddModel(EventRes *eventRes, Addr a, int b)
 {
     if (eventRes->n < 10) {
         int i, idx = 0;

@@ -48,7 +48,7 @@ void ModeSelect_Open(void)
     if (g_ModeSelect != 0) {
         return;
     }
-    int result = (Addr)Mem_New(0x200);
+    Addr result = (Addr)Mem_New(0x200);
     if (result == 0) {
         return;
     }
@@ -60,7 +60,7 @@ int ModeSelect_IsOpen(void)
     return g_ModeSelect != 0;
 }
 
-int ModeSelect_Ctor(int menu)
+Addr ModeSelect_Ctor(Addr menu)
 {
     Task_Ctor((Task *)menu, 0);
     *(unsigned char **)(menu + 0x44) = (unsigned char *)&ModeSelect_vtable;

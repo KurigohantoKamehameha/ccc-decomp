@@ -26,7 +26,7 @@ struct EffectPackView : EffectPack {
         return r;
     }
 
-    unsigned Is(int k) const { return k == id; }
+    unsigned Is(Addr k) const { return k == id; }
 };
 
 struct List {
@@ -34,7 +34,7 @@ struct List {
     int n;
 };
 
-int EffectPackPool_Contains(int id)
+int EffectPackPool_Contains(Addr id)
 {
     int i;
     for (i = 0; i < ((List *)&g_EffectPackPool)->n; i++) {
@@ -44,7 +44,7 @@ int EffectPackPool_Contains(int id)
     return 0;
 }
 
-int EffectPackPool_FindEffect(EffectPack **out, int *outEffect, int name)
+int EffectPackPool_FindEffect(EffectPack **out, int *outEffect, Addr name)
 {
     if (!out || !outEffect)
         return 0;
@@ -62,13 +62,13 @@ int EffectPackPool_FindEffect(EffectPack **out, int *outEffect, int name)
     return 0;
 }
 
-static inline int Start(EffectPack *pack, int t, int a, int b, int c)
+static inline int Start(EffectPack *pack, int t, Addr a, int b, int c)
 {
     int r = EffectPack_Load(pack, (void *)a, b, t, c);
     return r;
 }
 
-int EffectPackPool_Load(int data, int b1, int tagged)
+int EffectPackPool_Load(Addr data, int b1, int tagged)
 {
     int isBattle = 0;
     int i;

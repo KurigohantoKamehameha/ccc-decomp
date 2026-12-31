@@ -13,7 +13,7 @@ void ParticleList_Init(ParticleList *particleList)
     particleList->count = 0;
 }
 
-void ParticleList_Free(int particleList)
+void ParticleList_Free(Addr particleList)
 {
     ParticleList_FreeAll((void *)particleList);
 }

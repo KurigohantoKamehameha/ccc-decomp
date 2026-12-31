@@ -1,6 +1,7 @@
 #ifndef GAME_MY_ROOM_FUNCS_H
 #define GAME_MY_ROOM_FUNCS_H
 
+#include "game/addr.h"
 #include "game/bool.h"
 #include "game/screen_state.h"
 
@@ -38,7 +39,7 @@ void MyRoom_DrawPage5(MyRoom *myRoom);
 void MyRoom_DrawPage7(MyRoom *myRoom);
 void MyRoom_DrawPage9(MyRoom *myRoom);
 void MyRoom_FreeTexBank(MyRoom *myRoom);
-int MyRoom_Get(void);
+Addr MyRoom_Get(void);
 int MyRoom_GetItemCount(MyRoom *myRoom);
 int MyRoom_GetResult(MyRoom *myRoom);
 int MyRoom_HasAccessory(MyRoom *myRoom);
@@ -69,7 +70,7 @@ void MyRoom_SetIconVisible(MyRoom *myRoom, bool isVisible);
 void MyRoom_SetParam(void *o, const MyRoomParam *myRoomParam);
 void MyRoom_SetPhase(MyRoom *myRoom, int x);
 void MyRoom_SetViewerActive(MyRoom *myRoom, unsigned char isActive);
-void MyRoom_StartClose(int room);
+void MyRoom_StartClose(Addr room);
 void MyRoom_StartOpen(MyRoom *myRoom);
 void MyRoom_Unload(MyRoom *myRoom);
 void MyRoom_UnloadTrap(void);

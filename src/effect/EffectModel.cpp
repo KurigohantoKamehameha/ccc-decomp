@@ -183,7 +183,7 @@ template <class X> struct AddTexAnimR {
     AddTexAnimR(X *q) : p(q) {}
 };
 
-bool EffectModel_AddTexAnim(EffectModel *effectModel, int id, int unused, int *out, int taggedArg)
+bool EffectModel_AddTexAnim(EffectModel *effectModel, Addr id, int unused, int *out, int taggedArg)
 {
     unsigned char tagged = taggedArg;
     AddTexAnimR<T> ra;
@@ -348,7 +348,7 @@ void EffectModel_Draw(EffectModel *effectModel)
 {
     if (effectModel->visible) {
         Model *model = (Model *)effectModel->model;
-        int status = (Addr)sceGuGetAllStatus();
+        Addr status = (Addr)sceGuGetAllStatus();
         float matrix[16];
         if (model->alpha / 255.0f == 1.0f) {
             sceGuEnable(GU_DEPTH_TEST);

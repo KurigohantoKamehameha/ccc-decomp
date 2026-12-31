@@ -725,7 +725,7 @@ void DungeonHud_Draw(DungeonHud *dungeonHud)
     WidePlace edges(LABEL_EDGE);
 #endif
     if (!(dungeonHud->flags & DUNGEON_HUD_NO_STATUS)) {
-        int idx = LayoutMob_FindPart(dungeonHud->statusMob, "sg_bg");
+        Addr idx = LayoutMob_FindPart(dungeonHud->statusMob, "sg_bg");
         AssetSelection sel;
         sel = SgList_GetCurrent();
         LayoutMob_ShowPart(((Mob *)dungeonHud->statusMob), (void *)idx, sel.unlocked);

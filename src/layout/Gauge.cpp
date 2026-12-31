@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/gfx_funcs.h"
 #include "game/vec_copy.h"
 #include "game/gauge.h"
@@ -25,7 +26,7 @@ Gauge *Gauge_Ctor(Gauge *gauge)
     return gauge;
 }
 
-void Gauge_Dtor(int gauge, int mode)
+void Gauge_Dtor(Addr gauge, int mode)
 {
     if (gauge == 0) {
         return;
@@ -37,7 +38,7 @@ void Gauge_Dtor(int gauge, int mode)
     Mem_Free((void *)(gauge));
 }
 
-void Gauge_Setup(Gauge *gauge, const Vec2W *size, Vec2A *pos, int image, int layer, int priority, float rate)
+void Gauge_Setup(Gauge *gauge, const Vec2W *size, Vec2A *pos, Addr image, int layer, int priority, float rate)
 {
     Gauge_SetImage(gauge, image);
     Gauge_SetRate(gauge, rate);
@@ -51,7 +52,7 @@ void Gauge_Release(void *unused)
 {
 }
 
-void Gauge_SetImage(Gauge *gauge, int image)
+void Gauge_SetImage(Gauge *gauge, Addr image)
 {
     gauge->image = image;
 }

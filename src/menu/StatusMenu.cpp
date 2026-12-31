@@ -544,7 +544,7 @@ void StatusMenu_SetupExtraSurfaces(Surface *surfaces)
     }
 }
 
-void StatusMenu_ReleaseExtraPanel(int unused)
+void StatusMenu_ReleaseExtraPanel(Addr unused)
 {
 }
 

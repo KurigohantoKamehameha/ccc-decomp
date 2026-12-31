@@ -44,7 +44,7 @@ void *func_089966EC(int, int);
 extern const int D_089BE070[];
 }
 
-void Gfx_PushScissorRect(float dx, float dy, float height, float width, int layer, int priority)
+void Gfx_PushScissorRect(float dx, float dy, float height, float width, Addr layer, Addr priority)
 {
     Rect r;
     r.x = 0;
@@ -326,7 +326,7 @@ void *Gfx_UseTexture(unsigned int id)
     return texRef;
 }
 
-int Gfx_DrawPoly(TexColorVertex *src, float dx, float dy, int blend, int flip, int texture, int layer, int priority)
+int Gfx_DrawPoly(TexColorVertex *src, float dx, float dy, Addr blend, int flip, int texture, int layer, int priority)
 {
     GfxPolyCmd *cmd = (GfxPolyCmd *)GfxCmd_New(0x20);
     if (cmd) {

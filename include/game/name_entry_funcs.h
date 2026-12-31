@@ -1,6 +1,7 @@
 #ifndef GAME_NAME_ENTRY_FUNCS_H
 #define GAME_NAME_ENTRY_FUNCS_H
 
+#include "game/addr.h"
 #include "game/bool.h"
 #include "game/screen_state.h"
 
@@ -27,7 +28,7 @@ int NameEntry_GetScrollRows(NameEntry *entry);
 const char *NameEntry_GetTabPart(NameEntry *nameEntry, int i);
 char *NameEntry_GetTableChar(NameEntry *entry, int mode);
 NameEntry *NameEntry_Init(NameEntry *s);
-int NameEntry_IsOpen(void);
+Addr NameEntry_IsOpen(void);
 void NameEntry_LoadAssets(NameEntry *entry);
 void NameEntry_MoveFamilyNameCursorLeft(NameEntry *entry);
 void NameEntry_MoveFamilyNameCursorRight(NameEntry *entry);

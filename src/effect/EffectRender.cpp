@@ -32,9 +32,9 @@ void EffectRender_ResetColor(void)
     sceGuColor(0);
 }
 
-int EffectRender_ResetDepth(void)
+Addr EffectRender_ResetDepth(void)
 {
-    int result = (Addr)sceVfpuMemset((unsigned char *)&g_EffectLastDepthTest, -1, 0x4);
+    Addr result = (Addr)sceVfpuMemset((unsigned char *)&g_EffectLastDepthTest, -1, 0x4);
     D_08AF08B0 = 0;
     return result;
 }
@@ -127,7 +127,7 @@ void EffectRender_Begin(void)
 
 void EffectRender_End(void)
 {
-    unsigned int view;
+    UAddr view;
     unsigned char proj[64];
     unsigned char viewBuf[64];
 

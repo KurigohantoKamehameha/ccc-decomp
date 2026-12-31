@@ -149,7 +149,7 @@ int Palette_GetFormat(Palette *palette)
     return format;
 }
 
-int Palette_GetColorCount(int kind)
+int Palette_GetColorCount(Addr kind)
 {
     switch (kind) {
     case PALETTE_16_COLORS_16BIT:
@@ -174,7 +174,7 @@ int Palette_Copy16x16(Palette *palette, void *dst)
     return 1;
 }
 
-unsigned char Palette_Copy16x32(Palette *palette, int dst)
+unsigned char Palette_Copy16x32(Palette *palette, Addr dst)
 {
     if (dst == 0) {
         return 0;
@@ -216,14 +216,14 @@ int Palette_CopyIf16x32(void *dst, Palette *palette)
     return Palette_Copy16x32(palette, (Addr)dst);
 }
 
-void Palette_ToGray(void *kind, void *format, int colors)
+void Palette_ToGray(void *kind, void *format, Addr colors)
 {
     int count = Palette_GetColorCount((Addr)kind);
     for (int i = 0; i < count; i++)
         Palette_ColorToGray((Addr)kind, (Addr)format, (void *)colors, i);
 }
 
-void Palette_ToSepia(int kind, int format, int colors)
+void Palette_ToSepia(int kind, Addr format, Addr colors)
 {
     int count;
     int i;
@@ -330,7 +330,7 @@ extern "C" {
 struct Color Color8888_ToGray(struct Color);
 }
 
-void Palette_ColorToGray(int kind, int format, void *colors, int index)
+void Palette_ColorToGray(Addr kind, Addr format, void *colors, int index)
 {
     int count = Palette_GetColorCount(kind);
     switch (kind) {
@@ -395,7 +395,7 @@ extern "C" {
 struct Color Color8888_ToSepia(struct Color);
 }
 
-void Palette_ColorToSepia(int kind, int format, void *colors, int index)
+void Palette_ColorToSepia(int kind, Addr format, void *colors, int index)
 {
     int count = Palette_GetColorCount(kind);
     switch (kind) {

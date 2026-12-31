@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/dispatch.h"
 #include "game/effect.h"
 #include "game/effect_context_funcs.h"
@@ -15,7 +16,7 @@
 #include "game/vec.h"
 #include "game/vfpu_funcs.h"
 
-void EffectFollow_SetTarget(int target)
+void EffectFollow_SetTarget(Addr target)
 {
     g_EffectFollowTarget = target;
 }

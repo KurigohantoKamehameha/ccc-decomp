@@ -180,7 +180,7 @@ void ScreenBreak_Start(int kind)
     {
         void *tex = EffectScreen_GetDrawBuffer();
         char *vram = (char *)sceGeEdramGetAddr();
-        int savedStatus = (Addr)sceGuGetAllStatus();
+        Addr savedStatus = (Addr)sceGuGetAllStatus();
         Vtx *vertex;
         sceGuDrawBufferList((void *)GU_FORMAT_5551, (int *)VRAM_WORK, 0x100);
         sceGuDisable(GU_CULL_FACE);
@@ -329,7 +329,7 @@ void ScreenBreak_InitQuads(void)
 void ScreenBreak_DrawQuads(int arg0)
 {
     unsigned int rgb = 0x00FFFF00;
-    int savedStatus;
+    Addr savedStatus;
     struct Mat44A m0, m1, m2;
     struct Vec3WA at, eye, up;
     struct Mat44A m3, m4;
@@ -581,7 +581,7 @@ void ScreenBreak_UpdateShards(void)
 void ScreenBreak_DrawShards(int arg0)
 {
     unsigned int rgb = 0x00FFFF00;
-    int savedStatus;
+    Addr savedStatus;
     struct Mat44A m0, m1, m2;
     struct Vec3WA at, eye, up;
     struct Mat44A m3, m4;

@@ -1,3 +1,5 @@
+#include "game/addr.h"
+
 typedef long long ll; typedef unsigned u32;
 typedef struct { int f0, f4; ll f8; int f10, f14, f18, f1C; } A;
 typedef struct { int f0, f4; union { ll l; int i[2]; } w; } Q;
@@ -8,9 +10,9 @@ typedef struct { int n; E *e; int p[6]; int f20; } L;
 typedef struct N { int f0, f4, f8, fC, f10, f14; unsigned f18; int f1C, f20; const char *f24, *f28; int f2C, f30, f34, f38; void *f3C; } N;
 typedef struct { A *f0; const char *f4; int f8, fC; int f10, f14; ll f18; int f20, f24, f28; struct { N *n; int c; } pr[5]; int f54; } R;
 extern const char D_08A21FC0[];
-extern void *memset(void *, int, unsigned); extern unsigned strlen(const char *);
+extern void *memset(void *, int, UAddr); extern unsigned strlen(const char *);
 extern void func_0897D7B0(char *, unsigned, const char *, const char *); extern int func_0897D740(const char *);
-extern int func_08972B4C(int, const char *, int, A *, int, int *); extern N *func_08974404(int); extern void func_089848EC(int, const char *);
+extern int func_08972B4C(int, const char *, int, A *, int, int *); extern N *func_08974404(Addr); extern void func_089848EC(int, const char *);
 extern int func_08971E00(A *, const char *, const char *, A *), func_08972014(const char *), func_08975914(void *, Q *, int);
 extern int func_08973068(int *, int *, int *); extern int func_08970DB4(N *), func_08976124(void *, int, int, const char *, Q *), func_08975814(void *, Q *, const char *), func_08976174(void *, int, int, int, Q *), func_08975B6C(void *, Q *, int);
 typedef struct { int w[8]; } CW;

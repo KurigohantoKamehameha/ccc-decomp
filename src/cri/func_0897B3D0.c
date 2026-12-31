@@ -1,8 +1,10 @@
+#include "game/addr.h"
+
 extern const char D_08A23A88[];
 extern int func_089848EC(int, const char *);
-extern int func_0897B460(int, int, long long, int, int, int);
+extern int func_0897B460(int, Addr, long long, int, Addr, int);
 
-int func_0897B3D0(int a0, long long start, long long size, int a6, long long offset)
+int func_0897B3D0(int a0, long long start, long long size, Addr a6, long long offset)
 {
     int big = size > 0x7FFFFFFF;
     int far = offset > 0x7FFFFFFF;

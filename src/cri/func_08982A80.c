@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 struct Groups { char pad00[0xC]; int table; char pad10[8]; int count; };
 extern const char D_08A24A68[UNSIZED], D_08A24A70[UNSIZED];

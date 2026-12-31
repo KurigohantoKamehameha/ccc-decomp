@@ -1,6 +1,7 @@
 #ifndef GAME_BATTLE_HUD_FUNCS_H
 #define GAME_BATTLE_HUD_FUNCS_H
 
+#include "game/addr.h"
 #include "game/bool.h"
 
 typedef struct Actor Actor;
@@ -20,7 +21,7 @@ extern "C" {
 #endif
 void BattleHud_CheckNewSkill(BattleHud *hud);
 void BattleHud_ClampPos(int *x, int *y);
-int BattleHud_CountSupport(int k);
+int BattleHud_CountSupport(Addr k);
 void BattleHud_Draw(BattleHud *hud);
 void BattleHud_DrawCmdPanel(BattleHud *hud);
 void BattleHud_DrawDamage(BattleHud *hud);
@@ -36,7 +37,7 @@ void BattleHud_DrawRecovery(BattleHud *hud);
 void BattleHud_DrawResult(BattleHud *hud);
 void BattleHud_DrawResultRow(BattleHud *hud, int *values, int kind);
 void BattleHud_DrawSkillList(BattleHud *hud);
-void BattleHud_DrawSkillRow(int iconX, int iconY, int nameX, int nameY, int costX, int costY, int skill, unsigned int color, int row, Actor *actor, unsigned char selected, unsigned int iconColor);
+void BattleHud_DrawSkillRow(int iconX, int iconY, int nameX, int nameY, int costX, int costY, Addr skill, unsigned int color, int row, Actor *actor, unsigned char selected, unsigned int iconColor);
 int BattleHud_DrawSprite(float x, float y, float scaleX, float scaleY, float angle, unsigned int color, int srcX, int srcY, int id, int layer, int priority, unsigned char right, unsigned char down);
 void BattleHud_DrawStatusIcons(BattleHud *hud, int who);
 void BattleHud_DrawSupport(BattleHud *battleHud);
@@ -66,7 +67,7 @@ void BattleHud_LoadResult(BattleHud *hud);
 void BattleHud_OpenCmdPanel(BattleHud *hud, int kind, bool restart, bool skip, bool on);
 void BattleHud_OpenDialog(BattleHud *hud);
 void BattleHud_PlayVs(BattleHud *hud, int vsStep);
-void BattleHud_ProjectBone(int unused, BattleUnit *battleUnit, int kind, int x, int y, Vec3W *out);
+void BattleHud_ProjectBone(Addr unused, BattleUnit *battleUnit, int kind, int x, int y, Vec3W *out);
 void BattleHud_ReleaseVs(BattleHud *hud);
 void BattleHud_RequestVs(BattleHud *hud);
 void BattleHud_SetHelpText(BattleHud *hud, const char *text, void *unused);
@@ -79,7 +80,7 @@ void BattleHud_ShowDamage(BattleHud *hud, int idx, int value, int x, int y, int 
 void BattleHud_ShowEven(BattleHud *hud);
 void BattleHud_ShowExtraAttack(BattleHud *hud);
 void BattleHud_ShowRecovery(BattleHud *hud, int idx, int cur, int max, int x, int y, int z, int show);
-void BattleHud_ShowText(BattleHud *hud, int p1, int frames);
+void BattleHud_ShowText(BattleHud *hud, Addr p1, int frames);
 void BattleHud_ShowTurnCount(BattleHud *hud);
 void BattleHud_Update(BattleHud *hud);
 void BattleHud_UpdateCmdPanel(BattleHud *hud);

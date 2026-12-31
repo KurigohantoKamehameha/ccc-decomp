@@ -45,9 +45,9 @@ void Treasure_Release(void)
     g_TreasureTable = 0;
 }
 
-int Treasure_Load(int path)
+Addr Treasure_Load(Addr path)
 {
-    int table = (Addr)File_Load((const char *)path, 0, 0, -1, 0, 0);
+    Addr table = (Addr)File_Load((const char *)path, 0, 0, -1, 0, 0);
     g_TreasureTable = (TreasureEntry *)table;
     return table;
 }
@@ -120,7 +120,7 @@ inline void PlaySe(int id, bool flag = false)
     Sound_PlaySeIndex((Sound *)g_Sound, id, flag, 0, FULL_VOLUME, CENTER_PAN);
 }
 
-int Treasure_Open(int unused, int shapeId)
+int Treasure_Open(Addr unused, int shapeId)
 {
     EquipParam *equip = 0;
     TreasureEntry *table = g_TreasureTable;

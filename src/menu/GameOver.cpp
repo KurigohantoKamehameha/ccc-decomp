@@ -219,7 +219,7 @@ void GameOver_Update(void)
     if (isDone == 0) {
         return;
     }
-    int flow = (Addr)GameFlow_Get();
+    Addr flow = (Addr)GameFlow_Get();
     GameFlow_RequestNext((GameFlow *)flow);
 }
 

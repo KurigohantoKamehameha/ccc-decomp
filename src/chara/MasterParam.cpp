@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/libc_funcs.h"
 #include "game/actor_params.h"
 #include "game/chara_id_funcs.h"
@@ -9,7 +10,7 @@
 extern "C" {
 }
 
-int MasterParam_Copy(MasterParam *param, int index)
+int MasterParam_Copy(MasterParam *param, Addr index)
 {
     memcpy(param, (g_MasterParamTbl + index * 0x12), 0x12);
     param->maxMp = param->mp = param->baseMp;

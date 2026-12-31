@@ -126,7 +126,7 @@ void MainMenuPacks_UpdateLoad(CharacterAssets *assets)
     }
 }
 
-void MainMenuPacks_Poll(int assets)
+void MainMenuPacks_Poll(Addr assets)
 {
     MainMenuPacks_IsReady((CharacterAssets *)assets);
 }

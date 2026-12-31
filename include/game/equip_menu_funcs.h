@@ -1,6 +1,7 @@
 #ifndef GAME_EQUIP_MENU_FUNCS_H
 #define GAME_EQUIP_MENU_FUNCS_H
 
+#include "game/addr.h"
 #include "game/bool.h"
 #include "game/screen_state.h"
 
@@ -15,7 +16,7 @@ extern "C" {
 void EquipMenu_BindMotionParts(EquipMenu *menu);
 void EquipMenu_CallState(const void *state, void *menu);
 void EquipMenu_Close(void);
-int EquipMenu_Ctor(EquipMenu *menu, unsigned int savedScroll, unsigned int savedRow);
+Addr EquipMenu_Ctor(EquipMenu *menu, unsigned int savedScroll, unsigned int savedRow);
 void EquipMenu_Draw(EquipMenu *menu);
 void EquipMenu_DrawDetail(EquipMenu *equipMenu, EquipParam *equipParam);
 void EquipMenu_DrawNumber(void *, const Vec2 *position, int number, int layer);

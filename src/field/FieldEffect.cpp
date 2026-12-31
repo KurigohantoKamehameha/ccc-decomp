@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/actor.h"
 #include "game/actor_funcs.h"
 #include "game/camera_funcs.h"
@@ -31,9 +32,9 @@
 #include "game/actor_fade.h"
 
 extern "C" {
-extern int EffectBone_FollowActor(int, int);
-extern int EffectBone_Follow(int, int);
-extern int EffectBone_Place(int, int);
+extern int EffectBone_FollowActor(Addr, int);
+extern int EffectBone_Follow(Addr, int);
+extern int EffectBone_Place(Addr, int);
 Mat44A EffectBone_GetTranslation(Effect *);
 }
 
@@ -133,7 +134,7 @@ Effect *FieldEffect_Attach(Actor *actor, int id, int bone, int mode, float range
     return EffectSlots_Attach(actor, id, bone, mode, range);
 }
 
-void FieldEffect_Spawn(int id)
+void FieldEffect_Spawn(Addr id)
 {
     EffectSlots_Spawn((void *)id);
 }
@@ -163,12 +164,12 @@ void FieldEffect_DeleteEventEffects(void)
     EffectSlots_DeleteEventEffects();
 }
 
-void FieldEffect_DeleteByTarget(int target)
+void FieldEffect_DeleteByTarget(Addr target)
 {
     EffectSlots_DeleteByTarget(target);
 }
 
-void FieldEffect_Delete(int effect)
+void FieldEffect_Delete(Addr effect)
 {
     EffectSlots_Delete((void *)effect);
 }
@@ -208,7 +209,7 @@ void FieldEffect_RemoveFinished(void)
     EffectSlots_RemoveFinished();
 }
 
-int FieldEffect_UpdateMode3(int effect, float *range)
+int FieldEffect_UpdateMode3(Addr effect, float *range)
 {
     int faded = 1;
     int moved = EffectBone_FollowActor(effect, 0);
@@ -217,7 +218,7 @@ int FieldEffect_UpdateMode3(int effect, float *range)
     return moved != 0 && faded != 0;
 }
 
-int FieldEffect_UpdateMode4(int effect, float *range)
+int FieldEffect_UpdateMode4(Addr effect, float *range)
 {
     int faded = 1;
     int moved = EffectBone_Follow(effect, 0);
@@ -226,7 +227,7 @@ int FieldEffect_UpdateMode4(int effect, float *range)
     return moved != 0 && faded != 0;
 }
 
-int FieldEffect_UpdateMode5(int effect, float *range)
+int FieldEffect_UpdateMode5(Addr effect, float *range)
 {
     int faded = 1;
     int moved = EffectBone_Place(effect, 0);
@@ -235,7 +236,7 @@ int FieldEffect_UpdateMode5(int effect, float *range)
     return moved != 0 && faded != 0;
 }
 
-int FieldEffect_UpdateMode6(int effect, float *range)
+int FieldEffect_UpdateMode6(Addr effect, float *range)
 {
     int faded = 1;
     int moved = FieldEffect_PlaceOnBone((Effect *)effect, 0);
@@ -244,7 +245,7 @@ int FieldEffect_UpdateMode6(int effect, float *range)
     return moved != 0 && faded != 0;
 }
 
-int FieldEffect_UpdateMode7(int effect, float *range)
+int FieldEffect_UpdateMode7(Addr effect, float *range)
 {
     int faded = 1;
     int moved = FieldEffect_MoveParticles((void *)effect, 0);

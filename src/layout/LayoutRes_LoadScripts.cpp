@@ -14,7 +14,7 @@ extern "C" struct {
     LayoutResEntry *extData;
 } g_ScriptContext;
 
-int LayoutRes_LoadScripts(void *file, LayoutResEntry *entry, int id, int count)
+Addr LayoutRes_LoadScripts(void *file, LayoutResEntry *entry, int id, int count)
 {
     Script *script;
     void *used;

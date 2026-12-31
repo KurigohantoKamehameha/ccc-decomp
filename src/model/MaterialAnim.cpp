@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/material_anim.h"
 #include "game/file_funcs.h"
 #include "game/heap_funcs.h"
@@ -80,7 +81,7 @@ void MaterialAnim_FindKey(MaterialAnim *materialAnim, int i, float t, MaterialKe
     }
 }
 
-unsigned int MaterialAnim_GetValue(ModelTexture *anim, ModelTexture *name, unsigned int *outValue, float time)
+unsigned int MaterialAnim_GetValue(ModelTexture *anim, ModelTexture *name, UAddr *outValue, float time)
 {
     int trackIndex;
     int key;
@@ -121,17 +122,17 @@ int MaterialAnim_FindTrack(int *anim, char *name)
     return -1;
 }
 
-void MaterialAnim_SetFlag(MaterialAnim *materialAnim, unsigned int mask)
+void MaterialAnim_SetFlag(MaterialAnim *materialAnim, UAddr mask)
 {
     materialAnim->flags |= mask;
 }
 
-void MaterialAnim_ClearFlag(MaterialAnim *materialAnim, unsigned int mask)
+void MaterialAnim_ClearFlag(MaterialAnim *materialAnim, UAddr mask)
 {
     materialAnim->flags &= ~mask;
 }
 
-int MaterialAnim_HasFlag(MaterialAnim *materialAnim, unsigned int mask)
+int MaterialAnim_HasFlag(MaterialAnim *materialAnim, UAddr mask)
 {
     return (materialAnim->flags & mask) != 0;
 }

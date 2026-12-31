@@ -60,12 +60,12 @@ void Backlog_DestroyInstance(void)
     }
 }
 
-int Backlog_Get(void)
+Addr Backlog_Get(void)
 {
     return (Addr)g_Backlog;
 }
 
-void Backlog_SetBuffer(Backlog *backlog, int log)
+void Backlog_SetBuffer(Backlog *backlog, Addr log)
 {
     backlog->state = 0;
     backlog->log = (void *)(log);
@@ -105,7 +105,7 @@ void Backlog_ClearFlag(Backlog *backlog)
     backlog->state = 0;
 }
 
-int Backlog_IsShown(int unused)
+int Backlog_IsShown(Addr unused)
 {
     return Field_HasFlag(FIELD_BACKLOG_OPEN);
 }
@@ -126,7 +126,7 @@ Backlog *Backlog_Ctor(Backlog *backlog)
     return backlog;
 }
 
-void Backlog_Dtor(int param_1, unsigned int param_2)
+void Backlog_Dtor(Addr param_1, unsigned int param_2)
 
 {
     if (param_1 != 0) {
@@ -155,7 +155,7 @@ void Backlog_LoadMob(Backlog *backlog)
     part->frame = -1;
 }
 
-int Backlog_Push(Backlog *backlog, int a, int b)
+int Backlog_Push(Backlog *backlog, Addr a, int b)
 {
     BacklogBuffer *buffer = (BacklogBuffer *)backlog->log;
     int *lines = (int *)buffer->lines;
@@ -196,7 +196,7 @@ void Backlog_SetCurrentBuffer(int a)
 
 void Backlog_Add(int text, int voice, int kind)
 {
-    int backlog = Backlog_Get();
+    Addr backlog = Backlog_Get();
     if (backlog == 0) {
         return;
     }
@@ -233,7 +233,7 @@ void Backlog_OpenCurrent(void)
 
 int Backlog_IsOpen(void)
 {
-    int backlog = Backlog_Get();
+    Addr backlog = Backlog_Get();
     if (backlog == 0) {
         return 0;
     }

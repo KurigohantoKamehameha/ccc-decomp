@@ -1,6 +1,8 @@
 #ifndef GAME_TEX_BANK_FUNCS_H
 #define GAME_TEX_BANK_FUNCS_H
 
+#include "game/addr.h"
+
 typedef struct TexBankEntry TexBankEntry;
 typedef struct TexRef TexRef;
 typedef struct Texture Texture;
@@ -16,7 +18,7 @@ TexBankEntry *TexBank_FindFree(int *out);
 void TexBank_Free(int id);
 TexBankEntry *TexBank_Get(int id);
 TexRef *TexBank_GetImage(int handle);
-int TexBank_GetResourceSize(Texture *texture);
+Addr TexBank_GetResourceSize(Texture *texture);
 unsigned int TexBank_Load(char *name, int id, unsigned int flags);
 void *TexBank_New(int id, int count);
 void TexBank_SetSlot(int id, int slot);

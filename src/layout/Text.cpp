@@ -117,7 +117,7 @@ int Text_GetNumberVar(int i)
 }
 
 int Text_Draw(float x, float y, float scaleX, float scaleY, int charWidth, int charHeight, const char *str, int align,
-    unsigned int color, int blend, unsigned int image, int layer, int priority, int font, int rubyFont)
+    unsigned int color, int blend, unsigned int image, int layer, int priority, Addr font, Addr rubyFont)
 {
 #ifdef CCC_PORT
     str = English_Follow(str);
@@ -166,7 +166,7 @@ int Text_Draw(float x, float y, float scaleX, float scaleY, int charWidth, int c
 
 int Text_DrawTwoColor(float x, float y, float scaleX, float scaleY, int charWidth, int charHeight, const char *str,
     int align, unsigned int topColor, unsigned int bottomColor, int blend, unsigned int image, int layer, int priority,
-    int font, int rubyFont)
+    Addr font, Addr rubyFont)
 {
     struct GfxTextCmd *cmd = (GfxTextCmd *)GfxCmd_New(0x58);
     if (cmd) {
@@ -1028,7 +1028,7 @@ int Text_Parse(const char *src, int charWidth, int charHeight, int wrap, int max
 
 int Text_DrawFormatted(float x, float y, float scaleX, float scaleY, int charWidth, int charHeight, int fadeSpan,
     int charDelay, int time, int wrap, const char *str, int align, int color, int blend, unsigned int image, int layer,
-    int priority, int font, int rubyFont)
+    int priority, Addr font, Addr rubyFont)
 {
     int skip = 0;
 #ifdef CCC_PORT
@@ -1756,7 +1756,7 @@ int Text_DrawGlyphs(GfxTextCmd *cmd)
     return 1;
 }
 
-unsigned int TextField_CalcHeight(int text, unsigned int wrap)
+unsigned int TextField_CalcHeight(Addr text, unsigned int wrap)
 {
     unsigned int lines;
 

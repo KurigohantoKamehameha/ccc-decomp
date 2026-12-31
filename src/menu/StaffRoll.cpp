@@ -97,7 +97,7 @@ StateOf<StaffRollParams> *StaffRollState_Ctor(StateOf<StaffRollParams> *s)
 }
 }
 
-int StaffRoll_Ctor(StaffRoll *roll)
+Addr StaffRoll_Ctor(StaffRoll *roll)
 {
     Task_Ctor((Task *)roll, 0);
     roll->vtable = &StaffRoll_vtable;

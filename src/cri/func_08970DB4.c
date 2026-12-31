@@ -1,7 +1,9 @@
+#include "game/addr.h"
+
 struct Link { int kind; char pad04[0x20]; int next; };
 struct Item { char pad00[0x1F0]; struct Link *link; };
 struct Node { char pad00[0x1C]; int kind; char pad20[0x1C]; struct Item *item; };
-extern struct Node *func_08974404(int);
+extern struct Node *func_08974404(Addr);
 
 struct Item *func_08970DB4(struct Node *node)
 {

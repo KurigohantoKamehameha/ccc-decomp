@@ -31,7 +31,7 @@
 extern "C" {
 extern void Model_Reset(void *);
 BgFieldModel *__vec_new(void *, int, int, void *(*)(void *));
-extern int __vec_delete(int, int, int, void *, int, int);
+extern int __vec_delete(Addr, int, int, void *, int, int);
 extern char s_pack_field_map_03d[UNSIZED], s_pack_field_map_03d_pak[UNSIZED];
 extern const char s_field_new_03d[UNSIZED], s_field_new_03d_1000_dat[UNSIZED], s_field_new_03d_0000_dat[UNSIZED],
     s_fmt_s_s[UNSIZED], s_Im[UNSIZED], s_floor00Shape[UNSIZED], s_Imm[UNSIZED], s_Imta[UNSIZED], s_Impt[UNSIZED],

@@ -40,12 +40,12 @@ void EmitterPool_FreeIndex(int index)
     }
 }
 
-int EmitterPool_Init(int base, int capacity)
+Addr EmitterPool_Init(Addr base, int capacity)
 {
     return (Addr)EmitterPool_InitList((char *)base, capacity);
 }
 
-int EmitterPool_New(int base, EmitterEntry *emitterEntry, short parentEmitter, unsigned char index, int flag)
+int EmitterPool_New(Addr base, EmitterEntry *emitterEntry, short parentEmitter, unsigned char index, int flag)
 {
     Emitter *emitter = Elem_NewOrFail();
     if (emitter) {
@@ -65,10 +65,10 @@ void EmitterPool_FreeIndexStub(short arg0)
 {
 }
 
-int EmitterPool_Get(int index)
+Addr EmitterPool_Get(int index)
 {
     int offset;
-    int result;
+    Addr result;
     result = 0;
     offset = ((short)index) * 0xFC;
     if ((short)index >= 0 && (short)index < g_EmitterPool.capacity) {
@@ -79,7 +79,7 @@ int EmitterPool_Get(int index)
     return result;
 }
 
-int EmitterPool_GetParent(short index)
+Addr EmitterPool_GetParent(short index)
 {
     Emitter *emitter;
 

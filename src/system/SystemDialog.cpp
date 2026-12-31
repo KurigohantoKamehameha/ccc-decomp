@@ -13,7 +13,7 @@
 #include "game/task_funcs.h"
 #include "game/task_globals.h"
 
-int SystemDialog_Ctor(SystemDialog *systemDialog)
+Addr SystemDialog_Ctor(SystemDialog *systemDialog)
 {
     SaveDialogTask *saveMem;
     MsgDialogTask *msgMem;

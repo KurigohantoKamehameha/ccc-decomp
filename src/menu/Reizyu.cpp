@@ -36,7 +36,7 @@ void Reizyu_Close(Reizyu *reizyu)
     g_Reizyu = 0;
 }
 
-int Reizyu_IsOpen(void)
+Addr Reizyu_IsOpen(void)
 {
     return (Addr)g_Reizyu;
 }

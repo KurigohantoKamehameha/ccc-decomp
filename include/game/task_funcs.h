@@ -1,6 +1,7 @@
 #ifndef GAME_TASK_FUNCS_H
 #define GAME_TASK_FUNCS_H
 
+#include "game/addr.h"
 #include "game/bool.h"
 #include "game/screen_state.h"
 
@@ -20,7 +21,7 @@ void Task_DeleteChildren(Task *task);
 void Task_DrawDefault(void);
 void Task_Dtor(Task *task, int flags);
 void Task_DtorTrap(void);
-int Task_GetChild(Task *task, int index);
+Addr Task_GetChild(Task *task, int index);
 unsigned char Task_IsEnabled(Task *task);
 int Task_ReturnFalse(void);
 void Task_RunAll(void *task, int slot);

@@ -1008,7 +1008,7 @@ void Actor_UpdateFootsteps(Actor *actor, int air)
         return;
     float limit, height;
     float value;
-    int bgField = BgField_Get();
+    Addr bgField = BgField_Get();
     if (bgField && BgField_IsHidden((BgField *)bgField))
         return;
     Actor_GetPos(actor, &position);

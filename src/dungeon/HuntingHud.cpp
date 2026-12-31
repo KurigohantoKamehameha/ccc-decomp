@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/hunting_hud.h"
 #include "game/actor_funcs.h"
 #include "game/event_funcs.h"
@@ -91,7 +92,7 @@ void HuntingHud_UpdateStub(void)
 {
 }
 
-void HuntingHud_Draw(int hud, int x, int y, int alpha)
+void HuntingHud_Draw(Addr hud, int x, int y, int alpha)
 {
     HuntingHud_DrawCounts((HuntingHud *)hud, x, y, alpha);
 }

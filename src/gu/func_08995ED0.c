@@ -30,10 +30,10 @@ static inline void sendCommandi(int cmd, int argument)
     *(D_08AF2C84.ctx->current++) = (cmd << 24) | argument;
 }
 
-int func_08995ED0(unsigned short id)
+Addr func_08995ED0(unsigned short id)
 {
-    int result;
-    int size;
+    Addr result;
+    Addr size;
     int intr;
     int parent;
     result = 0x80000021;

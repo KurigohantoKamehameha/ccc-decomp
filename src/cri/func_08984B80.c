@@ -1,3 +1,5 @@
+#include "game/addr.h"
+
 typedef struct S1 S1;
 struct S1;
 struct S1
@@ -7,8 +9,8 @@ struct S1
 };
 extern void *func_08984B80(S1 *p0, int p1, int p2)
 {
-  int new_var2;
-  int new_var;
+  Addr new_var2;
+  Addr new_var;
   if (!(p2 == 0))
   {
   }

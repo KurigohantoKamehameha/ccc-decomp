@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/force_inline.h"
@@ -86,7 +87,7 @@ extern const char *g_InfoMatrixFont07Part, *g_InfoMatrixFont08Part, *g_InfoMatri
     *g_InfoMatrixMtxWiseup08Part, *g_InfoMatrixMtxWiseup09Part, *g_InfoMatrixMtxWiseup10Part,
     *g_InfoMatrixMtxWiseup11Part, *g_InfoMatrixMtxWiseup12Part;
 bool InfoMatrix_IsState(void *, ScreenStateFunc);
-int InfoMatrix_CheckRule(void *, int, int);
+int InfoMatrix_CheckRule(void *, int, Addr);
 void InfoMatrix_DrawEntry(S *, char *, char *, const char *, const char *, const char *, const Pos2 &, const Pos2 &,
     const Pos2 &, int, Surf *, int, bool);
 void InfoMatrix_DrawHeader(S *, char *, char *, const char *, const char *);

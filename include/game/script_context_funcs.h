@@ -1,6 +1,8 @@
 #ifndef GAME_SCRIPT_CONTEXT_FUNCS_H
 #define GAME_SCRIPT_CONTEXT_FUNCS_H
 
+#include "game/addr.h"
+
 typedef struct Actor Actor;
 typedef struct Script Script;
 
@@ -8,7 +10,7 @@ typedef struct Script Script;
 extern "C" {
 #endif
 void *ScriptContext_GetVarPtr(Script *script, int type, int index);
-int ScriptContext_GetVarPtrStub(void);
+Addr ScriptContext_GetVarPtrStub(void);
 void ScriptContext_SetActor(Actor *actor);
 #ifdef __cplusplus
 }

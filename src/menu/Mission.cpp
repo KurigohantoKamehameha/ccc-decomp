@@ -72,7 +72,7 @@ void Mission_Draw(Mission *mission)
 
 extern const ScreenStateFunc Mission_LoadAssets_method;
 
-int Mission_Ctor(Mission *mission, unsigned int kind)
+Addr Mission_Ctor(Mission *mission, unsigned int kind)
 {
     Task_Ctor((Task *)mission, 0);
     mission->vtable = &Mission_vtable;
@@ -106,7 +106,7 @@ void Mission_LoadAssets(Mission *mission)
     AssetBuffer *text = &g_MissionText;
     g_MissionText.data = 0;
     text->size = 0;
-    int loaded = (Addr)LayoutRes_Load(s_interface_mission_mission_dat, 0x43E, (int)1);
+    Addr loaded = (Addr)LayoutRes_Load(s_interface_mission_mission_dat, 0x43E, (int)1);
     ScreenState *state = (ScreenState *)&mission->state;
     if (!loaded || !ResTable_Add(s_interface_mission_mission_mot_mob, 0x43E) ||
         !TexBank_Load((char *)s_interface_mission_mission_txb, 0x272, 0))

@@ -1,6 +1,8 @@
 #ifndef GAME_GAME_FLOW_FUNCS_H
 #define GAME_GAME_FLOW_FUNCS_H
 
+#include "game/addr.h"
+
 typedef struct GameFlow GameFlow;
 typedef struct SceneMgr SceneMgr;
 typedef struct ScreenState ScreenState;
@@ -19,8 +21,8 @@ void GameFlow_InitOnOpenedStub(void);
 void *GameFlow_New(void);
 void GameFlow_RequestNext(GameFlow *gameFlow);
 void GameFlow_SetLoadState(GameFlow *gameFlow, int (*fn)(void));
-void GameFlow_SetOnClose(GameFlow *gameFlow, int callback);
-void GameFlow_SetOnOpened(GameFlow *gameFlow, int callback);
+void GameFlow_SetOnClose(GameFlow *gameFlow, Addr callback);
+void GameFlow_SetOnOpened(GameFlow *gameFlow, Addr callback);
 int GameFlow_SetState(int (*fn)(void));
 void GameFlow_StartLoadWait(void);
 void GameFlow_Update(SceneMgr *sceneMgr);

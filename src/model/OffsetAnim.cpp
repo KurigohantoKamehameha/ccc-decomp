@@ -15,7 +15,7 @@ struct OffsetKeyAnim {
     Vec3 offset;
 };
 
-void OffsetAnim_Init(void *anim, int keys)
+void OffsetAnim_Init(void *anim, Addr keys)
 {
     OffsetKeyAnim *o = (OffsetKeyAnim *)anim;
     KeyAnim_Clear((KeyAnim *)o);
@@ -41,7 +41,7 @@ void OffsetAnim_Interpolate(void *anim, float *out, void *keys, unsigned char st
     }
 }
 
-void OffsetAnim_Update(void *anim, int keys)
+void OffsetAnim_Update(void *anim, Addr keys)
 {
     char *key = (char *)KeyAnim_Advance((KeyAnim *)((OffsetKeyAnim *)anim), (void *)keys, 0x14, g_ParticleStep);
     float ratio;

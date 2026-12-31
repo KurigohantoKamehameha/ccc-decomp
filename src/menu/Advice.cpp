@@ -124,7 +124,7 @@ StateOf<AdviceParams> *AdviceState_Ctor(StateOf<AdviceParams> *s)
 }
 }
 
-int Advice_Ctor(Advice *advice)
+Addr Advice_Ctor(Advice *advice)
 {
     Task_Ctor((Task *)advice, 0);
     advice->vtable = &Advice_vtable;

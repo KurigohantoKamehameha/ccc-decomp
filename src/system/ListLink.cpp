@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/list_link_funcs.h"
 #include "game/list_node.h"
 #include "game/mem_funcs.h"
@@ -55,7 +56,7 @@ struct S {
     int next;
 };
 
-int ListLink_GetNext(void *linkArg)
+Addr ListLink_GetNext(void *linkArg)
 {
     S *link = (S *)linkArg;
     return link->next;

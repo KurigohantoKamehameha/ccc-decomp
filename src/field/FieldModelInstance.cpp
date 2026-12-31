@@ -1,8 +1,9 @@
+#include "game/addr.h"
 #include "game/field_model_instance_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/model_funcs.h"
 
-void FieldModelInstance_Dtor(int instance, int flags)
+void FieldModelInstance_Dtor(Addr instance, int flags)
 {
     if (instance == 0) {
         return;

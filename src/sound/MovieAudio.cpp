@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/movie_audio.h"
 #include "game/heap_funcs.h"
 #include "game/libc_funcs.h"
@@ -74,7 +75,7 @@ void MovieAudio_GetWriteBuffer(void *movieAudioArg, unsigned int *outBuffer)
 end:;
 }
 
-unsigned int MovieAudio_SetTime(int movieAudioArg, int time)
+unsigned int MovieAudio_SetTime(Addr movieAudioArg, int time)
 {
     unsigned int result = 0;
     MovieAudio *movieAudio = (MovieAudio *)movieAudioArg;
@@ -178,7 +179,7 @@ int MovieAudio_OutputCurrent(MovieAudio *movieAudio)
     return 0;
 }
 
-int MovieAudio_Init(MovieAudio *movieAudio, int size, int count, int sync)
+int MovieAudio_Init(MovieAudio *movieAudio, int size, int count, Addr sync)
 {
     int i;
     int ret;

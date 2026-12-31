@@ -108,7 +108,7 @@ extern char s_e_shi_M[UNSIZED], s_e_shi_M_IES_CULL_NONE[UNSIZED];
 
 void *BattleUnit_GetMasterOrServant(BattleUnit *unit, int wantsServant)
 {
-    int actor = (Addr)unit->actor;
+    Addr actor = (Addr)unit->actor;
     void *result = 0;
     switch (wantsServant) {
     case 0:
@@ -163,7 +163,7 @@ int BattleUnit_UpdateHouguLoad(BattleUnit *unit)
             sprintf(path, s_chr_s_0004_mob, Chara_GetName(charaId));
         else
             sprintf(path, s_chr_s_0004_1d_mob, Chara_GetName(charaId), variant);
-        int motionPak = (Addr)MotionPak_Load(path, 0);
+        Addr motionPak = (Addr)MotionPak_Load(path, 0);
         MotionSet_SetPak(unit->actor->motionSet, 3, motionPak);
         sprintf(path, s_effect_battle_eb_sp_s_efp, Chara_GetName(charaId));
         void *effectPack = (void *)(unit->houguPack = (Addr)ObjFile_FindDataByName(path, 0, 0));
@@ -264,7 +264,7 @@ struct X {
     ORIGINAL_CTOR(X, (), (void *), (self), BattleProp_Ctor);
 };
 
-int BattleUnit_LoadPropPair(BattleUnit *unit, int modelFile, int motionFile)
+int BattleUnit_LoadPropPair(BattleUnit *unit, Addr modelFile, Addr motionFile)
 {
     if (!modelFile || !motionFile)
         return 0;
@@ -299,7 +299,7 @@ inline Data::Data()
     BattleProp_Ctor((BattleProp *)this);
 }
 
-int BattleUnit_LoadProp(BattleUnit *unit, int modelFile, int motionFile, float scale)
+int BattleUnit_LoadProp(BattleUnit *unit, Addr modelFile, Addr motionFile, float scale)
 {
     if (!(modelFile | motionFile)) {
         return 0;
@@ -582,7 +582,7 @@ void BattleUnit_RefreshIdle(BattleUnit *unit)
 
 void BattleUnit_StartMotionCamera(BattleUnit *unit, int motion)
 {
-    int camAnim = (Addr)CamBank_Find((CamBank *)unit->camBank, motion);
+    Addr camAnim = (Addr)CamBank_Find((CamBank *)unit->camBank, motion);
     if (camAnim) {
         Vec3W from, to;
         float zero = 0, one = 1;
@@ -1265,7 +1265,7 @@ void BattleUnit_StartSupport(BattleUnit *unit, Action action)
             BattleUnit_PlayVoice(unit, effect, 0);
         const char *first = ChaData_Text0(skill);
         const char *second = ChaData_Text1(skill);
-        int different = strcmp(first, second) != 0;
+        Addr different = strcmp(first, second) != 0;
         Battle *battle = Battle_Get();
         if (battle)
             BattleHud_SetHelpText(battle->hud, ChaData_Text1(skill), (void *)different);
@@ -2077,7 +2077,7 @@ inline void PlayVoice(int id, int channel, unsigned char loops, int fade, int vo
     Sound_PlayVoice(g_Sound, id, channel, loops, fade, volume);
 }
 
-inline int NameOf(BattleUnit *unit)
+inline Addr NameOf(BattleUnit *unit)
 {
     return (Addr)Chara_GetName(*(int *)((char *)unit + 0x18));
 }

@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/motion_set.h"
 #include "game/heap3_funcs.h"
 #include "game/mem_funcs.h"
@@ -38,12 +39,12 @@ void MotionSet_Delete(MotionSet *motionSet)
     }
 }
 
-void MotionSet_SetPak(MotionSet *motionSet, int i, int pak)
+void MotionSet_SetPak(MotionSet *motionSet, int i, Addr pak)
 {
     ((int *)motionSet->paks)[i] = pak;
 }
 
-void MotionSet_SetUvAnims(MotionSet *motionSet, int uvAnims)
+void MotionSet_SetUvAnims(MotionSet *motionSet, Addr uvAnims)
 {
     motionSet->uvAnims = (void *)uvAnims;
 }
@@ -198,7 +199,7 @@ none:
     return 0.0f;
 }
 
-void MotionSet_Play(int motionSet, int idx, int id, int unused4, int useBoneOffsets, float startTime)
+void MotionSet_Play(Addr motionSet, int idx, int id, int unused4, int useBoneOffsets, float startTime)
 {
     MotionSet_PlayFrom((MotionSet *)motionSet, (MotionSet *)motionSet, idx, id, unused4, useBoneOffsets, startTime);
 }

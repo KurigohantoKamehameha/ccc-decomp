@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/file_funcs.h"
 #include "game/heap3_funcs.h"
 #include "game/mem_funcs.h"
@@ -14,7 +15,7 @@ struct H {
     static void *operator new(NewSize n, int k) { return Heap3_NewTagged(n, k); }
 };
 
-void *PackFile_Load(const char *path, int flags, void *outSize, int heap, void *create, int release, unsigned char tmp)
+void *PackFile_Load(const char *path, int flags, void *outSize, int heap, void *create, Addr release, unsigned char tmp)
 {
     H *handle;
     if (tmp)

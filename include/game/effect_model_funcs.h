@@ -1,6 +1,7 @@
 #ifndef GAME_EFFECT_MODEL_FUNCS_H
 #define GAME_EFFECT_MODEL_FUNCS_H
 
+#include "game/addr.h"
 #include "game/bool.h"
 
 typedef struct EffectModel EffectModel;
@@ -28,7 +29,7 @@ void EffectModel_SetVisible(EffectModel *effectModel, unsigned char visible);
 void EffectModel_StartMotion(EffectModel *effectModel, int arg1);
 void EffectModel_UpdateMatrix(EffectModel *effectModel);
 #ifdef __cplusplus
-bool EffectModel_AddTexAnim(EffectModel *effectModel, int id, int unused, int *out, int tagged);
+bool EffectModel_AddTexAnim(EffectModel *effectModel, Addr id, int unused, int *out, int tagged);
 }
 #endif
 

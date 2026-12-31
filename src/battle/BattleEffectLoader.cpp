@@ -117,7 +117,7 @@ int BattleEffectLoader_IsUnitPacksLoaded(BattleEffectLoader *loader)
 
 void BattleEffectLoader_RequestCommon(BattleEffectLoader *loader)
 {
-    int common = (Addr)BattleEffectPaths_GetCommon(&loader->paths);
+    Addr common = (Addr)BattleEffectPaths_GetCommon(&loader->paths);
     Pak_Request((const char *)common, 0, -1, 0, 0);
 }
 
@@ -135,7 +135,7 @@ void BattleEffectLoader_ReopenPacks(BattleEffectLoader *loader)
     }
 }
 
-int BattleEffectLoader_IsVsLoaded(int a)
+int BattleEffectLoader_IsVsLoaded(Addr a)
 {
     if (!Pak_PendingCount())
         return 1;
@@ -144,7 +144,7 @@ int BattleEffectLoader_IsVsLoaded(int a)
 
 void BattleEffectLoader_ReleaseVs(BattleEffectLoader *loader)
 {
-    int vsPak = (Addr)BattleEffectPaths_GetVsPak(&loader->paths);
+    Addr vsPak = (Addr)BattleEffectPaths_GetVsPak(&loader->paths);
     Pak_Release(vsPak);
 }
 
@@ -173,7 +173,7 @@ void BattleEffectLoader_ReleaseField(BattleEffectLoader *loader)
     FieldMap_ReleasePak(loader->fields[0]);
 }
 
-int BattleEffectLoader_GetField(BattleEffectLoader *loader, int slot, int unused)
+Addr BattleEffectLoader_GetField(BattleEffectLoader *loader, Addr slot, Addr unused)
 {
     if (slot < 0)
         return 0;
@@ -251,7 +251,7 @@ void BattleEffectLoader_LoadHouguFields(BattleEffectLoader *loader)
     }
 }
 
-short BattleEffectLoader_FindHouguFieldId(int unused, int slot)
+short BattleEffectLoader_FindHouguFieldId(Addr unused, int slot)
 {
     Battle *battle = Battle_Get();
     int *id;

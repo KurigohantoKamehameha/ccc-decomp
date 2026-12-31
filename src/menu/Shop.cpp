@@ -197,7 +197,7 @@ void Shop_Close(void)
     g_GameState.flags &= ~GAME_SCREEN_OPEN;
 }
 
-int Shop_GetInstance(void)
+Addr Shop_GetInstance(void)
 {
     return (Addr)g_Shop;
 }
@@ -289,9 +289,9 @@ void ShopScreen_Dtor(Shop *screen, int flags)
 
 static inline void SwapParts(Shop *shop, const int *ids, int slot, int index)
 {
-    int id = ids[index];
-    int part = Layout_FindPart(&shop->layout, (const char *)ids[slot]);
-    int b = Layout_FindPart(&shop->layout, (const char *)id);
+    Addr id = ids[index];
+    Addr part = Layout_FindPart(&shop->layout, (const char *)ids[slot]);
+    Addr b = Layout_FindPart(&shop->layout, (const char *)id);
     Layout_BindSwapX(&shop->layout, part, b);
 }
 
@@ -341,8 +341,8 @@ void Shop_SelectPrev(Shop *shop)
 
 inline void Swap(Layout *layout, const char *a, const char *b)
 {
-    int x = Layout_FindPart(layout, a);
-    int y = Layout_FindPart(layout, b);
+    Addr x = Layout_FindPart(layout, a);
+    Addr y = Layout_FindPart(layout, b);
     Layout_BindSwapX(layout, x, y);
 }
 
@@ -948,13 +948,13 @@ void Shop_Draw(Shop *shop)
     Layout *layout = &shop->listLayout;
     Layout_ShowPart(layout, 0x55, 0);
     if (!shop->helpTab) {
-        int item = 0;
+        Addr item = 0;
         ShopParams *params = &shop->params;
         if (params->menuRow == 1) {
             int index = params->scroll + params->row;
             if (params->selling == 0) {
                 if (params->choosingSlot == 1) {
-                    int slotEquip;
+                    Addr slotEquip;
                     if (params->equipSlot == 0)
                         slotEquip = Equip_GetSlot0();
                     else

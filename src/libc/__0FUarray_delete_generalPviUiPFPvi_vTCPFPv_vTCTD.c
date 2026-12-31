@@ -1,3 +1,5 @@
+#include "game/addr.h"
+
 typedef void (*Dtor)(void *, int);
 typedef void (*Release)(void *);
 

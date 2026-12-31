@@ -141,7 +141,7 @@ void Emitter_UpdateParticles(Emitter *emitter)
     }
 }
 
-void Emitter_DrawByKind(Emitter *emitter, int pack)
+void Emitter_DrawByKind(Emitter *emitter, Addr pack)
 {
     switch (emitter->kind) {
     case EMITTER_BURST:
@@ -191,7 +191,7 @@ void Emitter_Clear(Emitter *emitter)
     ParticleList_Init(&emitter->particles);
 }
 
-int Emitter_HasParticle(int emitter, short node)
+int Emitter_HasParticle(Addr emitter, short node)
 {
     ParticleList *list;
     Particle *particle;
@@ -283,7 +283,7 @@ void Emitter_SetBlend(Emitter *emitter)
     sceGuDepthMask(1);
 }
 
-void Emitter_Draw(Emitter *emitter, int pack)
+void Emitter_Draw(Emitter *emitter, Addr pack)
 {
     Emitter_SetBlend(emitter);
     if (emitter->flags & EMITTER_ON_SCREEN)
@@ -309,7 +309,7 @@ void Emitter_Draw(Emitter *emitter, int pack)
     Emitter_DrawByKind(emitter, pack);
 }
 
-void Emitter_DrawScreenParticles(int emitter, int pack)
+void Emitter_DrawScreenParticles(Addr emitter, Addr pack)
 {
     ParticleList *list;
     Particle *particle;
@@ -969,13 +969,13 @@ void Emitter_DrawBatch(Emitter *emitter, void *pack)
         particle->flags &= ~PARTICLE_NEW;
 }
 
-void Emitter_DrawKind4(int emitter, int pack)
+void Emitter_DrawKind4(Addr emitter, Addr pack)
 {
     EffectScreen_UseDrawBuffer();
     Emitter_DrawScreenParticles(emitter, pack);
 }
 
-void Emitter_DrawKind6(int emitter, int pack)
+void Emitter_DrawKind6(Addr emitter, Addr pack)
 {
     EffectScreen_UseDrawBuffer();
     Emitter_DrawScreenParticles(emitter, pack);
@@ -983,8 +983,8 @@ void Emitter_DrawKind6(int emitter, int pack)
 
 void Emitter_DrawFlares(Emitter *emitter, void *pack)
 {
-    unsigned int edram = (UAddr)sceGeEdramGetAddr();
-    int v = (edram + (int)g_EffectWorkBuffer.screenY + (int)g_EffectWorkBuffer.screenX + 0x883C0) & 0xFFFF;
+    UAddr edram = (UAddr)sceGeEdramGetAddr();
+    Addr v = (edram + (int)g_EffectWorkBuffer.screenY + (int)g_EffectWorkBuffer.screenX + 0x883C0) & 0xFFFF;
     unsigned short *p = (unsigned short *)KeyAnim_GetKey((Addr)((void *)emitter->directionKeys), 0x1C, 0);
     if (*p != 0 && v >= *p) {
         g_EffectWorkBuffer.flags &= ~EFFECT_WORK_FLARE_VISIBLE;
@@ -995,7 +995,7 @@ void Emitter_DrawFlares(Emitter *emitter, void *pack)
         Vec3WA at;
         Vec3WA eye;
         Vec3WA up;
-        int vtype = GU_VERTEX_UV | GU_VERTEX_POS;
+        Addr vtype = GU_VERTEX_UV | GU_VERTEX_POS;
         int i;
         at.x = 0.0f;
         at.y = 0.0f;
@@ -1029,13 +1029,13 @@ void Emitter_DrawFlares(Emitter *emitter, void *pack)
     }
 }
 
-void Emitter_DrawBlur(int emitter, int pack)
+void Emitter_DrawBlur(Addr emitter, Addr pack)
 {
     EffectScreen_CopyToWork(0xFFFFFF);
     Emitter_DrawScreenParticles(emitter, pack);
 }
 
-void Emitter_DrawKind9(int emitter, int pack)
+void Emitter_DrawKind9(Addr emitter, Addr pack)
 {
     Emitter_DrawScreenParticles(emitter, pack);
 }

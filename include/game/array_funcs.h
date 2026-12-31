@@ -1,6 +1,8 @@
 #ifndef GAME_ARRAY_FUNCS_H
 #define GAME_ARRAY_FUNCS_H
 
+#include "game/addr.h"
+
 // Array new and delete of the C++ runtime. A null array is taken from the heap; a count of -1 reads it from the array.
 #ifdef __cplusplus
 extern "C" {

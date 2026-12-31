@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/collision.h"
 #include "game/collision_data_funcs.h"
 #include "game/collision_data_globals.h"
@@ -97,7 +98,7 @@ inline void Transform(Vec3WA *v, const Mat4 *m)
     }
 }
 
-CollisionTriangle *CollisionData_RayCast(CollisionMesh *collisionMesh, Vec3WA *a, Vec3WA *b, int mask, int useGrid,
+CollisionTriangle *CollisionData_RayCast(CollisionMesh *collisionMesh, Vec3WA *a, Vec3WA *b, int mask, Addr useGrid,
     Vec4A *out, Vec3WA *outNormal, int *attr, Mat4 *matrix)
 {
     if (!collisionMesh)
@@ -214,7 +215,7 @@ FORCE_INLINE void GetTriangle(Vec3WA *tri, Vec3WA *verts, CollisionTriangle *tri
     tri[2] = verts[triangle->vertices[2]];
 }
 
-CollisionTriangle *CollisionData_SphereCast(CollisionMesh *collisionMesh, Vec3WA *a, int mask, int useGrid, Vec4A *out,
+CollisionTriangle *CollisionData_SphereCast(CollisionMesh *collisionMesh, Vec3WA *a, int mask, Addr useGrid, Vec4A *out,
     Vec3WA *outNormal, int *count, Mat4 *matrix, float radius)
 {
     Vec4A hit;

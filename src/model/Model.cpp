@@ -28,7 +28,7 @@ extern char D_08ADF190[];
 extern void Model_Reset(Model *model);
 void *func_0898854C(char *, int, int, void *(*)(void *), int);
 void *__vec_new(void *, int, int, void *(*)(void *));
-extern int __vec_delete(int, int, int, void *, int, int);
+extern int __vec_delete(Addr, int, int, void *, int, int);
 extern int D_08A29930[];
 }
 
@@ -98,9 +98,9 @@ void Model_ResetPlayback(void *modelArg)
     }
 }
 
-void Model_Load(unsigned int *model, unsigned int path, unsigned int flags, unsigned char tagged)
+void Model_Load(unsigned int *model, UAddr path, unsigned int flags, unsigned char tagged)
 {
-    unsigned int uVar1;
+    UAddr uVar1;
     unsigned int loadMode;
     unsigned int size;
     unsigned int new_var;
@@ -345,7 +345,7 @@ void Model_GetBoundSphere(Model *model, Vec3 *outPos, float *outW)
     *outW = w;
 }
 
-int Model_GetSkinMatrix(Model *model, int index)
+Addr Model_GetSkinMatrix(Model *model, int index)
 {
     if (index < 0) {
         return 0;
@@ -353,14 +353,14 @@ int Model_GetSkinMatrix(Model *model, int index)
     return (((Addr)model->skinMatrices) + (index << 6));
 }
 
-void *Model_GetBoneMatrix(Model *model, int i)
+void *Model_GetBoneMatrix(Model *model, Addr i)
 {
     if (i < 0)
         return 0;
     return &model->boneMatrices[i];
 }
 
-int Model_FindBone(Model *model, int id)
+Addr Model_FindBone(Model *model, int id)
 {
     if (id >= 0) {
         ModelData *data = ((ModelData *)model->data);
@@ -388,7 +388,7 @@ int Model_GetBoneId(Model *model, int i)
     return data->bones[i].id;
 }
 
-ModelBone *Model_GetBone(Model *model, int i)
+ModelBone *Model_GetBone(Model *model, Addr i)
 {
     ModelData *data = ((ModelData *)model->data);
     if (data && i >= 0 && i < data->boneCount)
@@ -428,7 +428,7 @@ int Model_FindBoneByName(Model *model, const char *name)
     return -1;
 }
 
-int Model_FindBoneIndex(Model *model, int id)
+Addr Model_FindBoneIndex(Model *model, int id)
 {
     ModelData *data = (ModelData *)model->data;
     ModelBone *items;
@@ -466,7 +466,7 @@ void Model_InitFrom(Model *model, Model *src, unsigned int flags, unsigned char 
     Model_CreateInstanceData(model, tagged);
 }
 
-char *Model_FindMesh(int modelArg, char *name)
+char *Model_FindMesh(Addr modelArg, char *name)
 {
     ModelData *data = (ModelData *)((Model *)modelArg)->data;
     if (data != 0) {
@@ -571,12 +571,12 @@ void Model_SetRootMode(Model *model, int mode)
     model->rootMode = mode;
 }
 
-int Model_GetVertexFormat(Model *model, int b, int i)
+Addr Model_GetVertexFormat(Model *model, int b, int i)
 {
     return D_08A29930[i];
 }
 
-void Model_RebuildBonesPruned(void *model, int rootId, int skipIds, int count)
+void Model_RebuildBonesPruned(void *model, int rootId, Addr skipIds, int count)
 {
     const char *boneName;
 
@@ -628,7 +628,7 @@ void Model_RebuildBoneTreePruned(Model *model, int id, int *skipIds, int count)
         Model_RebuildBoneTreePruned(model, sibling->id, skipIds, count);
 }
 
-void Model_RebuildBonesSkipping(int model, unsigned int rootId, unsigned int skipIds, unsigned int count)
+void Model_RebuildBonesSkipping(Addr model, unsigned int rootId, UAddr skipIds, unsigned int count)
 {
     const char *boneName;
     if (((((Model *)model)->data) != 0) &&
@@ -811,7 +811,7 @@ inline struct TexRef *NewPool(int m)
 {
     struct TexRef *texture = 0;
     int n;
-    int p = (Addr)Heap3_NewArrayTagged((n = m) * sizeof(struct TexRef) + g_ArrayHeaderSize, 1);
+    Addr p = (Addr)Heap3_NewArrayTagged((n = m) * sizeof(struct TexRef) + g_ArrayHeaderSize, 1);
     if (p) {
         int zd = g_ArrayHeaderSize;
         texture = (struct TexRef *)func_0898854C(
@@ -1019,7 +1019,7 @@ void Model_RelocateMorph(Model *model)
                 unsigned int *primCmds = prims[i][j][k];
                 range = batch->ranges;
                 cmd = (unsigned int *)primCmds;
-                int vfmt = Model_GetVertexFormat(model, batch->format, batch->type);
+                Addr vfmt = Model_GetVertexFormat(model, batch->format, batch->type);
                 for (x = 0; batch->count > x; x++) {
                     if (range->strip) {
                         *cmd++ = (vfmt & 0xFFFFFF) | 0x12000000;

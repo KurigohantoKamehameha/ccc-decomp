@@ -8,7 +8,7 @@
 #include "game/mob_funcs.h"
 #include "game/vec.h"
 
-int LayoutMob_GetPartImage(Mob *mob, int part, int *image)
+int LayoutMob_GetPartImage(Mob *mob, Addr part, int *image)
 {
     int found;
     if (!mob)
@@ -35,14 +35,14 @@ int LayoutMob_GetPartCount(Mob *mob)
     return Mob_GetPartCount(mob->layout);
 }
 
-int LayoutMob_FindPart(Mob *mob, const char *name)
+Addr LayoutMob_FindPart(Mob *mob, const char *name)
 {
     if (!mob)
         return -1;
     return Mob_FindPart(mob->layout, name);
 }
 
-MobPart *LayoutMob_GetPart(Mob *mob, int part)
+MobPart *LayoutMob_GetPart(Mob *mob, Addr part)
 {
     int count = LayoutMob_GetPartCount(mob);
     if (count <= 0)
@@ -76,7 +76,7 @@ void LayoutMob_SetPartNamed(Mob *mob, const char *name, const MobPart *task)
 LayoutColor LayoutMob_GetPartColorNamed(Mob *mob, const char *name)
 {
     LayoutColor color;
-    int part;
+    Addr part;
     color.word = 0;
     part = LayoutMob_FindPart(mob, name);
     if (part < 0)
@@ -88,15 +88,15 @@ LayoutColor LayoutMob_GetPartColorNamed(Mob *mob, const char *name)
 
 void LayoutMob_SetPartColorNamed(Mob *mob, const char *name, LayoutColor color)
 {
-    int part = LayoutMob_FindPart(mob, name);
+    Addr part = LayoutMob_FindPart(mob, name);
     if (part >= 0 && mob)
         Mob_SetPartColor(mob->layout, part, color);
 }
 
-int LayoutMob_GetPartPosNamed(Mob *mob, int name, Vec4 *out)
+int LayoutMob_GetPartPosNamed(Mob *mob, Addr name, Vec4 *out)
 {
     struct Vec4 pos;
-    int part = LayoutMob_FindPart(mob, (const char *)name);
+    Addr part = LayoutMob_FindPart(mob, (const char *)name);
     if (part < 0)
         return 0;
     pos.x = 0.0f;
@@ -108,7 +108,7 @@ int LayoutMob_GetPartPosNamed(Mob *mob, int name, Vec4 *out)
     return 1;
 }
 
-bool LayoutMob_ShowPartNamed(Mob *mob, int name, bool shows)
+bool LayoutMob_ShowPartNamed(Mob *mob, Addr name, bool shows)
 {
     return LayoutMob_ShowPart(mob, (void *)LayoutMob_FindPart(mob, (const char *)name), shows);
 }

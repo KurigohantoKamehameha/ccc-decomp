@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 typedef struct S S;
 extern char D_08A23E04[UNSIZED];

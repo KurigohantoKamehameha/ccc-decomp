@@ -1,6 +1,7 @@
 #ifndef GAME_BATTLE_UNIT_FUNCS_H
 #define GAME_BATTLE_UNIT_FUNCS_H
 
+#include "game/addr.h"
 #include "game/bool.h"
 
 typedef struct Actor Actor;
@@ -75,8 +76,8 @@ int BattleUnit_IsServant(BattleUnit *unit);
 int BattleUnit_IsStateDone(BattleUnit *unit);
 int BattleUnit_IsTurning(BattleUnit *unit);
 void BattleUnit_Load(BattleUnit *unit, int id, int a2, int params, int mode, int costume, int variant);
-int BattleUnit_LoadProp(BattleUnit *unit, int modelFile, int motionFile, float scale);
-int BattleUnit_LoadPropPair(BattleUnit *unit, int modelFile, int motionFile);
+int BattleUnit_LoadProp(BattleUnit *unit, Addr modelFile, Addr motionFile, float scale);
+int BattleUnit_LoadPropPair(BattleUnit *unit, Addr modelFile, Addr motionFile);
 int BattleUnit_MoveTo(BattleUnit *unit, int mode, int kind, int cond, float x, float y, float z);
 int BattleUnit_Mp(int side);
 float BattleUnit_MpPercent(int side);
@@ -173,7 +174,7 @@ int BattleUnit_Show(BattleUnit *unit, unsigned char shows, int group, int cond);
 int BattleUnit_ShowDamageNumber(BattleUnit *unit, int kind, int x, int y, int cond);
 void BattleUnit_ShowEffects(BattleUnit *unit, int mask, int on);
 int BattleUnit_ShowProp(BattleUnit *unit, unsigned char shows, int group, int cond);
-int BattleUnit_ShowText(BattleUnit *unit, int text, int frames, int cond);
+int BattleUnit_ShowText(BattleUnit *unit, Addr text, int frames, int cond);
 void BattleUnit_ShowTickResult(BattleUnit *update);
 int BattleUnit_ShowWeapon(BattleUnit *unit, int weapon, int show, int cond);
 void BattleUnit_StartAction(BattleUnit *unit, int action);

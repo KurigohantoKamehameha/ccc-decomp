@@ -104,7 +104,7 @@ void FieldModel_SetPaletteAnim(
     FieldModel *fieldModel, int texId, int row, int start, int backwards, int count, float speed)
 {
     int i;
-    int texture = Model_GetTexture(&fieldModel->models->model, texId);
+    Addr texture = Model_GetTexture(&fieldModel->models->model, texId);
     if (texture == 0)
         return;
     PaletteAnim_SetParams(&fieldModel->paletteAnim, row, start, backwards, count, speed);

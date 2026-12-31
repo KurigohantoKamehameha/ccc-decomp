@@ -8,7 +8,7 @@ extern GuState D_08AF2C84;
 static inline void sendCommandi(int cmd, int argument){ *(gu->current++) = (cmd << 24) | argument; }
 static inline void sendCommandf(int cmd, float argument){ union { float f; unsigned int i; } t; t.f = argument; sendCommandi(cmd, t.i >> 8); }
 int guCheckStall(void);
-static inline void sc(GuCtx* c, int cmd, int a){ *(c->current++) = (cmd << 24) | a; }
+static inline void sc(GuCtx* c, int cmd, Addr a){ *(c->current++) = (cmd << 24) | a; }
 void sceGuDrawArrayN(int prim, int vtype, int count, int n, const void* indices, const void* vertices){
  GuCtx* c = gu; int i;
  if (vtype) sc(c, 18, vtype & 0xffffff);

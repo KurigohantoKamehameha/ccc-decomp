@@ -5,11 +5,11 @@ typedef struct GuState { char pad0[8]; int display_on; char pad1[4]; int f10; un
 extern GuState D_08AF2C84;
 #define G D_08AF2C84
 #define gu (G.ctx)
-static inline void sendCommandi(int cmd, int argument){ *(gu->current++) = (cmd << 24) | argument; }
+static inline void sendCommandi(int cmd, Addr argument){ *(gu->current++) = (cmd << 24) | argument; }
 static inline void sendCommandf(int cmd, float argument){ union { float f; unsigned int i; } t; t.f = argument; sendCommandi(cmd, t.i >> 8); }
 int guCheckStall(void);
 int sceGuCallList(const void* list){
- unsigned int list_addr = (UAddr)list;
+ UAddr list_addr = (UAddr)list;
  if (G.f10 == 1){ sendCommandi(14, ((list_addr >> 16) & 0xfff) | 0x110000); sendCommandi(12, list_addr & 0xffff); }
  else { sendCommandi(16, ((list_addr >> 24) & 0xf) << 16); sendCommandi(10, list_addr & 0xffffff); }
  return __builtin_allegrex_min(guCheckStall(), 0); }

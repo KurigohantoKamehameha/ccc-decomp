@@ -966,7 +966,7 @@ void SaveMenu_UpdateOpen(SaveMenu *menu)
         if (!SaveMenu_CanSaveHere(menu)) {
             LayoutColor color;
             color.word = 0xFF969696;
-            int part = Layout_FindPart(&menu->layout, s_stm_cgr_00_00);
+            Addr part = Layout_FindPart(&menu->layout, s_stm_cgr_00_00);
 
             Layout_OverridePartRgb(&menu->layout, part, color);
             Layout_OverridePartRgb(&menu->layout, Layout_FindPart(&menu->layout, s_stm_cgr_01_00), color);

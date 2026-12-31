@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/actor_params.h"
 #include "game/chara_id_funcs.h"
 #include "game/chara_ids.h"
@@ -234,7 +235,7 @@ extern "C" {
 extern S1 g_ServantClassNames;
 }
 
-int CharaId_GetClassName(int id)
+Addr CharaId_GetClassName(int id)
 {
     int classId = CharaId_GetClass(id);
     if (classId == -1)

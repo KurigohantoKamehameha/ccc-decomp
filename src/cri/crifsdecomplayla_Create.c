@@ -1,9 +1,10 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 typedef struct S S;
 extern char D_08A22AA4[UNSIZED];
 extern char D_08A22ABC[UNSIZED];
 extern char D_08A22AF4[UNSIZED];
-void *memset(void *, int, unsigned int);
+void *memset(void *, int, UAddr);
 int func_08985054(void *);
 void func_089848EC(int, const char *);
 struct S

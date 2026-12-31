@@ -1,6 +1,7 @@
 #ifndef GAME_SKILL_ICON_FUNCS_H
 #define GAME_SKILL_ICON_FUNCS_H
 
+#include "game/addr.h"
 #include "game/bool.h"
 #include "game/screen_state.h"
 
@@ -15,7 +16,7 @@ void SkillIcon_Draw(SkillIcon *icon);
 void SkillIcon_Dtor(SkillIcon *icon, int flags);
 void SkillIcon_FieldHide(SkillIcon *icon);
 void SkillIcon_FieldShow(SkillIcon *icon);
-int SkillIcon_Get(void);
+Addr SkillIcon_Get(void);
 void SkillIcon_PlayIn(SkillIcon *icon);
 void SkillIcon_PlayOut(SkillIcon *icon);
 void SkillIcon_RequestFromDialog(SkillIcon *icon);

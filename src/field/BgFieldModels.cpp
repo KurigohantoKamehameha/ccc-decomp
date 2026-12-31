@@ -148,7 +148,7 @@ static inline void SetModelRotY(Model *model, float rotY)
     model->rotation.y = rotY;
 }
 
-static inline unsigned int MakeColor(unsigned char a)
+static inline UAddr MakeColor(unsigned char a)
 {
     return ((unsigned int)a << 24) | 0x9B9B9B;
 }
@@ -161,7 +161,7 @@ void BgField_DrawOpaquePartList(BgField *bgField, void *arg1)
         return;
     if (!bgField->map)
         return;
-    int status = (Addr)sceGuGetAllStatus();
+    Addr status = (Addr)sceGuGetAllStatus();
     sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_FIXED, 0, -1);
     sceGuSetStatus(GU_CULL_FACE, 0);
     sceGuSetStatus(GU_DEPTH_TEST, 1);
@@ -200,7 +200,7 @@ void BgField_DrawOpaquePartList(BgField *bgField, void *arg1)
     sceGuDepthMask(0);
 }
 
-void BgField_DrawFadedPartList(BgField *bgField, int arg1, float arg2)
+void BgField_DrawFadedPartList(BgField *bgField, Addr arg1, float arg2)
 {
     if (!(g_GameState.flags & GAME_DUNGEON))
         return;
@@ -208,7 +208,7 @@ void BgField_DrawFadedPartList(BgField *bgField, int arg1, float arg2)
         return;
     if (!bgField->map)
         return;
-    int status = (Addr)sceGuGetAllStatus();
+    Addr status = (Addr)sceGuGetAllStatus();
     sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_FIXED, 0, -1);
     sceGuSetStatus(GU_CULL_FACE, 0);
     sceGuSetStatus(GU_DEPTH_TEST, 1);
@@ -246,7 +246,7 @@ void BgField_DrawFadedPartList(BgField *bgField, int arg1, float arg2)
     sceGuDepthMask(0);
 }
 
-void BgField_DrawAnimatedPartList(BgField *bgField, int arg1, float arg2)
+void BgField_DrawAnimatedPartList(BgField *bgField, Addr arg1, float arg2)
 {
     BgAnimPartEntry *entry;
     BgAnimPartEntry *end;
@@ -320,7 +320,7 @@ void BgField_StartModelFade(BgField *bgField, int index, int duration, float sta
     }
 }
 
-void BgField_SetShapeVisible(int bgField, int index, unsigned int name, unsigned char visible)
+void BgField_SetShapeVisible(Addr bgField, int index, UAddr name, unsigned char visible)
 {
     BgFieldModel *model = &((BgFieldModel *)((BgField *)bgField)->models)[index];
     if (model && (model->flags & BG_MODEL_SHOWN)) {
@@ -328,7 +328,7 @@ void BgField_SetShapeVisible(int bgField, int index, unsigned int name, unsigned
     }
 }
 
-void BgField_SetModelScroll(float speed, int bgField, int index)
+void BgField_SetModelScroll(float speed, Addr bgField, int index)
 {
     BgFieldModel *model = &((BgFieldModel *)((BgField *)bgField)->models)[index];
     if (model && (model->flags & BG_MODEL_SHOWN)) {
@@ -338,7 +338,7 @@ void BgField_SetModelScroll(float speed, int bgField, int index)
     }
 }
 
-int BgField_GetModel(void *bgField, int index)
+Addr BgField_GetModel(void *bgField, int index)
 {
     if (index < 5) {
         return (Addr) & ((BgFieldModel *)((BgField *)bgField)->models)[index].model;
@@ -399,7 +399,7 @@ void BgField_SetModelsLoop(BgField *bgField, bool loop)
     }
 }
 
-void BgField_SetModelLoop(int bgField, int index, unsigned char loop)
+void BgField_SetModelLoop(Addr bgField, int index, unsigned char loop)
 {
     BgFieldModel *model = &((BgFieldModel *)((BgField *)bgField)->models)[index];
     if (model && (model->flags & BG_MODEL_SHOWN)) {
@@ -426,7 +426,7 @@ void BgField_StartPaletteFade(BgField *bgField, int from, int to, int duration)
         BgFieldModel *model = &((BgFieldModel *)bgField->models)[i];
         if (model && (model->flags & BG_MODEL_SHOWN)) {
             ModelData *data = (ModelData *)model->model.data;
-            int x = (Addr)model->model.textures;
+            Addr x = (Addr)model->model.textures;
             if (data == 0 || x == 0)
                 continue;
             PaletteList_CopyFromTextures((PaletteList *)&bgField->palettes[i], (void *)x, data->textureCount, 0);
@@ -498,7 +498,7 @@ void BgField_ShowModel(BgField *bgField, int index)
     }
 }
 
-void BgField_ChangeModelTexAnim(BgField *bgField, int index, unsigned int texAnimId)
+void BgField_ChangeModelTexAnim(BgField *bgField, int index, UAddr texAnimId)
 {
     BgFieldModel *model = &((BgFieldModel *)bgField->models)[index];
     unsigned char path[256];
@@ -512,7 +512,7 @@ void BgField_ChangeModelTexAnim(BgField *bgField, int index, unsigned int texAni
     }
 }
 
-void BgField_UpdatePartCollisions(int bgField)
+void BgField_UpdatePartCollisions(Addr bgField)
 {
     int count = ((BgField *)bgField)->modelCount;
     for (int index = 0; index < count; index++) {
@@ -696,7 +696,7 @@ void BgField_DrawModels(BgField *bgField)
     }
 }
 
-int BgField_PartsBegin(BgField *bgField)
+Addr BgField_PartsBegin(BgField *bgField)
 {
     if (((bgField->partListEnd - bgField->partList) / 0x30) != 0) {
         return bgField->partList;
@@ -704,7 +704,7 @@ int BgField_PartsBegin(BgField *bgField)
     return 0;
 }
 
-int BgField_PartsEnd(BgField *bgField)
+Addr BgField_PartsEnd(BgField *bgField)
 {
     int end = bgField->partListEnd;
     if (((end - bgField->partList) / 0x30) != 0) {
@@ -713,7 +713,7 @@ int BgField_PartsEnd(BgField *bgField)
     return 0;
 }
 
-int BgField_AnimPartsBegin(BgField *bgField)
+Addr BgField_AnimPartsBegin(BgField *bgField)
 {
     if (((bgField->animPartListEnd - bgField->animPartList) / 0x260) != 0) {
         return bgField->animPartList;
@@ -721,7 +721,7 @@ int BgField_AnimPartsBegin(BgField *bgField)
     return 0;
 }
 
-int BgField_AnimPartsEnd(BgField *bgField)
+Addr BgField_AnimPartsEnd(BgField *bgField)
 {
     int end = bgField->animPartListEnd;
     if (((end - bgField->animPartList) / 0x260) != 0) {
@@ -730,7 +730,7 @@ int BgField_AnimPartsEnd(BgField *bgField)
     return 0;
 }
 
-void BgField_ReserveParts(int bgField)
+void BgField_ReserveParts(Addr bgField)
 {
     BgPartList_Reserve((BgPartList *)&((BgField *)bgField)->partList, 0x80);
     BgAnimPartList_Reserve((BgAnimPartList *)&((BgField *)bgField)->animPartList, 0x20);
@@ -826,7 +826,7 @@ int BgField_HasPart(BgField *bgField, void *part)
     return 0;
 }
 
-unsigned int BgField_HasAnimPart(int bgField, int part)
+unsigned int BgField_HasAnimPart(Addr bgField, Addr part)
 {
     if ((((BgField *)bgField)->animPartListEnd - ((BgField *)bgField)->animPartList) / 0x260 != 0) {
         BgAnimPartEntry *it = (BgAnimPartEntry *)BgField_AnimPartsBegin((BgField *)bgField);
@@ -839,7 +839,7 @@ unsigned int BgField_HasAnimPart(int bgField, int part)
     return 0;
 }
 
-int BgField_GetModels(void)
+Addr BgField_GetModels(void)
 {
     BgField *bgField = (BgField *)BgField_Get();
     if (!bgField)
@@ -953,7 +953,7 @@ void BgField_DrawDungeon(BgField *bgField)
         if (mode) {
             sceGuScissor(0, 0, 480, 272);
             if (mode != 5) {
-                int status = (Addr)sceGuGetAllStatus();
+                Addr status = (Addr)sceGuGetAllStatus();
                 int w = -1;
                 sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_FIXED, 0, -1);
                 sceGuDisable(GU_DEPTH_TEST);
@@ -1009,9 +1009,9 @@ void BgField_UpdateColorFade(BgField *bgField)
 }
 
 void BgField_StartPaletteAnim(
-    BgField *bgField, int index, int texName, int row, int start, int backwards, int count, float speed)
+    BgField *bgField, int index, Addr texName, int row, int start, int backwards, int count, float speed)
 {
-    int texture = Model_FindTexture(((char *)&((BgFieldModel *)bgField->models)[index].model), texName);
+    Addr texture = Model_FindTexture(((char *)&((BgFieldModel *)bgField->models)[index].model), texName);
     if (texture == 0)
         return;
     PaletteAnim_SetParams((&((BgFieldModel *)bgField->models)[index].paletteAnim), row, start, backwards, count, speed);
@@ -1039,7 +1039,7 @@ void BgField_PlayModel(BgField *bgField, int index, bool paused)
     model->model.motionPaused = paused & 0xFF;
 }
 
-void BgField_ChangeModelMotion(BgField *bgField, int index, int motionId)
+void BgField_ChangeModelMotion(BgField *bgField, int index, Addr motionId)
 {
     char path[256];
     struct BgFieldModel *model = &((struct BgFieldModel *)bgField->models)[index];

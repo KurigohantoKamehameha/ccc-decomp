@@ -313,7 +313,7 @@ FORCE_INLINE void ClampU(TexColorVertex *vertex)
 void FieldScreen_DrawWave(void)
 {
     FieldWave *fieldWave = (FieldWave *)BgField_GetWave();
-    int status, phase, scroll;
+    Addr status, phase, scroll;
     float cur, prev, ampStep, y, base;
     if (!fieldWave->on)
         return;

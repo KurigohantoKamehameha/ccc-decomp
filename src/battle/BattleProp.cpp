@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/battle_prop.h"
 #include "game/battle_prop_funcs.h"
 #include "game/chara_pack_entry.h"
@@ -58,7 +59,7 @@ void BattleProp_FreeMotions(BattleProp *prop)
     }
 }
 
-int BattleProp_LoadUvAnim(BattleProp *prop, int file)
+int BattleProp_LoadUvAnim(BattleProp *prop, Addr file)
 {
     if (file == 0)
         return 0;
@@ -193,7 +194,7 @@ void BattleProp_Draw(BattleProp *prop)
     }
 }
 
-int BattleProp_LoadModel(BattleProp *prop, int name, float speed)
+int BattleProp_LoadModel(BattleProp *prop, Addr name, float speed)
 {
     prop->model = (FieldModel *)FieldModel_New((char *)name, 1, 0, 0, speed);
     return prop->model != 0;

@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/treasure.h"
 #include "game/array_funcs.h"
 #include "game/minimap.h"
@@ -123,7 +124,7 @@ MinimapMark *Minimap_FindEnemyFlag(MinimapMarks *minimapMarks, int key)
     return 0;
 }
 
-void Minimap_SetEnemyFlag(int marks, int flagId, unsigned char on)
+void Minimap_SetEnemyFlag(Addr marks, int flagId, unsigned char on)
 {
     MinimapMark *minimapMark;
     if (!g_MinimapLoaded) {

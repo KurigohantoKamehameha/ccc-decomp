@@ -27,7 +27,7 @@ GLOBAL_INLINE void *operator new(NewSize size)
     return Mem_New(size);
 }
 
-FORCE_INLINE void SetResult(Script *script, int value)
+FORCE_INLINE void SetResult(Script *script, Addr value)
 {
     script->res = value;
     script->res2 = value;

@@ -171,7 +171,7 @@ void Task_DeleteChildren(Task *task)
         task->flags[i].used = 0;
 }
 
-int Task_GetChild(Task *task, int index)
+Addr Task_GetChild(Task *task, int index)
 {
     List<Task *>::iterator iter = task->children.begin();
     for (int i = 0; i < index; i++)

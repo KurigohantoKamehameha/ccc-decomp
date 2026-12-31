@@ -1,3 +1,5 @@
+#include "game/addr.h"
+
 extern unsigned strlen(const char *);
 extern int func_0897D498(char *, unsigned, const char *);
 void func_0897D7B0(char *out, unsigned size, const char *dir, const char *name)

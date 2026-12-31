@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/menu_groups.h"
 #include "game/flag_funcs.h"
 #include "game/info_mat_pop_funcs.h"
@@ -26,7 +27,7 @@ void *InfoMatrixGroups_Ctor(void *memory)
     return memory;
 }
 
-void InfoMatrixGroups_Dtor(int groups, int mode)
+void InfoMatrixGroups_Dtor(Addr groups, int mode)
 {
     if (groups) {
         InfoMatrixRules_Dtor((void *)(groups + 548), 2);
@@ -83,7 +84,7 @@ struct G {
     }
 };
 
-void InfoMatrixGroups_Setup(MenuGroups *groups, int *heads, int *table, int chara)
+void InfoMatrixGroups_Setup(MenuGroups *groups, int *heads, int *table, Addr chara)
 {
     groups->f8C = 0;
     for (int i = 0; i < 6; i++)

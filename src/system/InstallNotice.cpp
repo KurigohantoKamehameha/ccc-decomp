@@ -75,7 +75,7 @@ void InstallNotice_Create(void)
     g_InstallNotice = (InstallNotice *)result;
 }
 
-int InstallNotice_Get(void)
+Addr InstallNotice_Get(void)
 {
     return (Addr)g_InstallNotice;
 }

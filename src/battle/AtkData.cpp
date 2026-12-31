@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/atk_data_funcs.h"
 #include "game/atk_data_globals.h"
 #include "game/enemy_atk_funcs.h"
@@ -122,7 +123,7 @@ typedef struct AtkEnt {
     char b[0x3A];
 } AtkEnt;
 
-int ServantAtk_Get(void *out, int id)
+int ServantAtk_Get(void *out, Addr id)
 {
     if (id < 0x28 || id >= 0x96) {
         memset(out, 0, sizeof(AtkEnt));
@@ -133,7 +134,7 @@ int ServantAtk_Get(void *out, int id)
     return 1;
 }
 
-unsigned int EnemyAtk_Get(void *atk, int id)
+unsigned int EnemyAtk_Get(void *atk, Addr id)
 {
     if (id < 150) {
         memset(atk, 0, 54);

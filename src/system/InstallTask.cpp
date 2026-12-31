@@ -68,10 +68,10 @@ int InstallTask_GetResult(InstallTask *installTask)
     return Install_GetResult(&installTask->install);
 }
 
-int InstallTask_Ctor(int task, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5,
-    unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned short parentalLevel)
+Addr InstallTask_Ctor(Addr task, UAddr param_2, unsigned int param_3, UAddr param_4, UAddr param_5, UAddr param_6,
+    UAddr param_7, UAddr param_8, unsigned short parentalLevel)
 {
-    int install;
+    Addr install;
     Task_Ctor((Task *)task, 0);
     *((unsigned char **)(task + 0x44)) = (unsigned char *)&InstallTask_vtable;
     install = task + 0x48;

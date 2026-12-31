@@ -102,7 +102,7 @@ void *CharaData_FindExact(int id, int costume, int variant)
     return 0;
 }
 
-unsigned int CharaData_GetScript(CharacterData *data, unsigned int *script, unsigned int path)
+unsigned int CharaData_GetScript(CharacterData *data, unsigned int *script, UAddr path)
 {
     unsigned char noPath;
     if (data == 0) {
@@ -117,7 +117,7 @@ unsigned int CharaData_GetScript(CharacterData *data, unsigned int *script, unsi
     return 1;
 }
 
-int CharaData_GetMotionPak(CharacterData *data, int i, int *out, int name, bool force, bool pooled)
+int CharaData_GetMotionPak(CharacterData *data, int i, int *out, Addr name, bool force, bool pooled)
 {
     int r = 1;
     if (data && !force && data->motionPaks[i]) {
@@ -128,7 +128,7 @@ int CharaData_GetMotionPak(CharacterData *data, int i, int *out, int name, bool 
     return r;
 }
 
-int CharaData_GetUvAnimPak(CharacterData *data, int *out, int name, unsigned char forceNew)
+int CharaData_GetUvAnimPak(CharacterData *data, int *out, Addr name, unsigned char forceNew)
 {
     int found = 1;
     if (data && !forceNew && data->uvAnimPak) {
@@ -139,7 +139,7 @@ int CharaData_GetUvAnimPak(CharacterData *data, int *out, int name, unsigned cha
     return found;
 }
 
-void CharaData_ReleaseModel(CharacterData *characterData, int model)
+void CharaData_ReleaseModel(CharacterData *characterData, Addr model)
 {
     Model_Unload((Model *)model);
 }
@@ -149,7 +149,7 @@ void CharaData_ReleaseMotionPak(CharacterData *data, MotionPak *pak, int unused)
     MotionPak_Release(pak);
 }
 
-void CharaData_ReleaseUvAnimPak(CharacterData *characterData, int pak)
+void CharaData_ReleaseUvAnimPak(CharacterData *characterData, Addr pak)
 {
     UvAnimPak_Release((UvAnimPak *)pak);
 }
@@ -165,7 +165,7 @@ void CharaData_FreeAll(void)
     }
 }
 
-int CharaData_GetModel(CharacterData *data, Model *model, int path, int tagged)
+int CharaData_GetModel(CharacterData *data, Model *model, Addr path, int tagged)
 {
     unsigned char tag = tagged;
     if (data) {

@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/area_shape.h"
 #include "game/area_shape_funcs.h"
 #include "game/area_trigger_funcs.h"
@@ -19,19 +20,19 @@ void FieldTrigger_ClearCurrent(void)
     AreaTrigger_ClearCurrent();
 }
 
-void FieldTrigger_SetCurrent(int current, int id)
+void FieldTrigger_SetCurrent(Addr current, int id)
 {
     g_TriggerCurrent = current;
     g_TriggerCurrentId = id;
     g_TriggerLastId = id;
 }
 
-int FieldTrigger_GetCurrent(void)
+Addr FieldTrigger_GetCurrent(void)
 {
     return g_TriggerCurrent;
 }
 
-int FieldTrigger_GetCurrentAndScript(Vec3WA *out)
+Addr FieldTrigger_GetCurrentAndScript(Vec3WA *out)
 {
     if (out != 0)
         *(int *)out = g_TriggerLeaveScript;
@@ -73,12 +74,12 @@ int FieldTrigger_GetScriptValue(void)
     return g_TriggerScriptValue;
 }
 
-void FieldTrigger_SetZone(int zone)
+void FieldTrigger_SetZone(Addr zone)
 {
     AreaTrigger_SetZone(zone);
 }
 
-int FieldTrigger_GetZone(void)
+Addr FieldTrigger_GetZone(void)
 {
     return g_TriggerZone;
 }
@@ -93,14 +94,14 @@ int FieldTrigger_GetZoneLeaveScript(void)
     return g_TriggerZoneLeaveScript;
 }
 
-int FieldTrigger_GetScripts(void)
+Addr FieldTrigger_GetScripts(void)
 {
     return g_TriggerScripts;
 }
 
-int FieldTrigger_GetCurrentActor(void)
+Addr FieldTrigger_GetCurrentActor(void)
 {
-    int current = FieldTrigger_GetCurrent();
+    Addr current = FieldTrigger_GetCurrent();
     if (current == 0) {
         return 0;
     }

@@ -11,12 +11,12 @@ int LayoutScript_GetPartCount(Script *script)
     return Mob_GetPartCount(script);
 }
 
-int LayoutScript_FindPart(Script *script, const char *name)
+Addr LayoutScript_FindPart(Script *script, const char *name)
 {
     return Mob_FindPart(script, name);
 }
 
-MobPart *LayoutScript_GetPart(Script *script, int part)
+MobPart *LayoutScript_GetPart(Script *script, Addr part)
 {
     int count = LayoutScript_GetPartCount(script);
     if (count <= 0)
@@ -54,12 +54,12 @@ void LayoutScript_SetLayer(void *scriptArg, int layer, int unused)
     }
 }
 
-int LayoutScript_GetPartPriorityNamed(Layout *script, int name)
+int LayoutScript_GetPartPriorityNamed(Layout *script, Addr name)
 {
     return LayoutScript_GetPartPriority((Addr)script, LayoutScript_FindPart((Script *)script, (const char *)name));
 }
 
-int LayoutScript_GetPartPriority(int script, int part)
+int LayoutScript_GetPartPriority(Addr script, Addr part)
 {
     if (!(part >= 0)) {
         return -1;
@@ -68,12 +68,12 @@ int LayoutScript_GetPartPriority(int script, int part)
     return result;
 }
 
-void LayoutScript_SetPartPriorityNamed(Layout *script, int name, int priority)
+void LayoutScript_SetPartPriorityNamed(Layout *script, Addr name, int priority)
 {
     LayoutScript_SetPartPriority((Addr)script, LayoutScript_FindPart((Script *)script, (const char *)name), priority);
 }
 
-void LayoutScript_SetPartPriority(int script, int part, int priority)
+void LayoutScript_SetPartPriority(Addr script, Addr part, int priority)
 {
     if (part < 0) {
         return;
@@ -81,7 +81,7 @@ void LayoutScript_SetPartPriority(int script, int part, int priority)
     Mob_SetPartPriority((Script *)script, part, priority);
 }
 
-extern void LayoutScript_ShowPartNamed(Layout *script, int id, bool on)
+extern void LayoutScript_ShowPartNamed(Layout *script, Addr id, bool on)
 {
     LayoutScript_ShowPart(script, (void *)LayoutScript_FindPart((Script *)script, (const char *)id), on);
 }

@@ -1,6 +1,8 @@
 #ifndef GAME_EFFECT_LIST_FUNCS_H
 #define GAME_EFFECT_LIST_FUNCS_H
 
+#include "game/addr.h"
+
 typedef struct Effect Effect;
 typedef struct EffectList EffectList;
 
@@ -16,7 +18,7 @@ void EffectList_DrawFront(EffectList *effectList);
 void EffectList_DrawOverlay(EffectList *effectList);
 int EffectList_GetCount(EffectList *effectList);
 unsigned short EffectList_GetLightOffset(void *entry);
-Effect *EffectList_New(EffectList *effectList, int data, int list, int pack, int flag);
+Effect *EffectList_New(EffectList *effectList, Addr data, Addr list, Addr pack, int flag);
 void EffectList_Update(EffectList *effectList, float dt);
 #ifdef __cplusplus
 }

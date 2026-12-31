@@ -1,6 +1,8 @@
 #ifndef GAME_BATTLE_CMD_FUNCS_H
 #define GAME_BATTLE_CMD_FUNCS_H
 
+#include "game/addr.h"
+
 typedef struct BattleHud BattleHud;
 
 // 0x15 to 0x1F are the skill slots.
@@ -20,9 +22,9 @@ int BattleCmd_FromSkillSlot(int slot);
 int BattleCmd_GetHitKind(int cmd);
 int BattleCmd_GetMatchup(int cmd, int matchup);
 int BattleCmd_GetSkillSlot(int cmd);
-int BattleCmd_IsAttack(int cmd);
-int BattleCmd_IsBreak(int cmd);
-int BattleCmd_IsGuard(int cmd);
+int BattleCmd_IsAttack(Addr cmd);
+int BattleCmd_IsBreak(Addr cmd);
+int BattleCmd_IsGuard(Addr cmd);
 int BattleCmd_IsHougu(int cmd);
 int BattleCmd_IsNone(int cmd);
 unsigned char BattleCmd_IsPressed(int cmd);
@@ -31,7 +33,7 @@ int BattleCmd_IsRandomAfterPrev(int cmd);
 int BattleCmd_IsReadEven(int cmd);
 int BattleCmd_IsReadWin(int cmd);
 int BattleCmd_IsReadWinOrLose(int cmd);
-int BattleCmd_IsSkill(int cmd);
+int BattleCmd_IsSkill(Addr cmd);
 int BattleCmd_MatchesFilter(int filter, int cmd);
 int BattleCmd_PickRandom(int any, int skip);
 int BattleCmd_ReadInput(int *out, BattleHud *hud);

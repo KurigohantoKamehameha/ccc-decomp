@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 extern "C" char D_08AF1534[UNSIZED];
 extern "C" int D_08AF150C;

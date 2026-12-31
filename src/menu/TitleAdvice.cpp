@@ -18,7 +18,7 @@ void TitleAdvice_Open(void)
     if (g_TitleAdvice != 0) {
         return;
     }
-    int result = (Addr)Mem_New(0x58);
+    Addr result = (Addr)Mem_New(0x58);
     if (result == 0) {
         return;
     }

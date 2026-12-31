@@ -1,6 +1,7 @@
 #ifndef GAME_STAFF_ROLL_FUNCS_H
 #define GAME_STAFF_ROLL_FUNCS_H
 
+#include "game/addr.h"
 #include "game/bool.h"
 #include "game/screen_state.h"
 
@@ -12,7 +13,7 @@ extern "C" {
 #endif
 void StaffRoll_CallState(const void *state, void *staffRoll);
 void StaffRoll_Close(void);
-int StaffRoll_Ctor(StaffRoll *roll);
+Addr StaffRoll_Ctor(StaffRoll *roll);
 void StaffRoll_Draw(StaffRoll *roll);
 void StaffRoll_Dtor(StaffRoll *roll, int flags);
 void StaffRoll_Finish(StaffRoll *roll);

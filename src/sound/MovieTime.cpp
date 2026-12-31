@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/movie_time.h"
 #include "game/heap_funcs.h"
 #include "game/movie_audio_funcs.h"
@@ -22,7 +23,7 @@ struct I {
     I(int x) : v(x) {}
 };
 
-int MovieTime_Init(MovieTime *movieTime, int video, int audio, int capacity)
+int MovieTime_Init(MovieTime *movieTime, Addr video, Addr audio, int capacity)
 {
     I hn(capacity);
     R<MovieTime> hs(movieTime);

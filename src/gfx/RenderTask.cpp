@@ -43,9 +43,9 @@ extern int g_NameIconId;
 extern int D_08A2A37C[UNSIZED];
 void __record_needed_destruction(void *);
 void Text_Draw(
-    float, float, float, float, int, int, const char *, int, unsigned int, int, unsigned int, int, int, int, int);
+    float, float, float, float, int, int, const char *, int, unsigned int, int, unsigned int, int, int, Addr, Addr);
 void Text_DrawTwoColor(float, float, float, float, int, int, const char *, int, unsigned int, unsigned int, int,
-    unsigned int, int, int, int, int);
+    unsigned int, int, int, Addr, Addr);
 extern int (*g_RenderTaskDrawers[1])(MobLayout *, RenderTask *);
 }
 
@@ -139,7 +139,7 @@ void RenderTask_StartWave(
     ((RenderTask *)((MobLayout *)script->owner)->parts)[partIndex].flags |= RENDER_TASK_SHOWN;
 }
 
-void RenderTask_DrawAll(int layoutPtr)
+void RenderTask_DrawAll(Addr layoutPtr)
 {
     int i;
     int offset;

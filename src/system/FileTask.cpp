@@ -17,7 +17,7 @@ extern void func_0897AA14(int *);
 extern void func_0897C4D0(int, int);
 extern void func_0897AC98(int);
 int func_0897C300(int, int *);
-void func_0897C1E8(int);
+void func_0897C1E8(Addr);
 void func_0896E640(void);
 extern const long long D_089BE708;
 }
@@ -62,7 +62,7 @@ FileTask *FileTask_FindByBaseName(const char *name)
     return 0;
 }
 
-void *FileTask_Find(int name)
+void *FileTask_Find(Addr name)
 {
     DListNode *node;
     FileTask *task;

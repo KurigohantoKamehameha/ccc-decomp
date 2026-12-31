@@ -185,14 +185,14 @@ void SaveDialog_SetupSave(SaveDialog *saveDialog, SaveDataParams *params)
 
 void SaveDialog_SetupLoad(SaveDialog *saveDialog, void *paramsArg)
 {
-    int unused = (Addr)saveDialog;
+    Addr unused = (Addr)saveDialog;
     SaveDataParams *params = (SaveDataParams *)paramsArg;
     params->mode = SAVE_DATA_LIST_LOAD;
 }
 
 void SaveDialog_SetupDelete(SaveDialog *saveDialog, void *paramsArg)
 {
-    int unused = (Addr)saveDialog;
+    Addr unused = (Addr)saveDialog;
     SaveDataParams *params = (SaveDataParams *)paramsArg;
     params->mode = SAVE_DATA_LIST_DELETE;
 }

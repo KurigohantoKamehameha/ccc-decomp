@@ -149,7 +149,7 @@ inline int Dead(Actor *actor)
     return actor->flags & ACTOR_DEFEATED;
 }
 
-int Party_IsDown(void)
+Addr Party_IsDown(void)
 {
     Actor *actor = Actor_FindByKind(ACTOR_KIND_PLAYER);
     if (actor && Dead(actor))

@@ -80,7 +80,7 @@ void EffectSystem_Close(void)
     EffectSystem_InitStub();
 }
 
-void EffectSystem_OpenBattle(int arg0)
+void EffectSystem_OpenBattle(Addr arg0)
 {
     if (g_EffectSystem & EFFECT_SYSTEM_READY) {
         EffectSystem_CloseBattle();
@@ -102,7 +102,7 @@ void EffectSystem_CloseBattle(void)
     EffectSystem_InitStub();
 }
 
-int EffectSystem_AddPack(int data, int b1, int tagged)
+int EffectSystem_AddPack(Addr data, int b1, int tagged)
 {
     if ((g_EffectSystem & EFFECT_SYSTEM_READY) && (data != 0)) {
         if (EffectPackPool_Contains(data) != 0) {
@@ -113,7 +113,7 @@ int EffectSystem_AddPack(int data, int b1, int tagged)
     return 0;
 }
 
-void EffectSystem_RemovePack(int pack)
+void EffectSystem_RemovePack(Addr pack)
 {
     if ((g_EffectSystem & EFFECT_SYSTEM_READY) == 0) {
         return;
@@ -124,9 +124,9 @@ void EffectSystem_RemovePack(int pack)
     Slot_StopById(pack);
 }
 
-Effect *EffectSystem_Create(int id, int tagged)
+Effect *EffectSystem_Create(Addr id, int tagged)
 {
-    int name = (Addr)EffectName_FromId(id);
+    Addr name = (Addr)EffectName_FromId(id);
     Effect *effect = (Effect *)EffectSystem_CreateByName((void *)name, tagged);
     if (effect != 0) {
         effect->key = id;
@@ -161,9 +161,9 @@ typedef struct Hdr {
     unsigned short off;
 } Hdr;
 
-int EffectSystem_CreateByName(void *name, int tagged)
+Addr EffectSystem_CreateByName(void *name, int tagged)
 {
-    int pack;
+    Addr pack;
 
     union {
         Hdr *h;
@@ -190,7 +190,7 @@ void EffectSystem_ResetEffects(void)
     EffectLists_Create(0);
 }
 
-int EffectSystem_IsAlive(int effect)
+int EffectSystem_IsAlive(Addr effect)
 {
     return EffectLists_Contains(effect);
 }
@@ -273,7 +273,7 @@ int EffectSystem_IsFieldOpen(void)
     return ((unsigned int)(g_EffectSystem & EFFECT_SYSTEM_FIELD_OPEN) >> 2);
 }
 
-void EffectSystem_SetWorkBuffer(int buffer)
+void EffectSystem_SetWorkBuffer(Addr buffer)
 {
     if (g_EffectSystem & EFFECT_SYSTEM_READY) {
         ((int *)&g_EffectSystem)[1] = buffer;

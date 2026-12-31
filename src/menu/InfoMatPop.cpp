@@ -144,7 +144,7 @@ int InfoMatPop_IdToIndex(int charaId)
     return -1;
 }
 
-unsigned int InfoMatPop_IndexToId(unsigned int index)
+unsigned int InfoMatPop_IndexToId(UAddr index)
 {
     switch (index) {
     case 0:
@@ -262,7 +262,7 @@ static inline void SetSixFlags(unsigned int *flags, int a, int b, int c, int d, 
     flags[5] = f;
 }
 
-unsigned int InfoMatPop_GetFlagTables(unsigned int group, unsigned int *shown, unsigned int *seen)
+unsigned int InfoMatPop_GetFlagTables(UAddr group, unsigned int *shown, unsigned int *seen)
 {
     if (shown != 0 && seen != 0) {
         SetSixFlags(shown, -1, -1, -1, -1, -1, -1);

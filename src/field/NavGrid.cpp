@@ -36,7 +36,7 @@ void *NavGrid_Load(char *name)
     return grid;
 }
 
-void NavGrid_Free(int navGrid)
+void NavGrid_Free(Addr navGrid)
 {
     File_Free((void *)navGrid);
 }

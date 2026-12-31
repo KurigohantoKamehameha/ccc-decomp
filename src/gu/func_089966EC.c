@@ -8,9 +8,9 @@ extern GuState D_08AF2C84;
 #define sendCommandi(cmd, argument) (*(gu->current++) = ((cmd) << 24) | (argument))
 static inline void sendCommandf(int cmd, float argument){ union { float f; unsigned int i; } t; t.f = argument; sendCommandi(cmd, t.i >> 8); }
 void* func_089966EC(int align, int size){
- GuCtx* c = gu; unsigned int* orig_ptr = c->current; unsigned int p = ((((UAddr)orig_ptr) + 7) | (align - 1)) + 1;
+ GuCtx* c = gu; unsigned int* orig_ptr = c->current; UAddr p = ((((UAddr)orig_ptr) + 7) | (align - 1)) + 1;
  unsigned int* new_ptr = (unsigned int*)(p + ((size + 3) & ~3));
- unsigned int hi = (16 << 24) | ((((UAddr)new_ptr) >> 24) & 0xf) << 16;
- unsigned int lo = (8 << 24) | (((UAddr)new_ptr) & 0xffffff);
+ UAddr hi = (16 << 24) | ((((UAddr)new_ptr) >> 24) & 0xf) << 16;
+ UAddr lo = (8 << 24) | (((UAddr)new_ptr) & 0xffffff);
  orig_ptr[0] = hi; orig_ptr[1] = lo; c->current = new_ptr;
  return (void*)p; }

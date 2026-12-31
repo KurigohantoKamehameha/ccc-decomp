@@ -1,6 +1,8 @@
 #ifndef GAME_CHARA_ID_FUNCS_H
 #define GAME_CHARA_ID_FUNCS_H
 
+#include "game/addr.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -8,7 +10,7 @@ int CharaId_IsSilentServant(int id);
 int CharaId_FreeSoundBank(int id);
 int CharaId_GetBase(int id);
 int CharaId_GetClass(int kind);
-int CharaId_GetClassName(int id);
+Addr CharaId_GetClassName(int id);
 int CharaId_GetHouguMotion(int id);
 int CharaId_GetResourceIndex(int id);
 int CharaId_GetSoundBank(int id);

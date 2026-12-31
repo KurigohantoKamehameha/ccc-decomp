@@ -95,7 +95,7 @@ StateOf<ProgressParams> *ProgressState_Ctor(StateOf<ProgressParams> *s)
 }
 }
 
-int Progress_Ctor(Progress *progress, unsigned int kind)
+Addr Progress_Ctor(Progress *progress, unsigned int kind)
 {
     Task_Ctor((Task *)progress, 0);
     progress->vtable = &Progress_vtable;

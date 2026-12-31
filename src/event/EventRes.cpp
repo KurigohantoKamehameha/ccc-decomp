@@ -134,10 +134,10 @@ void EventModel_SetPath(EventModel *model, const char *path)
     model->state = 1;
 }
 
-int EventModel_Play(EventModel *eventModel)
+Addr EventModel_Play(EventModel *eventModel)
 {
     IfModel_LoadAssets2(eventModel);
-    int r1 = Mob_Play((Mob *)eventModel->obj, -1, 0, 0);
+    Addr r1 = Mob_Play((Mob *)eventModel->obj, -1, 0, 0);
     eventModel->state = 0x3;
     return r1;
 }
@@ -636,7 +636,7 @@ void EventRes_AddEffectFile(EventRes *eventRes, char *name, int id)
     }
 }
 
-void EventRes_AddSoundBank(EventRes *eventRes, int id, int tag)
+void EventRes_AddSoundBank(EventRes *eventRes, Addr id, int tag)
 {
     int i;
     char *cursor;
@@ -663,7 +663,7 @@ void EventRes_AddSoundBank(EventRes *eventRes, int id, int tag)
     }
 }
 
-void EventRes_AddCamBank(EventRes *eventRes, int path, int id)
+void EventRes_AddCamBank(EventRes *eventRes, Addr path, int id)
 {
     if (eventRes->camBankCount < 10) {
         for (int i = 0; i < 10; i++) {
@@ -679,17 +679,17 @@ void EventRes_AddCamBank(EventRes *eventRes, int path, int id)
     }
 }
 
-int EventRes_ClearName(EventRes *eventRes, EventFile *eventFile)
+Addr EventRes_ClearName(EventRes *eventRes, EventFile *eventFile)
 {
-    int result = (Addr)memset(eventFile, 0, 0x80);
+    Addr result = (Addr)memset(eventFile, 0, 0x80);
     eventFile->id = -1;
     eventFile->deferred = 0;
     return result;
 }
 
-int EventRes_CopyName(EventRes *eventRes, EventFile *dest, EventFile *source)
+Addr EventRes_CopyName(EventRes *eventRes, EventFile *dest, EventFile *source)
 {
-    int result = (Addr)memcpy(dest, source, 0x80);
+    Addr result = (Addr)memcpy(dest, source, 0x80);
     dest->deferred = source->deferred;
     dest->id = source->id;
     return result;

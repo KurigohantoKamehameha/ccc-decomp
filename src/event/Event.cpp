@@ -66,7 +66,7 @@ unsigned char Event_IsActive(void)
     return g_ScriptContext.eventActive;
 }
 
-int Event_Get(void)
+Addr Event_Get(void)
 {
     return (Addr)g_Event;
 }
@@ -372,7 +372,7 @@ void Event_ReloadServant(Event *event, int kind)
         int id = actor->id;
         int linkId = actor->linkId;
         int modelVariant = Actor_GetModelVariant(actor);
-        int paramIndex = CharaParam_FindIndex(id);
+        Addr paramIndex = CharaParam_FindIndex(id);
         int level = Chara_GetLevel(actor);
         Vec3WA *position = Actor_BackupPos(actor);
         if (position)
@@ -383,7 +383,7 @@ void Event_ReloadServant(Event *event, int kind)
         int role = -1;
         char *params = 0;
         Chara_ReleaseResources(actor, 1);
-        int charaData = (Addr)CharaData_Find(id);
+        Addr charaData = (Addr)CharaData_Find(id);
         if (charaData)
             CharaData_Free((CharacterData *)charaData);
         if (actorKind == 1) {
@@ -430,7 +430,7 @@ void Event_ReloadServantEx(Event *event, int costume)
         int id = actor->id;
         int linkId = actor->linkId;
         int modelVariant = Actor_GetModelVariant(actor);
-        int paramIndex = CharaParam_FindIndex(id);
+        Addr paramIndex = CharaParam_FindIndex(id);
         int level = Chara_GetLevel(actor);
         int assetFlags = actor->assetFlags;
         Vec3WA *position = Actor_BackupPos(actor);
@@ -442,7 +442,7 @@ void Event_ReloadServantEx(Event *event, int costume)
         int role = -1;
         char *params = 0;
         Chara_ReleaseResources(actor, 1);
-        int charaData = (Addr)CharaData_Find(id);
+        Addr charaData = (Addr)CharaData_Find(id);
         if (charaData)
             CharaData_Free((CharacterData *)charaData);
         switch (actorKind) {
@@ -544,7 +544,7 @@ void Event_PlayCamera(Event *event, int index)
     void *camBank = (void *)EventRes_GetCamBank(event->res, index)->handle;
     if (!camBank)
         return;
-    int anim = (Addr)CamBank_Find((CamBank *)camBank, 0);
+    Addr anim = (Addr)CamBank_Find((CamBank *)camBank, 0);
     if (anim) {
         float zero = 0;
         Vec3WView pos(zero, zero, zero);
@@ -569,7 +569,7 @@ void Event_PlayCameraAt(Event *event, int index, Vec3W *pos, float yaw)
     void *camBank = (void *)EventRes_GetCamBank(event->res, index)->handle;
     if (!camBank)
         return;
-    int anim = (Addr)CamBank_Find((CamBank *)camBank, 0);
+    Addr anim = (Addr)CamBank_Find((CamBank *)camBank, 0);
     if (anim) {
         GameCamera *camera = g_Camera;
         int loops = 0;
@@ -1135,7 +1135,7 @@ void Event_RestoreActors(Event *event)
             int kind = actor->kind;
             int id = actor->id;
             int linkId = actor->linkId;
-            int index = CharaParam_FindIndex(id);
+            Addr index = CharaParam_FindIndex(id);
             int level = Chara_GetLevel(actor);
             Vec3WA *position = Actor_BackupPos(actor);
             if (position)
@@ -1147,7 +1147,7 @@ void Event_RestoreActors(Event *event)
             int slot = -1;
             char *params = 0;
             Chara_ReleaseResources(actor, 1);
-            int data = (Addr)CharaData_Find(id);
+            Addr data = (Addr)CharaData_Find(id);
             if (data)
                 CharaData_Free((CharacterData *)data);
             if (kind == 0) {

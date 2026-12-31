@@ -397,7 +397,7 @@ extern char s_pack_osioki_pak[UNSIZED];
 void Osioki_ReleasePack(Osioki *osioki)
 {
     Pak_Release((Addr)s_pack_osioki_pak);
-    int path = (Addr)Osioki_MakePakPath(osioki, osioki->charaId, 1);
+    Addr path = (Addr)Osioki_MakePakPath(osioki, osioki->charaId, 1);
     if (ObjFile_FindEntry((const char *)path))
         Pak_Release(path);
     Osioki_SetState(&osioki->state, Osioki_Finish_method, 0);
@@ -810,7 +810,7 @@ char *Osioki_MakePakPath(Osioki *osioki, int unused, unsigned char alternate)
 
 void *Osioki_MakeDatPath(Osioki *osioki, int unused)
 {
-    int result = (Addr)Osioki_GetCharaCode(osioki, osioki->charaId);
+    Addr result = (Addr)Osioki_GetCharaCode(osioki, osioki->charaId);
     if (result == 0) {
         return 0;
     }
@@ -821,7 +821,7 @@ void *Osioki_MakeDatPath(Osioki *osioki, int unused)
 
 void *Osioki_MakeTxbPath(Osioki *osioki, int unused)
 {
-    int result = (Addr)Osioki_GetCharaCode(osioki, osioki->charaId);
+    Addr result = (Addr)Osioki_GetCharaCode(osioki, osioki->charaId);
     if (result == 0) {
         return 0;
     }

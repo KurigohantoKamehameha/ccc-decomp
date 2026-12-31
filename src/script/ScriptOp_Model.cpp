@@ -45,7 +45,7 @@ FORCE_INLINE void SetModelF9(Script *script, int *&a, int *&b)
 FORCE_INLINE void StartBoneTween(Script *script, int *&a, Vec3A &from, Vec3A &to, Vec3A &step)
 {
     script->pc = Script_ReadOpOperand(script, script->pc, &a);
-    int model = *a;
+    Addr model = *a;
     int *name = script->pc;
     SkipStringReread(script);
     int *p = script->pc;

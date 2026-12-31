@@ -63,7 +63,7 @@ extern Vec4A D_08A1F7B0;
 int func_08956138(char *);
 }
 
-void Particle_GetForceWorld(int particle, Vec3 *out, float scale)
+void Particle_GetForceWorld(Addr particle, Vec3 *out, float scale)
 {
     Vfpu_Vec3Scale(out, &((Particle *)particle)->force, scale);
 }
@@ -161,7 +161,7 @@ unsigned char Particle_CheckVisiblePoint(Particle *particle, Emitter *emitter, P
 }
 }
 
-unsigned char Particle_GetDepth(int particle, Emitter *emitter, int *matrixArg, float *depth)
+unsigned char Particle_GetDepth(Addr particle, Emitter *emitter, int *matrixArg, float *depth)
 {
     Mat4 *matrix = (Mat4 *)matrixArg;
     Vec4 pos;
@@ -178,7 +178,7 @@ void Particle_DrawQuad(Particle *particle, Emitter *emitter, void *pack)
 {
     unsigned int texCount = 0;
     int m = 0;
-    int matrix;
+    Addr matrix;
     if (particle->texture >= 0) {
         EffectPack_BindTexture((EffectPack *)pack, particle->texture, 0, emitter->textureWrap);
         texCount = 1;
@@ -197,7 +197,7 @@ void Particle_DrawQuad(Particle *particle, Emitter *emitter, void *pack)
     Particle_DrawShape(particle, texCount, particle->node & 0xFFFF, (void *)matrix);
 }
 
-void Particle_DrawPoint(Particle *particle, int emitter, int pack)
+void Particle_DrawPoint(Particle *particle, Addr emitter, Addr pack)
 {
     short texture;
     unsigned int texCount;
@@ -218,7 +218,7 @@ void Particle_DrawPoint(Particle *particle, int emitter, int pack)
     Particle_DrawPointShape((Addr)particle, (int)texCount, particle->node & 0xFFFF);
 }
 
-void Particle_DrawModel(Particle *particle, Emitter *emitter, int arg2)
+void Particle_DrawModel(Particle *particle, Emitter *emitter, Addr arg2)
 {
     ParticlePool_GetMatrix(particle->node);
     if (!particle->model) {
@@ -299,7 +299,7 @@ void Particle_DrawShape(Particle *particle, int mode, int node, void *matrix)
     }
 }
 
-void Particle_DrawPointShape(int particle, int mode, unsigned short node)
+void Particle_DrawPointShape(Addr particle, int mode, unsigned short node)
 {
     ParticleNode *matrix = (ParticleNode *)ParticlePool_GetMatrixOrNull((short)node);
     switch (mode) {
@@ -324,9 +324,9 @@ void Particle_InitBurst(Particle *particle, void *arg1)
     particle->distortV = Random_Float01();
 }
 
-void Particle_InitTrail(int particle, void *arg1)
+void Particle_InitTrail(Addr particle, void *arg1)
 {
-    unsigned int trail;
+    UAddr trail;
     int maxPoints;
     unsigned char pos[12];
     maxPoints = 0x1E;
@@ -400,7 +400,7 @@ void Particle_Clear(Particle *particle)
     particle->parent = -1;
 }
 
-void Particle_Draw(Particle *particle, Emitter *emitter, int pack)
+void Particle_Draw(Particle *particle, Emitter *emitter, Addr pack)
 {
     if (particle->flags & PARTICLE_VISIBLE) {
         switch (emitter->kind) {
@@ -451,7 +451,7 @@ void Particle_BuildQuad(Particle *particle, Emitter *emitter, unsigned int verte
     ((TexColorVertex *)emitter->quads)[vertexIndex + 3].v = 1.0f;
 }
 
-void Particle_DrawBlur(Particle *particle, Emitter *emitter, int arg2)
+void Particle_DrawBlur(Particle *particle, Emitter *emitter, Addr arg2)
 {
     if (!emitter || !particle) {
         return;
@@ -512,7 +512,7 @@ typedef struct EffectKind9Arg {
     float x, y, z, u, v;
 } EffectKind9Arg;
 
-void Particle_DrawKind9(Particle *particle, Emitter *emitter, int arg2)
+void Particle_DrawKind9(Particle *particle, Emitter *emitter, Addr arg2)
 {
     EffectKind9Arg arg;
     float x = 0.0f, y = x, z = y;
@@ -563,7 +563,7 @@ void Particle_DrawKind9(Particle *particle, Emitter *emitter, int arg2)
     }
 }
 
-void Particle_DrawScreen(void *particle, Emitter *emitter, int pack)
+void Particle_DrawScreen(void *particle, Emitter *emitter, Addr pack)
 {
     switch (emitter->kind) {
     case EMITTER_BURST:
@@ -1494,7 +1494,7 @@ FORCE_INLINE void CloseBurst(TexColorVertex *cur, TexColorVertex *vertex)
     cur->color = vertex[1].color;
 }
 
-void Particle_DrawBurst(Particle *particle, Emitter *emitter, int arg2)
+void Particle_DrawBurst(Particle *particle, Emitter *emitter, Addr arg2)
 {
     Mat44A m0, m1, m2, world;
     Vec3 size, pos, screenPos, half;
@@ -1608,7 +1608,7 @@ static inline Vec4 *DepthFade(const Emitter &emitter)
     return emitter.depthFade;
 }
 
-void Particle_DrawKind6(Particle *o, Emitter *emitter, int arg2)
+void Particle_DrawKind6(Particle *o, Emitter *emitter, Addr arg2)
 {
     Vec3 size = o->scale;
     Vec3 scr;
@@ -1664,11 +1664,11 @@ void Particle_DrawKind6(Particle *o, Emitter *emitter, int arg2)
     EffectScreen_DrawDistortion(scr, size, cc, 0);
 }
 
-void Particle_UpdateBlurStub(int arg0)
+void Particle_UpdateBlurStub(Addr arg0)
 {
 }
 
-int Particle_InitModelStub(int arg0, int arg1)
+int Particle_InitModelStub(Addr arg0, int arg1)
 {
     return -1;
 }
@@ -1779,7 +1779,7 @@ unsigned char Particle_CheckVisibleBillboard(
 
 void Particle_InitModel(Particle *particle, void *arg1)
 {
-    int pack;
+    Addr pack;
     void *model;
     particle->state |= PARTICLE_IS_MODEL;
     pack = (Addr)(((Effect *)EffectContext_GetEffect())->pack);
@@ -1806,12 +1806,12 @@ void Particle_PrepareDraw(Particle *particle)
     }
 }
 
-void Particle_GetAttachPos(Particle *particle, Vec3 *out, Emitter *emitter, int unused, int usePrevious)
+void Particle_GetAttachPos(Particle *particle, Vec3 *out, Emitter *emitter, Addr unused, int usePrevious)
 {
     unsigned char mode = (unsigned int)(emitter->flags2 & EMITTER_FOLLOW_MASK) >> 1;
     Effect *effect;
     Vec3 pos;
-    int skeleton;
+    Addr skeleton;
     int attachKind;
     if (!mode) {
         out->x = 0.0f;

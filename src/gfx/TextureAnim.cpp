@@ -1,9 +1,10 @@
+#include "game/addr.h"
 #include "game/key_anim_funcs.h"
 #include "game/particle_globals.h"
 #include "game/texture_anim_funcs.h"
 #include "game/value_anims.h"
 
-void TextureAnim_Init(TextureKeyAnim *textureKeyAnim, int keys)
+void TextureAnim_Init(TextureKeyAnim *textureKeyAnim, Addr keys)
 {
     KeyAnim_Clear((KeyAnim *)textureKeyAnim);
     if (!(keys == 0)) {
@@ -16,7 +17,7 @@ void TextureAnim_Init(TextureKeyAnim *textureKeyAnim, int keys)
     }
 }
 
-void TextureAnim_Update(TextureKeyAnim *textureKeyAnim, int keys)
+void TextureAnim_Update(TextureKeyAnim *textureKeyAnim, Addr keys)
 {
     TextureKey *key = (TextureKey *)KeyAnim_AdvanceStep((KeyAnim *)textureKeyAnim, (void *)keys, 0xC, g_ParticleStep);
     if (!(key == 0)) {

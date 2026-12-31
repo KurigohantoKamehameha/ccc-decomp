@@ -39,7 +39,7 @@ void ReizyuLeo_Close(ReizyuLeo *reizyuLeo)
     g_ReizyuLeo = 0;
 }
 
-int ReizyuLeo_IsOpen(void)
+Addr ReizyuLeo_IsOpen(void)
 {
     return (Addr)g_ReizyuLeo;
 }
@@ -64,10 +64,10 @@ void ReizyuLeo_Draw(ReizyuLeo *leo)
     Layout_Draw(&leo->layout);
 }
 
-int ReizyuLeo_LoadAssets(int reizyu)
+Addr ReizyuLeo_LoadAssets(Addr reizyu)
 {
-    int loaded;
-    int layout;
+    Addr loaded;
+    Addr layout;
 
     Task_Ctor((Task *)reizyu, 0);
     layout = reizyu + 0x50;

@@ -261,15 +261,15 @@ int ItemMenu_CountEquips(ItemMenu *itemMenu)
     return Equip_CountOwned();
 }
 
-int ItemMenu_GetItemAt(int unused, int index, int *count)
+Addr ItemMenu_GetItemAt(Addr unused, int index, int *count)
 {
-    int result = (Addr)Item_GetOwnedInCategory(index, 2, count);
+    Addr result = (Addr)Item_GetOwnedInCategory(index, 2, count);
     return result;
 }
 
-int ItemMenu_GetEquipAt(int unused, int index, int count)
+Addr ItemMenu_GetEquipAt(Addr unused, int index, Addr count)
 {
-    int result = (Addr)Equip_GetOwnedAt(index, (int *)count);
+    Addr result = (Addr)Equip_GetOwnedAt(index, (int *)count);
     return result;
 }
 
@@ -546,7 +546,7 @@ bool ItemMenu_IsState(ScreenState *state, ScreenStateFunc method)
 extern const ScreenStateFunc ItemMenu_LoadPack_method;
 extern StateOf<ItemMenuParams> *ItemMenuState_Ctor(StateOf<ItemMenuParams> *s);
 
-int ItemMenu_Ctor(ItemMenu *menu)
+Addr ItemMenu_Ctor(ItemMenu *menu)
 {
     Task_Ctor((Task *)menu, 0);
     menu->vtable = &ItemMenu_vtable;
@@ -759,7 +759,7 @@ inline int HelpImageOf(int tab)
     return image;
 }
 
-FORCE_INLINE void DrawDetailMpCost(ItemMenu *itemMenu, ItemMenuParams *params, int mp)
+FORCE_INLINE void DrawDetailMpCost(ItemMenu *itemMenu, ItemMenuParams *params, Addr mp)
 {
     if (mp < 0) {
         Layout_ShowPart(&itemMenu->layout, 0x1B, false);
@@ -825,7 +825,7 @@ void ItemMenu_DrawDetail(ItemMenu *itemMenu)
         Surface_SetResource(&itemMenu->icons[0].surface50, icon1);
         Surface_SetResource(&itemMenu->icons[1].surface50, icon2);
     }
-    int mp = 0;
+    Addr mp = 0;
     pos.x = -8.0f;
     pos.y = 0.0f;
     if (itemMenu->tab == 0) {

@@ -19,11 +19,11 @@ extern void func_0896F974(Binder *, unsigned int);
 extern void func_0896E640(void);
 extern int sceKernelDelayThread(unsigned int);
 extern int sceKernelCheckCallback(void);
-extern int func_08972DA0(int, int, int);
-int func_0897AF9C(void *, int, int, long long, long long, int, long long);
+extern int func_08972DA0(int, Addr, Addr);
+int func_0897AF9C(void *, int, Addr, long long, long long, Addr, long long);
 extern int sceUmdGetDriveStat(void);
-int func_089717E4(int, int *);
-int func_08973B44(int, int *);
+int func_089717E4(Addr, int *);
+int func_08973B44(Addr, int *);
 int func_08971000(int, int *);
 void func_08970EB4(void *, int);
 void func_08970BF0(void *);
@@ -98,7 +98,7 @@ void Binder_WaitSwitch(void)
     }
 }
 
-int Binder_GetFileSize(int a, int b)
+int Binder_GetFileSize(Addr a, Addr b)
 {
     Binder *binder = Binder_Get();
     int result = 0;
@@ -114,7 +114,7 @@ int Binder_GetFileSize(int a, int b)
     return result;
 }
 
-int Binder_LoadFile(void *x, int a, long long b, long long c, int d, long long e)
+int Binder_LoadFile(void *x, Addr a, long long b, long long c, Addr d, long long e)
 {
     int result;
     Binder *binder;

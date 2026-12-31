@@ -43,7 +43,7 @@ int Battle_GetCmdMpCost(Battle *battle, int side, int slot)
         int action = BattleCmd_GetSkillSlot(command);
         if (action != -1) {
             BattleUnit *unit = Battle_UnitAt(battle->units, side);
-            int actor = (Addr)unit->actor;
+            Addr actor = (Addr)unit->actor;
             int value = Chara_GetSkill((Actor *)actor, action, 1, 0);
             result = Skill_GetMpCost(value, (Actor *)actor, 0);
         }
@@ -559,7 +559,7 @@ int Battle_HasHouguCmd(int index, unsigned char includeUsed)
     int i = 0;
     BattleSide *sides = battle->side;
     int *commands = sides[index].cmd;
-    unsigned int usedAddress = (UAddr)sides[index].used;
+    UAddr usedAddress = (UAddr)sides[index].used;
     for (; i < 6; ++i, ++commands) {
         if (BattleCmd_IsHougu(*commands) && (includeUsed || !*(unsigned char *)(usedAddress + i))) {
             found = 1;

@@ -1,6 +1,8 @@
 #ifndef GAME_MINIMAP_FUNCS_H
 #define GAME_MINIMAP_FUNCS_H
 
+#include "game/addr.h"
+
 typedef struct Marks Marks;
 typedef struct Minimap Minimap;
 typedef struct MinimapMark MinimapMark;
@@ -18,7 +20,7 @@ int Minimap_Load(MinimapMarks *minimapMarks);
 void Minimap_Release(MinimapMarks *minimapMarks);
 void Minimap_RevealAll(Minimap *minimap, unsigned int area);
 void Minimap_RevealAround(Minimap *m, Vec3 *pos, int area);
-void Minimap_SetEnemyFlag(int marks, int flagId, unsigned char on);
+void Minimap_SetEnemyFlag(Addr marks, int flagId, unsigned char on);
 #ifdef __cplusplus
 }
 #endif

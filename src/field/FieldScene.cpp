@@ -158,7 +158,7 @@ int FieldScene_UpdateClose(int arg0, int arg1, int arg2, int arg3)
     return r0;
 }
 
-void FieldScene_Draw(int fieldScene)
+void FieldScene_Draw(Addr fieldScene)
 {
     int state;
     int current;
@@ -237,7 +237,7 @@ void FieldScene_Unload(FieldScene *fieldScene)
     fieldScene->battle.perfectFlags = 0;
 }
 
-unsigned int *FieldScene_GetPoint(int fieldScene, int index, unsigned int *out)
+unsigned int *FieldScene_GetPoint(Addr fieldScene, int index, unsigned int *out)
 {
     unsigned int *entry;
     unsigned int offset;
@@ -429,12 +429,12 @@ int FieldScene_IsOpen(void *arg0)
     return 1;
 }
 
-void FieldScene_Close(int fieldScene)
+void FieldScene_Close(Addr fieldScene)
 {
     FieldScene_Destroy();
 }
 
-int FieldScene_IsClosed(int arg0)
+int FieldScene_IsClosed(Addr arg0)
 {
     return 1;
 }
@@ -682,7 +682,7 @@ FORCE_INLINE void SetEnemyUnit(FieldScene *fieldScene, Actor *enemy)
     fieldScene->battle.modelVariants[1] = enemy->modelVariant;
     fieldScene->battle.costumes[1] = enemy->variant;
     if (enemy->battleEnemyId != -1) {
-        int r = CharaParam_FindIndex(enemy->battleEnemyId);
+        Addr r = CharaParam_FindIndex(enemy->battleEnemyId);
         enemy->charaId = r;
         Chara_InitParams(enemy, 1, 0, 0);
         int m = (*(int *)&enemy->data);
@@ -1021,7 +1021,7 @@ FORCE_INLINE void ResumeField()
     (*(u32 *)&g_GameState.flags) &= ~GAME_FIELD_SUSPENDED;
     (*(u32 *)&g_GameState.flags) &= ~GAME_BATTLE_PENDING;
     if ((*(u32 *)&g_GameState.flags) & GAME_BATTLE_FADE) {
-        int event;
+        Addr event;
         (*(u32 *)&g_GameState.flags) |= GAME_FIELD_ACTIVE;
         event = Event_Get();
         if (event) {
@@ -1066,7 +1066,7 @@ void FieldScene_SetEnabled(FieldScene *fieldScene, unsigned char enabled, int sk
     if (!FieldTrap_IsPoisonOn())
         FieldStatus_Remove(FIELD_STATUS_POISON);
     if (!FieldTrap_IsZoneOn()) {
-        int bgField = BgField_Get();
+        Addr bgField = BgField_Get();
         if (bgField)
             BgField_DeleteGroundEffect((BgField *)bgField);
     }

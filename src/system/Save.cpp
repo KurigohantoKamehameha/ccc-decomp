@@ -71,7 +71,7 @@ void Save_SetPlayer(int profile)
         chosenProfile = profile;
     }
     g_Save.playerProfile = chosenProfile;
-    int paramIndex = CharaParam_FindIndex(g_Save.playerId);
+    Addr paramIndex = CharaParam_FindIndex(g_Save.playerId);
     MasterParam_Copy((MasterParam *)&g_Save.masterId, paramIndex);
     if (g_Save.equip0Category != -1) {
         Inventory_SetCount(g_Save.equip0Category, g_Save.equip0Id, 1);
@@ -490,7 +490,7 @@ void Save_InitNew(void)
     g_Save.servantId = CHARA_SABER;
     g_Save.servantCostume = 0;
     {
-        unsigned int paramIndex = CharaParam_FindIndex(g_Save.servantId);
+        UAddr paramIndex = CharaParam_FindIndex(g_Save.servantId);
         ServantParam_Copy((ServantParam *)&g_Save.servantParam, paramIndex, -1);
     }
     sprintf(g_Save.familyName, g_DefaultFamilyName);

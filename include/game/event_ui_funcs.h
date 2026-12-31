@@ -1,6 +1,7 @@
 #ifndef GAME_EVENT_UI_FUNCS_H
 #define GAME_EVENT_UI_FUNCS_H
 
+#include "game/addr.h"
 #include "game/bool.h"
 #include "game/screen_state.h"
 
@@ -16,7 +17,7 @@ void *EventUI_Ctor(EventUI *event);
 void EventUI_Draw(EventUI *ui);
 void EventUI_Dtor(EventUI *event, int flags);
 void EventUI_Finish(EventUI *event);
-int EventUI_Get(void);
+Addr EventUI_Get(void);
 int EventUI_GetFinished(EventUI *event);
 int EventUI_GetReady(EventUI *ui);
 int EventUI_IsFinished(void);
@@ -31,7 +32,7 @@ void EventUI_StartClose(EventUI *event);
 void EventUI_StartOpen(EventUI *event, int image, int partImage, int unused);
 void EventUI_StaticInit(void);
 void EventUI_Unload(EventUI *event);
-void EventUI_Update(int eventUi);
+void EventUI_Update(Addr eventUi);
 void EventUI_UpdateClose(EventUI *event);
 void EventUI_UpdateLoading(EventUI *event);
 void EventUI_UpdateMain(void);

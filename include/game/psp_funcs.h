@@ -1,6 +1,8 @@
 #ifndef GAME_PSP_FUNCS_H
 #define GAME_PSP_FUNCS_H
 
+#include "game/addr.h"
+
 typedef struct EffectParam {
     int mask;
     int type;
@@ -87,9 +89,9 @@ void sceGuTexOffset(float, float);
 void sceGuTexProjMapMode(int);
 void sceGuTexScale(float, float);
 void sceGuTexSync(void);
-void sceGuTexWrap(int, int);
+void sceGuTexWrap(Addr, Addr);
 void sceGuViewport(int, int, int, int);
-int sceSsBindSoundData(int, int, int);
+int sceSsBindSoundData(Addr, Addr, Addr);
 int sceSsNoteOff(int, int, int);
 int sceSsNoteOnByTone(int, int, int, int, Tone *);
 int sceSsSetEffectParam(EffectParam *);

@@ -55,7 +55,7 @@ inline static void cmd(int c, int a)
 }
 
 #ifdef CCC_PORT
-static inline unsigned Uncached(const void *p) { return (UAddr)p; }
+static inline UAddr Uncached(const void *p) { return (UAddr)p; }
 #else
 static inline unsigned Uncached(const void *p) { return __builtin_allegrex_ins(0x40000000, (int)p, 0, 29); }
 #endif
@@ -64,7 +64,7 @@ int sceGuStart(int mode, void *list, int size)
 {
     int r;
     int intr;
-    unsigned addr;
+    UAddr addr;
     if (D_08AF2C84.inited == 0)
     {
         D_08AF2C84.ctx = 0;

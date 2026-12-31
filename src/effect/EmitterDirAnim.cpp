@@ -63,7 +63,7 @@ struct O {
     struct Vec3 spread;
 };
 
-void EmitterDirAnim_Update(void *anim, int keys)
+void EmitterDirAnim_Update(void *anim, Addr keys)
 {
     char *current = (char *)KeyAnim_Advance((KeyAnim *)((O *)anim), (void *)keys, 0x1C, g_EffectStep);
     float ratio;

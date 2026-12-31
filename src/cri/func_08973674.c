@@ -1,8 +1,10 @@
+#include "game/addr.h"
+
 typedef struct { int f0, f4; long long f8; unsigned f10, f14; int f18, f1C; } A;
 typedef struct { int f0, f4; long long f8; int f10, f14; int g[2]; } B;
 typedef struct { int f0, f4; long long f8; unsigned long long f10, f18; int f20, f24, f28, f2C, f30, f34; long long f38; } O;
 extern void func_0896F42C(A *); extern int func_08972CB0(int, int, A *, B *, int *, int);
-extern void *memset(void *, int, unsigned);
+extern void *memset(void *, int, UAddr);
 extern void func_08970F40(A *, int *); extern int func_08973368(int, int, int *), func_08970FD4(A *), func_08983CD4(void);
 extern void func_089848EC(int, const char *), func_08970EB4(int, int); extern const char D_08A2225C[];
 int func_08973674(int h, int path, O *o, int *id)

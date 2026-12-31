@@ -249,7 +249,7 @@ void Battle_StartExtraAttack(Battle *battle)
     unit->hitCount = 0;
     unit->damageTotal = 0;
     unit->hitFlags = 0;
-    int foe = ((Addr)unit->foe);
+    Addr foe = ((Addr)unit->foe);
     int count = ++battle->side[battle->extraAttacker].extraAttackCount;
     if (count == 1) {
         battle->stateFlags |= BATTLE_STEP_EXTRA_ATTACK;
@@ -529,7 +529,7 @@ void Battle_StartFoeSkill10(Battle *battle)
     int id = Chara_GetSkill(units[1]->actor, 10, 1, 0);
     if (id != -1) {
         Battle_StartSkill(g_Battle, 1, id);
-        int diff = strcmp(ChaData_Text0(id), ChaData_Text1(id)) != 0;
+        Addr diff = strcmp(ChaData_Text0(id), ChaData_Text1(id)) != 0;
         BattleHud_SetHelpText(battle->hud, (const char *)(Addr)ChaData_Text1(id), (void *)diff);
         for (int i = 0; i < 2; i++) {
             if (battle->hud->GetSlot(i)->state != -1 && battle->hud->GetSlot(i)->chain != -1)
@@ -566,7 +566,7 @@ inline void StartShownSkill(Battle *battle, int skillId, bool isPlayer)
 {
     if (skillId != -1) {
         Battle_StartSkill(g_Battle, isPlayer, skillId);
-        int hasRuby = strcmp(ChaData_Text0(skillId), ChaData_Text1(skillId)) != 0;
+        Addr hasRuby = strcmp(ChaData_Text0(skillId), ChaData_Text1(skillId)) != 0;
         BattleHud *battleHud = battle->hud;
         BattleHud_SetHelpText(battleHud, (const char *)(Addr)ChaData_Text1(skillId), (void *)hasRuby);
         for (int i = 0; i < 2; i++) {
@@ -739,7 +739,7 @@ inline void Miss(Battle *battle)
     GameCamera_SetMode(g_Camera, 0xE, 0);
 }
 
-inline int ActionTimesOf(BattleUnitArray &units, int i)
+inline Addr ActionTimesOf(BattleUnitArray &units, int i)
 {
     BattleUnit *unit = units.At(i);
     return unit->actionTimes;
@@ -2230,7 +2230,7 @@ int Battle_UpdateReturn(Battle *battle)
 {
     int i = 0;
     BattleUnit **units = battle->units;
-    unsigned int cursor = (UAddr)battle;
+    UAddr cursor = (UAddr)battle;
     do {
         int timer = ((TimerView *)cursor)->timer;
         if (timer > 0) {
@@ -2267,7 +2267,7 @@ void Battle_StartFoeHougu(Battle *battle)
     int skillId = Chara_GetSkill(units[1]->actor, 10, 1, 0);
     if (skillId != -1) {
         Battle_StartSkill(g_Battle, 1, skillId);
-        int hasRuby = 0 != strcmp(ChaData_Text0(skillId), ChaData_Text1(skillId));
+        Addr hasRuby = 0 != strcmp(ChaData_Text0(skillId), ChaData_Text1(skillId));
         BattleHud_SetHelpText(battle->hud, (const char *)(Addr)ChaData_Text1(skillId), (void *)hasRuby);
     }
     BattleUnit_StartAction(units[0], 0);

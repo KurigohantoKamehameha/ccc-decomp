@@ -1,7 +1,9 @@
+#include "game/addr.h"
+
 struct Config { int f[10]; };
 struct Pool { char pad00[0x5C]; void *f5C; int f60; struct Config config; void *condition; char f90[0x48]; void *thread; char padDC[0x20]; };
 struct ThreadConfig { void (*run)(void); void *runArg; void (*wake)(void); void *wakeArg; void (*sleep)(void); void *sleepArg; int f18, f1C, f20, f24, f28, f2C, f30; };
-extern void *memset(void *, int, unsigned);
+extern void *memset(void *, int, UAddr);
 extern void *func_0897729C(struct Pool *);
 extern void *criCond_Create(void *, int);
 extern void *func_089853F4(int, int, struct ThreadConfig *);

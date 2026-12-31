@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/field_model_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/mem_funcs.h"
@@ -42,7 +43,7 @@ void PropTable_Destroy(void)
     }
 }
 
-int PropTable_Load(int name, int slot, int a, int b)
+int PropTable_Load(Addr name, int slot, int a, int b)
 {
     char path[0x100];
     sprintf(path, "field_new/%03d/%s.psp.Im", g_GameState.area, name);

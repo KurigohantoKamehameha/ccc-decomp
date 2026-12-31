@@ -255,7 +255,7 @@ void DungeonMenu_DrawHelp(DungeonMenu *menu)
         break;
     }
     case 2: {
-        int id = Master_GetEquipSkill(Actor_FindByKind(ACTOR_KIND_PLAYER), menu->skillRow, 1);
+        Addr id = Master_GetEquipSkill(Actor_FindByKind(ACTOR_KIND_PLAYER), menu->skillRow, 1);
         DungeonMenu_DrawTextAtPart(menu, menu->mob, 0.0f, 0.0f, -1, part, ChaData_Text4(id), -1, 0);
         break;
     }
@@ -338,7 +338,7 @@ int DungeonMenu_CanUseSkill(DungeonMenu *dungeonMenu, int row)
     return DungeonMenu_CanApplyEffect(dungeonMenu, effectOp, target);
 }
 
-int DungeonMenu_IsSkillBlocked(DungeonMenu *dungeonMenu, int skillId)
+int DungeonMenu_IsSkillBlocked(DungeonMenu *dungeonMenu, Addr skillId)
 {
     return Skill_IsBlocked(skillId);
 }
@@ -848,7 +848,7 @@ void DungeonMenu_DrawSkillList(DungeonMenu *dungeonMenu)
         for (int i = 0; i < shownCount; i++) {
             int textColor, iconColor;
             int row = first + i;
-            int id = Master_GetEquipSkill((Actor *)player, row, 1);
+            Addr id = Master_GetEquipSkill((Actor *)player, row, 1);
             int cost = Skill_GetMpCost(id, (Actor *)player, 0);
             int offsetY = 21 * i;
             if (!DungeonMenu_CanUseSkill(dungeonMenu, row)) {

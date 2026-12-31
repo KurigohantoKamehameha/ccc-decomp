@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/script.h"
 #include "game/render_task.h"
 #include "game/render_task_funcs.h"

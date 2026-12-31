@@ -32,7 +32,7 @@
 extern "C" {
 #ifdef CCC_PORT
 int Text_DrawFormatted(float, float, float, float, int, int, int, int, int, int, const char *, int, int, int,
-    unsigned int, int, int, int, int);
+    unsigned int, int, int, Addr, Addr);
 }
 
 // The PSP passes floats and integers separately, so there the order may differ from the function.
@@ -51,7 +51,7 @@ extern void Text_DrawFormatted(float, float, int, int, int, int, int, int, const
 #endif
 extern unsigned int g_PartHasKeyOffset;
 extern unsigned int g_PartResetMatrix;
-int Gfx_DrawPoly(TexColorVertex *, float, float, int, int, int, int, int);
+int Gfx_DrawPoly(TexColorVertex *, float, float, Addr, int, int, int, int);
 int Gfx_DrawTriangle(float, float, TexColorVertex *, int, int, int, int, int);
 int Gfx_DrawTiledImage(float, float, TexColorVertex *, int, int, int, int, int);
 void Gfx_SetRecolorGray(void);
@@ -186,7 +186,7 @@ template <class T> struct R {
     R(T *q) : p(q) {}
 };
 
-void Layout_SetVar(Layout *layout, int var, int value)
+void Layout_SetVar(Layout *layout, int var, Addr value)
 {
     if (var >= 0) {
         LayoutRes *res = LayoutRes_Find(layout->resourceId);
@@ -311,19 +311,19 @@ void Layout_ShowPartNamed(Layout *layout, const char *name, bool show)
     Layout_ShowPart(layout, Layout_FindPart(layout, name), show);
 }
 
-int Layout_SetPart(Layout *layout, int part, int image)
+int Layout_SetPart(Layout *layout, Addr part, Addr image)
 {
     if (part < 0)
         return 0;
     return Layout_SetMobPart(layout, part, image);
 }
 
-int Layout_SetPartNamed(Layout *layout, const char *name, int image)
+int Layout_SetPartNamed(Layout *layout, const char *name, Addr image)
 {
     return Layout_SetPart(layout, Layout_FindPart(layout, name), image);
 }
 
-int Layout_SetPartSlot(Layout *layout, int part, int image, int index)
+int Layout_SetPartSlot(Layout *layout, Addr part, int image, int index)
 {
     if (part < 0)
         return 0;
@@ -335,7 +335,7 @@ int Layout_SetPartSlotNamed(Layout *layout, const char *name, int image, int ind
     return Layout_SetPartSlot(layout, Layout_FindPart(layout, name), image, index);
 }
 
-int Layout_ClearPartImage(Layout *layout, int part)
+int Layout_ClearPartImage(Layout *layout, Addr part)
 {
     if (part < 0)
         return 0;
@@ -348,7 +348,7 @@ int Layout_ClearPartImageNamed(Layout *layout, const char *name)
     return Layout_ClearPartImage(layout, Layout_FindPart(layout, name));
 }
 
-int Layout_SetPartImage(Layout *layout, int part, int image)
+int Layout_SetPartImage(Layout *layout, Addr part, int image)
 {
     if (part < 0)
         return 0;
@@ -361,7 +361,7 @@ int Layout_SetPartImageNamed(Layout *layout, const char *name, int image)
     return Layout_SetPartImage(layout, Layout_FindPart(layout, name), image);
 }
 
-int Layout_GetPartImage(Layout *layout, int part, int *image)
+int Layout_GetPartImage(Layout *layout, Addr part, int *image)
 {
     if (part < 0)
         return 0;
@@ -373,7 +373,7 @@ int Layout_GetPartImageNamed(Layout *layout, const char *name, int *image)
     return Layout_GetPartImage(layout, Layout_FindPart(layout, name), image);
 }
 
-int Layout_SetPartOffset(Layout *layout, int part, const Vec2 *offset)
+int Layout_SetPartOffset(Layout *layout, Addr part, const Vec2 *offset)
 {
     Vec3W offset3;
     offset3.x = offset->x;
@@ -384,13 +384,13 @@ int Layout_SetPartOffset(Layout *layout, int part, const Vec2 *offset)
 
 int Layout_SetPartOffsetNamed(Layout *layout, const char *name, const Vec2 *offset)
 {
-    int part = Layout_FindPart(layout, name);
+    Addr part = Layout_FindPart(layout, name);
     if (part < 0)
         return 0;
     return Layout_SetPartOffset(layout, part, offset);
 }
 
-int Layout_SetPartOffset3(Layout *layout, int part, const Vec3W *offset)
+int Layout_SetPartOffset3(Layout *layout, Addr part, const Vec3W *offset)
 {
     LayoutPart *layoutPart = Layout_GetPartInfo(layout, part);
     if (!layoutPart)
@@ -406,7 +406,7 @@ int Layout_GetPartOffset3Named(Layout *layout, const char *name, Vec3W *offset)
     return Layout_GetPartOffset3(layout, Layout_FindPart(layout, name), offset);
 }
 
-int Layout_GetPartOffset3(Layout *layout, int part, Vec3W *offset)
+int Layout_GetPartOffset3(Layout *layout, Addr part, Vec3W *offset)
 {
     LayoutPart *layoutPart = Layout_GetPartInfo(layout, part);
     if (layoutPart) {
@@ -421,7 +421,7 @@ void Layout_ResetPartOffsetNamed(Layout *layout, const char *name)
     Layout_ResetPartOffset(layout, Layout_FindPart(layout, name));
 }
 
-void Layout_ResetPartOffset(Layout *layout, int part)
+void Layout_ResetPartOffset(Layout *layout, Addr part)
 {
     Vec3W zero;
     zero.x = 0.0f;
@@ -440,7 +440,7 @@ void Layout_SetAllPartOffsets(Layout *layout, const Vec2 *offset)
         Layout_SetPartOffset(layout, i, offset);
 }
 
-extern "C" void Layout_SetPartFlags(Layout *layout, int part, unsigned int flags)
+extern "C" void Layout_SetPartFlags(Layout *layout, Addr part, unsigned int flags)
 {
     LayoutPart *layoutPart = Layout_GetPartInfo(layout, part);
     if (layoutPart) {
@@ -459,7 +459,7 @@ void Layout_SetPartFlagsNamed(Layout *layout, const char *name, unsigned int fla
     Layout_SetPartFlags(layout, Layout_FindPart(layout, name), flags);
 }
 
-extern "C" void Layout_ClearPartFlags(Layout *layout, int part, unsigned int flags)
+extern "C" void Layout_ClearPartFlags(Layout *layout, Addr part, unsigned int flags)
 {
     LayoutPart *layoutPart = Layout_GetPartInfo(layout, part);
     if (layoutPart) {
@@ -473,7 +473,7 @@ extern "C" void Layout_ClearPartFlags(Layout *layout, int part, unsigned int fla
     }
 }
 
-int Layout_HasPartFlags(Layout *layout, int part, unsigned int flags)
+int Layout_HasPartFlags(Layout *layout, Addr part, unsigned int flags)
 {
     LayoutPart *layoutPart = Layout_GetPartInfoConst(layout, part);
     if (!layoutPart)
@@ -481,7 +481,7 @@ int Layout_HasPartFlags(Layout *layout, int part, unsigned int flags)
     return (layoutPart->flags & flags) != 0;
 }
 
-void Layout_ReadPartPos3(Layout *layout, int part, Vec4 *pos)
+void Layout_ReadPartPos3(Layout *layout, Addr part, Vec4 *pos)
 {
     if (!layout->mob)
         return;
@@ -490,7 +490,7 @@ void Layout_ReadPartPos3(Layout *layout, int part, Vec4 *pos)
     Mob_GetPartPos(layout->mob->layout, part, pos);
 }
 
-void Layout_GetPartPos3(Layout *layout, int part, Vec4 *pos)
+void Layout_GetPartPos3(Layout *layout, Addr part, Vec4 *pos)
 {
     if (!layout->mob)
         return;
@@ -499,7 +499,7 @@ void Layout_GetPartPos3(Layout *layout, int part, Vec4 *pos)
     Mob_GetPartPos(layout->mob->layout, part, pos);
 }
 
-void Layout_GetPartPos(Layout *layout, int part, Vec2 *pos)
+void Layout_GetPartPos(Layout *layout, Addr part, Vec2 *pos)
 {
     Vec4 pos3;
     if (!layout->mob || part < 0)
@@ -509,7 +509,7 @@ void Layout_GetPartPos(Layout *layout, int part, Vec2 *pos)
     pos->y = pos3.y;
 }
 
-void Layout_SetPartPos(Layout *layout, int part, const Vec2 *pos)
+void Layout_SetPartPos(Layout *layout, Addr part, const Vec2 *pos)
 {
     Vec4 pos3;
     pos3.x = pos->x;
@@ -518,14 +518,14 @@ void Layout_SetPartPos(Layout *layout, int part, const Vec2 *pos)
     Layout_SetPartPos3(layout, part, &pos3);
 }
 
-void Layout_SetPartPos3(Layout *layout, int part, const Vec4 *pos)
+void Layout_SetPartPos3(Layout *layout, Addr part, const Vec4 *pos)
 {
     if (!layout->mob)
         return;
     Mob_SetPartPos(layout->mob->layout, part, pos);
 }
 
-void Layout_BindSwapX(Layout *layout, int first, int second)
+void Layout_BindSwapX(Layout *layout, Addr first, Addr second)
 {
     if (layout->mob && first >= 0 && second >= 0) {
         LayoutBind *layoutBind = Layout_FindFreeBind(layout);
@@ -537,7 +537,7 @@ void Layout_BindSwapX(Layout *layout, int first, int second)
     }
 }
 
-void Layout_BindSwapMatrix(Layout *layout, int first, int second)
+void Layout_BindSwapMatrix(Layout *layout, Addr first, Addr second)
 {
     if (layout->mob && first >= 0 && second >= 0) {
         LayoutBind *layoutBind = Layout_FindFreeBind(layout);
@@ -549,7 +549,7 @@ void Layout_BindSwapMatrix(Layout *layout, int first, int second)
     }
 }
 
-void Layout_BindSwapAlpha(Layout *layout, int first, int second)
+void Layout_BindSwapAlpha(Layout *layout, Addr first, Addr second)
 {
     if (layout->mob && first >= 0 && second >= 0) {
         LayoutBind *layoutBind = Layout_FindFreeBind(layout);
@@ -568,7 +568,7 @@ void Layout_ResetParts(Layout *layout)
     memset(layout->binds, -1, layout->partCount * sizeof(LayoutBind));
 }
 
-LayoutColor Layout_GetPartColor(Layout *layout, int part)
+LayoutColor Layout_GetPartColor(Layout *layout, Addr part)
 {
     Mob *mob = layout->mob;
     if (mob && part >= 0 && layout->motion >= 0)
@@ -585,7 +585,7 @@ LayoutColor Layout_GetPartColorNamed(Layout *layout, const char *name)
     return Layout_GetPartColor(layout, Layout_FindPart(layout, name));
 }
 
-void Layout_SetPartColor(Layout *layout, int part, LayoutColor color)
+void Layout_SetPartColor(Layout *layout, Addr part, LayoutColor color)
 {
     Mob *mob = layout->mob;
     if (mob)
@@ -597,7 +597,7 @@ void Layout_SetPartColorNamed(Layout *layout, const char *name, LayoutColor colo
     Layout_SetPartColor(layout, Layout_FindPart(layout, name), color);
 }
 
-void Layout_SetPartRgb(Layout *layout, int part, LayoutColor rgb)
+void Layout_SetPartRgb(Layout *layout, Addr part, LayoutColor rgb)
 {
     if (part >= 0) {
         LayoutColor color = Layout_GetPartColor(layout, part);
@@ -613,7 +613,7 @@ void Layout_SetPartRgbNamed(Layout *layout, const char *name, LayoutColor rgb)
     Layout_SetPartRgb(layout, Layout_FindPart(layout, name), rgb);
 }
 
-void Layout_SetPartAlpha(Layout *layout, int part, LayoutColor alpha)
+void Layout_SetPartAlpha(Layout *layout, Addr part, LayoutColor alpha)
 {
     if (layout->mob) {
         LayoutColor color = Layout_GetPartColor(layout, part);
@@ -627,7 +627,7 @@ void Layout_SetPartAlphaNamed(Layout *layout, const char *name, LayoutColor alph
     Layout_SetPartAlpha(layout, Layout_FindPart(layout, name), alpha);
 }
 
-void Layout_MulPartAlpha(Layout *layout, int part, LayoutColor alpha)
+void Layout_MulPartAlpha(Layout *layout, Addr part, LayoutColor alpha)
 {
     if (layout->mob) {
         LayoutColor color = Layout_GetPartColor(layout, part);
@@ -640,7 +640,7 @@ void Layout_MulPartAlpha(Layout *layout, int part, LayoutColor alpha)
     }
 }
 
-void Layout_OverridePartRgb(Layout *layout, int part, LayoutColor target)
+void Layout_OverridePartRgb(Layout *layout, Addr part, LayoutColor target)
 {
     LayoutPart *layoutPart = Layout_GetPartInfo(layout, part);
     if (layoutPart) {
@@ -652,7 +652,7 @@ void Layout_OverridePartRgb(Layout *layout, int part, LayoutColor target)
     }
 }
 
-LayoutColor Layout_GetPartRgbOverride(Layout *layout, int part)
+LayoutColor Layout_GetPartRgbOverride(Layout *layout, Addr part)
 {
     LayoutColor color = {0};
     if (!Layout_HasPartFlags(layout, part, g_PartOverrideRgb))
@@ -664,7 +664,7 @@ LayoutColor Layout_GetPartRgbOverride(Layout *layout, int part)
     return color;
 }
 
-void Layout_OverridePartColor(Layout *layout, int part, LayoutColor target)
+void Layout_OverridePartColor(Layout *layout, Addr part, LayoutColor target)
 {
     LayoutPart *layoutPart = Layout_GetPartInfo(layout, part);
     if (layoutPart) {
@@ -681,7 +681,7 @@ void Layout_OverridePartColorNamed(Layout *layout, const char *name, LayoutColor
     Layout_OverridePartColor(layout, Layout_FindPart(layout, name), target);
 }
 
-void Layout_ClearPartColorOverride(Layout *layout, int part)
+void Layout_ClearPartColorOverride(Layout *layout, Addr part)
 {
     if (!Layout_GetPartInfo(layout, part))
         return;
@@ -693,7 +693,7 @@ void Layout_ClearPartColorOverrideNamed(Layout *layout, const char *name)
     Layout_ClearPartColorOverride(layout, Layout_FindPart(layout, name));
 }
 
-void Layout_SetPartPulseStep(Layout *layout, int part, int step)
+void Layout_SetPartPulseStep(Layout *layout, Addr part, int step)
 {
     LayoutPart *layoutPart = Layout_GetPartInfo(layout, part);
     if (layoutPart) {
@@ -744,7 +744,7 @@ int Layout_IsFadedOut(Layout *layout)
     return Layout_HasFlags(layout, g_LayoutFadedOut);
 }
 
-void Layout_SetPartPriority(Layout *layout, int part, int priority)
+void Layout_SetPartPriority(Layout *layout, Addr part, int priority)
 {
     if (part < 0)
         return;
@@ -758,7 +758,7 @@ void Layout_SetPartPriorityNamed(Layout *layout, const char *name, int priority)
     Layout_SetPartPriority(layout, Layout_FindPart(layout, name), priority);
 }
 
-int Layout_GetPartPriority(Layout *layout, int part)
+int Layout_GetPartPriority(Layout *layout, Addr part)
 {
     if (part < 0 || !layout->mob)
         return -1;
@@ -880,7 +880,7 @@ void Layout_RestorePriorities(Layout *layout)
     Mob_RestorePriorities(layout->mob->layout);
 }
 
-LayoutPart *Layout_GetPartInfoConst(Layout *layout, int part)
+LayoutPart *Layout_GetPartInfoConst(Layout *layout, Addr part)
 {
     LayoutPart *parts = layout->parts;
     if (parts && part >= 0 && part < layout->partCount)
@@ -895,7 +895,7 @@ int Layout_FindPartIndex(Layout *layout, const char *name)
     return Mob_FindPart(layout->mob->layout, name);
 }
 
-int Layout_FindPart(Layout *layout, const char *name)
+Addr Layout_FindPart(Layout *layout, const char *name)
 {
     if (!layout->mob)
         return -1;
@@ -916,7 +916,7 @@ Script *Layout_GetScriptConst(Layout *layout)
     return layout->mob->layout;
 }
 
-MobPart *Layout_GetPart(Layout *layout, int part)
+MobPart *Layout_GetPart(Layout *layout, Addr part)
 {
     if (!layout->mob)
         return 0;
@@ -936,7 +936,7 @@ Mob *Layout_GetMob(Layout *layout)
     return layout->mob;
 }
 
-LayoutPart *Layout_GetPartInfo(Layout *layout, int part)
+LayoutPart *Layout_GetPartInfo(Layout *layout, Addr part)
 {
     LayoutPart *parts = layout->parts;
     if (parts && part >= 0 && part < layout->partCount)
@@ -1182,7 +1182,7 @@ int Layout_SetScriptFrame(Layout *layout, int bank)
     return 1;
 }
 
-int Layout_SetMobPart(Layout *layout, int part, int image)
+int Layout_SetMobPart(Layout *layout, Addr part, Addr image)
 {
     if (layout->mob) {
         Script *script = layout->mob->layout;
@@ -1195,7 +1195,7 @@ int Layout_SetMobPart(Layout *layout, int part, int image)
     return 0;
 }
 
-int Layout_SetMobPartSlot(Layout *layout, int part, int image, int index)
+int Layout_SetMobPartSlot(Layout *layout, Addr part, int image, int index)
 {
     if (layout->mob) {
         Script *script = layout->mob->layout;
@@ -1208,7 +1208,7 @@ int Layout_SetMobPartSlot(Layout *layout, int part, int image, int index)
     return 0;
 }
 
-void Layout_SetMobPartImage(Layout *layout, int part, int image)
+void Layout_SetMobPartImage(Layout *layout, Addr part, int image)
 {
     if (!layout->mob)
         return;
@@ -1738,7 +1738,7 @@ int Layout_DrawPart(MobLayout *layout, MobPart *part, int color, int index, floa
     return 1;
 }
 
-extern bool Layout_ShowPartImage(Layout *layout, int part, bool show)
+extern bool Layout_ShowPartImage(Layout *layout, Addr part, bool show)
 {
     LayoutPart *p = Layout_GetPartInfo(layout, part);
     if (!p)
@@ -1750,7 +1750,7 @@ extern bool Layout_ShowPartImage(Layout *layout, int part, bool show)
     return true;
 }
 
-extern bool Layout_ShowPart(Layout *layout, int part, bool show)
+extern bool Layout_ShowPart(Layout *layout, Addr part, bool show)
 {
     MobPart *task = Layout_GetPart(layout, part);
     if (!task)
@@ -1767,7 +1767,7 @@ static inline Pos2W Scaled(const Vec2A &v, float factor)
     return Vfpu_Vec2Scale(&v, factor);
 }
 
-void Layout_SetPartScale(Layout *layout, int part, const Vec2A *scale)
+void Layout_SetPartScale(Layout *layout, Addr part, const Vec2A *scale)
 {
     if (layout->mob) {
         Script *script = layout->mob->layout;
@@ -1784,7 +1784,7 @@ inline Pos2W operator+(const Pos2W &a, const Pos2W &b)
 extern void Layout_DrawTextNamed(Layout *layout, const char *part, const Vec2 *size, const char *text,
     const Vec2 *offset, int limit, unsigned int priority, unsigned int color, bool tint)
 {
-    int index = Layout_FindPart(layout, part);
+    Addr index = Layout_FindPart(layout, part);
     if (index < 0) {
         return;
     }

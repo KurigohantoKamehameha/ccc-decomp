@@ -1,6 +1,8 @@
 #ifndef GAME_ACTOR_CALLBACK_FUNCS_H
 #define GAME_ACTOR_CALLBACK_FUNCS_H
 
+#include "game/addr.h"
+
 typedef struct Actor Actor;
 typedef struct ActorCallback ActorCallback;
 
@@ -11,7 +13,7 @@ void ActorCallback_Call(ActorCallback *callback, int arg1, int arg2, int arg3, i
 void ActorCallback_Clear(ActorCallback *callback);
 ActorCallback *ActorCallback_Ctor(ActorCallback *callback);
 void ActorCallback_Dtor(ActorCallback *callback, int f);
-void ActorCallback_Set(ActorCallback *callback, Actor *owner, int handler);
+void ActorCallback_Set(ActorCallback *callback, Actor *owner, Addr handler);
 #ifdef __cplusplus
 }
 #endif

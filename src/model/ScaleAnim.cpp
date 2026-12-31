@@ -9,7 +9,7 @@
 #include "game/vfpu_funcs.h"
 #include "game/key_anim.h"
 
-void ScaleAnim_Init(ScaleKeyAnim *scaleKeyAnim, int keys, int each)
+void ScaleAnim_Init(ScaleKeyAnim *scaleKeyAnim, Addr keys, int each)
 {
     VecKey *firstKey;
     KeyAnim_Clear((KeyAnim *)scaleKeyAnim);
@@ -57,7 +57,7 @@ void ScaleAnim_Interpolate(
     }
 }
 
-void ScaleAnim_Update(ScaleKeyAnim *scaleKeyAnim, int keys)
+void ScaleAnim_Update(ScaleKeyAnim *scaleKeyAnim, Addr keys)
 {
     void *key = KeyAnim_Advance((KeyAnim *)scaleKeyAnim, (void *)keys, 0x14, g_ParticleStep);
     float ratio;

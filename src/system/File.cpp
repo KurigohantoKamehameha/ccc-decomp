@@ -30,12 +30,12 @@ void func_0897C300(void *, int *);
 void func_0896E640(void);
 void sceKernelDelayThread(int);
 void sceKernelCheckCallback(void);
-extern int func_08984870(int, int, int);
+extern Addr func_08984870(int, int, int);
 #ifdef CCC_PORT
 void Psp_LogError(const char *text);
 #endif
-void func_0897C370(int, long long *);
-extern void func_0897C1E8(int);
+void func_0897C370(Addr, long long *);
+extern void func_0897C1E8(Addr);
 }
 
 typedef struct Hdr {
@@ -43,7 +43,7 @@ typedef struct Hdr {
     int size;
 } Hdr;
 
-const void *Chunk_Find(void *blockArg, int id)
+const void *Chunk_Find(void *blockArg, Addr id)
 {
     FileRef *block = (FileRef *)blockArg;
     FileRef *blk;
@@ -209,7 +209,7 @@ void File_DecodeText(int format, int a, int b)
 #endif
 }
 
-int File_ReadAsync(int fd, const char *name, int buffer, int offset, unsigned int size, int wait)
+int File_ReadAsync(Addr fd, const char *name, Addr buffer, int offset, unsigned int size, int wait)
 {
     char buf[256];
     long long readSize;
@@ -230,7 +230,7 @@ int File_ReadAsync(int fd, const char *name, int buffer, int offset, unsigned in
     return (int)readSize;
 }
 
-int File_GetReadSize(int loader)
+int File_GetReadSize(Addr loader)
 {
     long long readSize;
     int state;
@@ -242,7 +242,7 @@ int File_GetReadSize(int loader)
     return -1;
 }
 
-void File_WaitClose(int loader)
+void File_WaitClose(Addr loader)
 {
     func_0897C1E8(loader);
     for (;;) {
@@ -257,7 +257,7 @@ void File_WaitClose(int loader)
 
 typedef int (*Fn)(int);
 
-int File_PickHeap(int heap, int path)
+int File_PickHeap(int heap, Addr path)
 {
     if (heap == -1) {
         heap = HEAP_GAME;

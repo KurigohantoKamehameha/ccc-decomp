@@ -8,7 +8,7 @@
 
 void EffectList_Create(unsigned int *effectList, int count)
 {
-    unsigned int effects;
+    UAddr effects;
 
     effects = (UAddr)EffectHeap_New(count * 0x170);
     *effectList = effects;
@@ -177,7 +177,7 @@ static inline int Busy(Effect *effect)
     return busy;
 }
 
-Effect *EffectList_New(EffectList *effectList, int data, int list, int pack, int flag)
+Effect *EffectList_New(EffectList *effectList, Addr data, Addr list, Addr pack, int flag)
 {
     int i;
     if (effectList->used < effectList->count) {

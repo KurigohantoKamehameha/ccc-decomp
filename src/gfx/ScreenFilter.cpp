@@ -21,7 +21,7 @@ void ScreenFilter_Clear(void)
     (Addr) memset(&g_ScreenFilter, 0, 0x38);
 }
 
-void ScreenFilter_Set(int src)
+void ScreenFilter_Set(Addr src)
 {
     memcpy(&g_ScreenFilter, (const void *)src, 0x38);
 }
@@ -52,7 +52,7 @@ void ScreenFilter_Draw(ScreenFilter *screenFilter)
     if (!screenFilter->enabled) {
         return;
     }
-    int savedStatus = (Addr)sceGuGetAllStatus();
+    Addr savedStatus = (Addr)sceGuGetAllStatus();
     sceGuEnable(GU_DITHER);
     sceGuDisable(GU_STENCIL_TEST);
     sceGuDisable(GU_DEPTH_TEST);

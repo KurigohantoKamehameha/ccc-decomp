@@ -1,6 +1,8 @@
 #ifndef GAME_DUNGEON_MENU_FUNCS_H
 #define GAME_DUNGEON_MENU_FUNCS_H
 
+#include "game/addr.h"
+
 typedef struct DungeonMenu DungeonMenu;
 typedef struct Mob Mob;
 
@@ -21,7 +23,7 @@ void DungeonMenu_Dtor(DungeonMenu *dungeonMenu, int flags);
 int DungeonMenu_IsBlockedByFlag3E(int category, int id);
 int DungeonMenu_IsBlockedByFlag42(int category, int id);
 int DungeonMenu_IsItemBlocked(DungeonMenu *dungeonMenu, int category, int id);
-int DungeonMenu_IsSkillBlocked(DungeonMenu *dungeonMenu, int skillId);
+int DungeonMenu_IsSkillBlocked(DungeonMenu *dungeonMenu, Addr skillId);
 void DungeonMenu_Open(void);
 void DungeonMenu_ScrollList(DungeonMenu *menu, int index);
 void DungeonMenu_SetArea(int area, int f194);

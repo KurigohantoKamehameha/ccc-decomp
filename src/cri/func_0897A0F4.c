@@ -1,3 +1,5 @@
+#include "game/addr.h"
+
 extern int strlen(const char *);
 
 int func_0897A0F4(const char *path)

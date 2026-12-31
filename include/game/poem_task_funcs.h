@@ -1,6 +1,7 @@
 #ifndef GAME_POEM_TASK_FUNCS_H
 #define GAME_POEM_TASK_FUNCS_H
 
+#include "game/addr.h"
 #include "game/bool.h"
 #include "game/screen_state.h"
 
@@ -11,7 +12,7 @@ typedef struct Vec2W Vec2W;
 extern "C" {
 #endif
 void PoemTask_CallState(const void *state, PoemTask *poemTask);
-int PoemTask_Ctor(PoemTask *poemTask);
+Addr PoemTask_Ctor(PoemTask *poemTask);
 void PoemTask_Draw(PoemTask *poemTask);
 void PoemTask_Dtor(PoemTask *s, unsigned int flags);
 Vec2W PoemTask_GetLightPos(char *poemTask);

@@ -1,6 +1,7 @@
 #ifndef GAME_GALLERY_FUNCS_H
 #define GAME_GALLERY_FUNCS_H
 
+#include "game/addr.h"
 #include "game/bool.h"
 #include "game/screen_state.h"
 
@@ -13,15 +14,15 @@ typedef struct GalleryScreenParams GalleryScreenParams;
 extern "C" {
 #endif
 void Gallery_CallState(const void *state, GalleryScreen *galleryScreen);
-unsigned int Gallery_CheckEntryFlags(unsigned int unused, GalleryPart *entry);
+unsigned int Gallery_CheckEntryFlags(UAddr unused, GalleryPart *entry);
 void Gallery_Close(void);
-int Gallery_Ctor(GalleryScreen *screen);
+Addr Gallery_Ctor(GalleryScreen *screen);
 void Gallery_Draw(GalleryScreen *screen);
 void Gallery_Dtor(GalleryScreen *screen, int flags);
 void Gallery_Finish(GalleryScreen *screen);
-int Gallery_GetEntry(int gallery, unsigned int kind, int index);
-int Gallery_GetEntryMovie(int gallery, int kind, int index);
-int Gallery_GetEntryPath(int gallery, int category, int index);
+Addr Gallery_GetEntry(Addr gallery, unsigned int kind, int index);
+int Gallery_GetEntryMovie(Addr gallery, int kind, int index);
+Addr Gallery_GetEntryPath(Addr gallery, int category, int index);
 int Gallery_GetPageTable(GalleryScreen *galleryScreen, int kind, GalleryPart **list, int *count);
 int Gallery_IsDone(void);
 unsigned int Gallery_IsEntryAlwaysShown(GalleryScreen *gallery, int kind, int index);

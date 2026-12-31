@@ -70,11 +70,11 @@ template <class T> struct V {
     V(T x) : v(x) {}
 };
 
-int ParticlePool_New(int spawn)
+int ParticlePool_New(Addr spawn)
 {
     V<int> holder(spawn);
     Particle *particle = ParticlePool_Take(holder.v);
-    int spawnPtr = holder.v;
+    Addr spawnPtr = holder.v;
     if (particle) {
         if (Particle_Setup(particle, (ParticleSpawn *)spawnPtr))
             return particle->node;
@@ -88,7 +88,7 @@ void ParticlePool_Free(int index)
     ParticlePool_FreeIndex(((index << 16) >> 16));
 }
 
-int ParticlePool_Get(int index)
+Addr ParticlePool_Get(int index)
 {
     if ((short)index >= 0 && (short)index < g_ParticlePool.capacity) {
         return (Addr)g_ParticlePool.items + ((short)index * sizeof(Particle));
@@ -96,10 +96,10 @@ int ParticlePool_Get(int index)
     return 0;
 }
 
-int ParticlePool_GetMatrixOrNull(int index)
+Addr ParticlePool_GetMatrixOrNull(int index)
 {
-    int result;
-    int matrix = ParticlePool_GetMatrix(((index << 16) >> 16));
+    Addr result;
+    Addr matrix = ParticlePool_GetMatrix(((index << 16) >> 16));
     if (matrix != 0) {
         result = matrix;
     } else {
@@ -108,10 +108,10 @@ int ParticlePool_GetMatrixOrNull(int index)
     return result;
 }
 
-int ParticlePool_GetColor(short index)
+Addr ParticlePool_GetColor(short index)
 {
-    int matrix;
-    int result;
+    Addr matrix;
+    Addr result;
 
     matrix = ParticlePool_GetMatrix(index);
     result = 0;
@@ -137,7 +137,7 @@ void ParticlePool_FreeParticle(Particle *particle)
         holder.p->count--;
 }
 
-char *ParticlePool_Init(int base, int capacity)
+char *ParticlePool_Init(Addr base, int capacity)
 {
     int i;
     int size;
@@ -149,7 +149,7 @@ char *ParticlePool_Init(int base, int capacity)
     return (char *)g_ParticleNodes + size;
 }
 
-int ParticlePool_GetMatrix(int index)
+Addr ParticlePool_GetMatrix(int index)
 {
     short slot = index;
     if (slot < 0) {

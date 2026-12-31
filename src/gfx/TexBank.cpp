@@ -86,7 +86,7 @@ void *TexBank_New(int id, int count)
     if (entry == 0) {
         return 0;
     }
-    int textures = __vec_new(0, count, 0x18, (void *)TexRef_Ctor);
+    Addr textures = __vec_new(0, count, 0x18, (void *)TexRef_Ctor);
     entry->textures = (void *)textures;
     entry->id = id;
     entry->count = count;
@@ -104,7 +104,7 @@ void TexBank_Free(int id)
 
 unsigned int TexBank_Load(char *name, int id, unsigned int flags)
 {
-    int new_var;
+    Addr new_var;
     short new_var2;
     void *existing;
     int *entry;
@@ -160,11 +160,11 @@ void TexBank_DeleteResource(Texture *texture)
     Edram_Delete(texture);
 }
 
-int TexBank_GetResourceSize(Texture *texture)
+Addr TexBank_GetResourceSize(Texture *texture)
 {
     if (!texture)
         return 0;
-    int totalSize = Size_Align16OrFail(0x10);
+    Addr totalSize = Size_Align16OrFail(0x10);
     totalSize += Size_Align16OrFail(texture->imageCount * 0x20);
     for (int i = 0; i < texture->imageCount; i++)
         totalSize += Size_Align16OrFail(texture->image[i].size);

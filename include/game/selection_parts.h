@@ -1,6 +1,7 @@
 #ifndef GAME_SELECTION_PARTS_H
 #define GAME_SELECTION_PARTS_H
 
+#include "game/addr.h"
 #include "game/layout_funcs.h"
 
 extern int g_ShopBgParts[3], g_ShopMenuFontParts[3];
@@ -22,9 +23,9 @@ typedef struct SelectScreen {
 
 static inline void BindPart(SelectScreen *s, const int *ids, int slot, int index)
 {
-    int id = ids[index];
-    int a = Layout_FindPart((Layout *)s->layout, (const char *)ids[slot]);
-    int b = Layout_FindPart((Layout *)s->layout, (const char *)id);
+    Addr id = ids[index];
+    Addr a = Layout_FindPart((Layout *)s->layout, (const char *)ids[slot]);
+    Addr b = Layout_FindPart((Layout *)s->layout, (const char *)id);
     Layout_BindSwapX((Layout *)s->layout, a, b);
 }
 

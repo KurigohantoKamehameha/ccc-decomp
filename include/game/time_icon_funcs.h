@@ -1,6 +1,7 @@
 #ifndef GAME_TIME_ICON_FUNCS_H
 #define GAME_TIME_ICON_FUNCS_H
 
+#include "game/addr.h"
 #include "game/bool.h"
 
 typedef struct TimeIcon TimeIcon;
@@ -11,7 +12,7 @@ extern "C" {
 TimeIcon *TimeIcon_Ctor(TimeIcon *timeIcon);
 void TimeIcon_Draw(void *iconArg);
 void TimeIcon_Dtor(TimeIcon *icon, int flags);
-int TimeIcon_Get(void);
+Addr TimeIcon_Get(void);
 void TimeIcon_Hide(TimeIcon *icon);
 void TimeIcon_HideNow(TimeIcon *icon);
 void TimeIcon_Show(TimeIcon *icon);

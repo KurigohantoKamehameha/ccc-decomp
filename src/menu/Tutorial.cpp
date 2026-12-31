@@ -42,7 +42,7 @@ int Tutorial_IsLoaded(void)
 
 void Tutorial_Open(int kind)
 {
-    int tutorial = (Addr)Mem_New(0x6C);
+    Addr tutorial = (Addr)Mem_New(0x6C);
     if (tutorial == 0) {
         return;
     }

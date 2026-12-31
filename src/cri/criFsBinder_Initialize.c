@@ -7,7 +7,7 @@ struct N { int f0; char *f4; int f8; int fC[3]; int f18, f1C, f20; char *f24; in
 extern struct N D_08AF0F84; extern struct L D_08AF0FC4;
 extern const char D_08A21900[UNSIZED], D_08A21940[UNSIZED], D_08A21974[UNSIZED];
 extern void func_089848EC(int, const char *); extern int func_0896F504(void), func_0896F400(int, int); extern void func_0896F450(void);
-extern char *func_08973EA0(char *, int); extern void *memset(void *, int, unsigned); extern void func_0896EB90(struct N *); extern int func_0896EE4C(struct N *, int, int); extern int func_08973D34(void *, void *, int);
+extern char *func_08973EA0(char *, int); extern void *memset(void *, int, UAddr); extern void func_0896EB90(struct N *); extern int func_0896EE4C(struct N *, int, int); extern int func_08973D34(void *, void *, int);
 int criFsBinder_Initialize(int num, int size, char *work, int worksize)
 {
     struct N *n; struct L *l; char *p; int r = 0;

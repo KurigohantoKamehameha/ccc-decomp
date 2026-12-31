@@ -23,8 +23,8 @@ extern const char s_tab_font00[UNSIZED], s_font_00_4[UNSIZED], s_select_add00[UN
 extern int g_NameEntryColorReady0, g_NameEntryColorReady1, g_NameEntryColorReady2;
 extern Vec2 g_NameEntryColorPos0, g_NameEntryColorPos1, g_NameEntryColorPos2;
 extern const char *g_NameEntryHelp00Part;
-LayoutColor Layout_GetPartColor(Layout *, int);
-void Layout_GetPartPos(Layout *, int, Vec2Zero *);
+LayoutColor Layout_GetPartColor(Layout *, Addr);
+void Layout_GetPartPos(Layout *, Addr, Vec2Zero *);
 int Layout_SetPartOffsetNamed(Layout *, const char *, Vec2Zero *);
 void Layout_ShowPartNamed(Layout *, const char *, unsigned char);
 void Layout_DrawText(Layout *, Vec2Zero *, Vec2 *, char *, int, int, int);
@@ -44,7 +44,7 @@ inline int Sel(NameEntry *entry)
     return n;
 }
 
-extern "C" int Layout_FindPart(Layout *layout, const char *name);
+extern "C" Addr Layout_FindPart(Layout *layout, const char *name);
 
 void NameEntry_UpdateTextColors(NameEntry *entry)
 {

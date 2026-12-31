@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/tex_ref.h"
 #include "game/camera.h"
 #include "game/vec.h"
@@ -20,7 +21,7 @@ extern Save g_Save;
 #define Mix(a, c) ((a) << 24 | ((c) >> 16 & 0xFF) << 16 | ((c) >> 8 & 0xFF) << 8 | ((c) & 0xFF))
 
 void DungeonHud_DrawWorldNumber(
-    int unusedHud, Vec3WA *pos, int unused1, int unused2, int unused3, int unused4, int level, int alpha, float range)
+    Addr unusedHud, Vec3WA *pos, int unused1, int unused2, int unused3, int unused4, Addr level, int alpha, float range)
 {
     Vec3WA turned, screenPos, offset;
     int back[3];
@@ -54,7 +55,7 @@ void DungeonHud_DrawWorldNumber(
     range -= projected.z;
     if (range < 0.0f)
         return;
-    int lead = level - g_Save.level;
+    Addr lead = level - g_Save.level;
     int danger = 0;
     if (lead < 4)
         danger = lead < -1 ? 2 : 1;

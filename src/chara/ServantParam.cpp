@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/actor_params.h"
 #include "game/libc_funcs.h"
 #include "game/save.h"
@@ -18,7 +19,7 @@ void ServantParam_StaticInit(void)
     ServantParam_Ctor((ServantParam *)&D_08B5C724);
 }
 
-unsigned int ServantParam_Copy(ServantParam *params, unsigned int index, int level)
+unsigned int ServantParam_Copy(ServantParam *params, UAddr index, int level)
 {
     int size = 70;
     memcpy(params, g_ServantParamTbl + (index - 40) * size, 70);

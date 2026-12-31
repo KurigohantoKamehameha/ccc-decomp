@@ -145,7 +145,7 @@ void CharaPack_Release2(CharaPackEntry *charaPackEntry)
     }
 }
 
-void CharaPack_RequestByName(CharaPackInfo *info, int id, int variant)
+void CharaPack_RequestByName(CharaPackInfo *info, Addr id, int variant)
 {
     char path[256];
     memset(path, 0, 0xFF);
@@ -178,7 +178,7 @@ void CharaPack_UpdateAll(void)
     }
 }
 
-void CharaPack_Spawn(int side, int slot, int character, int kind, int f, int g, bool h, int i, int j, int k,
+void CharaPack_Spawn(int side, int slot, int character, int kind, int f, Addr g, bool h, Addr i, int j, int k,
     int variant, int m, int spawn, bool o, bool p, bool immediate, bool skipPack, bool s, bool t)
 {
     for (int index = 0; index < 50; index++) {

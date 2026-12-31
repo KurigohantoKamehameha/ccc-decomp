@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/actor.h"
 #include "game/bg_field.h"
 #include "game/bg_field_funcs.h"
@@ -23,7 +24,7 @@
 
 int BgField_IsCurrentServantName(void)
 {
-    int r0 = BgField_Get();
+    Addr r0 = BgField_Get();
     if (r0 == 0) {
         return 0;
     }
@@ -56,7 +57,7 @@ int BgField_GetId(void)
 
 void BgField_LoadCurrentFld(FieldObj *fieldObj, int modelId)
 {
-    int r0 = BgField_Get();
+    Addr r0 = BgField_Get();
     if (r0 == 0) {
         return;
     }
@@ -70,21 +71,21 @@ void BgField_UpdateCurrentVisibility(void *pos)
         BgField_UpdatePartFades((BgField *)bgField, (Vec3WA *)pos, 4.0f);
 }
 
-void BgField_DrawCurrentFaded(int arg)
+void BgField_DrawCurrentFaded(Addr arg)
 {
     void *bgField = (void *)BgField_Get();
     if (bgField)
         BgField_DrawFadedPartList((BgField *)bgField, arg, 4.0f);
 }
 
-void BgField_DrawCurrentAnimated(int arg)
+void BgField_DrawCurrentAnimated(Addr arg)
 {
     void *bgField = (void *)BgField_Get();
     if (bgField)
         BgField_DrawAnimatedPartList((BgField *)bgField, arg, 4.0f);
 }
 
-void BgField_CheckTraps(int actor)
+void BgField_CheckTraps(Addr actor)
 {
     void *bgField = (void *)BgField_Get();
     if (bgField)
@@ -135,7 +136,7 @@ void BgField_SetCurrentModelFlags(int index, int flags)
     if (index < 0) {
         return;
     }
-    int bgField = BgField_Get();
+    Addr bgField = BgField_Get();
     if (bgField == 0) {
         return;
     }
@@ -158,7 +159,7 @@ void BgField_SetLightBox(int lightBox)
     }
 }
 
-int BgField_GetLightBox(void)
+Addr BgField_GetLightBox(void)
 {
     BgField *bgField = (BgField *)BgField_Get();
     if (!bgField)
@@ -219,10 +220,10 @@ void BgField_ApplyCurrentParam(int id)
         BgField_ApplyParam((BgField *)bgField, id);
 }
 
-int BgField_GetCurrentModel(int index)
+Addr BgField_GetCurrentModel(int index)
 {
-    int bgField;
-    int result;
+    Addr bgField;
+    Addr result;
 
     bgField = BgField_Get();
     result = 0;
@@ -234,16 +235,16 @@ int BgField_GetCurrentModel(int index)
 
 void BgField_SetCurrentModelScroll(int index, float speed)
 {
-    int bgField = BgField_Get();
+    Addr bgField = BgField_Get();
     if (bgField == 0) {
         return;
     }
     BgField_SetModelScroll(speed, bgField, index);
 }
 
-void BgField_StartCurrentPaletteAnim(int index, int texName, int row, int start, int backwards, int count, float speed)
+void BgField_StartCurrentPaletteAnim(int index, Addr texName, int row, int start, int backwards, int count, float speed)
 {
-    int bgField = BgField_Get();
+    Addr bgField = BgField_Get();
     if (bgField == 0) {
         return;
     }
@@ -252,7 +253,7 @@ void BgField_StartCurrentPaletteAnim(int index, int texName, int row, int start,
 
 void BgField_SetCurrentModelFrame(int index, int frame)
 {
-    int bgField = BgField_Get();
+    Addr bgField = BgField_Get();
     if (bgField == 0) {
         return;
     }
@@ -261,7 +262,7 @@ void BgField_SetCurrentModelFrame(int index, int frame)
 
 void BgField_StartCurrentPaletteFade(int from, int to, int duration)
 {
-    int bgField = BgField_Get();
+    Addr bgField = BgField_Get();
     if (bgField == 0) {
         return;
     }
@@ -436,37 +437,37 @@ int BgField_CheckWalkable(BgField *bgField, Vec3 *pos, float radius)
     return 1;
 }
 
-void BgField_SetCurrentShapeVisible(int index, int name, unsigned char visible)
+void BgField_SetCurrentShapeVisible(int index, Addr name, unsigned char visible)
 {
-    int bgField = BgField_Get();
+    Addr bgField = BgField_Get();
     if (bgField)
         BgField_SetShapeVisible(bgField, index, name, visible);
 }
 
 void BgField_PlayAllCurrentModels(bool paused)
 {
-    int bgField = BgField_Get();
+    Addr bgField = BgField_Get();
     if (bgField)
         BgField_PlayAllModels((BgField *)bgField, paused);
 }
 
 void BgField_PlayCurrentModel(int index, bool paused)
 {
-    int bgField = BgField_Get();
+    Addr bgField = BgField_Get();
     if (bgField)
         BgField_PlayModel((BgField *)bgField, index, paused);
 }
 
 void BgField_SetCurrentModelsLoop(bool loop)
 {
-    int bgField = BgField_Get();
+    Addr bgField = BgField_Get();
     if (bgField)
         BgField_SetModelsLoop((BgField *)bgField, loop);
 }
 
 void BgField_SetCurrentModelLoop(int index, unsigned char loop)
 {
-    int bgField = BgField_Get();
+    Addr bgField = BgField_Get();
     if (bgField)
         BgField_SetModelLoop(bgField, index, loop);
 }

@@ -1,6 +1,8 @@
 #ifndef GAME_DUNGEON_HUD_FUNCS_H
 #define GAME_DUNGEON_HUD_FUNCS_H
 
+#include "game/addr.h"
+
 typedef struct DungeonHud DungeonHud;
 typedef struct Vec3WA Vec3WA;
 typedef struct Vec4 Vec4;
@@ -22,7 +24,7 @@ void DungeonHud_DrawMinimap(DungeonHud *dungeonHud);
 void DungeonHud_DrawNumberAt(float range, Vec4 *pos, unsigned int damage, unsigned int kind, int side, unsigned int critical, void *level, int alpha);
 void DungeonHud_DrawOverlay(DungeonHud *dungeonHud);
 void DungeonHud_DrawSgIcons(DungeonHud *dungeonHud);
-void DungeonHud_DrawWorldNumber(int unusedHud, Vec3WA *pos, int unused1, int unused2, int unused3, int unused4, int level, int alpha, float range);
+void DungeonHud_DrawWorldNumber(Addr unusedHud, Vec3WA *pos, int unused1, int unused2, int unused3, int unused4, Addr level, int alpha, float range);
 void DungeonHud_Dtor(DungeonHud *dungeonHud, int flags);
 void DungeonHud_Enable(void);
 void DungeonHud_Hide(void);

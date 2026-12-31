@@ -46,7 +46,7 @@ FORCE_INLINE void SkipStringAt(Script *script, int words)
     script->pc = AFTER_STRING(pc, size, words);
 }
 
-FORCE_INLINE void SetResult(Script *script, int value)
+FORCE_INLINE void SetResult(Script *script, Addr value)
 {
     script->res = value;
     script->res2 = value;

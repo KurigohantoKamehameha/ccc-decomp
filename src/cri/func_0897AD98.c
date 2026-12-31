@@ -1,3 +1,5 @@
+#include "game/addr.h"
+
 typedef struct S1 S1;
 struct S1;
 struct S1

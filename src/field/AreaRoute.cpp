@@ -20,7 +20,7 @@ void AreaRoute_Open(void)
     if (g_AreaRoute != 0) {
         return;
     }
-    int result = (Addr)Mem_New(0x54);
+    Addr result = (Addr)Mem_New(0x54);
     if (result == 0) {
         return;
     }

@@ -5,7 +5,7 @@
 #include "game/libc_funcs.h"
 #include "game/size_funcs.h"
 
-int Size_Align16OrFail(int size)
+Addr Size_Align16OrFail(Addr size)
 {
     return (Addr)BlockHeap_GetBlockSize((char *)size, 0x10);
 }
@@ -45,13 +45,13 @@ static inline char *Al(char *a, int align)
     return (char *)((Addr)(a + align + 0x58 + align - 1) & -align);
 }
 
-void *BlockHeap_NewFront(BlockHeap *blockHeap, int size0, int unit, const char *file, int line)
+void *BlockHeap_NewFront(BlockHeap *blockHeap, Addr size0, int unit, const char *file, int line)
 {
-    int alignedSize = (Addr)Al((char *)size0, unit);
+    Addr alignedSize = (Addr)Al((char *)size0, unit);
     BlockHeapBlock *block = blockHeap->current;
     do {
         if (!(block->flags & BLOCK_USED) && block->size >= alignedSize) {
-            unsigned int remaining = block->size - alignedSize;
+            UAddr remaining = block->size - alignedSize;
             if (remaining >= 0x69) {
                 BlockHeapBlock *nextBlock = (BlockHeapBlock *)((char *)block + alignedSize);
                 nextBlock->size = remaining;
@@ -76,7 +76,7 @@ void *BlockHeap_NewFront(BlockHeap *blockHeap, int size0, int unit, const char *
                 len = 16;
             sprintf(block->name, "%s(%d): %dbyte\n", &file[strlen(file) - len], line, size0);
             blockHeap->current = block;
-            int offset = (((Addr)block + unit + 87) & -unit) - (Addr)block - 88;
+            Addr offset = (((Addr)block + unit + 87) & -unit) - (Addr)block - 88;
             char *ptr = (char *)block + offset + 88;
             ptr[-4] = offset;
             memset(ptr, 0xCD, size0);
@@ -88,7 +88,7 @@ void *BlockHeap_NewFront(BlockHeap *blockHeap, int size0, int unit, const char *
     return 0;
 }
 
-static inline void Init(BlockHeapBlock *block, int size, int flags)
+static inline void Init(BlockHeapBlock *block, Addr size, int flags)
 {
     block->size = size;
     block->magic = 0xB3;
@@ -99,14 +99,14 @@ static inline void Init(BlockHeapBlock *block, int size, int flags)
     block->guard[3] = 0xCDCDCDCD;
 }
 
-void *BlockHeap_NewBack(BlockHeap *blockHeap, int size0, int unit, const char *file, int line)
+void *BlockHeap_NewBack(BlockHeap *blockHeap, Addr size0, int unit, const char *file, int line)
 {
-    int alignedSize = (Addr)Al((char *)size0, unit);
+    Addr alignedSize = (Addr)Al((char *)size0, unit);
     BlockHeapBlock *end = ((BlockHeapBlock *)&blockHeap->head);
     BlockHeapBlock *block = end->prev;
     while (block != end) {
         if (!(block->flags & BLOCK_USED) && block->size >= alignedSize) {
-            unsigned int remaining = block->size - alignedSize;
+            UAddr remaining = block->size - alignedSize;
             if (remaining >= 0x69) {
                 BlockHeapBlock *newBlock = (BlockHeapBlock *)((char *)block + block->size - alignedSize);
                 Init(newBlock, alignedSize, BLOCK_USED | BLOCK_FROM_END);
@@ -124,7 +124,7 @@ void *BlockHeap_NewBack(BlockHeap *blockHeap, int size0, int unit, const char *f
             if (len > 16)
                 len = 16;
             sprintf(block->name, "%s(%d): %dbyte\n", &file[strlen(file) - len], line, size0);
-            int offset = (((Addr)block + unit + 87) & -unit) - (Addr)block - 88;
+            Addr offset = (((Addr)block + unit + 87) & -unit) - (Addr)block - 88;
             char *ptr = (char *)block + offset + 88;
             ptr[-4] = offset;
             blockHeap->freeSize -= block->size;

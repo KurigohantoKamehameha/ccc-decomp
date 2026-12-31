@@ -23,7 +23,7 @@ void TriggerGet_Open(void)
     if (g_TriggerGet != 0) {
         return;
     }
-    int memory = (Addr)Mem_New(0x54);
+    Addr memory = (Addr)Mem_New(0x54);
     if (memory == 0) {
         return;
     }

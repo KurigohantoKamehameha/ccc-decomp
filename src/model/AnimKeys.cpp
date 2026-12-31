@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/direction_keys_funcs.h"
 #include "game/force_keys_funcs.h"
 #include "game/mem_funcs.h"
@@ -13,7 +14,7 @@
 #include "game/uv_keys_funcs.h"
 
 extern "C" {
-extern int __vec_delete(int, int, int, int, int, int);
+extern int __vec_delete(Addr, int, int, int, int, int);
 }
 
 unsigned short PositionKeys_GetAttachKind(char *p)

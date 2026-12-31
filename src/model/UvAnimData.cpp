@@ -150,13 +150,13 @@ void UvAnimData_Relocate(UvAnimData *uvAnimData)
     if (!(((AnimTiming *)uvAnimData->data)->flags & ANIM_TIMING_RELOCATED)) {
         UvAnimTrack *entry;
         int i;
-        int p = 0;
+        Addr p = 0;
         if (((AnimTiming *)uvAnimData->data)->tracks)
             p = (Addr)((AnimTiming *)uvAnimData->data)->tracks + (Addr) & ((AnimTiming *)uvAnimData->data)->tracks;
         ((AnimTiming *)uvAnimData->data)->tracks = (void *)p;
         entry = (UvAnimTrack *)((AnimTiming *)uvAnimData->data)->tracks;
         for (i = 0; i < ((AnimTiming *)uvAnimData->data)->trackCount; i++) {
-            int q = 0;
+            Addr q = 0;
             if (entry[i].keys)
                 q = (Addr)entry[i].keys + (Addr)&entry[i].keys;
             entry[i].keys = (UvAnimKey *)q;
@@ -174,7 +174,7 @@ struct UvAnim {
     float v;
 };
 
-void UvAnim_Update(void *anim, int keys)
+void UvAnim_Update(void *anim, Addr keys)
 {
     char *key = (char *)KeyAnim_Advance((KeyAnim *)((UvAnim *)anim), (void *)keys, 0x10, g_ParticleStep);
     float ratio;
