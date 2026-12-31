@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/edram_funcs.h"
 #include "game/edram_globals.h"
 #include "game/heap_funcs.h"
@@ -9,14 +10,14 @@ extern char D_EC000[];
 
 void Edram_Init(void)
 {
-    unsigned int base = (unsigned int)sceGeEdramGetAddr();
-    g_EdramHeapBase = (char *)((unsigned int)D_EC000 + base);
+    unsigned int base = (UAddr)sceGeEdramGetAddr();
+    g_EdramHeapBase = (char *)((UAddr)D_EC000 + base);
     Edram_InitHeap();
 }
 
 void Edram_InitHeap(void)
 {
-    Heap_InitBlock((int)g_EdramHeapBase, (int)g_EdramHeap, (int)"EDRAM", 0xE0000, 0);
+    Heap_InitBlock((Addr)g_EdramHeapBase, (Addr)g_EdramHeap, (Addr) "EDRAM", 0xE0000, 0);
 }
 
 void *Edram_New(unsigned int size, const char *file, int line)

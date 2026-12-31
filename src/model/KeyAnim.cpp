@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/key_anim.h"
 #include "game/effect_globals.h"
 #include "game/key_anim_funcs.h"
@@ -17,8 +18,8 @@ int KeyAnim_GetKey(int keys, int stride, int index)
 
 float KeyAnim_GetRatio(KeyAnim *keyAnim, void *keys, unsigned char stride)
 {
-    struct AnimKey *k0 = (AnimKey *)KeyAnim_GetKey((int)keys, stride, keyAnim->key);
-    struct AnimKey *k1 = (AnimKey *)KeyAnim_GetKey((int)keys, stride, keyAnim->key + 1);
+    struct AnimKey *k0 = (AnimKey *)KeyAnim_GetKey((Addr)keys, stride, keyAnim->key);
+    struct AnimKey *k1 = (AnimKey *)KeyAnim_GetKey((Addr)keys, stride, keyAnim->key + 1);
     float ratio = 0.0f;
     if (k1->frame != KEY_FRAME_END) {
         float span = (float)(k1->frame - k0->frame);
@@ -75,7 +76,7 @@ void KeyAnim_GetSplineKeys(int keyAnim, unsigned int keys, unsigned char stride,
     uVar1 = KeyAnim_GetKey(keys, stride, ((KeyAnim *)keyAnim)->key + 2);
     *out3 = uVar1;
     if (*(unsigned short *)*out1 == 0) {
-        *out0 = (unsigned int)((unsigned short *)*out1);
+        *out0 = (UAddr)((unsigned short *)*out1);
     }
     if (*(unsigned short *)*out2 == KEY_FRAME_END) {
         uVar1 = *out1;
@@ -84,7 +85,7 @@ void KeyAnim_GetSplineKeys(int keyAnim, unsigned int keys, unsigned char stride,
         return;
     }
     if (*(unsigned short *)*out3 == KEY_FRAME_END) {
-        *out3 = (unsigned int)((unsigned short *)*out2);
+        *out3 = (UAddr)((unsigned short *)*out2);
     }
 }
 
@@ -92,11 +93,11 @@ FloatKey *KeyAnim_Advance(KeyAnim *keyAnim, void *keys, unsigned char stride, fl
 {
     struct FloatKey *ret = 0;
     if ((keyAnim->flags & KEY_ANIM_ACTIVE) && !(keyAnim->flags & KEY_ANIM_CONSTANT) && keyAnim->time < 16384.0f) {
-        struct FloatKey *key = (FloatKey *)KeyAnim_GetKey((int)keys, stride, keyAnim->key + 1);
+        struct FloatKey *key = (FloatKey *)KeyAnim_GetKey((Addr)keys, stride, keyAnim->key + 1);
         float t;
         if (!(keyAnim->time < (float)key->frame)) {
             if (key->jump >= 0 && key->tag == 0 && key->tag == g_EffectTag) {
-                struct FloatKey *k2 = (FloatKey *)KeyAnim_GetKey((int)keys, stride, key->jump);
+                struct FloatKey *k2 = (FloatKey *)KeyAnim_GetKey((Addr)keys, stride, key->jump);
                 keyAnim->time = (float)k2->frame;
                 t = keyAnim->time + dt;
                 keyAnim->key = key->jump;
@@ -113,7 +114,7 @@ FloatKey *KeyAnim_Advance(KeyAnim *keyAnim, void *keys, unsigned char stride, fl
             }
         }
         keyAnim->time = t;
-        ret = (FloatKey *)KeyAnim_GetKey((int)keys, stride, keyAnim->key);
+        ret = (FloatKey *)KeyAnim_GetKey((Addr)keys, stride, keyAnim->key);
     }
     return ret;
 }
@@ -122,11 +123,11 @@ FloatKey *KeyAnim_AdvanceStep(KeyAnim *keyAnim, void *keys, unsigned char stride
 {
     struct FloatKey *ret = 0;
     if ((keyAnim->flags & KEY_ANIM_ACTIVE) && !(keyAnim->flags & KEY_ANIM_CONSTANT) && keyAnim->time < 16384.0f) {
-        struct FloatKey *key = (FloatKey *)KeyAnim_GetKey((int)keys, stride, keyAnim->key + 1);
+        struct FloatKey *key = (FloatKey *)KeyAnim_GetKey((Addr)keys, stride, keyAnim->key + 1);
         if (!(keyAnim->time < (float)key->frame)) {
-            struct FloatKey *kcur = (FloatKey *)KeyAnim_GetKey((int)keys, stride, keyAnim->key);
+            struct FloatKey *kcur = (FloatKey *)KeyAnim_GetKey((Addr)keys, stride, keyAnim->key);
             if (kcur->jump >= 0 && kcur->tag == 0 && kcur->tag == g_EffectTag) {
-                struct FloatKey *k2 = (FloatKey *)KeyAnim_GetKey((int)keys, stride, kcur->jump);
+                struct FloatKey *k2 = (FloatKey *)KeyAnim_GetKey((Addr)keys, stride, kcur->jump);
                 keyAnim->time = (float)k2->frame;
                 keyAnim->key = kcur->jump;
             } else {
@@ -140,7 +141,7 @@ FloatKey *KeyAnim_AdvanceStep(KeyAnim *keyAnim, void *keys, unsigned char stride
             }
         }
         keyAnim->time += dt;
-        ret = (FloatKey *)KeyAnim_GetKey((int)keys, stride, keyAnim->key);
+        ret = (FloatKey *)KeyAnim_GetKey((Addr)keys, stride, keyAnim->key);
     }
     return ret;
 }

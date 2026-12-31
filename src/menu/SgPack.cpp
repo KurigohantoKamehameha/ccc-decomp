@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/sg_pack.h"
 #include "game/asset_selection.h"
 #include "game/libc_funcs.h"
@@ -111,8 +112,8 @@ void SgPack_UpdateLoad(SgPack *pack)
 int SgPack_StartLoad(SgPack *pack)
 {
     if (pack->state == 2) {
-        Pak_ReleaseByName((int)pack);
-        Pak_Release((int)(pack->packPath));
+        Pak_ReleaseByName((Addr)pack);
+        Pak_Release((Addr)(pack->packPath));
     }
     SgPack_Release();
     AssetSelection selection;
@@ -156,8 +157,8 @@ void SgPack_Free(SgPack *pack)
     suffix = g_SgPackPakExt;
     tail = name + length;
     memcpy(tail, suffix, strlen(suffix));
-    Pak_ReleaseByName((int)name);
-    Pak_Release((int)name);
+    Pak_ReleaseByName((Addr)name);
+    Pak_Release((Addr)name);
     memset(pack->texturePath, 0, sizeof(pack->texturePath));
     memset(pack->packPath, 0, sizeof(pack->packPath));
     pack->state = 0;

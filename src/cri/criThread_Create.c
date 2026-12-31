@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 struct Thread { int id; void *run; void *arg; const char *name; int priority; };
 extern const char D_08A257D0[UNSIZED], D_08A25830[UNSIZED], D_08A25824[UNSIZED], D_08A257DC[UNSIZED], D_08A25800[UNSIZED];
@@ -25,7 +26,7 @@ struct Thread *criThread_Create(void *work, unsigned size, int stackSize, void *
     if (stackSize <= 0)
         stackSize = 0x2000;
     memset(work, 0, size);
-    thread = (struct Thread *)(((unsigned)work + 7) & ~7);
+    thread = (struct Thread *)(((UAddr)work + 7) & ~7);
     if (name == 0)
         name = D_08A25824;
     thread->run = run;

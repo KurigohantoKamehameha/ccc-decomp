@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/script_task.h"
 #include "game/libc_funcs.h"
 #include "game/list_link_funcs.h"
@@ -150,7 +151,7 @@ void ScriptTask_Draw(ScriptTask *scriptTask)
     Script *script = &scriptTask->script;
     int i;
 
-    RenderTask_DrawAll((int)script);
+    RenderTask_DrawAll((Addr)script);
     if (scriptTask->script.drawCode)
         Script_RunAt(script, scriptTask->script.drawCode);
     for (i = 0; i < scriptTask->script.subCount; i++) {

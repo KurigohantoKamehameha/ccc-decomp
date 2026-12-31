@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/binder.h"
 #include "game/binder_funcs.h"
 #include "game/binder_globals.h"
@@ -70,7 +71,7 @@ void Binder_Init(void)
     }
     Heap_FreeOrFail(Heap_Get(HEAP_GAME), work);
     size = need;
-    binder->work = (int)Heap_NewOrFail(
+    binder->work = (Addr)Heap_NewOrFail(
         Heap_Get(HEAP_CRI), size, 3, 0x10, "p:/Game2/Fate/Fate/IePSPlib/System/ielib_binder.cpp", 0xC7);
     binder->workSize = size;
     func_0896F974(binder, size);
@@ -122,7 +123,7 @@ int Binder_LoadFile(void *x, int a, long long b, long long c, int d, long long e
 #ifdef CCC_PORT
     char path[256];
     if (ModFiles_GetPath((const char *)a, path, sizeof(path)))
-        return func_0897AF9C(x, 0, (int)path, b, c, d, e) != 0;
+        return func_0897AF9C(x, 0, (Addr)path, b, c, d, e) != 0;
 #endif
     if (binder->bindState && !func_0897AF9C(x, binder->binder, a, b, c, d, e))
         result = 0;
@@ -188,7 +189,7 @@ void Binder_FallBackToDisc(void)
     void *errorKind = (*(void **)&binder->errorKind);
     if (errorKind && !binder->errorShown) {
         R<Binder> r(binder);
-        int ok = Install_SetMessage((int)errorKind, 1);
+        int ok = Install_SetMessage((Addr)errorKind, 1);
         binder = r.p;
         if (ok) {
             r.p = binder;
@@ -265,13 +266,13 @@ void Binder_UpdateSwitch(void)
     case BINDER_SWITCH_WAIT:
         if (binder->bindState == BINDER_NONE) {
             int status;
-            func_089717E4((int)((void *)binder->bindId), &status);
+            func_089717E4((Addr)((void *)binder->bindId), &status);
             if (status == CRI_BINDER_COMPLETE) {
                 if (binder->switching == BINDER_DISC) {
                     binder->bindState = BINDER_DISC;
                 } else if (binder->switching == BINDER_SAVED_DATA) {
                     int tmp;
-                    func_08973B44((int)((void *)binder->bindId), &tmp);
+                    func_08973B44((Addr)((void *)binder->bindId), &tmp);
                     binder->bindState = BINDER_SAVED_DATA;
                     binder->switchState = BINDER_SWITCH_IDLE;
                 }

@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/effect_track.h"
 #include "game/effect.h"
 #include "game/effect_track_funcs.h"
@@ -163,7 +164,7 @@ void EffectTrack_Draw(EffectTrack *effectTrack, Effect *effect)
             continue;
         if (effect->color.w == 0.0f && emitter->kind != EMITTER_TRAILS)
             continue;
-        Emitter_Draw(emitter, (int)effect->pack);
+        Emitter_Draw(emitter, (Addr)effect->pack);
     }
 }
 

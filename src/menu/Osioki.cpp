@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/layout_part_pos.h"
@@ -260,7 +261,7 @@ void Osioki_Dtor(Osioki *osioki, int flags)
     if (osioki) {
         osioki->vtable = Osioki_vtable;
         OsiokiState_Dtor(&osioki->state, 2);
-        FileBuf_Dtor((int)&osioki->text, 2);
+        FileBuf_Dtor((Addr)&osioki->text, 2);
         Layout_Delete(&osioki->hpLayout, 2);
         Layout_Delete(&osioki->sgLayout, 2);
         Layout_Delete(&osioki->charaLayout, 2);
@@ -340,7 +341,7 @@ void Osioki_UpdateClose(Osioki *osioki)
         break;
     case 1:
         if (osioki->effect) {
-            if (!EffectSystem_IsAlive((int)osioki->effect)) {
+            if (!EffectSystem_IsAlive((Addr)osioki->effect)) {
                 osioki->effect = 0;
                 Osioki_SetState(&osioki->state, Osioki_Unload_method, 0);
             }
@@ -364,7 +365,7 @@ void Osioki_Unload(Osioki *screen)
     Layout_Release(&screen->sgLayout);
     Layout_Release(&screen->hpLayout);
     if (screen->effectPack) {
-        EffectSystem_RemovePack((int)screen->effectPack);
+        EffectSystem_RemovePack((Addr)screen->effectPack);
         File_Free(screen->effectPack);
         screen->effectPack = 0;
     }
@@ -395,8 +396,8 @@ extern char s_pack_osioki_pak[UNSIZED];
 
 void Osioki_ReleasePack(Osioki *osioki)
 {
-    Pak_Release((int)s_pack_osioki_pak);
-    int path = (int)Osioki_MakePakPath(osioki, osioki->charaId, 1);
+    Pak_Release((Addr)s_pack_osioki_pak);
+    int path = (Addr)Osioki_MakePakPath(osioki, osioki->charaId, 1);
     if (ObjFile_FindEntry((const char *)path))
         Pak_Release(path);
     Osioki_SetState(&osioki->state, Osioki_Finish_method, 0);
@@ -809,7 +810,7 @@ char *Osioki_MakePakPath(Osioki *osioki, int unused, unsigned char alternate)
 
 void *Osioki_MakeDatPath(Osioki *osioki, int unused)
 {
-    int result = (int)Osioki_GetCharaCode(osioki, osioki->charaId);
+    int result = (Addr)Osioki_GetCharaCode(osioki, osioki->charaId);
     if (result == 0) {
         return 0;
     }
@@ -820,7 +821,7 @@ void *Osioki_MakeDatPath(Osioki *osioki, int unused)
 
 void *Osioki_MakeTxbPath(Osioki *osioki, int unused)
 {
-    int result = (int)Osioki_GetCharaCode(osioki, osioki->charaId);
+    int result = (Addr)Osioki_GetCharaCode(osioki, osioki->charaId);
     if (result == 0) {
         return 0;
     }
@@ -984,11 +985,11 @@ void Osioki_LoadAssets(Osioki *osioki)
         Osioki_SetPhase(&osioki->state, 1);
         break;
     case 1:
-        FileRef_Load((int)s_interface_osioki_msg_bin, (FileRef *)&g_OsiokiText.data, (int)&g_OsiokiText.size);
-        FileRef_Set((PopupDialog *)&osioki->text, (int)g_OsiokiText.data, g_OsiokiText.size);
+        FileRef_Load((Addr)s_interface_osioki_msg_bin, (FileRef *)&g_OsiokiText.data, (Addr)&g_OsiokiText.size);
+        FileRef_Set((PopupDialog *)&osioki->text, (Addr)g_OsiokiText.data, g_OsiokiText.size);
         Sound_LoadBank(g_Sound, 14);
         osioki->effectPack = File_Load(s_effect_field_ef_evt_Punish_efp, 0, 0, -1, 0, 0);
-        EffectSystem_AddPack((int)osioki->effectPack, 1, 0);
+        EffectSystem_AddPack((Addr)osioki->effectPack, 1, 0);
         if (!EffectSystem_IsOpen()) {
             EffectSystem_Open();
             osioki->openedEffects = 1;

@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/render_task.h"
 #include "game/dungeon_hud.h"
 #include "game/actor_funcs.h"
@@ -303,7 +304,7 @@ void DungeonHud_DrawNumberAt(float range, Vec4 *pos, unsigned int damage, unsign
 {
     if (g_DungeonHud != 0) {
         DungeonHud_DrawWorldNumber(
-            (int)g_DungeonHud, (Vec3WA *)((float *)pos), damage, kind, side, critical, (int)level, alpha, range);
+            (Addr)g_DungeonHud, (Vec3WA *)((float *)pos), damage, kind, side, critical, (Addr)level, alpha, range);
     }
 }
 
@@ -411,7 +412,7 @@ void DungeonHud_Dtor(DungeonHud *dungeonHud, int flags)
         FileBuf_Release((FileBuffer *)&dungeonHud->text);
         Minimap_Release((MinimapMarks *)&dungeonHud->minimapFlags);
         PopupDialog_Dtor((PopupDialog *)dungeonHud->messagePopup, 2);
-        FileBuf_Dtor((int)&dungeonHud->text, 2);
+        FileBuf_Dtor((Addr)&dungeonHud->text, 2);
         __vec_delete(dungeonHud->items, 3, sizeof(Surface), Surface_Dtor, 0, 0);
         Task_Dtor((Task *)dungeonHud, 0);
         if (flags & 1)
@@ -530,7 +531,7 @@ void DungeonHud_DrawMessage(DungeonHud *dungeonHud)
 
 void DungeonHud_SetMinimapEnemyFlag(DungeonHud *dungeonHud, int flagId, unsigned char isSet)
 {
-    Minimap_SetEnemyFlag((int)&dungeonHud->minimapFlags, flagId, isSet);
+    Minimap_SetEnemyFlag((Addr)&dungeonHud->minimapFlags, flagId, isSet);
 }
 
 void DungeonHud_DrawOverlay(DungeonHud *dungeonHud)
@@ -566,10 +567,10 @@ void DungeonHud_DrawFloorNumber(DungeonHud *dungeonHud)
 {
     MobPart *part = LayoutMob_GetPartNamed(dungeonHud->statusMob, g_DungeonHudFloorDigitPart);
     if (part) {
-        LayoutMob_ShowPartNamed(dungeonHud->statusMob, (int)g_DungeonHudFloorPart, 0);
+        LayoutMob_ShowPartNamed(dungeonHud->statusMob, (Addr)g_DungeonHudFloorPart, 0);
         int area = g_GameState.area;
         if (area != 0x3B) {
-            LayoutMob_ShowPartNamed(dungeonHud->statusMob, (int)g_DungeonHudFloorPart, 1);
+            LayoutMob_ShowPartNamed(dungeonHud->statusMob, (Addr)g_DungeonHudFloorPart, 1);
             LayoutColor color = part->color;
             int unused;
             if (area == 0x70 || area == 0x6E || area == 0x49)
@@ -591,7 +592,7 @@ void DungeonHud_SetupLayout(DungeonHud *dungeonHud)
 {
     int part;
     int texId;
-    FileBuf_Load(&dungeonHud->text, (int)"interface/dungeon/i_dun_sysmsg.bin");
+    FileBuf_Load(&dungeonHud->text, (Addr) "interface/dungeon/i_dun_sysmsg.bin");
     dungeonHud->statusMob = Mob_CreateOrFail(1, LayoutRes_Get(0x29, 1), -1, 0, 0);
     *dungeonHud->statusMob->packs = 0x14;
     part = Mob_FindPart(dungeonHud->statusMob->layout, "sta_base_svt");

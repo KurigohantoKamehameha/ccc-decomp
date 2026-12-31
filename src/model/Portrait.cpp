@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/libc_funcs.h"
 #include "game/portrait_funcs.h"
@@ -70,7 +71,7 @@ int Portrait_Load(int id, void *data, int variant, unsigned char alternate, unsi
             sprintf(path, format, variant);
             bank = entry->bank;
         }
-        Portrait_LoadTexture(bank, (int)path, (int)data, option);
+        Portrait_LoadTexture(bank, (Addr)path, (Addr)data, option);
         return 1;
     }
     return 0;
@@ -78,7 +79,7 @@ int Portrait_Load(int id, void *data, int variant, unsigned char alternate, unsi
 
 void Portrait_Free(void *id)
 {
-    PortraitEntry *result = (PortraitEntry *)Portrait_Find((int)id);
+    PortraitEntry *result = (PortraitEntry *)Portrait_Find((Addr)id);
     if (result == 0) {
         return;
     }
@@ -96,7 +97,7 @@ int Portrait_LoadEvent(int id, void *data, int variant)
         sprintf(path, s_fmt_s, entry->format);
     else
         sprintf(path, entry->format, variant);
-    Portrait_LoadTexture(entry->bank, (int)path, (int)data, 0);
+    Portrait_LoadTexture(entry->bank, (Addr)path, (Addr)data, 0);
     return 1;
 failure:
     return 0;

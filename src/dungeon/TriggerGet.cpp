@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/trigger_get.h"
 #include "game/day_funcs.h"
 #include "game/layout_funcs.h"
@@ -22,7 +23,7 @@ void TriggerGet_Open(void)
     if (g_TriggerGet != 0) {
         return;
     }
-    int memory = (int)Mem_New(0x54);
+    int memory = (Addr)Mem_New(0x54);
     if (memory == 0) {
         return;
     }
@@ -97,10 +98,10 @@ void TriggerGet_ReleasePack(TriggerGet *triggerGet)
     LayoutRes_Unload(0x47);
     TexBank_Free(0x108);
     ResTable_Remove(0x1F);
-    if (!(((int)triggerGet->mob) == 0)) {
+    if (!(((Addr)triggerGet->mob) == 0)) {
         Mob_Delete(triggerGet->mob);
     }
-    Pak_Release((int)("pack/triggerget.pak"));
+    Pak_Release((Addr)("pack/triggerget.pak"));
 }
 
 void TriggerGet_PlaySe(TriggerGet *triggerGet)

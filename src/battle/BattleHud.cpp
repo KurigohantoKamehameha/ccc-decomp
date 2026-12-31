@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/layout_part_pos.h"
@@ -291,7 +292,7 @@ inline void Play(int id, bool ch)
 
 void BattleHud_UpdateListCursor(void *s, int *cur, int *top)
 {
-    int supportCount = BattleHud_CountSupport((int)s);
+    int supportCount = BattleHud_CountSupport((Addr)s);
     int rows = Min(supportCount, 6);
     if (supportCount > 0) {
 #ifdef CCC_PORT
@@ -736,7 +737,7 @@ void BattleHud_StartResult(BattleHud *hud, BattleResultInfo result)
         w = 0;
     g_ResultPhase = w;
     if (g_ResultSe != -1) {
-        Sound_ReleaseSe((int)g_Sound, g_ResultSe, 5);
+        Sound_ReleaseSe((Addr)g_Sound, g_ResultSe, 5);
         g_ResultSe = -1;
     }
     FadeRect_FadeIn((FadeRect *)hud->resultFade);
@@ -2289,7 +2290,7 @@ Pos2W BattleHud_GetMarkerPos(BattleHud *hud, HudMarker marker)
     if (battle) {
         BattleUnit *unit = Battle_UnitAt(battle->units, marker.unit);
         if (unit)
-            BattleHud_ProjectBone((int)hud, unit, marker.x, marker.y, marker.z, (Vec3W *)position);
+            BattleHud_ProjectBone((Addr)hud, unit, marker.x, marker.y, marker.z, (Vec3W *)position);
     }
     int x = (int)pos.x;
     int y = (int)pos.y;
@@ -2479,7 +2480,7 @@ inline int Digits(int n)
 static inline void DrawHelpTexts(Hud *hud, Layout *l480, Layout *layout, const char *nm)
 {
     if (hud->msg.frame >= 0 && hud->msg.kind != 2) {
-        int part = Layout_FindPart(l480, (const char *)(int)(hud->msg.side == 0 ? s_skl_font_pc : s_skl_font_enm));
+        int part = Layout_FindPart(l480, (const char *)(Addr)(hud->msg.side == 0 ? s_skl_font_pc : s_skl_font_enm));
         Pos2 pos(0.0f, 0.0f);
         Layout_GetPartPos(l480, part, (Vec2 *)&pos);
         if (hud->msg.side == 1) {
@@ -2604,7 +2605,7 @@ FORCE_INLINE void LoadLayoutsAndTextures(BattleHud *hud)
     ResTable_Add(s_battle_interface_btl_menu_mob, 0x7D0);
     TexBank_Load((char *)s_battle_interface_btl_menu_txb, 0x1F4, 0);
     TexBank_Load((char *)s_battle_interface_matrix_dir_02_txb, 0x1F9, 0);
-    FileBuf_Load((FileRef *)hud->text, (int)s_battle_interface_btl_msg_bin);
+    FileBuf_Load((FileRef *)hud->text, (Addr)s_battle_interface_btl_msg_bin);
     Battle *battle = Battle_Get();
     if (battle && battle->turnLimit > 0) {
         LayoutRes_Load(s_battle_interface_btl_warning_00_dat, 0x7D8, 1);
@@ -3399,7 +3400,7 @@ static inline void MoveSupportCursor(BattleHud *hud, const int &old)
         Battle *battle = Battle_Get();
         if (battle)
             unit = RawUnit(battle->units, 0);
-        const int act = unit ? (int)unit->actor : 0;
+        const int act = unit ? (Addr)unit->actor : 0;
         FindSkillSlotOfRow(hud, rows, offset, act);
     }
     int last = BattleHud_CountSupport(hud->supportKind) - 1;

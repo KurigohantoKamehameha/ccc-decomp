@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/field_dialog.h"
 #include "game/dialog_funcs.h"
 #include "game/file_ref_funcs.h"
@@ -44,7 +45,7 @@ int Dialog_LoadAssets(void)
         return 0;
     if (!ResTable_Add((const char *)&s_interface_dialog_0000_mob, 0x41E))
         return 0;
-    FileRef_Load((int)(&s_interface_cmn_dialog_bin), (FileRef *)&g_DialogText, (int)(&g_DialogTextSize));
+    FileRef_Load((Addr)(&s_interface_cmn_dialog_bin), (FileRef *)&g_DialogText, (Addr)(&g_DialogTextSize));
     return 1;
 }
 
@@ -63,12 +64,12 @@ int Dialog_GetError(void)
 {
     int dialog;
     if (Binder_Get()->usesNotice == 0) {
-        dialog = (int)SystemDialogOf();
+        dialog = (Addr)SystemDialogOf();
         if (!dialog)
             return 0;
         dialog = SystemDialog_IsBusy((SystemDialog *)dialog);
     } else {
-        dialog = (int)InstallNoticeOf();
+        dialog = (Addr)InstallNoticeOf();
         if (!dialog)
             return 0;
         dialog = InstallNotice_IsOpen((InstallNotice *)dialog);

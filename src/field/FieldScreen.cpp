@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/bg_field_funcs.h"
 #include "game/camera_globals.h"
 #include "game/field_funcs.h"
@@ -288,7 +289,7 @@ FORCE_INLINE void DrawFlash()
 
 FORCE_INLINE void SetWaveState()
 {
-    sceGuTexImage(0, 0x100, 0x100, 0x100, (void *)((unsigned int)sceGeEdramGetAddr() + VRAM_WORK));
+    sceGuTexImage(0, 0x100, 0x100, 0x100, (void *)((UAddr)sceGeEdramGetAddr() + VRAM_WORK));
     sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_ONE_MINUS_SRC_ALPHA, 0, 0);
     sceGuTexFilter(GU_LINEAR, GU_LINEAR);
     sceGuTexFunc(GU_MODULATE, GU_RGB);
@@ -331,7 +332,7 @@ void FieldScreen_DrawWave(void)
     sceGuClearColor(0);
     sceGuOffset(0x710, 0x778);
     Gfx_ResetState();
-    status = (int)sceGuGetAllStatus();
+    status = (Addr)sceGuGetAllStatus();
     GameCamera_ApplyViewport((GameCamera *)g_Camera, 0);
     sceGuDisable(GU_CULL_FACE);
     sceGuTexMode(GU_FORMAT_5551, 0, 0, 0);

@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/new_size.h"
 #include "game/unsized.h"
 #include "game/field_scene.h"
@@ -148,12 +149,12 @@ int FieldScene_UpdateOpen(int arg0, int arg1, int arg2, int arg3)
 void FieldScene_CloseCurrent(int arg0, int arg1, int arg2, int arg3)
 {
     if (g_FieldScene)
-        FieldScene_Close((int)g_FieldScene);
+        FieldScene_Close((Addr)g_FieldScene);
 }
 
 int FieldScene_UpdateClose(int arg0, int arg1, int arg2, int arg3)
 {
-    int r0 = FieldScene_IsClosed((int)g_FieldScene);
+    int r0 = FieldScene_IsClosed((Addr)g_FieldScene);
     return r0;
 }
 
@@ -163,7 +164,7 @@ void FieldScene_Draw(int fieldScene)
     int current;
     if (CharaRes_AllReady()) {
         if (!Event_Get()) {
-            RenderTask_DrawAll((int)&((FieldScene *)fieldScene)->script);
+            RenderTask_DrawAll((Addr) & ((FieldScene *)fieldScene)->script);
             state = ((FieldScene *)fieldScene)->state;
         } else {
             Event_Draw((Event *)Event_Get());
@@ -726,7 +727,7 @@ void FieldScene_StartBattle(FieldScene *fieldScene, Actor *player, Actor *enemy,
     Sound_StopEffects(g_Sound);
     ActorMgr_DeleteStepEffects();
     if (enemy->fx) {
-        FieldEffect_Delete((int)enemy->fx);
+        FieldEffect_Delete((Addr)enemy->fx);
         enemy->fx = 0;
     }
     fieldScene->battle.flags &= ~(BATTLE_ENEMY_STUNNED | BATTLE_ENEMY_STUNNED_LONGER);

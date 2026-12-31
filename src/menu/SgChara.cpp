@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/sg_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/sg_chara_funcs.h"
@@ -18,7 +19,7 @@ extern char s_fmt_s_s_s_s[], s_interface_sg_2[], s_sg[], s_dat[], s_s_smot_s_s[]
 
 void *SgChara_MakeDatPath(Sg *sg, int index)
 {
-    char *code = Sg_GetCharaCode((int)sg, index);
+    char *code = Sg_GetCharaCode((Addr)sg, index);
     if (code == 0) {
         return 0;
     }
@@ -29,7 +30,7 @@ void *SgChara_MakeDatPath(Sg *sg, int index)
 
 void *SgChara_MakeMobPath(Sg *sg, int index)
 {
-    char *code = Sg_GetCharaCode((int)sg, index);
+    char *code = Sg_GetCharaCode((Addr)sg, index);
     if (code == 0) {
         return 0;
     }
@@ -40,7 +41,7 @@ void *SgChara_MakeMobPath(Sg *sg, int index)
 
 void *SgChara_MakeTxbPath(Sg *sg, int index)
 {
-    char *code = Sg_GetCharaCode((int)sg, index);
+    char *code = Sg_GetCharaCode((Addr)sg, index);
     if (code == 0) {
         return 0;
     }
@@ -51,7 +52,7 @@ void *SgChara_MakeTxbPath(Sg *sg, int index)
 
 void *SgChara_MakeBinPath(Sg *sg, int index)
 {
-    char *code = Sg_GetCharaCode((int)sg, index);
+    char *code = Sg_GetCharaCode((Addr)sg, index);
     if (code == 0) {
         return 0;
     }
@@ -62,7 +63,7 @@ void *SgChara_MakeBinPath(Sg *sg, int index)
 
 void *SgChara_MakeText1Path(Sg *sg, int index)
 {
-    char *code = Sg_GetCharaCode((int)sg, index);
+    char *code = Sg_GetCharaCode((Addr)sg, index);
     if (code == 0) {
         return 0;
     }
@@ -73,7 +74,7 @@ void *SgChara_MakeText1Path(Sg *sg, int index)
 
 void *SgChara_MakeText2Path(Sg *sg, int index)
 {
-    char *code = Sg_GetCharaCode((int)sg, index);
+    char *code = Sg_GetCharaCode((Addr)sg, index);
     if (code == 0) {
         return 0;
     }
@@ -84,7 +85,7 @@ void *SgChara_MakeText2Path(Sg *sg, int index)
 
 void *SgChara_MakeText3Path(Sg *sg, int index)
 {
-    char *code = Sg_GetCharaCode((int)sg, index);
+    char *code = Sg_GetCharaCode((Addr)sg, index);
     if (code == 0) {
         return 0;
     }
@@ -95,7 +96,7 @@ void *SgChara_MakeText3Path(Sg *sg, int index)
 
 void *SgChara_MakeText4Path(Sg *sg, int index)
 {
-    char *code = Sg_GetCharaCode((int)sg, index);
+    char *code = Sg_GetCharaCode((Addr)sg, index);
     if (code == 0) {
         return 0;
     }

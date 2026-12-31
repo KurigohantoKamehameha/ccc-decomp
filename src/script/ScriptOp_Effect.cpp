@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/vec_copy.h"
 #include "game/effect_funcs.h"
 #include "game/effect_system_funcs.h"
@@ -358,14 +359,14 @@ FORCE_INLINE void SpawnEffectFromPack(Script *script, int *&group, int *&pack, i
 {
     script->pc = Script_ReadOpOperands2(script, pc, &group, &pack);
     script->pc = Script_ReadOperand(script, script->pc, &number);
-    SetResult(script, (int)SpawnEffect(*group << 24 | *pack << 12 | *number));
+    SetResult(script, (Addr)SpawnEffect(*group << 24 | *pack << 12 | *number));
 }
 
 FORCE_INLINE void SpawnEffectWithRange(Script *script, int *&id, int *pc, int once)
 {
     int *range = Script_ReadOpOperand(script, pc, &id);
     script->pc = range;
-    SetResult(script, (int)Effect_CreateWithRange(*id, once, (Vec2 *)range));
+    SetResult(script, (Addr)Effect_CreateWithRange(*id, once, (Vec2 *)range));
     script->pc += 2;
 }
 
@@ -380,7 +381,7 @@ FORCE_INLINE void SpawnEffectOnNamedActor(Script *script, int *&id, int *pc)
             Effect_ApplySpawnParams(effect);
             FollowActor(effect, *id, actor);
         }
-        SetResult(script, (int)effect);
+        SetResult(script, (Addr)effect);
     }
     SkipString(script);
 }
@@ -402,7 +403,7 @@ FORCE_INLINE void SpawnEffectOnActorOrPartner(Script *script, int *&id, int *&on
             Effect_ApplySpawnParams(effect);
             FollowActor(effect, *id, actor);
         }
-        SetResult(script, (int)effect);
+        SetResult(script, (Addr)effect);
     }
 }
 
@@ -416,7 +417,7 @@ FORCE_INLINE void SpawnEffectOnObject(Script *script, int *&id, int *pc)
             Effect_ApplySpawnParams(effect);
             SetUpdate(effect, (void *)FieldEffect_FollowObj, g_ScriptContext.object);
         }
-        SetResult(script, (int)effect);
+        SetResult(script, (Addr)effect);
     }
 }
 
@@ -428,7 +429,7 @@ FORCE_INLINE void SpawnEffectWithTimeScale(Script *script, int *&id, int *&timeS
         Effect_ApplySpawnParams(effect);
         SetUpdate(effect, (void *)FieldEffect_UpdateTimeScale, timeScale);
     }
-    SetResult(script, (int)effect);
+    SetResult(script, (Addr)effect);
 }
 
 FORCE_INLINE void SpawnEffectAtActor(Script *script, int *&id, int *pc)
@@ -436,7 +437,7 @@ FORCE_INLINE void SpawnEffectAtActor(Script *script, int *&id, int *pc)
     script->pc = Script_ReadOpOperand(script, pc, &id);
     SetResult(script, 0);
     if (g_ScriptContext.actor)
-        SetResult(script, (int)SpawnEffect(*id));
+        SetResult(script, (Addr)SpawnEffect(*id));
 }
 
 FORCE_INLINE void DeleteEffect(Script *script, int *&id, int *pc)
@@ -471,7 +472,7 @@ FORCE_INLINE void AttachEffectToActor(Script *script)
         Effect *effect = (EffectView *)FieldEffect_Attach(g_ScriptContext.actor, id, bone, mode, -1.0f);
         if (effect)
             Effect_ApplySpawnParams(effect);
-        SetResult(script, (int)effect);
+        SetResult(script, (Addr)effect);
     }
     script->pc += 4;
 }

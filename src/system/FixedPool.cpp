@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/d_list_funcs.h"
 #include "game/dlist.h"
 #include "game/fixed_pool_funcs.h"
@@ -26,7 +27,7 @@ FixedPool *FixedPool_New(int elem_size, int count)
         char *data = cursor + 0xC;
         *(void **)cursor = data;
         DList_InsertBefore((DListNode *)&fixedPool->listHead, (DListNode *)cursor);
-        cursor = (char *)(elem_size + (int)cursor + 0xC);
+        cursor = (char *)(elem_size + (Addr)cursor + 0xC);
     }
     return fixedPool;
 }

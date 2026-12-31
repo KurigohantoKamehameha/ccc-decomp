@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/dungeon_next.h"
 #include "game/dungeon_next_funcs.h"
@@ -38,7 +39,7 @@ bool DungeonNext_Create(void)
 
 int DungeonNext_Get(void)
 {
-    return (int)g_DungeonNext;
+    return (Addr)g_DungeonNext;
 }
 
 void DungeonNext_Show(DungeonNext *next)
@@ -83,16 +84,17 @@ int DungeonNext_Ctor(DungeonNext *dungeonNext)
     FileBuf_Ctor(&dungeonNext->text);
     dungeonNext->visible = 0;
     if (!LayoutRes_Load(s_interface_dungeon_i_dun_next_dat, 0x4E, (int)1) ||
-        !FileRef_Load((int)s_interface_dungeon_msg_bin, (FileRef *)&dungeonNext->textData, (int)&dungeonNext->textSize))
-        return (int)dungeonNext;
-    FileRef_Set((PopupDialog *)&dungeonNext->text, (int)dungeonNext->textData, dungeonNext->textSize);
+        !FileRef_Load(
+            (Addr)s_interface_dungeon_msg_bin, (FileRef *)&dungeonNext->textData, (Addr)&dungeonNext->textSize))
+        return (Addr)dungeonNext;
+    FileRef_Set((PopupDialog *)&dungeonNext->text, (Addr)dungeonNext->textData, dungeonNext->textSize);
     Layout_Setup(layout, 0x4E, 0, 0x10, 1, 1);
     for (unsigned int i = 0; i < 2; i++)
         Layout_SetPartNamed(layout, g_DungeonNextParts[i].part, g_DungeonNextParts[i].image);
     Layout_SetFlags(layout, g_LayoutHidden);
     Task_AddChild(g_RootTask, (Task *)dungeonNext);
     Task_SetPriority((Task *)dungeonNext, 7);
-    return (int)dungeonNext;
+    return (Addr)dungeonNext;
 }
 
 void DungeonNext_Dtor(DungeonNext *next, int flags)
@@ -103,7 +105,7 @@ void DungeonNext_Dtor(DungeonNext *next, int flags)
         Layout_Release(&next->layout);
         FileRef_Free((FileRef *)&next->textData);
         LayoutRes_Unload(0x4E);
-        FileBuf_Dtor((int)&next->text, 2);
+        FileBuf_Dtor((Addr)&next->text, 2);
         Layout_Delete(&next->layout, 2);
         Task_Dtor((Task *)next, 0);
         if (flags & 1)

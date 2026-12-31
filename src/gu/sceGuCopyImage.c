@@ -1,3 +1,5 @@
+#include "game/addr.h"
+
 typedef struct GuCtx {
     unsigned int *start;
     unsigned int *stall;
@@ -31,9 +33,9 @@ void sceGuCopyImage(int psm, int sx, int sy, int width, int height, int srcw, vo
 
     if (((sx + width) | (dx + width)) & ~0x3FF)
         return;
-    sendBuffer(ctx, 0xB2, 0xB3, (unsigned int)src, srcw);
+    sendBuffer(ctx, 0xB2, 0xB3, (UAddr)src, srcw);
     sendCommand(ctx, 0xEB, sy << 10 | sx);
-    sendBuffer(ctx, 0xB4, 0xB5, (unsigned int)dest, destw);
+    sendBuffer(ctx, 0xB4, 0xB5, (UAddr)dest, destw);
     sendCommand(ctx, 0xEC, dy << 10 | dx);
     sendCommand(ctx, 0xEE, (height - 1) << 10 | (width - 1));
     sendCommand(ctx, 0xEA, psm == 3);

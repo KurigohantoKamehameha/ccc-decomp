@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/battle.h"
 #include "game/battle_unit.h"
 #include "game/battle_unit_funcs.h"
@@ -276,7 +277,7 @@ FORCE_INLINE void LoadPropPair(Script *script, BattleUnit *unit)
             sprintf(modelPath, "obj/%s/0001.psp.Im", charaName);
             memset(motionPath, 0, sizeof(motionPath));
             sprintf(motionPath, "obj/%s/0001.mob", charaName);
-            BattleUnit_LoadPropPair(unit, (int)modelPath, (int)motionPath);
+            BattleUnit_LoadPropPair(unit, (Addr)modelPath, (Addr)motionPath);
         }
     }
     script->pc += 2;

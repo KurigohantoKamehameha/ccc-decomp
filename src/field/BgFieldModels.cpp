@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/actor.h"
 #include "game/actor_funcs.h"
 #include "game/area_funcs.h"
@@ -86,7 +87,7 @@ void BgField_DrawFadedParts(int arg0)
     else
         pos = V(((CameraView *)g_Camera)->pos);
     if (BgField_IsDrawStep())
-        BgField_DrawCurrentFaded((int)&pos);
+        BgField_DrawCurrentFaded((Addr)&pos);
 }
 
 void BgField_DrawAnimatedParts(int arg0)
@@ -98,7 +99,7 @@ void BgField_DrawAnimatedParts(int arg0)
     else
         pos = V(((CameraView *)g_Camera)->pos);
     if (BgField_IsDrawStep())
-        BgField_DrawCurrentAnimated((int)&pos);
+        BgField_DrawCurrentAnimated((Addr)&pos);
 }
 
 void BgField_ClearPartFades(BgField *bgField)
@@ -160,7 +161,7 @@ void BgField_DrawOpaquePartList(BgField *bgField, void *arg1)
         return;
     if (!bgField->map)
         return;
-    int status = (int)sceGuGetAllStatus();
+    int status = (Addr)sceGuGetAllStatus();
     sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_FIXED, 0, -1);
     sceGuSetStatus(GU_CULL_FACE, 0);
     sceGuSetStatus(GU_DEPTH_TEST, 1);
@@ -207,7 +208,7 @@ void BgField_DrawFadedPartList(BgField *bgField, int arg1, float arg2)
         return;
     if (!bgField->map)
         return;
-    int status = (int)sceGuGetAllStatus();
+    int status = (Addr)sceGuGetAllStatus();
     sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_FIXED, 0, -1);
     sceGuSetStatus(GU_CULL_FACE, 0);
     sceGuSetStatus(GU_DEPTH_TEST, 1);
@@ -340,14 +341,14 @@ void BgField_SetModelScroll(float speed, int bgField, int index)
 int BgField_GetModel(void *bgField, int index)
 {
     if (index < 5) {
-        return (int)&((BgFieldModel *)((BgField *)bgField)->models)[index].model;
+        return (Addr) & ((BgFieldModel *)((BgField *)bgField)->models)[index].model;
     }
     return 0;
 }
 
 int BgField_IsDungeon(BgField *bgField)
 {
-    return Area_IsDungeon((int)((void *)bgField->id));
+    return Area_IsDungeon((Addr)((void *)bgField->id));
 }
 
 static inline void SetMotionPaused(BgFieldModel *model, unsigned char v)
@@ -425,7 +426,7 @@ void BgField_StartPaletteFade(BgField *bgField, int from, int to, int duration)
         BgFieldModel *model = &((BgFieldModel *)bgField->models)[i];
         if (model && (model->flags & BG_MODEL_SHOWN)) {
             ModelData *data = (ModelData *)model->model.data;
-            int x = (int)model->model.textures;
+            int x = (Addr)model->model.textures;
             if (data == 0 || x == 0)
                 continue;
             PaletteList_CopyFromTextures((PaletteList *)&bgField->palettes[i], (void *)x, data->textureCount, 0);
@@ -843,14 +844,14 @@ int BgField_GetModels(void)
     BgField *bgField = (BgField *)BgField_Get();
     if (!bgField)
         return 0;
-    return ((int)bgField->models);
+    return ((Addr)bgField->models);
 }
 
 static inline void Call(void (*callback)(void), int arg)
 {
     int *cmd = (int *)*g_RenderQueue;
     cmd[0] = QUEUE_CALLBACK;
-    cmd[1] = (int)callback;
+    cmd[1] = (Addr)callback;
     cmd[2] = arg;
     *g_RenderQueue += 0xC;
     *(int *)*g_RenderQueue = 0;
@@ -952,7 +953,7 @@ void BgField_DrawDungeon(BgField *bgField)
         if (mode) {
             sceGuScissor(0, 0, 480, 272);
             if (mode != 5) {
-                int status = (int)sceGuGetAllStatus();
+                int status = (Addr)sceGuGetAllStatus();
                 int w = -1;
                 sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_FIXED, 0, -1);
                 sceGuDisable(GU_DEPTH_TEST);
@@ -1025,8 +1026,8 @@ void BgField_PlayModel(BgField *bgField, int index, bool paused)
     BgFieldModel *model = &((BgFieldModel *)bgField->models)[index];
     if (model == 0 || !(model->flags & BG_MODEL_SHOWN))
         return;
-    if (((int)model->model.motion) != 0) {
-        model->model.frame = MIN(Motion_GetLength((Motion *)((int)model->model.motion)), 0.0f);
+    if (((Addr)model->model.motion) != 0) {
+        model->model.frame = MIN(Motion_GetLength((Motion *)((Addr)model->model.motion)), 0.0f);
         if (paused) {
             model->model.speedScale = 0.0f;
         } else {

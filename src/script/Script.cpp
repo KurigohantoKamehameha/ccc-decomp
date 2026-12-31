@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/script.h"
 #include "game/file_funcs.h"
 #include "game/libc_funcs.h"
@@ -25,7 +26,7 @@ enum {
 
 int Script_GetCodeAddr(Script *script, int offset)
 {
-    return (int)script->base + offset;
+    return (Addr)script->base + offset;
 }
 
 void Script_SetMemRefHandler(ScriptMemRefHandler handler)

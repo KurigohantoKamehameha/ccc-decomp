@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/motion_pak_funcs.h"
 #include "game/chara_data_flags.h"
 #include "game/actor.h"
@@ -120,10 +121,10 @@ int CharaData_GetMotionPak(CharacterData *data, int i, int *out, int name, bool 
 {
     int r = 1;
     if (data && !force && data->motionPaks[i]) {
-        *out = (int)MotionPak_AddRef((MotionPak *)data->motionPaks[i]);
+        *out = (Addr)MotionPak_AddRef((MotionPak *)data->motionPaks[i]);
         return r;
     }
-    *out = (int)MotionPak_Load((const char *)name, pooled);
+    *out = (Addr)MotionPak_Load((const char *)name, pooled);
     return r;
 }
 
@@ -131,10 +132,10 @@ int CharaData_GetUvAnimPak(CharacterData *data, int *out, int name, unsigned cha
 {
     int found = 1;
     if (data && !forceNew && data->uvAnimPak) {
-        *out = (int)UvAnimPak_AddRef((UvAnimPak *)data->uvAnimPak);
+        *out = (Addr)UvAnimPak_AddRef((UvAnimPak *)data->uvAnimPak);
         return found;
     }
-    *out = (int)UvAnimPak_Load((const char *)name, 0);
+    *out = (Addr)UvAnimPak_Load((const char *)name, 0);
     return found;
 }
 

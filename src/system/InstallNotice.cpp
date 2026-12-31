@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/install_notice.h"
 #include "game/game_funcs.h"
 #include "game/install_notice_funcs.h"
@@ -76,7 +77,7 @@ void InstallNotice_Create(void)
 
 int InstallNotice_Get(void)
 {
-    return (int)g_InstallNotice;
+    return (Addr)g_InstallNotice;
 }
 
 inline bool IsConfirmPressed()

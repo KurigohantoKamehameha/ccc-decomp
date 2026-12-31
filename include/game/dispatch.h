@@ -1,5 +1,6 @@
 #ifndef GAME_DISPATCH_H
 #define GAME_DISPATCH_H
+#include "game/addr.h"
 
 // Virtual functions, method pointers and constructors in the layout of the original compiler.
 // A vtable is an array of 8-byte entries with the destructor in slot 1. Other compilers lay it out differently, so
@@ -59,7 +60,7 @@ static inline void CallMethod(void *object, const void *method)
     const VirtualEntry *entry = (const VirtualEntry *)method;
     char *self = (char *)object + entry->offset;
     if (entry->index) {
-        entry = *(const VirtualEntry **)(self + (int)entry->function) + entry->index;
+        entry = *(const VirtualEntry **)(self + (Addr)entry->function) + entry->index;
         self += entry->offset;
     }
     ((void (*)(void *))entry->function)(self);

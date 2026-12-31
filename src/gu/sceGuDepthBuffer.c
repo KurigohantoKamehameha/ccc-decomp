@@ -1,3 +1,5 @@
+#include "game/addr.h"
+
 typedef struct GuCtx { unsigned int* start; unsigned int* stall; unsigned int* current; int fC; int f10; char pad0[128]; int f94; int f98; int f9C; int fA0; int fA4; int scissor_enable; int sx0; int sy0; int sx1; int sy1; int fBC; int fC0; int fC4; int fC8; int fCC; int fD0; int fD4; int near_plane; int far_plane; int depth_offset; int fragment_2x; int tfx; int tcc; int proj; int mapmode; int fF8; } GuCtx;
 typedef struct GuState { int inited; int f4; int display_on; int fC; int f10; unsigned int edram; int list0; int list1; int f20; int psm; int frame_width; int f2C; int disp_buffer; int depth_buffer; int depth_width; int f3C; int f40; unsigned int states; struct GuCtx* ctx; GuCtx contexts[5]; } GuState;
 extern GuState D_08AF2C84;
@@ -7,5 +9,5 @@ extern GuState D_08AF2C84;
 static inline void sendCommandf(int cmd, float argument){ union { float f; unsigned int i; } t; t.f = argument; sendCommandi(cmd, t.i >> 8); }
 #define sc(c, cmd, a) (*((c)->current++) = ((cmd) << 24) | (a))
 void sceGuDepthBuffer(void* zbp, int zbw){ GuCtx* c = G.ctx;
- sc(c, 159, (((((unsigned int)zbp) >> 24) & 0xf) << 16) | zbw); sc(c, 158, ((unsigned int)zbp) & 0xffffff);
- G.depth_buffer = (int)zbp; G.depth_width = zbw; }
+ sc(c, 159, (((((UAddr)zbp) >> 24) & 0xf) << 16) | zbw); sc(c, 158, ((UAddr)zbp) & 0xffffff);
+ G.depth_buffer = (Addr)zbp; G.depth_width = zbw; }

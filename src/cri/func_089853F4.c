@@ -1,3 +1,5 @@
+#include "game/addr.h"
+
 struct Config
 {
   int f0;
@@ -27,7 +29,7 @@ extern void *criThread_Create(void *, int, int, int (*)(void), void *, int);
 struct Server *func_089853F4(void *work, int size, struct Config *in)
 {
   struct Config config = *in;
-  struct Server *server = (struct Server *)(((unsigned)work + 7) & ~7);
+  struct Server *server = (struct Server *)(((UAddr)work + 7) & ~7);
   char *threadWork;
   memset(work, 0, size);
   in = &config;

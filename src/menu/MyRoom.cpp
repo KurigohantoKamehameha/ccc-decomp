@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/dispatch.h"
 #include "game/layout_part_pos.h"
 #include "game/layout_parts.h"
@@ -187,7 +188,7 @@ int MyRoom_IsReady(void)
 
 int MyRoom_Get(void)
 {
-    return (int)g_MyRoom;
+    return (Addr)g_MyRoom;
 }
 
 int MyRoom_GetResult(MyRoom *myRoom)
@@ -309,11 +310,12 @@ void MyRoom_LoadAssets2(MyRoom *myRoom)
         MyRoom_SetState(&myRoom->state, MyRoom_Unload_method, 0);
         return;
     case 1:
-        if (FileRef_Load((int)"interface/myroom/msg.bin", (FileRef *)&g_MyRoomPos.data, (int)&g_MyRoomPos.size) == 0) {
+        if (FileRef_Load((Addr) "interface/myroom/msg.bin", (FileRef *)&g_MyRoomPos.data, (Addr)&g_MyRoomPos.size) ==
+            0) {
             MyRoom_SetState(&myRoom->state, MyRoom_Unload_method, 0);
             break;
         }
-        FileRef_Set((PopupDialog *)myRoom->file, (int)g_MyRoomPos.data, g_MyRoomPos.size);
+        FileRef_Set((PopupDialog *)myRoom->file, (Addr)g_MyRoomPos.data, g_MyRoomPos.size);
         MyRoom_SetState(&myRoom->state, MyRoom_UpdateOpen_method, 0);
         return;
     }
@@ -887,7 +889,7 @@ int MyRoom_IsPlayerItem(MyRoom *myRoom, int costumeId)
 
 int MyRoom_HasAccessory(MyRoom *myRoom)
 {
-    int player = (int)Actor_FindById(g_Save.playerId);
+    int player = (Addr)Actor_FindById(g_Save.playerId);
     if (player == 0) {
         return 0;
     }
@@ -897,7 +899,7 @@ int MyRoom_HasAccessory(MyRoom *myRoom)
 
 int MyRoom_HasOtherCostume(MyRoom *myRoom)
 {
-    int player = (int)Actor_FindById(g_Save.playerId);
+    int player = (Addr)Actor_FindById(g_Save.playerId);
     if (player == 0) {
         return 0;
     }
@@ -1330,7 +1332,7 @@ static inline void SelectTopItem(MyRoom *room, MyRoomParam &param)
         PLAY(5, 0);
         STATE(3);
     } else if (cmd == 4) {
-        MyRoom_StartClose((int)room);
+        MyRoom_StartClose((Addr)room);
     } else if (cmd == 3) {
         PLAY(5, 0);
         STATE(5);
@@ -1475,7 +1477,7 @@ void MyRoom_UpdateSelect(MyRoom *room)
         if (MenuInput_IsCrossPressed(1)) {
             switch (room->mode) {
             case 0:
-                MyRoom_StartClose((int)room);
+                MyRoom_StartClose((Addr)room);
                 break;
             case 1:
                 MyRoom_BackToTop((MyRoom *)room);
@@ -2365,7 +2367,7 @@ void MyRoom_DrawPage10(MyRoom *myRoom)
             else if (myRoom->legPickerActive)
                 selected = cursor->legColumn * 6 + cursor->legRow;
             bool isWorn = false;
-            int player = (int)Actor_FindById(g_Save.playerId);
+            int player = (Addr)Actor_FindById(g_Save.playerId);
             if (player) {
                 switch (myRoom->mode) {
                 case 6:
@@ -2496,7 +2498,7 @@ void MyRoomTask_Dtor(MyRoom *room, int flags)
 {
     if (room) {
         room->vtable = MyRoom_vtable;
-        FileBuf_Dtor((int)&room->file, 2);
+        FileBuf_Dtor((Addr)&room->file, 2);
         Layout_Dtor(&room->popup, 2);
         MyRoomState_Dtor(&room->state, 2);
         Layout_Delete(&room->main, 2);

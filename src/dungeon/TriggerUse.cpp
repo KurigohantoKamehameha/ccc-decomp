@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/trigger_use.h"
 #include "game/game_flags.h"
 #include "game/layout_funcs.h"
@@ -22,7 +23,7 @@ void TriggerUse_Open(void)
     if (g_TriggerUse != 0) {
         return;
     }
-    int memory = (int)Mem_New(0x54);
+    int memory = (Addr)Mem_New(0x54);
     if (memory == 0) {
         return;
     }
@@ -102,10 +103,10 @@ void TriggerUse_ReleasePack(TriggerUse *triggerUse)
     TexBank_Free(0x107);
     ResTable_Remove(0x20);
     Sound_FreeBank(g_Sound, 0xD4);
-    if (!(((int)triggerUse->mob) == 0)) {
+    if (!(((Addr)triggerUse->mob) == 0)) {
         Mob_Delete(triggerUse->mob);
     }
-    Pak_Release((int)("pack/triggeruse.pak"));
+    Pak_Release((Addr)("pack/triggeruse.pak"));
 }
 
 void TriggerUse_Update(TriggerUse *triggerUse)

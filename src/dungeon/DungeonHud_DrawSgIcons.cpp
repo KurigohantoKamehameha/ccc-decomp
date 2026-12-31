@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/dispatch.h"
 #include "game/sg_list_funcs.h"
 #include "game/asset_selection.h"
@@ -49,7 +50,7 @@ extern "C" void DungeonHud_DrawSgIcons(DungeonHud *dungeonHud)
     }
     int level = current.level;
     Pos2W pos(0.0f, 0.0f);
-    LayoutMob_GetPartPosNamed((Mob *)dungeonHud->statusMob, (int)g_DungeonHudSgIconPart, (Vec4 *)&pos);
+    LayoutMob_GetPartPosNamed((Mob *)dungeonHud->statusMob, (Addr)g_DungeonHudSgIconPart, (Vec4 *)&pos);
     LayoutColor partColor = LayoutMob_GetPartColorNamed((Mob *)dungeonHud->statusMob, g_DungeonHudSgIconPart);
 
     for (int i = 0; i < sizeof(dungeonHud->items) / sizeof(dungeonHud->items[0]); i++) {

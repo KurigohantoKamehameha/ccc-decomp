@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/binder_funcs.h"
 #include "game/chunk_funcs.h"
 #include "game/file_buffer.h"
@@ -117,7 +118,7 @@ void *File_LoadDirect(const char *path, int flags, int *outSize, int heap, void 
     char buf[256];
     void *buffer;
     sprintf(buf, "%s", path);
-    if (Binder_GetFileSize((int)buf, (int)&size)) {
+    if (Binder_GetFileSize((Addr)buf, (Addr)&size)) {
         return 0;
     }
     if ((flags & FILE_CUSTOM_MEMORY) && get && put)
@@ -128,7 +129,7 @@ void *File_LoadDirect(const char *path, int flags, int *outSize, int heap, void 
     else
         buffer = Heap_NewOrFail(
             Heap_Get(heap), (unsigned int)size, 3, 0x10, "p:/Game2/Fate/Fate/IePSPlib/System/ielib_objf.cpp", 0x107);
-    Binder_LoadFile((void *)g_FileLoader, (int)buf, 0, size, (int)buffer, size);
+    Binder_LoadFile((void *)g_FileLoader, (Addr)buf, 0, size, (Addr)buffer, size);
     for (;;) {
         func_0897C300((void *)g_FileLoader, &state);
         if (state == CRI_LOADER_COMPLETE)
@@ -150,7 +151,7 @@ void *File_Load(const char *name, int flags, int *outSize, int heap, void *(*cre
     int size;
     void *data = ObjFile_FindDataByName(name, 1, outSize);
     if (!data) {
-        int h = File_PickHeap(heap, (int)name);
+        int h = File_PickHeap(heap, (Addr)name);
         data = File_LoadDirect(name, flags, &size, h, (void *(*)(unsigned int, int))create, release);
         sceKernelDcacheWritebackRange(data, size);
         if (strstr(name, ".pak")) {
@@ -158,7 +159,7 @@ void *File_Load(const char *name, int flags, int *outSize, int heap, void *(*cre
             if (entry)
                 entry->freeFn = release;
         } else {
-            ObjFileEntry *entry = ObjFile_CreateEntry(name, (int)data, flags, size, h);
+            ObjFileEntry *entry = ObjFile_CreateEntry(name, (Addr)data, flags, size, h);
             if (entry)
                 entry->freeFn = release;
         }
@@ -214,7 +215,7 @@ int File_ReadAsync(int fd, const char *name, int buffer, int offset, unsigned in
     long long readSize;
     int state;
     sprintf(buf, "%s", name);
-    if (Binder_LoadFile((void *)fd, (int)buf, offset, size, buffer, size))
+    if (Binder_LoadFile((void *)fd, (Addr)buf, offset, size, buffer, size))
         return -1;
     if (!wait)
         return 1;

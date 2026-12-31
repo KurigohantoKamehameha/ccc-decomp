@@ -1,6 +1,7 @@
 #ifdef CCC_PORT
 #include "subtitles.h"
 #endif
+#include "game/addr.h"
 #include "game/by_language.h"
 #include "game/unsized.h"
 #include "game/dispatch.h"
@@ -100,7 +101,7 @@ extern const ScreenStateFunc Sg_UpdateOpen_method, Sg_LoadAssets_method, Sg_Unlo
 void *Sg_MakeDatPath(Osioki *osioki, int unused)
 {
     Osioki *sg = osioki;
-    int charaCode = (int)Osioki_GetCharaCode(sg, sg->charaId);
+    int charaCode = (Addr)Osioki_GetCharaCode(sg, sg->charaId);
     if (charaCode == 0) {
         return 0;
     }
@@ -112,7 +113,7 @@ void *Sg_MakeDatPath(Osioki *osioki, int unused)
 void *Sg_MakeTxbPath(Osioki *osioki, int unused)
 {
     Osioki *sg = osioki;
-    int charaCode = (int)Osioki_GetCharaCode(sg, sg->charaId);
+    int charaCode = (Addr)Osioki_GetCharaCode(sg, sg->charaId);
     if (charaCode == 0) {
         return 0;
     }
@@ -286,7 +287,7 @@ void Sg_Unload(Sg *sg)
 
 void Sg_ReleasePack(Sg *sg)
 {
-    Pak_Release((int)(&s_pack_sg_pak));
+    Pak_Release((Addr)(&s_pack_sg_pak));
     Sg_SetState(&sg->state, Sg_Finish_method, 0);
 }
 
@@ -362,7 +363,7 @@ void Sg_RefreshListParts(Sg *sg)
     for (i = 0; i < 10; i++) {
         int image = -1;
         if (IntRing_Get(&sg->rings[2], &image, i)) {
-            part = (int)g_SgListParts[i][0];
+            part = (Addr)g_SgListParts[i][0];
             Layout_SetPartNamed(&sg->layout, (const char *)part, image);
         }
     }
@@ -460,7 +461,7 @@ int Sg_CountUnlocked(Sg *sg)
 {
     int count = 0;
     for (int i = 0; i < 9; i++) {
-        if (Sg_IsUnlocked((int)sg, i))
+        if (Sg_IsUnlocked((Addr)sg, i))
             count++;
     }
     return count;
@@ -482,7 +483,7 @@ SgItem *Sg_GetUnlockedEntryLayout(Sg *state, int id)
     if (Flag_Get(FLAG_GAME_CLEARED)) {
         int group = 9;
         if (id >= 0 && id < state->list.count) {
-            unsigned int listAddress = (unsigned int)&state->list.ids;
+            unsigned int listAddress = (UAddr)&state->list.ids;
             unsigned int offset = (unsigned int)id << 2;
             group = *(int *)(listAddress + offset);
         }
@@ -584,11 +585,11 @@ found:
 
 int Sg_FindEntryText(int sg, int row)
 {
-    int first = (int)Sg_GetEntryText(sg, row, 0);
+    int first = (Addr)Sg_GetEntryText(sg, row, 0);
     if (first != 0) {
         return first;
     }
-    int second = (int)Sg_GetEntryText(sg, row, 1);
+    int second = (Addr)Sg_GetEntryText(sg, row, 1);
     return second;
 }
 
@@ -627,7 +628,7 @@ int Sg_GetServantImage(Sg *sg)
 
 int Sg_GetEntryImage(Sg *sg, int index)
 {
-    if (!Sg_IsUnlocked((int)sg, index))
+    if (!Sg_IsUnlocked((Addr)sg, index))
         return 0x2580001;
     switch (index) {
     case 8:
@@ -660,7 +661,7 @@ int Sg_GetSelectedUnlockedIndex(Sg *sg)
         return 9;
     unsigned unlocked = 0;
     for (int i = 0; i < 9; i++) {
-        if (Sg_IsUnlocked((int)sg, i)) {
+        if (Sg_IsUnlocked((Addr)sg, i)) {
             if (unlocked == wanted)
                 return i;
             unlocked++;
@@ -677,7 +678,7 @@ int Sg_GetSelectedEntry(Sg *sg)
         return 9;
     unsigned unlocked = 0;
     for (int i = 0; i < 9; i++) {
-        if (Sg_IsUnlocked((int)sg, i)) {
+        if (Sg_IsUnlocked((Addr)sg, i)) {
             if (unlocked == wanted)
                 return i;
             unlocked++;
@@ -781,7 +782,7 @@ inline void PlayVoice(int id)
 
 void Sg_PlayVoice(void *sg, int voice)
 {
-    int group = Sg_GetVoiceGroup((int)sg, Sg_GetSelectedUnlockedIndex((Sg *)sg));
+    int group = Sg_GetVoiceGroup((Addr)sg, Sg_GetSelectedUnlockedIndex((Sg *)sg));
     for (unsigned int i = 0; i < 12; i++) {
         const VG &entry = g_SgVoices[i];
         if (entry.group == group) {
@@ -798,7 +799,7 @@ struct MenuState;
 
 char *Sg_GetCharaPakName(Sg *sg, int entry)
 {
-    if (Sg_IsUnlocked((int)(sg), entry) != 0) {
+    if (Sg_IsUnlocked((Addr)(sg), entry) != 0) {
         switch (entry) {
         case 8:
             return s_pack_sg_chr_kia;
@@ -982,7 +983,7 @@ static inline void MarkVoiceRow(Sg *screen, const char *part, LayoutColor &color
 static inline const char *VoiceName(Sg *screen, int row)
 {
     const char *name = s_sg_unknown_name;
-    const char *text = (const char *)Sg_FindEntryText((int)screen, row);
+    const char *text = (const char *)Sg_FindEntryText((Addr)screen, row);
     if (text)
         name = text;
     return name;
@@ -1480,7 +1481,7 @@ int Sg_Ctor(Sg *sg, unsigned int mode, unsigned int chara)
     Task_SetPriority((Task *)sg, 7);
     Sg_SetState(&sg->state, Sg_LoadPack_method, 0);
     LoadScreen_SetMode(0);
-    return (int)sg;
+    return (Addr)sg;
 }
 
 static inline void ReleasePak(const char *name)
@@ -1492,7 +1493,7 @@ static inline void ReleasePak(const char *name)
     char *end = path + length;
     const char *extension = g_SgPakExt;
     memcpy(end, extension, strlen(extension));
-    Pak_Release((int)(path));
+    Pak_Release((Addr)(path));
 }
 
 void SgScreen_Dtor(void *screen, int flags)

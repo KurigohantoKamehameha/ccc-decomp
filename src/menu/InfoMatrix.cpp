@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/by_language.h"
 #include "game/unsized.h"
 #include "game/dispatch.h"
@@ -199,7 +200,7 @@ void InfoMatrix_Close(void)
 
 int InfoMatrix_Get(void)
 {
-    return (int)g_InfoMatrix;
+    return (Addr)g_InfoMatrix;
 }
 
 int InfoMatrix_GetLevel(int id)
@@ -427,11 +428,11 @@ void InfoMatrix_Dispose(InfoMatrix *matrix, unsigned int mode)
         matrix->vtable = &InfoMatrix_vtable;
         ScrollBar_Dtor(&matrix->scrollBar, 2);
         __vec_delete(matrix->groups, 8, 0x810, InfoMatrixGroups_Dtor, 0, 0);
-        InfoMatrixGroups_Dtor((int)&matrix->current, 2);
+        InfoMatrixGroups_Dtor((Addr)&matrix->current, 2);
         InfoMatrixRules_Dtor(matrix->rules, 2);
-        FileBuf_Dtor((int)&matrix->text, 2);
-        Layout_Dtor((Layout *)(int)&matrix->indicator12A0, 2);
-        Layout_Dtor((Layout *)(int)&matrix->indicator1240, 2);
+        FileBuf_Dtor((Addr)&matrix->text, 2);
+        Layout_Dtor((Layout *)(Addr)&matrix->indicator12A0, 2);
+        Layout_Dtor((Layout *)(Addr)&matrix->indicator1240, 2);
         InfoMatrixState_Dtor(&matrix->state, 2);
         __vec_delete(matrix->surfaces1120, 3, 0x50, Surface_Dtor, 0, 0);
         Surface_Dtor(&matrix->matrixIcon, 2);
@@ -442,10 +443,10 @@ void InfoMatrix_Dispose(InfoMatrix *matrix, unsigned int mode)
         __vec_delete(matrix->icons, 5, 0x50, Surface_Dtor, 0, 0);
         __vec_delete(matrix->numbers, 8, 0x50, Surface_Dtor, 0, 0);
         __vec_delete(matrix->charaIcons, 8, 0x50, Surface_Dtor, 0, 0);
-        Layout_Delete((Layout *)(int)&matrix->layout170, 2);
-        Layout_Delete((Layout *)(int)&matrix->mainLayout, 2);
-        Layout_Delete((Layout *)(int)&matrix->tabLayout, 2);
-        Layout_Delete((Layout *)(int)&matrix->layout, 2);
+        Layout_Delete((Layout *)(Addr)&matrix->layout170, 2);
+        Layout_Delete((Layout *)(Addr)&matrix->mainLayout, 2);
+        Layout_Delete((Layout *)(Addr)&matrix->tabLayout, 2);
+        Layout_Delete((Layout *)(Addr)&matrix->layout, 2);
         Task_Dtor((Task *)matrix, 0);
         if ((mode & 1) != 0) {
             Mem_Free(matrix);
@@ -522,7 +523,7 @@ void InfoMatrix_Unload(InfoMatrix *matrix)
 
 void InfoMatrix_ReleasePack(InfoMatrix *matrix)
 {
-    Pak_Release((int)(&s_pack_infomatrixex_pak));
+    Pak_Release((Addr)(&s_pack_infomatrixex_pak));
     InfoMatrix_SetState(&matrix->state, InfoMatrix_Finish_method, 0);
 }
 
@@ -539,10 +540,10 @@ typedef struct D {
 
 void InfoMatrix_SelectChara(InfoMatrix *matrix, void *id)
 {
-    D *rules = (D *)InfoMatrix_GetRules(InfoMatrix_GetRulesId(matrix, (int)id));
+    D *rules = (D *)InfoMatrix_GetRules(InfoMatrix_GetRulesId(matrix, (Addr)id));
     if (rules)
         (*(D *)&matrix->rules) = *rules;
-    InfoMatrix_InitGroups(&matrix->current, (int)id, (const MenuGroupData *)((D *)&matrix->rules));
+    InfoMatrix_InitGroups(&matrix->current, (Addr)id, (const MenuGroupData *)((D *)&matrix->rules));
     InfoMatrixEx_UpdateSurface(matrix, id);
 }
 
@@ -667,9 +668,9 @@ unsigned int InfoMatrix_GetCharaName(InfoMatrix *matrix, int chara)
     if (InfoMatPop_GetFlagTables(chara, (unsigned int *)flags, (unsigned int *)&flags[6])) {
         int hiddenFlag = flags[0] - 1;
         if (Flag_Get(flags[0]))
-            name = (unsigned int)Chunk_Find(&matrix->text, chara * 2 + 1);
+            name = (UAddr)Chunk_Find(&matrix->text, chara * 2 + 1);
         else if (Flag_Get(hiddenFlag))
-            name = (unsigned int)Chunk_Find(&matrix->text, chara * 2);
+            name = (UAddr)Chunk_Find(&matrix->text, chara * 2);
     }
     return name;
 }
@@ -686,7 +687,7 @@ int InfoMatrix_GetCurrentText(InfoMatrix *infoMatrix)
 {
     if (infoMatrix->viewMode == 1) {
         InfoMatrixParams *infoMatrixParams = &infoMatrix->params;
-        return (int)InfoMatrix_GetText(infoMatrix, infoMatrixParams->chara, infoMatrix->tab, infoMatrixParams->slot);
+        return (Addr)InfoMatrix_GetText(infoMatrix, infoMatrixParams->chara, infoMatrix->tab, infoMatrixParams->slot);
     }
     return 0;
 }
@@ -843,13 +844,13 @@ void InfoMatrix_LoadAssets(InfoMatrix *matrix)
         break;
     }
     case 1: {
-        if (!FileRef_Load((int)s_interface_infomatrixex_msg_bin, (FileRef *)&g_InfoMatrixFiles.records,
-                (int)&g_InfoMatrixFiles.records.size)) {
+        if (!FileRef_Load((Addr)s_interface_infomatrixex_msg_bin, (FileRef *)&g_InfoMatrixFiles.records,
+                (Addr)&g_InfoMatrixFiles.records.size)) {
             InfoMatrix_SetState(&matrix->state, InfoMatrix_Unload_method, 0);
             break;
         }
         ScreenState *state = &matrix->state;
-        FileRef_Set((PopupDialog *)&matrix->text, (int)g_InfoMatrixFiles.records.data, g_InfoMatrixFiles.records.size);
+        FileRef_Set((PopupDialog *)&matrix->text, (Addr)g_InfoMatrixFiles.records.data, g_InfoMatrixFiles.records.size);
         for (int i = 0; i < 8; ++i) {
             g_InfoMatrixFiles.models[i] = File_Load(g_InfoMatrixDataPaths[i], 0, 0, -1, 0, 0);
             g_InfoMatrixFiles.images[i] = File_Load(g_InfoMatrixTextPaths[i], 0, 0, -1, 0, 0);
@@ -1636,7 +1637,7 @@ static inline void SetupDetailScrollBar(InfoMatrix *matrix, InfoMatrixParams *sh
         g_InfoMatrixDetailTextSize.x = g_DefaultTextSize;
         g_InfoMatrixDetailTextSize.y = g_DefaultTextSize + 12.0f;
     }
-    int height = TextField_CalcHeight((int)InfoMatrix_GetText(matrix, chara, matrix->tab, params->slot), 28);
+    int height = TextField_CalcHeight((Addr)InfoMatrix_GetText(matrix, chara, matrix->tab, params->slot), 28);
     ScrollBar_SetupEx(
         &matrix->scrollBar, 177.0f, height * g_InfoMatrixDetailTextSize.y, 0xFFBEB450, height - 7, 0xFF323232, 1, 8);
 }
@@ -1648,7 +1649,7 @@ static inline void ResetDetailScrollBar(InfoMatrix *matrix, const InfoMatrixPara
         g_InfoMatrixDetailTextSize2.x = g_DefaultTextSize;
         g_InfoMatrixDetailTextSize2.y = g_DefaultTextSize + 12.0f;
     }
-    int height = TextField_CalcHeight((int)InfoMatrix_GetText(matrix, params.chara, matrix->tab, params.slot), 28);
+    int height = TextField_CalcHeight((Addr)InfoMatrix_GetText(matrix, params.chara, matrix->tab, params.slot), 28);
     ScrollBar_SetupEx(
         &matrix->scrollBar, 177.0f, height * g_InfoMatrixDetailTextSize2.y, 0xFFBEB450, height - 7, 0xFF323232, 1, 8);
 }
@@ -2095,7 +2096,7 @@ void InfoMatrix_Update(InfoMatrix *infoMatrix)
             LayoutColor markColor = Layout_GetPartColorNamed(&infoMatrix->tabLayout, g_InfoMatrixMtxWiseup00Part);
             for (int i = 0; i < 8; i++) {
                 int chara = i;
-                if (InfoMatrix_HasAnyGroup((unsigned int)&infoMatrix->groups[i], chara)) {
+                if (InfoMatrix_HasAnyGroup((UAddr)&infoMatrix->groups[i], chara)) {
                     LayoutColor shownColor = markColor;
                     if (shownColor.a >= 0xFF)
                         shownColor.a = (int)infoMatrix->current.pulse;
@@ -2301,7 +2302,7 @@ void InfoMatrix_Update(InfoMatrix *infoMatrix)
                 entry = InfoMatrix_GetEntryState(infoMatrix, i);
             int image = -1;
             int width = 0;
-            if (InfoMatrix_GetNameImage((int)infoMatrix, entry, &image, &width))
+            if (InfoMatrix_GetNameImage((Addr)infoMatrix, entry, &image, &width))
                 widths[i].x = (float)BY_LANGUAGE(width, English_GetNameWidth(shown->chara, i, entry, width));
         }
         Pos2W pos(0.0f, 0.0f);
@@ -2392,7 +2393,7 @@ void InfoMatrix_Update(InfoMatrix *infoMatrix)
                 entry = InfoMatrix_GetEntryState(infoMatrix, i);
             int image = -1;
             int width = 0;
-            if (InfoMatrix_GetNameImage((int)infoMatrix, entry, &image, &width)) {
+            if (InfoMatrix_GetNameImage((Addr)infoMatrix, entry, &image, &width)) {
 #ifdef CCC_PORT
                 // The last word of the English names stands in a second line.
                 if (i == 2 && English_HasNameLines(shown->chara))

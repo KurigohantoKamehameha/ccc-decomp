@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/install.h"
 #include "game/binder.h"
 #include "game/binder_funcs.h"
@@ -48,13 +49,13 @@ int Install_SetMessage(int name, unsigned char off)
             p.buttonType = MSG_BUTTONS_OK;
             p.defaultButton = 0;
             if (msgDialog && name) {
-                FileBuf_Load(&c, (int)"interface/cmn/install.bin");
+                FileBuf_Load(&c, (Addr) "interface/cmn/install.bin");
                 int *text = (int *)Chunk_Find((int *)&c, name);
                 sprintf(p.message, "%s", text);
                 MsgDialogTask_Request(msgDialog, &p);
                 FileBuf_Release((FileBuffer *)&c);
             }
-            FileBuf_Dtor((int)&c, 2);
+            FileBuf_Dtor((Addr)&c, 2);
         } else {
             void *notice = (void *)InstallNotice_Get();
             if (name)
@@ -126,7 +127,7 @@ Install *Install_Init(Install *install, InstallEntry *src, int count)
 void Install_Dtor(Install *install, int flag)
 {
     if (!(install == 0)) {
-        if (!(((int)install->entries) == 0)) {
+        if (!(((Addr)install->entries) == 0)) {
             Mem_FreeHeap3(install->entries);
             install->entries = (void *)0;
         }

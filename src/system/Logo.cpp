@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/logo.h"
 #include "game/logo_funcs.h"
 #include "game/logo_globals.h"
@@ -24,7 +25,7 @@ void Logo_LoadAssets(void)
     if (g_Logo == 0) {
         TexBank_Load((char *)&s_interface_logo_0000_txb, 0x195, 0);
         logo = 0;
-        mem = (int)(Mem_New(0xC0));
+        mem = (Addr)(Mem_New(0xC0));
         if (mem != 0) {
             Logo_Ctor((Logo *)mem);
             logo = mem;

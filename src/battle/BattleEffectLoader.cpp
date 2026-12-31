@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/chara_funcs.h"
 #include "game/libc_funcs.h"
@@ -116,7 +117,7 @@ int BattleEffectLoader_IsUnitPacksLoaded(BattleEffectLoader *loader)
 
 void BattleEffectLoader_RequestCommon(BattleEffectLoader *loader)
 {
-    int common = (int)BattleEffectPaths_GetCommon(&loader->paths);
+    int common = (Addr)BattleEffectPaths_GetCommon(&loader->paths);
     Pak_Request((const char *)common, 0, -1, 0, 0);
 }
 
@@ -130,7 +131,7 @@ void BattleEffectLoader_ReopenPacks(BattleEffectLoader *loader)
     for (int i = 0; i < 4; i++) {
         const char *path = BattleEffectPaths_GetUnit(&loader->paths, i);
         if (path)
-            Pak_Open(path, 0x40000, -1, (int)BattleMem_New, (int)BattleMem_Free);
+            Pak_Open(path, 0x40000, -1, (Addr)BattleMem_New, (Addr)BattleMem_Free);
     }
 }
 
@@ -143,7 +144,7 @@ int BattleEffectLoader_IsVsLoaded(int a)
 
 void BattleEffectLoader_ReleaseVs(BattleEffectLoader *loader)
 {
-    int vsPak = (int)BattleEffectPaths_GetVsPak(&loader->paths);
+    int vsPak = (Addr)BattleEffectPaths_GetVsPak(&loader->paths);
     Pak_Release(vsPak);
 }
 
@@ -159,7 +160,7 @@ void BattleEffectLoader_RequestHouguFields(BattleEffectLoader *loader)
     int i;
     int k;
     for (i = 1; i < 3; i++) {
-        if (loader->fields[i] && (k = BattleEffectLoader_FindHouguFieldId((int)loader, i != 1)) != -1)
+        if (loader->fields[i] && (k = BattleEffectLoader_FindHouguFieldId((Addr)loader, i != 1)) != -1)
             FieldMap_RequestPak(loader->fields[i], k);
     }
 }
@@ -178,7 +179,7 @@ int BattleEffectLoader_GetField(BattleEffectLoader *loader, int slot, int unused
         return 0;
     if (slot >= 3)
         return 0;
-    return (int)loader->fields[slot];
+    return (Addr)loader->fields[slot];
 }
 
 unsigned int BattleEffectLoader_GetFieldId(BattleEffectLoader *loader)
@@ -190,9 +191,9 @@ unsigned int BattleEffectLoader_GetFieldId(BattleEffectLoader *loader)
         return loader->fields[0]->mapId;
     }
     if (slot == 1)
-        return BattleEffectLoader_FindHouguFieldId((int)loader, 0);
+        return BattleEffectLoader_FindHouguFieldId((Addr)loader, 0);
     if (slot == 2)
-        return BattleEffectLoader_FindHouguFieldId((int)loader, 1);
+        return BattleEffectLoader_FindHouguFieldId((Addr)loader, 1);
     return -1;
 }
 

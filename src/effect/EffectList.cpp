@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/effect_list.h"
 #include "game/effect.h"
 #include "game/effect_funcs.h"
@@ -9,7 +10,7 @@ void EffectList_Create(unsigned int *effectList, int count)
 {
     unsigned int effects;
 
-    effects = (unsigned int)EffectHeap_New(count * 0x170);
+    effects = (UAddr)EffectHeap_New(count * 0x170);
     *effectList = effects;
     sceVfpuMemset((unsigned char *)effects, 0, count * 0x170);
     effectList[1] = count;

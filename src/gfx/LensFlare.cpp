@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/effect_camera_funcs.h"
 #include "game/effect_globals.h"
 #include "game/effect_work.h"
@@ -83,7 +84,7 @@ int LensFlare_BuildKeys(Vec3 *out, int count, LensFlare *flare, Vec3 *from, Vec3
     }
     g_EffectWorkBuffer.rotation = shift;
     for (i = 0; i < count; i++) {
-        key = (LensFlareTimeKey *)KeyAnim_GetKey((int)flare->shapeKeys, 0x20, i);
+        key = (LensFlareTimeKey *)KeyAnim_GetKey((Addr)flare->shapeKeys, 0x20, i);
         Vfpu_Vec3Scale(&offset, &delta, key->factor);
         Vfpu_Vec3Add(&out[i], from, &offset);
         if ((float)key->time >= flare->limit)
@@ -125,8 +126,8 @@ void LensFlare_BuildQuads(LensFlareQuad *quads, unsigned int *colors, int count,
         LensFlareQuad *quad = quads;
         Vec3 *pos = positions;
         do {
-            LensFlareColorKey *colorKey = (LensFlareColorKey *)KeyAnim_GetKey((int)flare->colorKeys, 0x10, i);
-            LensFlareShapeKey *shapeKey = (LensFlareShapeKey *)KeyAnim_GetKey((int)flare->shapeKeys, 0x20, i);
+            LensFlareColorKey *colorKey = (LensFlareColorKey *)KeyAnim_GetKey((Addr)flare->colorKeys, 0x10, i);
+            LensFlareShapeKey *shapeKey = (LensFlareShapeKey *)KeyAnim_GetKey((Addr)flare->shapeKeys, 0x20, i);
             float halfWidth = half * shapeKey->w;
             float halfHeight = half * shapeKey->h;
             struct Mat4 matrix;

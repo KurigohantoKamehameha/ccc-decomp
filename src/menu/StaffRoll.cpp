@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/staff_roll.h"
@@ -111,7 +112,7 @@ int StaffRoll_Ctor(StaffRoll *roll)
     Task_AddChild(g_RootTask, (Task *)roll);
     Task_SetPriority((Task *)roll, 2);
     StaffRoll_SetState(&roll->state, StaffRoll_LoadPack_method, 0);
-    return (int)roll;
+    return (Addr)roll;
 }
 
 void StaffRoll_Dtor(StaffRoll *roll, int flags)
@@ -217,7 +218,7 @@ void StaffRoll_LoadAssets(StaffRoll *roll)
             StaffRoll_SetState(&roll->state, StaffRoll_Unload_method, 0);
             return;
         }
-        g_StaffRollEffectPack = (int)File_Load(s_effect_field_ef_staffroll_efp, 0, 0, -1, 0, 0);
+        g_StaffRollEffectPack = (Addr)File_Load(s_effect_field_ef_staffroll_efp, 0, 0, -1, 0, 0);
         if (g_StaffRollEffectPack)
             EffectSystem_AddPack((int)g_StaffRollEffectPack, 1, 0);
         if (!EffectSystem_IsOpen())

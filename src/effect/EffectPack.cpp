@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/effect_pack.h"
 #include "game/effect_heap_funcs.h"
 #include "game/effect_model_funcs.h"
@@ -62,7 +63,7 @@ void EffectPack_Release(EffectPack *effectPack)
         EffectHeap_Free(&effectPack->effects[i]);
     effectPack->effects = 0;
     for (i = effectPack->textureCount - 1; i >= 0; i--) {
-        EffectTexture_Delete((int)effectPack->textures[i]);
+        EffectTexture_Delete((Addr)effectPack->textures[i]);
         effectPack->textures[i] = 0;
     }
     EffectHeap_Free(effectPack->textures);
@@ -74,7 +75,7 @@ void EffectPack_Release(EffectPack *effectPack)
     EffectHeap_Free(effectPack->models);
     effectPack->models = 0;
     EffectPack_Clear(effectPack);
-    Slot_StopById((int)effectPack);
+    Slot_StopById((Addr)effectPack);
 }
 
 void EffectPack_ReleaseIfUnused(EffectPack *effectPack)
@@ -97,7 +98,7 @@ int EffectPack_FindEffect(EffectPack *effectPack, const char *name)
     for (int i = 0; i < count; i++) {
         const char *entryName = effectPack->effects[i].name;
         if (entryName && strncasecmp(name, entryName, len) == 0)
-            return (int)effectPack->effects[i].data;
+            return (Addr)effectPack->effects[i].data;
     }
     return 0;
 }
@@ -154,7 +155,7 @@ unsigned int EffectPack_CloneModel(int effectPackArg, int index)
     EffectPack *effectPack = (EffectPack *)effectPackArg;
     if (!effectPack->models || !effectPack->models[index])
         return 0;
-    return (unsigned int)EffectModel_Clone(effectPack->models[index]);
+    return (UAddr)EffectModel_Clone(effectPack->models[index]);
 }
 
 static inline EffectPackChunk *NextChunk(EffectPackChunk *node)
@@ -177,7 +178,7 @@ static inline void AddData(EffectModel *model, EffectPackChunk *chunk, int tagge
     if (strcasecmp(ext, ".IMM") == 0 || strcasecmp(ext, ".ANM") == 0)
         EffectModel_AddMotion(model, chunk->data, chunk->size - 0x20, 0);
     else if (strcasecmp(ext, ".IMTA") == 0)
-        EffectModel_AddTexAnim(model, (int)chunk->data, chunk->size - 0x20, 0, tagged);
+        EffectModel_AddTexAnim(model, (Addr)chunk->data, chunk->size - 0x20, 0, tagged);
 }
 
 static inline EffectPackChunk *AddAll(EffectPack *pack, EffectModel *model, EffectPackChunk *node, int tagged)
@@ -198,7 +199,7 @@ int EffectPack_Load(EffectPack *effectPack, void *data, unsigned int b1, unsigne
     EffectPackChunk *chunk = (EffectPackChunk *)data;
     int type;
     if (effectPack && data) {
-        if (EffectPack_IsValid((int)effectPack, (Chunk *)chunk)) {
+        if (EffectPack_IsValid((Addr)effectPack, (Chunk *)chunk)) {
             effectPack->name = D_08A1FA28;
             if (((EffectPackHeader *)chunk)->textureCount > 0) {
                 effectPack->textures = (EffectTexture **)EffectHeap_New(((EffectPackHeader *)chunk)->textureCount * 4);
@@ -224,7 +225,7 @@ int EffectPack_Load(EffectPack *effectPack, void *data, unsigned int b1, unsigne
                     break;
                 case EFFECT_CHUNK_TEXTURE:
                     effectPack->textures[effectPack->textureCount] = (EffectTexture *)EffectTexture_New(
-                        (int)effectPack->textures[effectPack->textureCount], index, (Texture *)chunk->data);
+                        (Addr)effectPack->textures[effectPack->textureCount], index, (Texture *)chunk->data);
                     index++;
                     effectPack->textureCount++;
                     chunk = NextChunk(chunk);
@@ -250,7 +251,7 @@ int EffectPack_Load(EffectPack *effectPack, void *data, unsigned int b1, unsigne
                 return 0;
             }
         }
-        effectPack->id = (int)data;
+        effectPack->id = (Addr)data;
         effectPack->f14 = 0;
         effectPack->flags &= ~EFFECT_PACK_FREED_WHEN_UNUSED;
         effectPack->flags = (effectPack->flags & ~2) | ((b1 & 1) << 1);

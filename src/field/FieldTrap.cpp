@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/actor.h"
 #include "game/actor_funcs.h"
 #include "game/camera_globals.h"
@@ -227,6 +228,6 @@ void FieldTrap_ShowHit(Actor *actor)
         effect->rotation = vec;
     }
     GameCamera_StartShakeEx(
-        (GameCamera *)((int)g_Camera), CAMERA_SHAKE_RANDOM_NO_RETURN, 0x1E, 0.0f, 0.25f, 0.75f, 0.75f, 140.0f, 140.0f);
+        (GameCamera *)((Addr)g_Camera), CAMERA_SHAKE_RANDOM_NO_RETURN, 0x1E, 0.0f, 0.25f, 0.75f, 0.75f, 140.0f, 140.0f);
     Se(0x5E, false);
 }

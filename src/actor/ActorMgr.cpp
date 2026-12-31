@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/sphere_funcs.h"
 #include "game/actor_fade.h"
 #include "game/actor_flag_groups.h"
@@ -180,7 +181,7 @@ void ActorMgr_EndShadows(void *arg)
 void ActorMgr_DrawBlobShadows(void)
 {
     Mat4 matrix;
-    int saved = (int)sceGuGetAllStatus();
+    int saved = (Addr)sceGuGetAllStatus();
     sceGuDisable(9);
     sceGuDisable(5);
     sceGuBlendFunc(0, 2, 3, 0, 0);

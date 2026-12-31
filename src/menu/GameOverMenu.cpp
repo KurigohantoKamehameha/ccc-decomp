@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/system_dialog.h"
 #include "game/save_dialog_task.h"
@@ -63,8 +64,8 @@ void GameOverMenu_UpdateLoad(GameOver *screen)
     case 0:
         screen->mob->flags &= ~1u;
         screen->loadMob->flags &= ~1u;
-        Mob_Play((Mob *)(int)(((Mob *)screen->mob)), -1, 4, 0);
-        Mob_Play((Mob *)(int)(((Mob *)screen->loadMob)), -1, 5, 0);
+        Mob_Play((Mob *)(Addr)(((Mob *)screen->mob)), -1, 4, 0);
+        Mob_Play((Mob *)(Addr)(((Mob *)screen->loadMob)), -1, 5, 0);
         screen->loadStep = 1;
         break;
     case 1:
@@ -78,15 +79,15 @@ void GameOverMenu_UpdateLoad(GameOver *screen)
             break;
         screen->mob->flags &= ~1u;
         screen->loadMob->flags &= ~1u;
-        Mob_Play((Mob *)(int)(((Mob *)screen->mob)), -1, 4, 1);
-        Mob_Play((Mob *)(int)(((Mob *)screen->loadMob)), -1, 5, 1);
+        Mob_Play((Mob *)(Addr)(((Mob *)screen->mob)), -1, 4, 1);
+        Mob_Play((Mob *)(Addr)(((Mob *)screen->loadMob)), -1, 5, 1);
         screen->loadStep = 11;
         break;
     case 11:
         if (!(screen->mob->flags & MOB_ENDED))
             break;
         screen->loadMob->flags |= MOB_LOOPS;
-        Mob_Play((Mob *)(int)(((Mob *)screen->loadMob)), -1, 3, 0);
+        Mob_Play((Mob *)(Addr)(((Mob *)screen->loadMob)), -1, 3, 0);
         if (!SaveDialog_GetResult(&g_SystemDialog->saveDialog->dialog, 0)) {
             Save_LoadFromDialog();
             screen->step = 20;

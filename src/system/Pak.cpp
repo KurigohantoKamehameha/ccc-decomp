@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/d_list_funcs.h"
 #include "game/file_funcs.h"
 #include "game/file_task.h"
@@ -64,11 +65,11 @@ int Pak_Request(const char *name, unsigned int flags, int heap, void *(*create)(
         void *data;
         int h;
         size = 0;
-        data = Lz_Decode((unsigned char *)node->source.data, node->info.size, &size, create, (int)release);
+        data = Lz_Decode((unsigned char *)node->source.data, node->info.size, &size, create, (Addr)release);
         sprintf(path, "%s.pak", name);
         if (create && release)
             flags |= FILE_CUSTOM_MEMORY;
-        h = File_PickHeap(heap, (int)path);
+        h = File_PickHeap(heap, (Addr)path);
         ObjFile_CreatePackEntry(path, data, flags, size, h, create, release);
         return 1;
     }
@@ -100,7 +101,7 @@ int Pak_Request(const char *name, unsigned int flags, int heap, void *(*create)(
             sprintf(task->name, "%s.pak", name);
             task->flags |= FILE_ADD_PAK_EXT;
         }
-        task->heap = File_PickHeap(heap, (int)task->name);
+        task->heap = File_PickHeap(heap, (Addr)task->name);
         DList_InsertBefore(&g_FileTaskList, &task->link);
         return 1;
     }
@@ -118,15 +119,15 @@ int Pak_Open(const char *name, unsigned int flags, int heap, int create, int rel
     entry = (ObjFileEntry *)ObjFile_FindEntry(path);
     if (entry) {
         size = 0;
-        data = (int)Lz_Decode(
+        data = (Addr)Lz_Decode(
             (unsigned char *)entry->source.data, entry->info.size, &size, (void *(*)(int, int))create, release);
         sprintf(path, "%s.pak", name);
         if (create && release)
             flags |= FILE_CUSTOM_MEMORY;
         entry = (ObjFileEntry *)ObjFile_FindEntry(path);
-        heapUsed = File_PickHeap(heap, (int)path);
+        heapUsed = File_PickHeap(heap, (Addr)path);
         if (entry)
-            ObjFile_ResetPackRefs(entry, (int)path, (void *)data, flags, size, heapUsed, (void *(*)(int, int))create,
+            ObjFile_ResetPackRefs(entry, (Addr)path, (void *)data, flags, size, heapUsed, (void *(*)(int, int))create,
                 (void (*)(void *))release);
         else
             ObjFile_CreatePackEntry(

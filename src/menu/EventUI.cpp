@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/event_ui.h"
@@ -67,7 +68,7 @@ int EventUI_IsReady(void)
 
 int EventUI_Get(void)
 {
-    return (int)g_EventUI;
+    return (Addr)g_EventUI;
 }
 
 void EventUI_Update(int eventUi)
@@ -132,7 +133,7 @@ void EventUI_UpdateLoading(EventUI *event)
 {
     switch (event->state.phase) {
     case 0: {
-        int loaded = (int)LayoutRes_Load(s_interface_event_event_01_dat, 0x438, (int)1);
+        int loaded = (Addr)LayoutRes_Load(s_interface_event_event_01_dat, 0x438, (int)1);
         void *state = &event->state;
         if (!loaded || !ResTable_Add(s_interface_event_event01_mob, 0x438)) {
             EventUI_SetState((ScreenState *)state, EventUI_Unload_method, 0);

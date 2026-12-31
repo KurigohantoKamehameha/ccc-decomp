@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/bg_field.h"
 #include "game/area_funcs.h"
 #include "game/bg_field_funcs.h"
@@ -151,6 +152,6 @@ void Footstep_PlaySe(void *self, int kind, int ground, const Vec3WA *pos)
         Vec3WA p;
         if (pos)
             p = *pos;
-        Sound_PlaySeAtPos((int)g_Sound, id, &p, 5.0f, 24.0f, 1.0f, 0.5f);
+        Sound_PlaySeAtPos((Addr)g_Sound, id, &p, 5.0f, 24.0f, 1.0f, 0.5f);
     }
 }

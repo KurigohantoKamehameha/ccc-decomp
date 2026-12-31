@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/day_funcs.h"
 #include "game/day_result_funcs.h"
 #include "game/layout_funcs.h"
@@ -41,7 +42,7 @@ void DayResult_LoadAssets(void)
         pvVar2 = p0;
     }
     g_DayResult = pvVar2;
-    DayResult_SetupMob((int)pvVar2);
+    DayResult_SetupMob((Addr)pvVar2);
     Task_SetEnabled(g_DayResult, '\0');
     iVar1 = Day_GetRound();
     if (iVar1 != -1) {

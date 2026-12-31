@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/dispatch.h"
 #include "game/list_node.h"
 #include "game/mem_funcs.h"
@@ -175,7 +176,7 @@ int Task_GetChild(Task *task, int index)
     List<Task *>::iterator iter = task->children.begin();
     for (int i = 0; i < index; i++)
         ++iter;
-    return (int)*iter;
+    return (Addr)*iter;
 }
 
 void TaskList_Clear(ListHead *listHead)

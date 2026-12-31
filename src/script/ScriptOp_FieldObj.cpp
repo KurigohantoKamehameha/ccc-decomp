@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/area_shape.h"
 #include "game/design_parts.h"
 #include "game/dispatch.h"
@@ -177,7 +178,7 @@ FORCE_INLINE void SpawnByName(
     }
     if (fieldObj)
         fieldObj->markerId = *b;
-    script->res2 = script->res = (int)fieldObj;
+    script->res2 = script->res = (Addr)fieldObj;
     int n;
     script->pc = AFTER_STRING(script->pc, n = strlen((char *)script->pc + 0x18) + 1, 6);
 }
@@ -216,7 +217,7 @@ FORCE_INLINE void SpawnProp(Script *script, int *&list, int *&propId, Vec3WA &po
         if (fieldObj)
             strcpy(fieldObj->name, model->name);
     }
-    script->res2 = script->res = (int)fieldObj;
+    script->res2 = script->res = (Addr)fieldObj;
     script->pc += 6;
 }
 
@@ -239,7 +240,7 @@ FORCE_INLINE void SetObjectId(Script *script, int *&address, int *&id)
 FORCE_INLINE void LoadModel(Script *script, int *&instanceCount, int *&loadFlags)
 {
     script->pc = Script_ReadOpOperands2(script, script->pc, &instanceCount, &loadFlags);
-    int model = (int)FieldModel_New((char *)script->pc, *instanceCount, (short)*loadFlags, 0, 1.0f);
+    int model = (Addr)FieldModel_New((char *)script->pc, *instanceCount, (short)*loadFlags, 0, 1.0f);
     script->res2 = script->res = model;
     SkipString(script);
 }
@@ -247,7 +248,7 @@ FORCE_INLINE void LoadModel(Script *script, int *&instanceCount, int *&loadFlags
 FORCE_INLINE void AcquireModelInstance(Script *script, int *&slot)
 {
     script->pc = Script_ReadOpOperand(script, script->pc, &slot);
-    int instance = (int)FieldModel_AcquireInstance(((FieldModel **)g_FieldObjScripts[SELF->scriptId].vars)[*slot]);
+    int instance = (Addr)FieldModel_AcquireInstance(((FieldModel **)g_FieldObjScripts[SELF->scriptId].vars)[*slot]);
     script->res = instance;
     script->res2 = instance;
 }
@@ -303,7 +304,7 @@ FORCE_INLINE void SpawnEffectAtOffset(Script *script, int *&group, int *&pack, i
         position.z = SELF->position.z + F(2);
         effect->position = position;
     }
-    script->res2 = script->res = (int)effect;
+    script->res2 = script->res = (Addr)effect;
     script->pc += 3;
 }
 
@@ -345,7 +346,7 @@ FORCE_INLINE void SpawnFromActor(Script *script, int *&entry, Vec3WA &position, 
             fieldObj->actor = g_ScriptContext.actor;
             fieldObj->flags |= FIELD_OBJ_SPAWNED_BY_ACTOR;
         }
-        script->res2 = script->res = (int)fieldObj;
+        script->res2 = script->res = (Addr)fieldObj;
     } else {
         script->res2 = script->res = 0;
     }
@@ -381,7 +382,7 @@ FORCE_INLINE void StartTrail(Script *script, int *&color, int *&edgeColor, float
         TrailTask_Ctor(memory, &SELF->position, *color, *edgeColor, *width);
         trail = memory;
     }
-    script->res2 = script->res = (int)trail;
+    script->res2 = script->res = (Addr)trail;
 }
 
 FORCE_INLINE void DeleteTask(Script *script, int *&address)
@@ -403,7 +404,7 @@ FORCE_INLINE void HasReachedTarget(Script *script, Vec3WA &difference, Vec3WA &t
 FORCE_INLINE void NewModelInstance(Script *script, int *&modelId)
 {
     script->pc = Script_ReadOpOperand(script, script->pc, &modelId);
-    int instance = (int)FieldModel_NewInstance((int **)(void *)FieldAsset_GetModel(*modelId));
+    int instance = (Addr)FieldModel_NewInstance((int **)(void *)FieldAsset_GetModel(*modelId));
     script->res2 = script->res = instance;
 }
 
@@ -435,8 +436,8 @@ FORCE_INLINE void AddCollision(Script *script, int *&collisionId, Mat4A &matrix,
     Vfpu_Mat4Translate(&matrix, &matrix, &position);
     BgField_GetCollisionList();
     SELF->collisionData = (void *)FieldAsset_GetCollision(*collisionId);
-    SELF->collision = (Collision *)FieldAsset_AddCollision((int)SELF->collisionData, 0, &matrix);
-    script->res2 = script->res = (int)SELF->collision;
+    SELF->collision = (Collision *)FieldAsset_AddCollision((Addr)SELF->collisionData, 0, &matrix);
+    script->res2 = script->res = (Addr)SELF->collision;
 }
 
 FORCE_INLINE void FadeIn(Script *script)
@@ -488,7 +489,7 @@ FORCE_INLINE void SetDisabled(Script *script, int *&id, int *&disabled)
     FieldObj_SetDisabled((char *)script->pc, *id, *disabled);
     void *bgField = (void *)BgField_Get();
     if (bgField)
-        BgField_UpdatePartCollisions((int)bgField);
+        BgField_UpdatePartCollisions((Addr)bgField);
     SkipString(script);
 }
 

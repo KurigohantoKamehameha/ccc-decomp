@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/screen_break.h"
 #include "game/effect_camera_funcs.h"
 #include "game/effect_screen_funcs.h"
@@ -179,7 +180,7 @@ void ScreenBreak_Start(int kind)
     {
         void *tex = EffectScreen_GetDrawBuffer();
         char *vram = (char *)sceGeEdramGetAddr();
-        int savedStatus = (int)sceGuGetAllStatus();
+        int savedStatus = (Addr)sceGuGetAllStatus();
         Vtx *vertex;
         sceGuDrawBufferList((void *)GU_FORMAT_5551, (int *)VRAM_WORK, 0x100);
         sceGuDisable(GU_CULL_FACE);
@@ -217,8 +218,8 @@ void ScreenBreak_Start(int kind)
         sceGuDrawBufferList((void *)GU_FORMAT_5551, (int *)(g_FrameIndex & 1 ? VRAM_FRAME1 : 0), 0x200);
         sceGuScissor(0, 0, 480, 272);
         snap->data = g_EffectWorkBuffer.buffer;
-        sceGuCopyImage(GU_FORMAT_5551, 0, 0, 0x100, 0x80, 0x100, (void *)((unsigned int)vram + VRAM_WORK), 0, 0, 0x100,
-            snap->data);
+        sceGuCopyImage(
+            GU_FORMAT_5551, 0, 0, 0x100, 0x80, 0x100, (void *)((UAddr)vram + VRAM_WORK), 0, 0, 0x100, snap->data);
         sceGuTexSync();
         sceGuTexFlush();
         sceGuSetAllStatus((void *)savedStatus);
@@ -335,7 +336,7 @@ void ScreenBreak_DrawQuads(int arg0)
     if (!(g_ScreenBreak.flags & SCREEN_BREAK_ACTIVE) || !(g_ScreenBreak.flags & SCREEN_BREAK_READY) ||
         !g_ScreenBreak.work)
         return;
-    savedStatus = (int)sceGuGetAllStatus();
+    savedStatus = (Addr)sceGuGetAllStatus();
     sceGuSetAllStatus(0);
     at.x = 0.0f;
     at.y = 0.0f;
@@ -587,7 +588,7 @@ void ScreenBreak_DrawShards(int arg0)
     if (!(g_ScreenBreak.flags & SCREEN_BREAK_ACTIVE) || !(g_ScreenBreak.flags & SCREEN_BREAK_READY) ||
         !g_ScreenBreak.work)
         return;
-    savedStatus = (int)sceGuGetAllStatus();
+    savedStatus = (Addr)sceGuGetAllStatus();
     sceGuSetAllStatus(0);
     at.x = 0.0f;
     at.y = 0.0f;

@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/elem_funcs.h"
 #include "game/emitter.h"
 #include "game/emitter_funcs.h"
@@ -8,7 +9,7 @@ char *EmitterPool_InitList(char *base, int capacity)
 {
     int i;
     char *end;
-    base = (char *)(((int)base + 0x1F) & ~0x1F);
+    base = (char *)(((Addr)base + 0x1F) & ~0x1F);
     end = base + capacity * 0xFC;
     g_EmitterPool.items = (struct Emitter *)base;
     g_EmitterPool.capacity = capacity;
@@ -41,7 +42,7 @@ void EmitterPool_FreeIndex(int index)
 
 int EmitterPool_Init(int base, int capacity)
 {
-    return (int)EmitterPool_InitList((char *)base, capacity);
+    return (Addr)EmitterPool_InitList((char *)base, capacity);
 }
 
 int EmitterPool_New(int base, EmitterEntry *emitterEntry, short parentEmitter, unsigned char index, int flag)
@@ -71,7 +72,7 @@ int EmitterPool_Get(int index)
     result = 0;
     offset = ((short)index) * 0xFC;
     if ((short)index >= 0 && (short)index < g_EmitterPool.capacity) {
-        result = (int)g_EmitterPool.items + offset;
+        result = (Addr)g_EmitterPool.items + offset;
     }
     if (0) {
     }

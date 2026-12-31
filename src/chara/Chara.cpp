@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/new_size.h"
 #include "game/unsized.h"
 #include "game/chara_data_flags.h"
@@ -105,7 +106,7 @@ void Chara_SetMaterialAnimById(Actor *owner, Model *model, void *request)
     anim = CharaAnimPaks_Find(&owner->animPaks, ((MaterialAnimRequest *)request)->id);
     if (anim) {
         loop = model->loop != 0;
-        mask = (unsigned int)g_MaterialAnimEnabled;
+        mask = (UAddr)g_MaterialAnimEnabled;
         if (loop & 0xFF)
             MaterialAnim_ClearFlag(anim, mask);
         else
@@ -136,8 +137,8 @@ void Chara_InitCommon(void)
         g_CharaTask = task;
         ScriptTask_LoadFile((ScriptTask *)task, s_chr_cmn_proc_dat_2);
         Task_SetPriority((Task *)((T *)g_CharaTask), 5);
-        Model_Load((unsigned int *)((char *)&g_CommonModelA), (unsigned int)s_chr_cmn_base00_psp_Im_2, 0, 0);
-        Model_Load((unsigned int *)((char *)&g_CommonModelB), (unsigned int)s_chr_cmn_base01_psp_Im_2, 0, 0);
+        Model_Load((unsigned int *)((char *)&g_CommonModelA), (UAddr)s_chr_cmn_base00_psp_Im_2, 0, 0);
+        Model_Load((unsigned int *)((char *)&g_CommonModelB), (UAddr)s_chr_cmn_base01_psp_Im_2, 0, 0);
         DList_Init((DListNode *)&g_HiddenRequests);
     }
 }
@@ -194,8 +195,8 @@ void Chara_LoadMotion(Actor *actor)
         CharacterData *entry = CharaData_Find(id);
         if (entry) {
             void *motion = 0;
-            CharaData_GetMotionPak(entry, 1, (int *)&motion, (int)path, 0, 0);
-            MotionSet_SetPak(actor->motionSet, 1, (int)motion);
+            CharaData_GetMotionPak(entry, 1, (int *)&motion, (Addr)path, 0, 0);
+            MotionSet_SetPak(actor->motionSet, 1, (Addr)motion);
         }
     }
     if (g_GameState.flags & GAME_DUNGEON) {
@@ -277,9 +278,9 @@ inline Script *NewScripts(int count)
 {
     Script *script = 0;
     int scriptCount = count;
-    int memory = (int)Heap3_NewArrayTagged((int)(g_ArrayHeaderSize + 0x1C0), 1);
+    int memory = (Addr)Heap3_NewArrayTagged((Addr)(g_ArrayHeaderSize + 0x1C0), 1);
     if (memory)
-        script = (Script *)func_0898854C((char *)(memory + (int)g_ArrayHeaderSize), scriptCount, 0xE0, Script_Init, 0);
+        script = (Script *)func_0898854C((char *)(memory + (Addr)g_ArrayHeaderSize), scriptCount, 0xE0, Script_Init, 0);
     return script;
 }
 
@@ -312,14 +313,14 @@ static inline void SetFloorScripts(Actor *actor)
     {
         int *file = (int *)actor->script.base;
         if (!floor) {
-            actor->floorScript = (int)file + file[11];
+            actor->floorScript = (Addr)file + file[11];
             file = (int *)actor->script.base;
         } else {
-            actor->floorScript = (int)file + file[12];
+            actor->floorScript = (Addr)file + file[12];
             file = (int *)actor->script.base;
         }
         int aiOffset = file[13];
-        actor->aiScript = (int)file + aiOffset;
+        actor->aiScript = (Addr)file + aiOffset;
     }
 }
 
@@ -512,7 +513,7 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
         sprintf(path, s_chr_s_0000_ex_dat, name);
     else
         sprintf(path, s_chr_s_0000_dat, name);
-    CharaData_GetScript((CharacterData *)data, (unsigned int *)&actor->script, (unsigned int)path);
+    CharaData_GetScript((CharacterData *)data, (unsigned int *)&actor->script, (UAddr)path);
     actor->script.subCount = 2;
     if (async) {
         actor->script.subs = NewScripts(actor->script.subCount);
@@ -521,17 +522,17 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
     BindScripts(actor);
     actor->script.exitCode = 0;
     actor->actions = (int *)(actor->script.base + ((int *)actor->script.base)[0]);
-    actor->aiStates = (int)actor->script.base + ((int *)actor->script.base)[1];
+    actor->aiStates = (Addr)actor->script.base + ((int *)actor->script.base)[1];
     actor->rules = (ActorRule *)(actor->script.base + ((int *)actor->script.base)[2]);
     actor->altRules = (ActorRule *)(actor->script.base + ((int *)actor->script.base)[3]);
-    actor->settings = (ActorSettings *)((int)actor->script.base + ((int *)actor->script.base)[4]);
-    actor->aiParams = (ActorAiParams *)((int)actor->script.base + ((int *)actor->script.base)[5]);
-    paletteParams[0] = (Eq *)((int)actor->script.base + ((int *)actor->script.base)[6]);
-    paletteParams[1] = (Eq *)((int)actor->script.base + ((int *)actor->script.base)[7]);
-    paletteParams[2] = (Eq *)((int)actor->script.base + ((int *)actor->script.base)[8]);
-    paletteParams[3] = (Eq *)((int)actor->script.base + ((int *)actor->script.base)[9]);
+    actor->settings = (ActorSettings *)((Addr)actor->script.base + ((int *)actor->script.base)[4]);
+    actor->aiParams = (ActorAiParams *)((Addr)actor->script.base + ((int *)actor->script.base)[5]);
+    paletteParams[0] = (Eq *)((Addr)actor->script.base + ((int *)actor->script.base)[6]);
+    paletteParams[1] = (Eq *)((Addr)actor->script.base + ((int *)actor->script.base)[7]);
+    paletteParams[2] = (Eq *)((Addr)actor->script.base + ((int *)actor->script.base)[8]);
+    paletteParams[3] = (Eq *)((Addr)actor->script.base + ((int *)actor->script.base)[9]);
     SetFloorScripts(actor);
-    actor->f1BA4 = (int)actor->script.base + ((int *)actor->script.base)[14];
+    actor->f1BA4 = (Addr)actor->script.base + ((int *)actor->script.base)[14];
     if (player) {
         Actor_ResetAiScript(actor, (const int *)actor->floorScript);
         Actor_ResetAiScript(actor, (const int *)actor->aiScript);
@@ -547,7 +548,7 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
         Chara_InitMp(actor);
     Chara_LoadModelFiles((CharacterData *)data, CharaData_GetModelFlags(actor->settings, id), 0, player, async);
     BuildModelPath(path, data, actor, name, variant);
-    CharaData_GetModel((CharacterData *)data, &actor->model, (int)path, async);
+    CharaData_GetModel((CharacterData *)data, &actor->model, (Addr)path, async);
     actor->modelVariant = variant;
     if (player)
         Model_SetScale(&actor->model, actor->settings->modelScale);
@@ -561,7 +562,7 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
         actor->motionSet->flags |= MOTION_SET_FADE;
     BuildMotionPath(path, data, actor, name);
     int motionPak;
-    CharaData_GetMotionPak((CharacterData *)data, 0, &motionPak, (int)path, 0, async);
+    CharaData_GetMotionPak((CharacterData *)data, 0, &motionPak, (Addr)path, 0, async);
     MotionSet_SetPak(actor->motionSet, 0, motionPak);
     SetBaseMotions(actor);
     bool usesSecondPak = false;
@@ -575,7 +576,7 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
             sprintf(path, s_chr_s_0005_d_mob, name, data->scriptSlot);
         else
             sprintf(path, s_chr_s_0005_mob, name);
-        CharaData_GetMotionPak((CharacterData *)data, 4, &motionPak, (int)path, 0, async);
+        CharaData_GetMotionPak((CharacterData *)data, 4, &motionPak, (Addr)path, 0, async);
         MotionSet_SetPak(actor->motionSet, 4, motionPak);
     }
     actor->variant = variantIndex;
@@ -588,8 +589,8 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
     }
     if (actor->settings->flags & ACTOR_SETTING_UV_ANIM) {
         sprintf(path, s_chr_s_0004_tab, name);
-        CharaData_GetUvAnimPak((CharacterData *)data, (int *)&actor->attachment, (int)path, 0);
-        MotionSet_SetUvAnims(actor->motionSet, (int)actor->attachment);
+        CharaData_GetUvAnimPak((CharacterData *)data, (int *)&actor->attachment, (Addr)path, 0);
+        MotionSet_SetUvAnims(actor->motionSet, (Addr)actor->attachment);
     }
     if (variant == 2 || variant == 3)
         actor->textures = Chara_LoadTextures(id, variantIndex, variant, &actor->model, async);
@@ -652,11 +653,11 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, int charaId, bool p
             sprintf(buf, s_chr_s_0000_d_fcb, Chara_GetName(id), data->scriptSlot);
         else
             sprintf(buf, s_chr_s_0000_fcb, Chara_GetName(id));
-        int file = (int)File_Load(buf, 0, 0, -1, 0, 0);
+        int file = (Addr)File_Load(buf, 0, 0, -1, 0, 0);
         if (file) {
             actor->file = file;
             CharaAnimPaks_Load(&actor->animPaks, (void *)file, 0);
-            ActorCallback_Set(&actor->materialAnimCallback, actor, (int)Chara_SetMaterialAnimById);
+            ActorCallback_Set(&actor->materialAnimCallback, actor, (Addr)Chara_SetMaterialAnimById);
             actor->model.boneListener = &actor->materialAnimCallback;
         }
     }
@@ -710,7 +711,7 @@ void Chara_ReleaseResources(Actor *actor, unsigned char full)
     } else {
         Actor_ReleaseLookAtNpc(actor);
     }
-    CharaData_ReleaseModel(entry, (int)&actor->model);
+    CharaData_ReleaseModel(entry, (Addr)&actor->model);
     if (full && (actor->settings->flags & ACTOR_SETTING_DUNGEON_ICON))
         Chara_FreeDungeonIcon(actor->id, actor->variant, (actor->assetFlags & ACTOR_ASSET_EX_VERSION) != 0);
 
@@ -737,7 +738,7 @@ void Chara_ReleaseResources(Actor *actor, unsigned char full)
     }
     MotionSet_Delete(actor->motionSet);
     if (actor->attachment)
-        CharaData_ReleaseUvAnimPak(entry, (int)actor->attachment);
+        CharaData_ReleaseUvAnimPak(entry, (Addr)actor->attachment);
     if ((actor->settings->flags & ACTOR_SETTING_OBJECT_SCRIPT) && full) {
         int slot = actor->scriptSlot + 10;
         if (slot < 32)
@@ -830,7 +831,7 @@ void *Chara_LoadTextures(int character, int variant, int kind, Model *slot, unsi
         entry = (CharacterTexture *)Mem_New(sizeof(CharacterTexture));
     entry->kind = kind;
     entry->character = character;
-    entry->slot = (int)slot;
+    entry->slot = (Addr)slot;
 
     switch (kind) {
     case 2:
@@ -987,7 +988,7 @@ void Chara_LoadAtk(AttackOwner *actor)
         } else {
             actor->attack = Mem_New(58);
         }
-        ServantAtk_Get(actor->attack, (int)(actor->identity));
+        ServantAtk_Get(actor->attack, (Addr)(actor->identity));
         break;
     case 2:
         if (actor->special) {
@@ -995,7 +996,7 @@ void Chara_LoadAtk(AttackOwner *actor)
         } else {
             actor->attack = Mem_New(54);
         }
-        EnemyAtk_Get(actor->attack, (int)actor->identity);
+        EnemyAtk_Get(actor->attack, (Addr)actor->identity);
         break;
     default:
         actor->attack = 0;
@@ -1563,7 +1564,7 @@ void Chara_RecalcMaxMp(Actor *actor, unsigned char mode)
 {
     if (actor->charaId != -1) {
         struct P state;
-        state.a = (int)actor->data;
+        state.a = (Addr)actor->data;
         state.b = actor->charaId;
         MasterParam_CalcMaxMp((State *)&state, mode);
     }
@@ -1859,7 +1860,7 @@ inline void SetMasterParams(Actor *actor, int id, void *data, int ownsData)
             data = actor->data;
         } else
             actor->data = data;
-        MasterParam_Copy((MasterParam *)data, (int)((void *)actor->charaId));
+        MasterParam_Copy((MasterParam *)data, (Addr)((void *)actor->charaId));
     }
 }
 
@@ -1876,7 +1877,7 @@ inline void SetServantParams(Actor *actor, int id, void *data, int ownsData)
             actor->flags |= ACTOR_OWNS_DATA;
         } else
             actor->data = data;
-        ServantParam_Copy((ServantParam *)actor->data, (unsigned int)((void *)actor->charaId), g_Save.servantLevel);
+        ServantParam_Copy((ServantParam *)actor->data, (UAddr)((void *)actor->charaId), g_Save.servantLevel);
     }
 }
 
@@ -1897,7 +1898,7 @@ inline void SetEnemyParams(Actor *actor, int level, void *data, int ownsData)
             actor->flags |= ACTOR_OWNS_DATA;
         } else
             actor->data = data;
-        EnemyParam_Copy((EnemyParam *)actor->data, (int)((void *)actor->charaId), level);
+        EnemyParam_Copy((EnemyParam *)actor->data, (Addr)((void *)actor->charaId), level);
     }
 }
 
@@ -2115,7 +2116,7 @@ void Chara_LoadCamBank(BattleUnit *unit)
 {
     char path[256];
     sprintf(path, s_chr_s_cam_bnk, Chara_GetName(unit->kind));
-    unit->camBank = (int)CamBank_Load((int)path);
+    unit->camBank = (Addr)CamBank_Load((Addr)path);
 }
 
 int Chara_CountSkills(int actor)

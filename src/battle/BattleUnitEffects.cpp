@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/force_inline.h"
 #include "game/battle.h"
 #include "game/battle_cmd_funcs.h"
@@ -40,7 +41,7 @@ void BattleUnit_DeleteAllEffects(BattleUnit *unit)
         List<UnitEffectHandle>::iterator it;
         for (it = unit->effectHandles.begin(); it != unit->effectHandles.end(); it++) {
             UnitEffectHandle e = *it;
-            if (EffectSystem_IsAlive((int)(e.effect)))
+            if (EffectSystem_IsAlive((Addr)(e.effect)))
                 Effect_Delete(e.effect);
         }
         List_ClearNoFail_0899FEF8((ListHead *)&unit->effectHandles);
@@ -63,7 +64,7 @@ void BattleUnit_UpdateEffects(BattleUnit *unit)
             UnitEffectHandle e = *it;
             if ((unsigned int)e.flags & UNIT_EFFECT_PLACED_EVERY_FRAME)
                 BattleUnit_PlaceEffect(unit, e.effect, e.bone, -1, e.sound);
-            if (!EffectSystem_IsAlive((int)(e.effect)))
+            if (!EffectSystem_IsAlive((Addr)(e.effect)))
                 it = unit->effectHandles.erase(it);
             else
                 ++it;
@@ -177,14 +178,14 @@ void BattleUnit_DeleteEffects(BattleUnit *unit, int mask)
                 UnitEffectHandle event = *it;
                 int remove = 0;
                 if ((mask & UNIT_EFFECT_OF_HOUGU) && (event.flags & UNIT_EFFECT_OF_HOUGU) &&
-                    EffectSystem_IsAlive((int)event.effect))
+                    EffectSystem_IsAlive((Addr)event.effect))
                     remove = 1;
-                if ((mask & 4) && (event.flags & 4) && EffectSystem_IsAlive((int)event.effect))
+                if ((mask & 4) && (event.flags & 4) && EffectSystem_IsAlive((Addr)event.effect))
                     remove = 1;
                 if ((mask & UNIT_EFFECT_OF_OTHER_SIDE) && (event.flags & UNIT_EFFECT_OF_OTHER_SIDE) &&
-                    EffectSystem_IsAlive((int)event.effect))
+                    EffectSystem_IsAlive((Addr)event.effect))
                     remove = 1;
-                if ((mask & 0x100) && (event.flags & 0x100) && EffectSystem_IsAlive((int)event.effect))
+                if ((mask & 0x100) && (event.flags & 0x100) && EffectSystem_IsAlive((Addr)event.effect))
                     remove = 1;
                 if (remove) {
                     Effect_Delete(event.effect);
@@ -213,14 +214,14 @@ void BattleUnit_ShowEffects(BattleUnit *unit, int mask, int on)
                 selected = 1;
             } else {
                 if ((mask & UNIT_EFFECT_OF_HOUGU) && (event.flags & UNIT_EFFECT_OF_HOUGU) &&
-                    EffectSystem_IsAlive((int)event.effect))
+                    EffectSystem_IsAlive((Addr)event.effect))
                     selected = 1;
-                if ((mask & 4) && (event.flags & 4) && EffectSystem_IsAlive((int)event.effect))
+                if ((mask & 4) && (event.flags & 4) && EffectSystem_IsAlive((Addr)event.effect))
                     selected = 1;
                 if ((mask & UNIT_EFFECT_OF_OTHER_SIDE) && (event.flags & UNIT_EFFECT_OF_OTHER_SIDE) &&
-                    EffectSystem_IsAlive((int)event.effect))
+                    EffectSystem_IsAlive((Addr)event.effect))
                     selected = 1;
-                if ((mask & 0x100) && (event.flags & 0x100) && EffectSystem_IsAlive((int)event.effect))
+                if ((mask & 0x100) && (event.flags & 0x100) && EffectSystem_IsAlive((Addr)event.effect))
                     selected = 1;
             }
             if (selected)

@@ -1,3 +1,5 @@
+#include "game/addr.h"
+
 struct Manager
 {
     int unit;
@@ -21,7 +23,7 @@ struct Manager *func_08984BEC(int size, int count, void *work, int workSize)
     char *data;
     D_08AF28B4 = D_08A2545C;
     func_0898464C(work, 0, workSize);
-    manager = (struct Manager *)(((unsigned)work + 7) / 8 * 8);
+    manager = (struct Manager *)(((UAddr)work + 7) / 8 * 8);
     manager->cs = criCs_Create(manager->lock, 0x48);
     if (manager->cs == 0)
         return 0;

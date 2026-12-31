@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/force_inline.h"
 #include "game/sphere_funcs.h"
 #include "game/actor_fade.h"
@@ -206,7 +207,7 @@ void ActorMgr_CollideActors(void)
                         if (second->blinkTime)
                             continue;
                         if (CharaId_IsEnemy(second->id)) {
-                            Field_StartBattle((int)first, (int)second, 0, 0, 0.0f);
+                            Field_StartBattle((Addr)first, (Addr)second, 0, 0, 0.0f);
                             done = true;
                         }
                     }

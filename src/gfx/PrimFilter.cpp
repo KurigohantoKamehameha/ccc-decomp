@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/camera_globals.h"
 #include "game/edram_funcs.h"
 #include "game/frame_globals.h"
@@ -100,7 +101,7 @@ void PrimFilter_Capture(void)
     sceGuClear(GU_CLEAR_COLOR);
     sceGuSetStatus(GU_FRAGMENT_2X, 0);
     char *edram = (char *)sceGeEdramGetAddr();
-    sceGuTexImage(0, 0x200, 0x200, 0x200, Back() + (int)edram);
+    sceGuTexImage(0, 0x200, 0x200, 0x200, Back() + (Addr)edram);
     TexColorVertex *vertex = (TexColorVertex *)sceGuGetMemory(0x60);
     SetPos(vertex, 256.0f, 128.0f);
     Col(vertex, 0xFFFFFFFF);
@@ -110,7 +111,7 @@ void PrimFilter_Capture(void)
     sceGuEnable(GU_BLEND);
     sceGuDrawBufferList((void *)GU_FORMAT_5551, (int *)0xDC000, 0x100);
     sceGuScissor(0, 0, 0x100, 0x80);
-    sceGuTexImage(0, 0x100, 0x80, 0x100, (char *)((unsigned)edram + VRAM_WORK));
+    sceGuTexImage(0, 0x100, 0x80, 0x100, (char *)((UAddr)edram + VRAM_WORK));
     sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_FIXED, 0, 0xFFFFFFFF);
     sceGuClearColor(0);
     sceGuClear(GU_CLEAR_COLOR);
@@ -143,8 +144,8 @@ void PrimFilter_Capture(void)
         SetUv(vertex, 256.0f, 128.0f);
         sceGuDrawArray(GU_TRIANGLE_STRIP, (void *)GU_VERTEX_TEXTURED_SCREEN, 4, 0, vertex);
     }
-    sceGuCopyImage(GU_FORMAT_5551, 0, 0, 0x100, 0x80, 0x100, (char *)((unsigned)edram + 0xDC000u), 0, 0, 0x100,
-        g_PrimFilterBuffer);
+    sceGuCopyImage(
+        GU_FORMAT_5551, 0, 0, 0x100, 0x80, 0x100, (char *)((UAddr)edram + 0xDC000u), 0, 0, 0x100, g_PrimFilterBuffer);
     sceGuTexFlush();
     sceGuTexSync();
     sceGuDrawBufferList((void *)GU_FORMAT_5551, (int *)Back(), 0x200);

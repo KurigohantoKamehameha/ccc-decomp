@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/layout_part_pos.h"
@@ -129,7 +130,7 @@ void SvtSelect_Dtor(SvtSelect *select, unsigned int flags)
         select->vtable = &SvtSelect_vtable;
         g_GameState.flags &= ~GAME_SCREEN_OPEN;
         PopupDialog_Dtor(&select->dialog, 2);
-        FileBuf_Dtor((int)&select->text, 2);
+        FileBuf_Dtor((Addr)&select->text, 2);
         SvtSelectState_Dtor(&select->state, 2);
         Layout_Delete(&select->layout, 2);
         Task_Dtor((Task *)select, 0);
@@ -159,10 +160,11 @@ void SvtSelect_LoadAssets(SvtSelect *select)
         break;
     case 1:
         if (!FileRef_Load(
-                (int)s_interface_svtselect_msg_bin, (FileRef *)&g_SvtSelectText.data, (int)&g_SvtSelectText.size)) {
+                (Addr)s_interface_svtselect_msg_bin, (FileRef *)&g_SvtSelectText.data, (Addr)&g_SvtSelectText.size)) {
             SvtSelect_SetState(&select->state, SvtSelect_Unload_method, 0);
         } else {
-            FileRef_Set((PopupDialog *)((AssetBuffer *)&select->text), (int)g_SvtSelectText.data, g_SvtSelectText.size);
+            FileRef_Set(
+                (PopupDialog *)((AssetBuffer *)&select->text), (Addr)g_SvtSelectText.data, g_SvtSelectText.size);
             SvtSelect_SetState(&select->state, SvtSelect_UpdateOpen_method, 0);
         }
         break;

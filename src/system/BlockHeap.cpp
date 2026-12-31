@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/block_heap.h"
 #include "game/block_heap_funcs.h"
 #include "game/block_heap_globals.h"
@@ -6,7 +7,7 @@
 
 int Size_Align16OrFail(int size)
 {
-    return (int)BlockHeap_GetBlockSize((char *)size, 0x10);
+    return (Addr)BlockHeap_GetBlockSize((char *)size, 0x10);
 }
 
 int BlockHeap_Create(BlockHeap *blockHeap, int size, int isExternal)
@@ -41,12 +42,12 @@ int BlockHeap_Create(BlockHeap *blockHeap, int size, int isExternal)
 
 static inline char *Al(char *a, int align)
 {
-    return (char *)((int)(a + align + 0x58 + align - 1) & -align);
+    return (char *)((Addr)(a + align + 0x58 + align - 1) & -align);
 }
 
 void *BlockHeap_NewFront(BlockHeap *blockHeap, int size0, int unit, const char *file, int line)
 {
-    int alignedSize = (int)Al((char *)size0, unit);
+    int alignedSize = (Addr)Al((char *)size0, unit);
     BlockHeapBlock *block = blockHeap->current;
     do {
         if (!(block->flags & BLOCK_USED) && block->size >= alignedSize) {
@@ -75,7 +76,7 @@ void *BlockHeap_NewFront(BlockHeap *blockHeap, int size0, int unit, const char *
                 len = 16;
             sprintf(block->name, "%s(%d): %dbyte\n", &file[strlen(file) - len], line, size0);
             blockHeap->current = block;
-            int offset = (((int)block + unit + 87) & -unit) - (int)block - 88;
+            int offset = (((Addr)block + unit + 87) & -unit) - (Addr)block - 88;
             char *ptr = (char *)block + offset + 88;
             ptr[-4] = offset;
             memset(ptr, 0xCD, size0);
@@ -100,7 +101,7 @@ static inline void Init(BlockHeapBlock *block, int size, int flags)
 
 void *BlockHeap_NewBack(BlockHeap *blockHeap, int size0, int unit, const char *file, int line)
 {
-    int alignedSize = (int)Al((char *)size0, unit);
+    int alignedSize = (Addr)Al((char *)size0, unit);
     BlockHeapBlock *end = ((BlockHeapBlock *)&blockHeap->head);
     BlockHeapBlock *block = end->prev;
     while (block != end) {
@@ -123,7 +124,7 @@ void *BlockHeap_NewBack(BlockHeap *blockHeap, int size0, int unit, const char *f
             if (len > 16)
                 len = 16;
             sprintf(block->name, "%s(%d): %dbyte\n", &file[strlen(file) - len], line, size0);
-            int offset = (((int)block + unit + 87) & -unit) - (int)block - 88;
+            int offset = (((Addr)block + unit + 87) & -unit) - (Addr)block - 88;
             char *ptr = (char *)block + offset + 88;
             ptr[-4] = offset;
             blockHeap->freeSize -= block->size;
@@ -136,7 +137,7 @@ void *BlockHeap_NewBack(BlockHeap *blockHeap, int size0, int unit, const char *f
 
 char *BlockHeap_GetBlockSize(char *a, int align)
 {
-    return (char *)((int)(a + align + 0x58 + align - 1) & -align);
+    return (char *)((Addr)(a + align + 0x58 + align - 1) & -align);
 }
 
 int BlockHeap_GetFreeSize(BlockHeap *blockHeap)

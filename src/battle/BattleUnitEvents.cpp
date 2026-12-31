@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unit_events.h"
 #include "game/battle_unit_funcs.h"
 #include "game/battle.h"
@@ -51,7 +52,7 @@ void BattleUnit_QueueSkillHit(
     message.position = zero;
     message.mode = 0;
     message.frame = frame;
-    message.source = (int)unit;
+    message.source = (Addr)unit;
     message.sound = sound;
     message.bone = bone;
     message.effect = effect;
@@ -149,7 +150,7 @@ int BattleUnit_StartShot(BattleUnit *unit, int id, int priority, int cond, int p
                 Pos3 dir;
                 Pos3 pos(0.0f, 0.0f, 1.0f);
                 GameCamera *camera = g_Camera;
-                int camAnim = (int)CamBank_Find((CamBank *)unit->camBank, id);
+                int camAnim = (Addr)CamBank_Find((CamBank *)unit->camBank, id);
                 BattleUnit_GetForward(unit, (Vec3 *)&dir);
                 Set(camera, camAnim, false, *(Vec3W *)&unit->position, Vec3_YawDiff(&pos, &dir));
                 if (unit->side >= 2)
@@ -1534,7 +1535,7 @@ int BattleUnit_RunTextEvents(BattleUnit *owner)
         while (it != owner->textEvents.end()) {
             if ((*it).frame == owner->frame) {
                 UnitTextEvent event = *it;
-                BattleUnit_ShowText(owner, (int)event.text, event.frames, event.cond);
+                BattleUnit_ShowText(owner, (Addr)event.text, event.frames, event.cond);
                 it = owner->textEvents.erase(it);
             } else {
                 ++it;

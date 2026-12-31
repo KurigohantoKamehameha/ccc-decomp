@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/sg_dir.h"
@@ -109,7 +110,7 @@ void SgDir_Dtor(SgDir *dir, int flags)
 {
     if (dir) {
         dir->vtable = SgDir_vtable;
-        FileBuf_Dtor((int)&dir->text, 2);
+        FileBuf_Dtor((Addr)&dir->text, 2);
         SgDirState_Dtor(&dir->state, 2);
         __vec_delete(&dir->icons, 4, 0x50, Surface_Dtor, 0, 0);
         Layout_Delete(&dir->layout, 2);

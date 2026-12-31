@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/mob.h"
@@ -132,7 +133,7 @@ int Advice_Ctor(Advice *advice)
     Task_AddChild(g_RootTask, (Task *)advice);
     Task_SetPriority((Task *)advice, 7);
     Advice_SetState(&advice->state, Advice_LoadPack_method, 0);
-    return (int)advice;
+    return (Addr)advice;
 }
 
 void Advice_Dtor(Advice *advice, int flags)

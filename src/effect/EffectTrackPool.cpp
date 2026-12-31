@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/effect_track.h"
 #include "game/effect_track_funcs.h"
 #include "game/effect_track_pool_funcs.h"
@@ -7,7 +8,7 @@ char *EffectTrackPool_InitList(char *base, int capacity)
 {
     int i;
     char *end;
-    base = (char *)(((int)base + 0x1F) & ~0x1F);
+    base = (char *)(((Addr)base + 0x1F) & ~0x1F);
     end = base + capacity * 0x4C;
     g_EffectTrackPool.items = (struct EffectTrack *)base;
     g_EffectTrackPool.capacity = capacity;
@@ -67,7 +68,7 @@ void EffectTrackPool_FreeIndex(int index)
 
 int EffectTrackPool_Init(int base, int capacity)
 {
-    return (int)EffectTrackPool_InitList((char *)base, capacity);
+    return (Addr)EffectTrackPool_InitList((char *)base, capacity);
 }
 
 struct I {
@@ -102,7 +103,7 @@ int EffectTrackPool_Get(int index)
     offset = ((short)index) * 0x4C;
     result = 0;
     if ((short)index >= 0 && (short)index < g_EffectTrackPool.capacity) {
-        result = (int)g_EffectTrackPool.items + offset;
+        result = (Addr)g_EffectTrackPool.items + offset;
     }
     return result;
 }

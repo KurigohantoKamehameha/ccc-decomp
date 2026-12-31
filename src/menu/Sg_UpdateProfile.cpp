@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/force_inline.h"
 #include "game/sg.h"
@@ -99,7 +100,7 @@ static inline void CloseProfileWhenStopped(Sg *sg)
         char pakPath[0x80];
         memset(pakPath, 0, 0x80);
         sprintf(pakPath, s_fmt_s_s_3, name, s_pak_2);
-        Pak_Release((int)pakPath);
+        Pak_Release((Addr)pakPath);
     }
 }
 
@@ -145,7 +146,7 @@ static inline void HandleVoiceListInput(Sg *sg, SgParams &params)
         Sg_SetPhase(&sg->state, 6);
     } else if (MenuInput_IsCirclePressed(-1)) {
         int voiceRow = params.voiceRow;
-        if (Sg_GetEntryText((int)sg, voiceRow, 0))
+        if (Sg_GetEntryText((Addr)sg, voiceRow, 0))
             Sg_PlayVoice(sg, voiceRow);
         else
             Se_Play(SE_REFUSED);
@@ -163,7 +164,7 @@ static inline void SetupTextScrollBar(Sg *sg)
         g_SgPage4TextSize.x = width;
         g_SgPage4TextSize.y = height2;
     }
-    int height = TextField_CalcHeight((int)sg->texts[3].body, 0x1C);
+    int height = TextField_CalcHeight((Addr)sg->texts[3].body, 0x1C);
     ScrollBar_SetupEx(&sg->scrollBar, 177.0f, height * g_SgPage4TextSize.y, 0xFFBEB450, height - 7, 0xFF323232, 1, 8);
     Pos2W pos;
     pos.x = 452.0f;
@@ -197,7 +198,7 @@ static inline void SetupPage3ScrollBar(Sg *sg, SgParams &params)
         g_SgPage3TextSize.x = width;
         g_SgPage3TextSize.y = lineHeight;
     }
-    int height = TextField_CalcHeight((int)sg->texts[2].body, 0x1C);
+    int height = TextField_CalcHeight((Addr)sg->texts[2].body, 0x1C);
     ScrollBar_SetupEx(&sg->scrollBar, 177.0f, height * g_SgPage3TextSize.y, 0xFFBEB450, height - 7, 0xFF323232, 1, 8);
     Pos2W pos;
     pos.x = 452.0f;
@@ -227,7 +228,7 @@ FORCE_INLINE void HandleProfileMenuInput(Sg *sg, SgParams &params, const AssetSe
                 g_SgPage1TextSize.x = width;
                 g_SgPage1TextSize.y = lineHeight;
             }
-            int count = TextField_CalcHeight((int)sg->texts[0].body, 0x1C);
+            int count = TextField_CalcHeight((Addr)sg->texts[0].body, 0x1C);
             ScrollBar_SetupEx(
                 &sg->scrollBar, 177.0f, count * g_SgPage1TextSize.y, 0xFFBEB450, count - 7, 0xFF323232, 1, 8);
             Pos2W pos;
@@ -247,7 +248,7 @@ FORCE_INLINE void HandleProfileMenuInput(Sg *sg, SgParams &params, const AssetSe
                 g_SgPage2TextSize.x = width;
                 g_SgPage2TextSize.y = lineHeight;
             }
-            int count = TextField_CalcHeight((int)sg->texts[1].body, 0x1C);
+            int count = TextField_CalcHeight((Addr)sg->texts[1].body, 0x1C);
             ScrollBar_SetupEx(
                 &sg->scrollBar, 177.0f, count * g_SgPage2TextSize.y, 0xFFBEB450, count - 7, 0xFF323232, 1, 8);
             Pos2W pos;

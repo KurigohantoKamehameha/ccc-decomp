@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/chara_anim_paks_globals.h"
 #include "game/color_anim_funcs.h"
 #include "game/heap3_funcs.h"
@@ -95,7 +96,7 @@ void Model_UpdateMaterialAnim(Model *model)
         model->materialTime += model->materialSpeed * model->materialSpeedScale;
         len = MaterialAnim_GetLength((MaterialAnim *)model->materialAnim);
         if (len < model->materialTime) {
-            if (!MaterialAnim_HasFlag((MaterialAnim *)model->materialAnim, (unsigned int)g_MaterialAnimEnabled))
+            if (!MaterialAnim_HasFlag((MaterialAnim *)model->materialAnim, (UAddr)g_MaterialAnimEnabled))
                 len = 0.0f;
             model->materialTime = len;
         }
@@ -133,7 +134,7 @@ int Model_GetTexture(Model *model, int i)
 {
     int result = 0;
     if (((ModelData *)model->data) && i >= 0 && i < ((ModelData *)model->data)->textureCount)
-        result = (int)TexRef_GetTexture(&((TexRef *)model->textures)[i]);
+        result = (Addr)TexRef_GetTexture(&((TexRef *)model->textures)[i]);
     return result;
 }
 
@@ -141,7 +142,7 @@ int Model_GetTextureAt(Model *model, int i)
 {
     int result = 0;
     if (((ModelData *)model->data) && i >= 0 && i < ((ModelData *)model->data)->textureCount)
-        result = (int)TexRef_GetTexture(&((TexRef *)model->textures)[i]);
+        result = (Addr)TexRef_GetTexture(&((TexRef *)model->textures)[i]);
     return result;
 }
 
@@ -300,10 +301,10 @@ void Model_CreateTextures(Model *model)
             b = 0;
             c = 0;
             do {
-                r = ((int)((ModelTexture *)((char *)data->textures + b))->texture);
+                r = ((Addr)((ModelTexture *)((char *)data->textures + b))->texture);
                 if (r && !*(int *)((char *)((int *)data->textureResources) + c)) {
                     h.Loop(i, b, c);
-                    int v = (int)TexBank_CreateResource((Texture *)r);
+                    int v = (Addr)TexBank_CreateResource((Texture *)r);
                     data = ((ModelData *)model->data);
                     c = h.c;
                     *(int *)((char *)((int *)data->textureResources) + c) = v;
@@ -687,7 +688,7 @@ void Model_DrawSorted(Model *model)
             sceVfpuMemcpy((unsigned int *)(cmd + 4), (const unsigned int *)model->matrix.m, 0x40);
             *g_RenderQueue += 0x50;
             *(int *)*g_RenderQueue = 0;
-            PutCall(((int)model->partBuffer));
+            PutCall(((Addr)model->partBuffer));
             cmd = (int *)*g_RenderQueue;
             cmd[0] = QUEUE_POP_MATRIX;
             *g_RenderQueue += 4;
@@ -729,7 +730,7 @@ void Model_QueueDraw(Model *model)
         if (flag) {
             unsigned int *q = *(unsigned int **)g_RenderQueue;
             q[0] = QUEUE_CALL_LIST;
-            q[1] = (unsigned int)cmdList;
+            q[1] = (UAddr)cmdList;
             *(unsigned int **)g_RenderQueue += 2;
             **(unsigned int **)g_RenderQueue = 0;
         } else {
@@ -895,28 +896,28 @@ int Model_PatchMaterialCmd(Model *o, unsigned int *cmd, int idx, unsigned char *
 
 void Model_ReleaseDrawLists(Model *model)
 {
-    if (!(((int)model->materialBuffer) == 0)) {
+    if (!(((Addr)model->materialBuffer) == 0)) {
         Mem_FreeHeap3(model->materialBuffer);
         model->materialBuffer = (void *)0;
     }
-    if (!(((int)model->materials) == 0)) {
+    if (!(((Addr)model->materials) == 0)) {
         Model_FreeMaterialTweens(model);
         Mem_FreeHeap3(model->materials);
         model->materials = (void *)0;
     }
-    if (!(((int)model->bones) == 0)) {
+    if (!(((Addr)model->bones) == 0)) {
         Mem_FreeHeap3(model->bones);
         model->bones = (void *)0;
     }
-    if (!(((int)model->boneBuffer) == 0)) {
+    if (!(((Addr)model->boneBuffer) == 0)) {
         Mem_FreeHeap3(model->boneBuffer);
         model->boneBuffer = (void *)0;
     }
-    if (!(((int)model->partBuffer) == 0)) {
+    if (!(((Addr)model->partBuffer) == 0)) {
         Mem_FreeHeap3(model->partBuffer);
         model->partBuffer = (void *)0;
     }
-    if (!(((int)model->parts) == 0)) {
+    if (!(((Addr)model->parts) == 0)) {
         Model_FreeBoneTweens(model);
         Mem_FreeHeap3(model->parts);
         model->parts = (void *)0;
@@ -1073,7 +1074,7 @@ void Model_EnableMaterialTween(Model *model, const char *name)
         memset(buf, 0, 0x21);
         memcpy(buf, src, 0x20);
         if (strcmp(buf, name) == 0) {
-            v = (int)(((ModelMaterialCmds *)model->materials)[i].tween);
+            v = (Addr)(((ModelMaterialCmds *)model->materials)[i].tween);
             break;
         }
     }

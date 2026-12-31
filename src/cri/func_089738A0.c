@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 struct Info { int f00, f04; long long offset; int size, extract, f18, binder; };
 struct List { char pad00[0x1A0]; int f1A0; char pad1A4[0x1C]; };
@@ -52,9 +53,9 @@ int func_089738A0(int binder, int path, char *work, int size, int *needed)
         memory = work;
     }
     func_08972A78(binder, path, &info, &found);
-    name = (char *)(((unsigned)work + 0x1F) & ~0x1F);
+    name = (char *)(((UAddr)work + 0x1F) & ~0x1F);
     func_08970240(binder, path, &info, found, name, 0x100);
-    list = (struct List *)(((unsigned)name + strlen(name) + 0x20) & ~0x1F);
+    list = (struct List *)(((UAddr)name + strlen(name) + 0x20) & ~0x1F);
     buffer = (char *)(list + 1);
     size -= buffer - work;
     if (func_089702B8(info.binder) == 3)

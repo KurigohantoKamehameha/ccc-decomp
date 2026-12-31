@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/effect.h"
 #include "game/effect_context_funcs.h"
 #include "game/effect_heap_funcs.h"
@@ -29,9 +30,9 @@ char *EffectSystem_Init(int arg0, int arg1)
     unsigned int limit = 0x80000;
     char *base = g_EffectWorkMemory;
     char *cursor = EffectPackPool_Init(base, 0x20);
-    cursor = (char *)EffectTrackPool_Init((int)cursor, 0x80);
-    cursor = (char *)EmitterPool_Init((int)cursor, 0x80);
-    cursor = ParticlePool_Init((int)cursor, 0x100);
+    cursor = (char *)EffectTrackPool_Init((Addr)cursor, 0x80);
+    cursor = (char *)EmitterPool_Init((Addr)cursor, 0x80);
+    cursor = ParticlePool_Init((Addr)cursor, 0x100);
     unsigned int used = cursor - base;
     char *end = cursor;
     unsigned int totalSize = limit;
@@ -125,7 +126,7 @@ void EffectSystem_RemovePack(int pack)
 
 Effect *EffectSystem_Create(int id, int tagged)
 {
-    int name = (int)EffectName_FromId(id);
+    int name = (Addr)EffectName_FromId(id);
     Effect *effect = (Effect *)EffectSystem_CreateByName((void *)name, tagged);
     if (effect != 0) {
         effect->key = id;
@@ -170,9 +171,10 @@ int EffectSystem_CreateByName(void *name, int tagged)
     } data;
 
     if ((((CreateByNameFlags *)&g_EffectSystem)->b2 || ((CreateByNameFlags *)&g_EffectSystem)->b3) && name) {
-        if (EffectPackPool_FindEffect((EffectPack **)&pack, (int *)&data, (int)name)) {
+        if (EffectPackPool_FindEffect((EffectPack **)&pack, (int *)&data, (Addr)name)) {
             if (data.h->off)
-                return (int)EffectLists_NewEffect((int)data.h, (int)(data.c + data.h->off), (EffectPack *)pack, tagged);
+                return (Addr)EffectLists_NewEffect(
+                    (Addr)data.h, (Addr)(data.c + data.h->off), (EffectPack *)pack, tagged);
         }
     }
     return 0;

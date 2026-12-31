@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/gfx_vertex.h"
 #include "game/libc_funcs.h"
 #include "game/psp_funcs.h"
@@ -17,7 +18,7 @@ void *ScreenFilter_Get(void)
 
 void ScreenFilter_Clear(void)
 {
-    (int)memset(&g_ScreenFilter, 0, 0x38);
+    (Addr) memset(&g_ScreenFilter, 0, 0x38);
 }
 
 void ScreenFilter_Set(int src)
@@ -51,7 +52,7 @@ void ScreenFilter_Draw(ScreenFilter *screenFilter)
     if (!screenFilter->enabled) {
         return;
     }
-    int savedStatus = (int)sceGuGetAllStatus();
+    int savedStatus = (Addr)sceGuGetAllStatus();
     sceGuEnable(GU_DITHER);
     sceGuDisable(GU_STENCIL_TEST);
     sceGuDisable(GU_DEPTH_TEST);

@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/game_camera.h"
 #include "game/battle_param.h"
@@ -210,7 +211,7 @@ void Battle_ShowUnits(Battle *battle, const unsigned char *values)
     for (i = 0; i < 4; ++i) {
         BattleUnit *unit = Battle_UnitAt(battle->units, i);
         if (unit)
-            BattleUnit_Show(unit, *(const unsigned char *)((unsigned int)values + i), 0, 0);
+            BattleUnit_Show(unit, *(const unsigned char *)((UAddr)values + i), 0, 0);
     }
 }
 
@@ -222,7 +223,7 @@ void Battle_PlayVoice(Battle *battle, int unused, int unused2)
         battle->startVoice = voice;
         const char *base = g_BattleVoiceBases[voice];
         int resume = 0;
-        Sound_PlayVoice(g_Sound, (int)base, 1, resume, 0, 0x7F);
+        Sound_PlayVoice(g_Sound, (Addr)base, 1, resume, 0, 0x7F);
     }
 }
 

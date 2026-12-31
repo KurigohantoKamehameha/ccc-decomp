@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/new_size.h"
 #include "game/shadow.h"
 #include "game/bg_field.h"
@@ -79,8 +80,8 @@ void *Shadow_Create(Model *owner)
         return 0;
     shadow->flags = 0;
     shadow->model = owner;
-    shadow->mesh = Model_FindMesh((int)owner, "shadowShape");
-    shadow->copyList = Shadow_BuildCopyList((int)owner);
+    shadow->mesh = Model_FindMesh((Addr)owner, "shadowShape");
+    shadow->copyList = Shadow_BuildCopyList((Addr)owner);
     if (Size_Align16OrFail(0x4000) < Edram_GetFreeSize())
         fitsInEdram = 1;
     if (fitsInEdram == 1 &&
@@ -114,7 +115,7 @@ void Shadow_Delete(Shadow *shadow)
 
 void Shadow_BeginPass(void)
 {
-    g_ShadowSavedState = (int)sceGuGetAllStatus();
+    g_ShadowSavedState = (Addr)sceGuGetAllStatus();
     sceGuDrawBufferList((void *)GU_FORMAT_5551, (int *)VRAM_WORK, 0x80);
     sceGuScissor(0, 0, 0x80, 0x40);
     sceGuClearColor(0);
@@ -147,7 +148,7 @@ void Shadow_EndPass(void)
 
 void Shadow_BeginDraw(void *arg)
 {
-    g_ShadowSavedState = (int)sceGuGetAllStatus();
+    g_ShadowSavedState = (Addr)sceGuGetAllStatus();
     sceGuEnable(GU_DEPTH_TEST);
     sceGuTexFilter(GU_LINEAR, GU_LINEAR);
     sceGuShadeModel(0);
@@ -258,7 +259,7 @@ void Shadow_RenderModel(Shadow *shadow, ShadowView *actor, unsigned int color)
     sceGuDrawBufferList((void *)GU_FORMAT_5551, (int *)0xD6000, 0x40);
     sceGuViewport(0x7A8, 0x7CC, 0x40, 0x20);
     sceGuScissor(0, 0, 0x40, 0x20);
-    sceGuTexImage(0, 0x40, 0x20, 0x40, (char *)((unsigned)edram + 0xD4000u));
+    sceGuTexImage(0, 0x40, 0x20, 0x40, (char *)((UAddr)edram + 0xD4000u));
     sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_ONE_MINUS_SRC_ALPHA, 0, 0);
     sceGuClearColor(0);
     sceGuClear(GU_CLEAR_COLOR);
@@ -283,7 +284,7 @@ void Shadow_RenderModel(Shadow *shadow, ShadowView *actor, unsigned int color)
         sceGuDrawArray(GU_TRIANGLE_STRIP, (void *)GU_VERTEX_TEXTURED_SCREEN, 4, 0, vertex);
     }
     sceGuCopyImage(
-        GU_FORMAT_5551, 0, 0, 0x40, 0x20, 0x40, (char *)((unsigned)edram + 0xD6000u), 0, 0, 0x40, shadow->texture);
+        GU_FORMAT_5551, 0, 0, 0x40, 0x20, 0x40, (char *)((UAddr)edram + 0xD6000u), 0, 0, 0x40, shadow->texture);
     sceGuTexFlush();
     sceGuTexSync();
     sceGuDrawBufferList((void *)GU_FORMAT_5551, (int *)VRAM_WORK, 0x80);
@@ -402,7 +403,7 @@ static inline int ilog2(int x)
 
 void *Shadow_BuildCopyList(int arg0)
 {
-    unsigned int edram = (unsigned int)sceGeEdramGetAddr();
+    unsigned int edram = (UAddr)sceGeEdramGetAddr();
     unsigned int size = 0xA8;
     unsigned int *cmdBuf = (unsigned int *)Mem_NewArray(size);
     unsigned int *cursor = cmdBuf;
@@ -421,7 +422,7 @@ void *Shadow_BuildCopyList(int arg0)
     cursor = Shadow_WriteAddress(cursor, 0xA8, 0xA0, 0x80, edram + VRAM_WORK);
     *cursor++ = 0xB8000000 | (logHeight << 8) | logWidth;
     *cursor++ = 0x1280019F;
-    cursor = Shadow_WriteAddress(cursor, 0x10, 1, 0, (unsigned int)vtx);
+    cursor = Shadow_WriteAddress(cursor, 0x10, 1, 0, (UAddr)vtx);
     *cursor++ = 0x04040004;
     *cursor++ = 0x0B000000;
     vtx[0].x = 0.0f;

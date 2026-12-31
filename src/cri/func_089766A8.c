@@ -1,3 +1,5 @@
+#include "game/addr.h"
+
 typedef struct { int f0; void *f4; void *f8; int fC, f10, f14, f18, f1C, f20, f24; } Cfg;
 
 extern void *memset(void *, int, unsigned);
@@ -32,8 +34,8 @@ int func_089766A8(int a)
         D_08AF1138[i] = func_08976F28(D_08AF1168[i], &c);
         if (D_08AF1138[i] == 0) { func_089848EC(0, D_08A22A40); return -1; }
         D_08AF113C[i] = func_08976AB0(D_08AF12FC[i], 0x12C);
-        D_08AF1140[i] = func_08976ADC((void *)(i * 1 + (int)p), 1);
-        D_08AF1144[i] = func_08976B08((void *)(i + (unsigned)q), 1);
+        D_08AF1140[i] = func_08976ADC((void *)(i * 1 + (Addr)p), 1);
+        D_08AF1144[i] = func_08976B08((void *)(i + (UAddr)q), 1);
         n = D_08AF1138[i]; func_08977268(n, 0x32);
     }
     return 0;

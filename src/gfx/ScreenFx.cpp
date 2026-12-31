@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/field_screen_funcs.h"
 #include "game/frame_globals.h"
 #include "game/psp_funcs.h"
@@ -223,7 +224,7 @@ void ScreenFx_DrawZoom(ScreenBuffers *screenBuffers, int alpha, float scale)
     to.y = 136.0f - halfHeight;
     to.w = halfWidth + 240.0f;
     to.h = halfHeight + 136.0f;
-    ScreenFx_DrawRect((int)screenBuffers->frame, 0x200, screenBuffers->shownOffset, 0x200, &to, &from);
+    ScreenFx_DrawRect((Addr)screenBuffers->frame, 0x200, screenBuffers->shownOffset, 0x200, &to, &from);
     sceGuSetStatus(GU_TEXTURE, 0);
     sceGuSetStatus(GU_BLEND, 0);
 }
@@ -232,7 +233,7 @@ void ScreenFx_DrawBloom(ScreenBuffers *screenBuffers, unsigned int threshold, un
 {
     sceGuSetStatus(GU_TEXTURE, 1);
     sceGuColor(threshold << 0x10 | threshold << 8 | threshold);
-    ScreenFx_DrawToBuffer((void *)screenBuffers->work0, 0x100, (int)screenBuffers->frame, 0x200, 0, 0);
+    ScreenFx_DrawToBuffer((void *)screenBuffers->work0, 0x100, (Addr)screenBuffers->frame, 0x200, 0, 0);
     sceGuColor(0xffffffff);
     ScreenFx_DrawToBuffer((void *)screenBuffers->work1, 0x80, screenBuffers->work0, 0x100, 0, 0);
     sceGuSetStatus(GU_BLEND, 1);
@@ -260,7 +261,7 @@ void ScreenFx_DrawShifted(ScreenBuffers *screenBuffers, int dx, int dy)
     sceGuSetStatus(GU_TEXTURE, 1);
     sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_ONE_MINUS_SRC_ALPHA, 0, 0);
     sceGuColor(-1);
-    ScreenFx_DrawToBuffer((void *)screenBuffers->work0, 0x100, (int)screenBuffers->frame, 0x200, 0, 0);
+    ScreenFx_DrawToBuffer((void *)screenBuffers->work0, 0x100, (Addr)screenBuffers->frame, 0x200, 0, 0);
     sceGuColor(0x80FFFFFF);
     sceGuSetStatus(GU_BLEND, 1);
     from.x = 0;
@@ -271,23 +272,23 @@ void ScreenFx_DrawShifted(ScreenBuffers *screenBuffers, int dx, int dy)
     to.y = dy;
     to.w = dx + 0x1E0;
     to.h = dy + 0x110;
-    ScreenFx_DrawRect((int)screenBuffers->frame, 0x200, screenBuffers->work0, 0x100, &to, &from);
+    ScreenFx_DrawRect((Addr)screenBuffers->frame, 0x200, screenBuffers->work0, 0x100, &to, &from);
     to.x = -dx;
     to.y = -dy;
     to.w = 0x1E0 - dx;
     to.h = 0x110 - dy;
-    ScreenFx_DrawRect((int)screenBuffers->frame, 0x200, screenBuffers->work0, 0x100, &to, &from);
+    ScreenFx_DrawRect((Addr)screenBuffers->frame, 0x200, screenBuffers->work0, 0x100, &to, &from);
     sceGuColor(0x40FFFFFF);
     to.x = dx * 2;
     to.y = dy * 2;
     to.w = to.x + 0x1E0;
     to.h = to.y + 0x110;
-    ScreenFx_DrawRect((int)screenBuffers->frame, 0x200, screenBuffers->work0, 0x100, &to, &from);
+    ScreenFx_DrawRect((Addr)screenBuffers->frame, 0x200, screenBuffers->work0, 0x100, &to, &from);
     to.x = dx * -2;
     to.y = dy * -2;
     to.w = to.x + 0x1E0;
     to.h = to.y + 0x110;
-    ScreenFx_DrawRect((int)screenBuffers->frame, 0x200, screenBuffers->work0, 0x100, &to, &from);
+    ScreenFx_DrawRect((Addr)screenBuffers->frame, 0x200, screenBuffers->work0, 0x100, &to, &from);
     sceGuSetStatus(GU_TEXTURE, 0);
     sceGuSetStatus(GU_BLEND, 0);
 }
@@ -315,17 +316,17 @@ void ScreenFx_DrawWave(void)
 
 int ScreenFx_GetBarModePtr(void)
 {
-    return (int)FieldScreen_GetBarModePtr();
+    return (Addr)FieldScreen_GetBarModePtr();
 }
 
 int ScreenFx_GetScriptVar14Ptr(void)
 {
-    return (int)FieldScreen_GetScriptVar14Ptr();
+    return (Addr)FieldScreen_GetScriptVar14Ptr();
 }
 
 int ScreenFx_GetScriptVar15Ptr(void)
 {
-    return (int)FieldScreen_GetScriptVar15Ptr();
+    return (Addr)FieldScreen_GetScriptVar15Ptr();
 }
 
 void ScreenFx_StartFade(int a, int b, int c, int d)

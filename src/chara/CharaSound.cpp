@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/chara_sound_funcs.h"
 #include "game/se_globals.h"
 #include "game/sound_funcs.h"
@@ -44,7 +45,7 @@ int CharaSound_PlaySe(int groupId, int id, int position, int volume, int pan)
             const Cue *entry = list;
             do {
                 if (entry->id == id) {
-                    found = (const Cue *)((unsigned int)list + offset);
+                    found = (const Cue *)((UAddr)list + offset);
                     break;
                 }
                 ++i;
@@ -98,7 +99,7 @@ int CharaSound_PlayVoice(int groupId, int id, int pan, int volume)
             const Cue *entry = list;
             do {
                 if (entry->id == id) {
-                    found = (const Cue *)((unsigned int)list + offset);
+                    found = (const Cue *)((UAddr)list + offset);
                     break;
                 }
                 ++i;

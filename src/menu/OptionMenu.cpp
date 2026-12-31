@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/layout_part_pos.h"
@@ -163,7 +164,7 @@ void OptionMenu_Dtor(OptionMenu *menu, int flags)
     if (menu) {
         menu->vtable = OptionMenu_vtable;
         OptionMenuState_Dtor(&menu->state, 2);
-        FileBuf_Dtor((int)&menu->text, 2);
+        FileBuf_Dtor((Addr)&menu->text, 2);
         Layout_Dtor(&menu->indicator, 2);
         __vec_delete(&menu->surfaces750, 2, 0x50, Surface_Dtor, 0, 0);
         __vec_delete(&menu->surfaces430, 0xA, 0x50, Surface_Dtor, 0, 0);
@@ -231,10 +232,11 @@ void OptionMenu_LoadAssets(OptionMenu *menu)
         break;
     case 1:
         if (!FileRef_Load(
-                (int)s_interface_option_msg_bin, (FileRef *)&g_OptionMenuText.data, (int)&g_OptionMenuText.size)) {
+                (Addr)s_interface_option_msg_bin, (FileRef *)&g_OptionMenuText.data, (Addr)&g_OptionMenuText.size)) {
             OptionMenu_SetState(&menu->state, OptionMenu_Unload_method, 0);
         } else {
-            FileRef_Set((PopupDialog *)((AssetBuffer *)&menu->text), (int)g_OptionMenuText.data, g_OptionMenuText.size);
+            FileRef_Set(
+                (PopupDialog *)((AssetBuffer *)&menu->text), (Addr)g_OptionMenuText.data, g_OptionMenuText.size);
             OptionMenu_SetState(&menu->state, OptionMenu_UpdateOpen_method, 0);
         }
         break;
@@ -273,7 +275,7 @@ void OptionMenu_Unload(int menu)
 
 void OptionMenu_ReleasePack(OptionMenu *menu)
 {
-    Pak_Release((int)(&s_pack_optionmenu_pak));
+    Pak_Release((Addr)(&s_pack_optionmenu_pak));
     OptionMenu_SetState(&menu->state, OptionMenu_Finish_method, 0);
 }
 
@@ -298,7 +300,7 @@ void OptionMenu_SetStageParts(OptionMenu *optionMenu)
 
 void OptionMenu_ApplyVolume(OptionMenu *optionMenu, SaveConfig *saveConfig)
 {
-    int unused = (int)optionMenu;
+    int unused = (Addr)optionMenu;
     SaveConfig *config = saveConfig;
     Sound_SetBgmLevel(g_Sound, ((config->bgmVolume & 0xFF) & 0xFF));
     Sound_SetVoiceLevel(g_Sound, ((config->voiceVolume & 0xFF) & 0xFF));

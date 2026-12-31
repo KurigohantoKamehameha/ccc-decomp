@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/actor_funcs.h"
 #include "game/area_shape_funcs.h"
 #include "game/collision_funcs.h"
@@ -611,7 +612,7 @@ int *ScriptOp_Pak(Script *script)
         break;
     case 12: {
         int n;
-        Pak_Release((int)(pc + 1));
+        Pak_Release((Addr)(pc + 1));
         pc = script->pc;
         n = strlen((const char *)(pc + 1)) + 1;
         pc += STRING_WORDS(n) + 1;

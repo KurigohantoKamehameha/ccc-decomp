@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/area_shape.h"
 #include "game/actor.h"
 #include "game/area_shape_funcs.h"
@@ -130,13 +131,13 @@ void AreaShape_DeleteWithObj(AreaShape *areaShape)
 
 void AreaShape_DeleteById(int id)
 {
-    int shape = (int)AreaShape_FindById(id);
+    int shape = (Addr)AreaShape_FindById(id);
     AreaShape_DeleteWithObj((AreaShape *)shape);
 }
 
 void AreaShape_DeleteByFieldObj(FieldObj *fieldObj)
 {
-    int shape = (int)AreaShape_FindByFieldObj(fieldObj);
+    int shape = (Addr)AreaShape_FindByFieldObj(fieldObj);
     AreaShape_Delete((AreaShape *)shape);
 }
 

@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/atrac.h"
 #include "game/at3_globals.h"
 #include "game/atrac_funcs.h"
@@ -53,7 +54,7 @@ int Atrac_Rewind(Atrac *atrac, int u, int id, int sample)
                     atrac->file.data, atrac->file.size, bufInfo.writePos, bufInfo.filePos, bufInfo.writableByte);
             else
                 readSize = File_ReadAsync(
-                    atrac->binder, atrac->name, (int)bufInfo.writePos, bufInfo.filePos, bufInfo.writableByte, 1);
+                    atrac->binder, atrac->name, (Addr)bufInfo.writePos, bufInfo.filePos, bufInfo.writableByte, 1);
             if (readSize < 0)
                 return result;
         }
@@ -74,7 +75,7 @@ int Atrac_Open(Atrac *atrac, int arg1)
     } else {
         if (func_0897AA14(&atrac->binder))
             ok = 0;
-        readSize = File_ReadAsync(atrac->binder, atrac->name, (int)atrac->heapBuffer, 0, atrac->bufferSize, 1);
+        readSize = File_ReadAsync(atrac->binder, atrac->name, (Addr)atrac->heapBuffer, 0, atrac->bufferSize, 1);
     }
     atrac->atracId = -1;
     if (ok) {
@@ -82,7 +83,7 @@ int Atrac_Open(Atrac *atrac, int arg1)
         if (atrac->atracId < 0)
             ok = 0;
         else
-            Atrac_Rewind(atrac, (int)&atrac->f10, atrac->atracId, atrac->startSamples[atrac->startIndex]);
+            Atrac_Rewind(atrac, (Addr)&atrac->f10, atrac->atracId, atrac->startSamples[atrac->startIndex]);
     }
     if (ok && atrac->loop) {
         int st = 0;
@@ -146,7 +147,7 @@ void Atrac_GetStreamInfo(Atrac *atrac)
     if (atrac->file.data) {
         MemFile_Read(atrac->file.data, atrac->file.size, buf, pos, size);
     } else {
-        if (File_ReadAsync(atrac->binder, atrac->name, (int)buf, pos, size, 0) == -1)
+        if (File_ReadAsync(atrac->binder, atrac->name, (Addr)buf, pos, size, 0) == -1)
             return;
         atrac->needsData = 1;
     }
@@ -193,7 +194,7 @@ int Atrac_Decode(int size, Atrac *atrac)
     half = Half(remain);
     if (half < 1)
         half = 1;
-    outputBuf = (int *)(((int)g_At3OutputBuffers[channel] + 0x3C) & ~0x3F);
+    outputBuf = (int *)(((Addr)g_At3OutputBuffers[channel] + 0x3C) & ~0x3F);
     writePos = 0;
     readPos = 0;
     volume = 0x8000;

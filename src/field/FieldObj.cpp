@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/field_obj.h"
 #include "game/field_scene.h"
 #include "game/actor.h"
@@ -77,11 +78,11 @@ int FieldObj_InitLists(void)
     int list;
     int index;
 
-    g_FieldObjPool = (int)FixedPool_New(0x420, 0x80);
+    g_FieldObjPool = (Addr)FixedPool_New(0x420, 0x80);
     index = 0;
     listPtr = (int *)&g_FieldObjLists;
     do {
-        list = (int)FixedPool_Take((void *)g_FieldObjPool);
+        list = (Addr)FixedPool_Take((void *)g_FieldObjPool);
         *listPtr = list;
         DList_Init((DListNode *)&((FieldObjList *)list)->head);
         index += 1;
@@ -1323,14 +1324,14 @@ void FieldObj_Draw(FieldObj *fieldObj)
 
     g_ScriptContext.object = fieldObj;
     g_ScriptContext.actor = fieldObj->actor;
-    drawCode = (int)fieldObj->drawCode;
+    drawCode = (Addr)fieldObj->drawCode;
     if (drawCode != 0) {
         Script_RunAt((Script *)fieldObj, (int *)drawCode);
     }
     index = 0;
     if (index < fieldObj->subScriptCount) {
         do {
-            subDrawCode = (int)fieldObj->subScripts[index].drawCode;
+            subDrawCode = (Addr)fieldObj->subScripts[index].drawCode;
             if (subDrawCode != 0) {
                 Script_RunAt((Script *)fieldObj, (int *)subDrawCode);
             }
@@ -1353,9 +1354,9 @@ void FieldObj_DrawFirstUnlessBarrier(FieldObj *fieldObj)
 {
     // Original bug: searches the short name for the full one, so "gpwall_01" is no barrier.
     if (!(fieldObj->name[0] == 0)) {
-        int match1 = (int)strstr((const char *)("roadclosed"), fieldObj->name);
+        int match1 = (Addr)strstr((const char *)("roadclosed"), fieldObj->name);
         if (!(match1 != 0)) {
-            int match2 = (int)strstr((const char *)("gpwall"), fieldObj->name);
+            int match2 = (Addr)strstr((const char *)("gpwall"), fieldObj->name);
             if (!(match2 != 0)) {
                 fieldObj->drawFlags = (fieldObj->drawFlags | FIELD_OBJ_DRAWN_FIRST);
             }
@@ -1430,7 +1431,7 @@ void FieldObj_CollideActor(Actor *actor)
                     from.y = actor->pos.y + 100.0f;
                     from.z = actor->pos.z;
                     Set(to, actor->pos.x, actor->pos.y - 100.0f, actor->pos.z);
-                    actor->onGround = (int)CollisionData_RayCast((CollisionMesh *)fieldObj->collisionData,
+                    actor->onGround = (Addr)CollisionData_RayCast((CollisionMesh *)fieldObj->collisionData,
                         (Vec3WA *)&from, (Vec3WA *)&to, COLLISION_FLOOR, 1, &hit, (Vec3WA *)&actor->groundNormal,
                         &actor->groundAttr, 0);
                     if (actor->onGround)
@@ -1444,7 +1445,7 @@ void FieldObj_CollideActor(Actor *actor)
                 count = 0;
                 hit.w = -99999.9f;
                 if (Collision_SphereCast(fieldObj->collision, (Vec3WA *)&from, COLLISION_WALL, 1, &hit,
-                        (Vec3WA *)&normal, (int)&count, actor->settings->width)) {
+                        (Vec3WA *)&normal, (Addr)&count, actor->settings->width)) {
                     normal *= hit.w;
                     from.x += normal.x;
                     from.z += normal.z;
@@ -1596,7 +1597,7 @@ FieldObj *FieldObj_New(FieldObjList *list, int scriptId, int kind, const Vec3WA 
         Model **vars = (Model **)(subs + 2);
         fieldObj->varCount = 8;
         fieldObj->vars = vars;
-        Script_PrepareSub((Script *)fieldObj, (int)((void **)(fieldObj->scriptBase + 0xC))[kind]);
+        Script_PrepareSub((Script *)fieldObj, (Addr)((void **)(fieldObj->scriptBase + 0xC))[kind]);
         if (!(flags & FIELD_OBJ_UNLISTED)) {
             fieldObj->node.data = fieldObj;
             DList_InsertBefore((DListNode *)&list->head, &fieldObj->node);
@@ -1724,7 +1725,7 @@ void FieldObj_HitActor(FieldObj *fieldObj, Actor *actor)
             TellAiOfHit(actor);
         }
         if (fieldObj->flags & FIELD_OBJ_HITS_PLAYER_ONLY) {
-            GameCamera_StartShakeEx((GameCamera *)((int)g_Camera), CAMERA_SHAKE_RANDOM_NO_RETURN, 0x1E, 0.0f, 1.25f,
+            GameCamera_StartShakeEx((GameCamera *)((Addr)g_Camera), CAMERA_SHAKE_RANDOM_NO_RETURN, 0x1E, 0.0f, 1.25f,
                 0.75f, 0.75f, 100.0f, 100.0f);
         } else if (actor->kind) {
             Actor *player = Actor_FindByKind(ACTOR_KIND_PLAYER);

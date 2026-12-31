@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/game_over.h"
@@ -134,7 +135,7 @@ void GameOver_Dtor(GameOver *gameOver, int flags)
     if (gameOver) {
         gameOver->vtable = GameOver_vtable;
         FileBuf_Release((FileBuffer *)&gameOver->text);
-        FileBuf_Dtor((int)&gameOver->text, 2);
+        FileBuf_Dtor((Addr)&gameOver->text, 2);
         PopupDialog_Dtor(&gameOver->dialog, 2);
         Task_Dtor((Task *)gameOver, 0);
         if (flags & 1)
@@ -144,7 +145,7 @@ void GameOver_Dtor(GameOver *gameOver, int flags)
 
 void GameOver_SetupLayout(GameOver *gameOver)
 {
-    FileBuf_Load(&gameOver->text, (int)s_interface_gameover_gov_bin);
+    FileBuf_Load(&gameOver->text, (Addr)s_interface_gameover_gov_bin);
     gameOver->mob = Mob_CreateOrFail(1, LayoutRes_Get(0x3D, 1), -1, 0, 0);
     gameOver->mob->packs[0] = 0x1A;
     int part = Mob_FindPart(gameOver->mob->layout, s_cgr_01);
@@ -218,7 +219,7 @@ void GameOver_Update(void)
     if (isDone == 0) {
         return;
     }
-    int flow = (int)GameFlow_Get();
+    int flow = (Addr)GameFlow_Get();
     GameFlow_RequestNext((GameFlow *)flow);
 }
 
@@ -244,7 +245,7 @@ int GameOver_LoadIfReady(void *unused)
 void GameOver_ReleasePack(void)
 {
     GameOver_Unload();
-    Pak_Release((int)("pack/gameover.pak"));
+    Pak_Release((Addr)("pack/gameover.pak"));
 }
 
 int GameOver_IsReleased(void *unused)

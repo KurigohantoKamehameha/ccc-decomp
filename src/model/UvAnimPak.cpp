@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/new_size.h"
 #include "game/uv_anim_pak.h"
 #include "game/chara_model_pak_funcs.h"
@@ -37,7 +38,7 @@ inline UvAnimPakEntry *NewPool(int c)
 {
     UvAnimPakEntry *element = 0;
     int n;
-    int p = (int)New((n = c) * sizeof(UvAnimPakEntry) + g_ArrayHeaderSize);
+    int p = (Addr)New((n = c) * sizeof(UvAnimPakEntry) + g_ArrayHeaderSize);
     if (p) {
         int zd = g_ArrayHeaderSize;
         element = (UvAnimPakEntry *)func_0898854C((char *)(p + zd), n, sizeof(UvAnimPakEntry), UvAnimData_Ctor, 0);

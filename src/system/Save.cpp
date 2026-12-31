@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/by_language.h"
 #include "game/unsized.h"
 #include "game/save.h"
@@ -87,7 +88,7 @@ void Save_SetServant(int id)
     save->servantId = id;
     save->chosenServantId = id;
     void *paramIndex = (void *)CharaParam_FindIndex(id);
-    ServantParam_Copy((ServantParam *)save->servantParam, (unsigned int)paramIndex, save->servantLevel);
+    ServantParam_Copy((ServantParam *)save->servantParam, (UAddr)paramIndex, save->servantLevel);
     Save_RecalcParams(save->servantLevel);
     Save_FillServantHpMp();
 }
@@ -313,7 +314,7 @@ void Save_FillServantHpMp(void)
 
 void Save_RecalcParams(int level)
 {
-    CharaParam_SetLevel(level, (int)g_Save.servantParam, (CharaParamView *)&g_Save.masterId);
+    CharaParam_SetLevel(level, (Addr)g_Save.servantParam, (CharaParamView *)&g_Save.masterId);
 }
 
 struct Ls {

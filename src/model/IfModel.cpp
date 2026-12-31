@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/if_model.h"
@@ -95,8 +96,8 @@ void IfModel_ReleaseAllPacks(void)
     namePtr = (unsigned char **)&g_IfModelNames;
     do {
         sprintf((char *)buf, fmt, *namePtr);
-        Pak_ReleaseByName((int)buf);
-        Pak_Release((int)buf);
+        Pak_ReleaseByName((Addr)buf);
+        Pak_Release((Addr)buf);
         index = index + 1;
         namePtr = namePtr + 1;
     } while (index < 5);
@@ -162,7 +163,7 @@ void IfModel_LoadAssets(IfModel *model)
     Mob *mob = Mob_CreateOrFail(1, LayoutRes_Get(0x44, 1), -1, 0, 0);
     model = ifModel;
     IfModel *sValue = model;
-    model->mob = (int)mob;
+    model->mob = (Addr)mob;
     *mob->packs = 0x1C;
     if (sValue->loop != 0)
         ((Mob *)model->mob)->flags |= MOB_LOOPS;
@@ -178,7 +179,7 @@ void IfModel_Unload(IfModel *model)
     if (model->mob)
         Mob_Delete((Mob *)model->mob);
     sprintf(buf, s_pack_s_pak, g_IfModelNames[model->modelId]);
-    Pak_Release((int)buf);
+    Pak_Release((Addr)buf);
 }
 
 void IfModel_UpdateStub(void *arg0)

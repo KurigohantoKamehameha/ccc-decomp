@@ -1,3 +1,5 @@
+#include "game/addr.h"
+
 typedef struct GuCtx
 {
     unsigned *f0;
@@ -53,11 +55,11 @@ inline static void cmd(int c, int a)
 }
 
 #ifdef CCC_PORT
-static inline unsigned Uncached(const void *p) { return (unsigned)p; }
+static inline unsigned Uncached(const void *p) { return (UAddr)p; }
 #else
 static inline unsigned Uncached(const void *p) { return __builtin_allegrex_ins(0x40000000, (int)p, 0, 29); }
 #endif
-static inline int IsUncached(const void *p) { return ((unsigned)p & 0x40000000) != 0; }
+static inline int IsUncached(const void *p) { return ((UAddr)p & 0x40000000) != 0; }
 int sceGuStart(int mode, void *list, int size)
 {
     int r;
@@ -81,7 +83,7 @@ int sceGuStart(int mode, void *list, int size)
     sceKernelCpuResumeIntr(intr);
     if ((mode == 3) || (mode == 4))
     {
-        addr = __builtin_allegrex_ext((int) list, 0, 29);
+        addr = __builtin_allegrex_ext((Addr) list, 0, 29);
         D_08AF2C84.ctx->current = D_08AF2C84.ctx->start = (unsigned *) addr;
         D_08AF2C84.ctx->size = size;
     }
@@ -96,7 +98,7 @@ int sceGuStart(int mode, void *list, int size)
             __builtin_allegrex_cache(0x1B, list);
             for (;;)
             {
-                if (((int) D_08AF2C84.ctx->current & 0x3F) == 0)
+                if (((Addr) D_08AF2C84.ctx->current & 0x3F) == 0)
                     break;
                 *D_08AF2C84.ctx->current++ = 0;
             }

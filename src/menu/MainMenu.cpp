@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/layout_part_pos.h"
@@ -233,7 +234,7 @@ void MainMenu_Dtor(MainMenu *menu, int flags)
         MainMenuState_Dtor(&menu->state, 2);
         Layout *base = &menu->mainLayout;
         if (base) {
-            FileBuf_Dtor((int)&menu->text, 2);
+            FileBuf_Dtor((Addr)&menu->text, 2);
             __vec_delete(&menu->gauges, 3, 0x40, Gauge_Dtor, 0, 0);
             Surface_Dtor(&menu->sgImage, 2);
             Surface_Dtor(&menu->playerImage, 2);
@@ -258,7 +259,7 @@ inline void Init(Surface *surface, int id)
 void MainMenu_SetupLayouts(MainMenu *menu)
 {
     Layout_Setup(&menu->mainLayout, 0x41C, 0x41C, 0x12C, 1, 1);
-    Layout_SetVar(&menu->mainLayout, 0, (int)MainMenu_DrawCallback);
+    Layout_SetVar(&menu->mainLayout, 0, (Addr)MainMenu_DrawCallback);
     Layout_SetPart(&menu->mainLayout, 0, 0x134000B);
     Layout_SetFlags(&menu->mainLayout, (unsigned int)g_LayoutUseKeyOffsets);
     Vec2A gaugeStart, gaugeEnd;
@@ -269,7 +270,7 @@ void MainMenu_SetupLayouts(MainMenu *menu)
     Vec2A *gaugeEndPtr = &gaugeEnd;
     for (int i = 0; i < 3; i++)
         Gauge_Setup(
-            &menu->gauges[i], (const Vec2W *)&gaugeStart, gaugeEndPtr, (int)g_MainMenuGaugeImages[i], 1, 14, 1.0f);
+            &menu->gauges[i], (const Vec2W *)&gaugeStart, gaugeEndPtr, (Addr)g_MainMenuGaugeImages[i], 1, 14, 1.0f);
     Layout_Setup(&menu->textLayout, 0x41D, 0x41D, 0x12C, 1, 1);
     Init(&menu->partnerImage, -1);
     Init(&menu->playerImage, -1);
@@ -286,7 +287,7 @@ void MainMenu_SetupLayouts(MainMenu *menu)
         Layout_ShowPartNamed(&menu->mainLayout, hide[i], false);
     Layout_SetFlags(&menu->mainLayout, (unsigned int)g_PartUseKeyOffsets);
     MainMenu_InitWidgets((Layout *)menu);
-    FileBuf_Load(&menu->text, (int)s_interface_mainmenu_help_bin);
+    FileBuf_Load(&menu->text, (Addr)s_interface_mainmenu_help_bin);
     const char *names[10] = {s_main_hp, s_main_mp_00, s_main_mp_01, s_main_hp_gate, s_main_master_lv, s_main_no_00_00,
         s_main_no_00_01, s_main_money, s_shar_no_01_00, s_shar_ppt};
     for (unsigned int i = 0; i < 10; i++) {
@@ -1231,13 +1232,13 @@ void MainMenu_DrawWidgets(Layout *widgets)
 void MainMenu_PollPacks(void)
 {
     if (g_MainMenuPacks)
-        MainMenuPacks_Poll((int)g_MainMenuPacks);
+        MainMenuPacks_Poll((Addr)g_MainMenuPacks);
 }
 
 char *MainMenu_MakeSgPakName(AssetSelection *assetSelection)
 {
     AssetSelection *selection = assetSelection;
-    int charaCode = (int)SgEntry_GetCharaCode(selection->group);
+    int charaCode = (Addr)SgEntry_GetCharaCode(selection->group);
     if (charaCode) {
         int level = selection->level;
         if (level >= 0 && level < 4) {
@@ -1252,7 +1253,7 @@ char *MainMenu_MakeSgPakName(AssetSelection *assetSelection)
 char *MainMenu_MakeSgTxbPath(AssetSelection *assetSelection)
 {
     AssetSelection *selection = assetSelection;
-    int charaCode = (int)SgEntry_GetCharaCode(selection->group);
+    int charaCode = (Addr)SgEntry_GetCharaCode(selection->group);
     if (charaCode) {
         int level = selection->level;
         if (level >= 0 && level < 4) {
@@ -1378,7 +1379,7 @@ void MainMenu_UpdateDigits(MainMenu *menu)
             tens = 0;
         else if (tens >= 10)
             tens = 9;
-        Layout_SetPart(layout, part, (int)g_MainMenuDigitImages[tens]);
+        Layout_SetPart(layout, part, (Addr)g_MainMenuDigitImages[tens]);
         if (!tens) {
             LayoutColor dim;
             dim.rgba[3] = 150;
@@ -1388,7 +1389,7 @@ void MainMenu_UpdateDigits(MainMenu *menu)
             opaque.rgba[3] = 255;
             Layout_MulPartAlpha(layout, part, opaque);
         }
-        Layout_SetPartNamed(layout, s_main_no_00_00, (int)(g_MainMenuDigitImages[value % 10]));
+        Layout_SetPartNamed(layout, s_main_no_00_00, (Addr)(g_MainMenuDigitImages[value % 10]));
     }
     MainMenuPacks_Update();
     SgPack_Update();

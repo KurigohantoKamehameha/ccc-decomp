@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/file_buf_funcs.h"
 #include "game/file_buffer.h"
 #include "game/file_ref.h"
@@ -27,7 +28,7 @@ void FileBuf_Dtor(int fileBuf, int flag)
 void FileBuf_Load(FileRef *ref, int name)
 {
     if (!(ref->data != 0)) {
-        FileRef_Load(name, ref, (int)((char *)&ref->size));
+        FileRef_Load(name, ref, (Addr)((char *)&ref->size));
         ref->flags = (ref->flags | FILE_REF_OWNS_DATA);
     }
 }

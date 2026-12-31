@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/dispatch.h"
 #include "game/model.h"
 #include "game/file_funcs.h"
@@ -51,21 +52,21 @@ void Model_Dtor(Model *model, int flag)
 void Model_Unload(Model *model)
 {
     Model_ReleaseDrawLists(model);
-    if (!(((int)model->skinMatrices) == 0)) {
+    if (!(((Addr)model->skinMatrices) == 0)) {
         Model_FreeMemory(model, model->skinMatrices);
         model->skinMatrices = (Mat4 *)0;
     }
-    if (!(((int)model->boneMatrices) == 0)) {
+    if (!(((Addr)model->boneMatrices) == 0)) {
         Model_FreeMemory(model, model->boneMatrices);
         model->boneMatrices = (Mat4 *)0;
     }
-    if (!(((int)model->textures) == 0)) {
-        __vec_delete(((int)model->textures), -1, 0x18, &TexRef_Dtor, 0x1, 0);
+    if (!(((Addr)model->textures) == 0)) {
+        __vec_delete(((Addr)model->textures), -1, 0x18, &TexRef_Dtor, 0x1, 0);
         model->textures = (void *)0;
     }
     if (!(model->tagged8 != 0)) {
-        if (!(((int)model->data) == 0)) {
-            ObjFile_FindValueByKey(((int)model->data));
+        if (!(((Addr)model->data) == 0)) {
+            ObjFile_FindValueByKey(((Addr)model->data));
             Model_DeleteTextures(model);
             File_Free(model->data);
             model->data = (void *)0;
@@ -107,7 +108,7 @@ void Model_Load(unsigned int *model, unsigned int path, unsigned int flags, unsi
     if (((flags ^ 0) & MODEL_AT_HEAP_END) != 0) {
         loadMode = FILE_AT_HEAP_END;
     }
-    uVar1 = (unsigned int)File_Load((const char *)path, loadMode, (int *)&size, 0xffffffff, 0, 0);
+    uVar1 = (UAddr)File_Load((const char *)path, loadMode, (int *)&size, 0xffffffff, 0, 0);
     ((Model *)model)->data = (void *)uVar1;
     new_var = ((Model *)model)->flags;
     ((Model *)model)->flags = new_var | flags;
@@ -245,10 +246,10 @@ void Model_PlayMotionRange(
 
 void Model_AdvanceMotion(Model *model)
 {
-    if (!((int)model->data))
+    if (!((Addr)model->data))
         return;
     float delta = model->speed * model->speedScale;
-    if (((int)model->motion)) {
+    if (((Addr)model->motion)) {
         if (model->blend != 1.0f) {
             model->blend += model->blendStep;
             if (!(model->blend < 1.0f)) {
@@ -260,7 +261,7 @@ void Model_AdvanceMotion(Model *model)
     } else {
         model->frame += delta;
     }
-    if (!((int)model->motion))
+    if (!((Addr)model->motion))
         return;
     {
         float end = Motion_GetLength((Motion *)model->motion);
@@ -349,7 +350,7 @@ int Model_GetSkinMatrix(Model *model, int index)
     if (index < 0) {
         return 0;
     }
-    return (((int)model->skinMatrices) + (index << 6));
+    return (((Addr)model->skinMatrices) + (index << 6));
 }
 
 void *Model_GetBoneMatrix(Model *model, int i)
@@ -810,7 +811,7 @@ inline struct TexRef *NewPool(int m)
 {
     struct TexRef *texture = 0;
     int n;
-    int p = (int)Heap3_NewArrayTagged((n = m) * sizeof(struct TexRef) + g_ArrayHeaderSize, 1);
+    int p = (Addr)Heap3_NewArrayTagged((n = m) * sizeof(struct TexRef) + g_ArrayHeaderSize, 1);
     if (p) {
         int zd = g_ArrayHeaderSize;
         texture = (struct TexRef *)func_0898854C(
@@ -880,12 +881,12 @@ void Model_Relocate(Model *model)
 {
     if (((ModelData *)model->data)->flags & MODEL_DATA_RELOCATED)
         return;
-    ((ModelData *)model->data)->materials =
-        (ModelMaterial *)Rel((int)((ModelData *)model->data)->materials, (int *)&((ModelData *)model->data)->materials);
+    ((ModelData *)model->data)->materials = (ModelMaterial *)Rel(
+        (Addr)((ModelData *)model->data)->materials, (int *)&((ModelData *)model->data)->materials);
     ((ModelData *)model->data)->bones =
-        (ModelBone *)Rel((int)((ModelData *)model->data)->bones, (int *)&((ModelData *)model->data)->bones);
+        (ModelBone *)Rel((Addr)((ModelData *)model->data)->bones, (int *)&((ModelData *)model->data)->bones);
     ((ModelData *)model->data)->textures =
-        (ModelTexture *)Rel((int)((ModelData *)model->data)->textures, (int *)&((ModelData *)model->data)->textures);
+        (ModelTexture *)Rel((Addr)((ModelData *)model->data)->textures, (int *)&((ModelData *)model->data)->textures);
     {
         ModelBone *bone = ((ModelData *)model->data)->bones;
         for (int i = 0; i < ((ModelData *)model->data)->boneCount; i++, bone++) {
@@ -897,26 +898,26 @@ void Model_Relocate(Model *model)
     for (int i = 0; i < ((ModelData *)model->data)->textureCount; i++)
         TexData_Relocate(&texture[i]);
     ((ModelData *)model->data)->meshes =
-        (ModelMesh *)Rel((int)((ModelData *)model->data)->meshes, (int *)&((ModelData *)model->data)->meshes);
+        (ModelMesh *)Rel((Addr)((ModelData *)model->data)->meshes, (int *)&((ModelData *)model->data)->meshes);
     ModelMesh *meshes = ((ModelData *)model->data)->meshes;
     for (int i = 0; i < ((ModelData *)model->data)->meshCount; i++) {
-        meshes[i].groups = (MeshGroup *)Rel((int)meshes[i].groups, &meshes[i].groups);
+        meshes[i].groups = (MeshGroup *)Rel((Addr)meshes[i].groups, &meshes[i].groups);
         MeshGroup *groups = meshes[i].groups;
         for (int j = 0; j < meshes[i].count; j++) {
-            groups[j].batches = (MeshBatch *)Rel((int)groups[j].batches, &groups[j].batches);
+            groups[j].batches = (MeshBatch *)Rel((Addr)groups[j].batches, &groups[j].batches);
             MeshBatch *batches = groups[j].batches;
             for (int k = 0; k < groups[j].count; k++) {
                 batches[k].parameter = Rel(batches[k].parameter, &batches[k].parameter);
-                batches[k].ranges = (DrawRange *)Rel((int)batches[k].ranges, &batches[k].ranges);
+                batches[k].ranges = (DrawRange *)Rel((Addr)batches[k].ranges, &batches[k].ranges);
                 DrawRange *ranges = batches[k].ranges;
                 for (int m = 0; m < batches[k].count; m++)
-                    ranges[m].vertices = (void *)Rel((int)ranges[m].vertices, &ranges[m].vertices);
+                    ranges[m].vertices = (void *)Rel((Addr)ranges[m].vertices, &ranges[m].vertices);
             }
         }
     }
     if (((ModelData *)model->data)->flags & MODEL_DATA_HAS_DRAW_PACK) {
         ((ModelData *)model->data)->drawPack = (ModelDrawPack *)Rel(
-            (int)((ModelData *)model->data)->drawPack, (int *)&((ModelData *)model->data)->drawPack);
+            (Addr)((ModelData *)model->data)->drawPack, (int *)&((ModelData *)model->data)->drawPack);
         Model_RelocateMorph(model);
     }
     {
@@ -953,15 +954,15 @@ void Model_SetPartVisibleByName(Model *model, const char *name, unsigned char on
             unsigned int flags = ((ModelPartCmds *)model->parts)[i].flags;
             if (!on) {
                 if (!(flags & MESH_HIDDEN)) {
-                    *cmd++ = 0x10000000 | ((((unsigned int)((ModelPartCmds *)model->parts)[i].end) >> 24) & 0xF) << 16;
-                    *cmd = 0x08000000 | (((unsigned int)((ModelPartCmds *)model->parts)[i].end) & 0xFFFFFF);
+                    *cmd++ = 0x10000000 | ((((UAddr)((ModelPartCmds *)model->parts)[i].end) >> 24) & 0xF) << 16;
+                    *cmd = 0x08000000 | (((UAddr)((ModelPartCmds *)model->parts)[i].end) & 0xFFFFFF);
                     sceKernelDcacheWritebackRange(((ModelPartCmds *)model->parts)[i].commands, 8);
                     ((ModelPartCmds *)model->parts)[i].flags |= MESH_HIDDEN;
                 }
             } else {
                 if (flags & MESH_HIDDEN) {
-                    *cmd++ = 0x10000000 | ((((unsigned int)cmd + 8) >> 24) & 0xF) << 16;
-                    *cmd = 0x08000000 | (((unsigned int)((ModelPartCmds *)model->parts)[i].commands + 8) & 0xFFFFFF);
+                    *cmd++ = 0x10000000 | ((((UAddr)cmd + 8) >> 24) & 0xF) << 16;
+                    *cmd = 0x08000000 | (((UAddr)((ModelPartCmds *)model->parts)[i].commands + 8) & 0xFFFFFF);
                     sceKernelDcacheWritebackRange(((ModelPartCmds *)model->parts)[i].commands, 8);
                     ((ModelPartCmds *)model->parts)[i].flags &= ~MESH_HIDDEN;
                 }
@@ -976,15 +977,15 @@ void Model_SetPartVisible(Model *model, int i, unsigned char on)
     unsigned int flags = ((ModelPartCmds *)model->parts)[i].flags;
     if (!on) {
         if (!(flags & MESH_HIDDEN)) {
-            *cmd++ = 0x10000000 | ((((unsigned int)((ModelPartCmds *)model->parts)[i].end) >> 24) & 0xF) << 16;
-            *cmd = 0x08000000 | (((unsigned int)((ModelPartCmds *)model->parts)[i].end) & 0xFFFFFF);
+            *cmd++ = 0x10000000 | ((((UAddr)((ModelPartCmds *)model->parts)[i].end) >> 24) & 0xF) << 16;
+            *cmd = 0x08000000 | (((UAddr)((ModelPartCmds *)model->parts)[i].end) & 0xFFFFFF);
             sceKernelDcacheWritebackRange(((ModelPartCmds *)model->parts)[i].commands, 8);
             ((ModelPartCmds *)model->parts)[i].flags |= MESH_HIDDEN;
         }
     } else {
         if (flags & MESH_HIDDEN) {
-            *cmd++ = 0x10000000 | ((((unsigned int)cmd + 8) >> 24) & 0xF) << 16;
-            *cmd = 0x08000000 | (((unsigned int)((ModelPartCmds *)model->parts)[i].commands + 8) & 0xFFFFFF);
+            *cmd++ = 0x10000000 | ((((UAddr)cmd + 8) >> 24) & 0xF) << 16;
+            *cmd = 0x08000000 | (((UAddr)((ModelPartCmds *)model->parts)[i].commands + 8) & 0xFFFFFF);
             sceKernelDcacheWritebackRange(((ModelPartCmds *)model->parts)[i].commands, 8);
             ((ModelPartCmds *)model->parts)[i].flags &= ~MESH_HIDDEN;
         }
@@ -1022,13 +1023,13 @@ void Model_RelocateMorph(Model *model)
                 for (x = 0; batch->count > x; x++) {
                     if (range->strip) {
                         *cmd++ = (vfmt & 0xFFFFFF) | 0x12000000;
-                        *cmd++ = (0xF & (((unsigned int)range->vertices) >> 24)) << 16 | 0x10000000;
-                        *cmd++ = (((unsigned int)range->vertices) & 0xFFFFFF) | 0x1000000;
+                        *cmd++ = (0xF & (((UAddr)range->vertices) >> 24)) << 16 | 0x10000000;
+                        *cmd++ = (((UAddr)range->vertices) & 0xFFFFFF) | 0x1000000;
                         *cmd++ = range->count | 0x4040000;
                     } else {
                         *cmd++ = 0x12000000 | (vfmt & 0xFFFFFF);
-                        *cmd++ = (int)((((unsigned int)range->vertices) >> 24) & 0xF) << (unsigned)16 | 0x10000000;
-                        *cmd++ = (((unsigned int)range->vertices) & 0xFFFFFF) | 0x1000000;
+                        *cmd++ = (int)((((UAddr)range->vertices) >> 24) & 0xF) << (unsigned)16 | 0x10000000;
+                        *cmd++ = (((UAddr)range->vertices) & 0xFFFFFF) | 0x1000000;
                         *cmd++ = range->count | 0x4030000;
                     }
                     range++;

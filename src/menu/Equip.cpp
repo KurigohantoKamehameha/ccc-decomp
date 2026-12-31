@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/by_language.h"
 #include "game/unsized.h"
 #include "game/actor_funcs.h"
@@ -109,8 +110,8 @@ void Equip_RequestPack(void)
 
 void Equip_ReleasePack(void)
 {
-    Pak_ReleaseByName((int)(&s_pack_equip_pak));
-    Pak_Release((int)(&s_pack_equip_pak));
+    Pak_ReleaseByName((Addr)(&s_pack_equip_pak));
+    Pak_Release((Addr)(&s_pack_equip_pak));
     g_EquipPackRequested = 0;
 }
 
@@ -129,14 +130,14 @@ void Equip_LoadAssets(EquipMenu *menu)
         if (!TexBank_Load((char *)s_interface_equip_equip_00_txb, 0x132, 0)) {
             Task_SetState(&menu->state, Equip_Unload_method, 0);
         }
-        if (!FileRef_Load((int)s_interface_equip_msg_bin, (FileRef *)&g_EquipText.data, (int)&g_EquipText.size)) {
+        if (!FileRef_Load((Addr)s_interface_equip_msg_bin, (FileRef *)&g_EquipText.data, (Addr)&g_EquipText.size)) {
             Task_SetState(&menu->state, Equip_Unload_method, 0);
         }
         Task_SetPhase(&menu->state, 1);
         break;
     }
     case 1: {
-        FileRef_Set((PopupDialog *)((AssetBuffer *)&menu->text), (int)g_EquipText.data, g_EquipText.size);
+        FileRef_Set((PopupDialog *)((AssetBuffer *)&menu->text), (Addr)g_EquipText.data, g_EquipText.size);
         Task_SetState(&menu->state, EquipMenu_UpdateMain_method, 0);
         break;
     }
@@ -146,7 +147,7 @@ void Equip_LoadAssets(EquipMenu *menu)
 void Equip_Unload(EquipMenu *menu)
 {
     MenuIndicator_Release(&menu->indicator);
-    Layout_Release((Layout *)(void *)(((int)&menu->layout)));
+    Layout_Release((Layout *)(void *)(((Addr)&menu->layout)));
     FileRef_Free((FileRef *)&g_EquipText);
     TexBank_Free(0x132);
     ResTable_Remove(0x413);
@@ -255,13 +256,13 @@ void Equip_ClearSlot1(void)
 
 int Equip_GetSlot0(void)
 {
-    int result = (int)Equip_Find(g_Save.equip0Category, g_Save.equip0Id);
+    int result = (Addr)Equip_Find(g_Save.equip0Category, g_Save.equip0Id);
     return result;
 }
 
 int Equip_GetSlot1(void)
 {
-    int result = (int)Equip_Find(g_Save.equip1Category, g_Save.equip1Id);
+    int result = (Addr)Equip_Find(g_Save.equip1Category, g_Save.equip1Id);
     return result;
 }
 
@@ -329,7 +330,7 @@ int Equip_GetSkillName(EquipParam *equip)
     if (equip == 0) {
         return 0;
     }
-    int result = (int)ChaData_Text0(equip->skill1);
+    int result = (Addr)ChaData_Text0(equip->skill1);
     return result;
 }
 
@@ -350,11 +351,11 @@ void Equip_GetSkillTexts(EquipParam *equip, const char **name, const void *line1
     if (equip == 0) {
         return;
     }
-    int nameText = (int)ChaData_Text2(equip->skill1);
+    int nameText = (Addr)ChaData_Text2(equip->skill1);
     ((S2 *)name)->text = nameText;
-    int text1 = (int)ChaData_Text3(equip->skill1);
+    int text1 = (Addr)ChaData_Text3(equip->skill1);
     ((S3 *)line1)->text = text1;
-    int text2 = (int)ChaData_Text4(equip->skill1);
+    int text2 = (Addr)ChaData_Text4(equip->skill1);
     ((S4 *)line2)->text = text2;
 }
 
@@ -482,7 +483,7 @@ int Equip_CountOwnedAll(void)
 int Equip_GetOwned(int index, const EquipParam **equipParam, int count)
 {
     EquipParam *equip = (EquipParam *)equipParam;
-    int result = (int)Equip_GetOwnedAt(index, (int *)count);
+    int result = (Addr)Equip_GetOwnedAt(index, (int *)count);
     if (result == 0) {
         return 0;
     }
@@ -505,7 +506,7 @@ int Equip_FindOwned(int group, int id, const EquipParam **entry, int *quantity)
     int index = 0;
     if (index < length) {
         do {
-            if (Equip_GetOwned(index, &owned, (int)&count) && selected->category == owned->category &&
+            if (Equip_GetOwned(index, &owned, (Addr)&count) && selected->category == owned->category &&
                 selected->id == owned->id) {
                 *entry = owned;
                 *quantity = count;

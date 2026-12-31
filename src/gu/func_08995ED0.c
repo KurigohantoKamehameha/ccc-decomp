@@ -1,3 +1,5 @@
+#include "game/addr.h"
+
 typedef struct GuCtx
 {
     int f0;
@@ -70,7 +72,7 @@ int func_08995ED0(unsigned short id)
     default:
         goto out;
     }
-    size = (int)D_08AF2C84.ctx->current - (int)D_08AF2C84.ctx->start;
+    size = (Addr)D_08AF2C84.ctx->current - (Addr)D_08AF2C84.ctx->start;
     intr = sceKernelCpuSuspendIntr();
     parent = D_08AF2C84.contexts[D_08AF2C84.index].parent;
     D_08AF2C84.contexts[D_08AF2C84.index].parent = -1;

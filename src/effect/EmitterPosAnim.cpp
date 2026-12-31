@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/effect_globals.h"
 #include "game/emitter_pos_anim_funcs.h"
 #include "game/key_anim.h"
@@ -41,8 +42,8 @@ void EmitterPosAnim_Interpolate(
         Vfpu_Vec3Lerp((Vec3 *)out, (Vec3 *)(&((K *)current)->a), (Vec3 *)(&((K *)current)->b), ratio);
     } else if (isSpline == KEY_CURVE_SPLINE) {
         E *e0, *e1, *e2, *e3;
-        KeyAnim_GetSplineKeys((int)((void *)posKeyAnim), (unsigned int)keys, stride, (unsigned int *)&e0,
-            (unsigned int *)&e1, (unsigned int *)&e2, (unsigned int *)&e3);
+        KeyAnim_GetSplineKeys((Addr)((void *)posKeyAnim), (UAddr)keys, stride, (unsigned int *)&e0, (unsigned int *)&e1,
+            (unsigned int *)&e2, (unsigned int *)&e3);
         sceVfpuVector3Hermite(out, &e0->v, &e1->v, &e2->v, &e3->v, ratio);
     }
 }

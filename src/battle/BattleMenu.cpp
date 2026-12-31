@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/sg_funcs.h"
 #include "game/array_funcs.h"
 #include "game/battle.h"
@@ -30,7 +31,7 @@ void BattleMenu_Dtor(struct BattleHud *hud, unsigned int mode)
         __vec_delete(hud->scrollStates, 3, 0x40, ScrollBarState_Dtor, 0, 0);
         ScrollBar_Dtor(&hud->scrollBar, 2);
         Layout_Dtor(&hud->indicator, 2);
-        FileBuf_Dtor((int)hud->text, 2);
+        FileBuf_Dtor((Addr)hud->text, 2);
         PopupDialog_Dtor((PopupDialog *)hud->dialog, 2);
         FadeRect_Dtor(hud->messageFade, 2);
         FadeRect_Dtor(hud->resultFade, 2);
@@ -94,6 +95,6 @@ void BattleMenu_Unload(BattleHud *hud)
         LayoutRes_Unload(0x7D8);
     BattleHud_ReleaseVs(hud);
     if (g_ResultSe != -1)
-        Sound_ReleaseSe((int)g_Sound, g_ResultSe, 0);
+        Sound_ReleaseSe((Addr)g_Sound, g_ResultSe, 0);
     CharaAssets_Free();
 }

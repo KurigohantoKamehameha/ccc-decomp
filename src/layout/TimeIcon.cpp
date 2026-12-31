@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/time_icon.h"
@@ -41,7 +42,7 @@ bool TimeIcon_Create(void)
 
 int TimeIcon_Get(void)
 {
-    return (int)g_TimeIcon;
+    return (Addr)g_TimeIcon;
 }
 
 void TimeIcon_Hide(TimeIcon *icon)
@@ -115,7 +116,7 @@ void TimeIcon_Draw(void *iconArg)
     Layout_SetPartNamed(layout, s_day_no, daysLeft + firstDigit);
     Layout_Draw(layout);
     Pos2W pos(0.0f, 0.0f);
-    Layout_GetPartPos(layout, (int)(void *)Layout_FindPart((Layout *)layout, g_TimeIconPart), (Vec2 *)&pos);
+    Layout_GetPartPos(layout, (Addr)(void *)Layout_FindPart((Layout *)layout, g_TimeIconPart), (Vec2 *)&pos);
     LayoutColor partColor = Layout_GetPartColorNamed(layout, g_TimeIconPart);
     int color = partColor.word;
     for (unsigned int i = 0; i < 3; i++) {

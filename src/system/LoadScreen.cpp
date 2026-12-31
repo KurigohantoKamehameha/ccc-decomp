@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/load_screen.h"
 #include "game/layout_funcs.h"
@@ -34,7 +35,7 @@ void LoadScreen_LoadAssets(void)
     TexBank_Load(s_interface_cmn_i_load_txb, 0x14, 0);
     LayoutRes_Load(s_interface_cmn_i_load_dat, 0x26, (int)0x1);
     ResTable_Add(s_interface_cmn_i_load_mob, 0x11);
-    layoutId = (int)LayoutRes_Get(0x26, 1);
+    layoutId = (Addr)LayoutRes_Get(0x26, 1);
     Mob_MoveRootParts((Script *)layoutId, (const Vec3A *)position);
     resource = (void *)LayoutRes_Get(0x26, 1);
     Mob_SetFrame((Script *)resource, 0x14);
@@ -47,8 +48,8 @@ void LoadScreen_LoadAssets(void)
         resource = memory;
     }
     g_LoadScreen = (LoadScreen *)resource;
-    LoadScreen_AddTask((int)resource);
-    layoutIdForMob = (unsigned int)LayoutRes_Get(0x26, 1);
+    LoadScreen_AddTask((Addr)resource);
+    layoutIdForMob = (UAddr)LayoutRes_Get(0x26, 1);
     mob = Mob_CreateOrFail(1, (Script *)layoutIdForMob, -1, 0, 0);
     g_LoadScreen->mob = mob;
     *g_LoadScreen->mob->packs = 0x11;

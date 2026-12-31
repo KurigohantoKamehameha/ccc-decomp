@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/force_inline.h"
 #include "game/actor.h"
 #include "game/actor_contributions.h"
@@ -535,7 +536,7 @@ int BattleUnit_Mp(int side)
     if (!unit) {
         return 0;
     }
-    int actor = (int)unit->actor;
+    int actor = (Addr)unit->actor;
     int cost = Battle_GetCmdMpCost(battle, side, battle->actionIdx);
     int mp = Chara_GetMp((Actor *)actor);
     BattleSide *sides = battle->side;
@@ -548,7 +549,7 @@ float BattleUnit_MpPercent(int side)
     if (battle) {
         BattleUnit *unit = Battle_UnitAt(battle->units, side);
         if (unit) {
-            int actor = (int)unit->actor;
+            int actor = (Addr)unit->actor;
             int mp = BattleUnit_Mp(side);
             if (mp <= 0 || Chara_GetMaxMp((Actor *)actor) <= 0)
                 return 0.0f;

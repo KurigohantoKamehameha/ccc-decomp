@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/mob.h"
 #include "game/layout_camera.h"
 #include "game/layout_funcs.h"
@@ -132,14 +133,14 @@ int Mob_Play(Mob *mob, int pack, int id, int backwards)
     if (backwards) {
         mob->flags |= MOB_BACKWARDS;
         backwards = 0;
-        result = (int)Mob_StartAnim(mob, pack, id, backwards);
+        result = (Addr)Mob_StartAnim(mob, pack, id, backwards);
         if (mob == 0)
             goto fail;
         Mob_SetTime(mob, -1);
         return result;
     }
     mob->flags &= ~MOB_BACKWARDS;
-    return (int)Mob_StartAnim(mob, pack, id, 0);
+    return (Addr)Mob_StartAnim(mob, pack, id, 0);
 fail:
     return 0;
 }

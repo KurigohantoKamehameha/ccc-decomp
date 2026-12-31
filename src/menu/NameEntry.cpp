@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/by_language.h"
 #include "game/unsized.h"
 #include "game/dispatch.h"
@@ -112,7 +113,7 @@ void NameEntry_Close(void)
 
 int NameEntry_IsOpen(void)
 {
-    return (int)g_NameEntry;
+    return (Addr)g_NameEntry;
 }
 
 extern "C" {
@@ -222,7 +223,7 @@ void NameEntry_LoadAssets(NameEntry *entry)
 {
     NameEntryRes_Clear(&entry->files);
     entry->files = StringList_Load((char *)&s_interface_nameentry_msg_bin);
-    if (FileRef_Load((int)&s_interface_nameentry_kanji_bin, (FileRef *)&entry->kanji, (int)&entry->kanji.size) &&
+    if (FileRef_Load((Addr)&s_interface_nameentry_kanji_bin, (FileRef *)&entry->kanji, (Addr)&entry->kanji.size) &&
         LayoutRes_Load((const char *)&s_interface_nameentry_ne_all_dat, 0x401, (int)1) &&
         ResTable_Add((const char *)&s_interface_nameentry_0000_mob, 0x401))
         TexBank_Load((char *)&s_interface_nameentry_0000_txb, 0x12D, 0);
@@ -278,7 +279,7 @@ void NameEntry_Dtor(char *self, int flags)
         NameEntryState_Dtor(cur + 0x2A8, 2);
         CharTable_Dtor((CharTable *)charTable, 2);
         cur = holder.self;
-        FileBuf_Dtor((int)(cur + 0x280), 2);
+        FileBuf_Dtor((Addr)(cur + 0x280), 2);
         ScrollBar_Dtor((ScrollBar *)scrollBar, 2);
         cur = holder.self;
         PopupDialog_Dtor((PopupDialog *)(cur + 0xC0), 2);
@@ -568,7 +569,7 @@ unsigned int NameEntry_FindKanjiRow(NameEntry *entry, const char *key, unsigned 
             for (; count = CharTable_GetRowLength(kanjiTable, i), j < count; j++) {
                 memset(got, 0, 4);
                 text = 0;
-                if (CharTable_Get((int)kanjiTable, &text, i, j) == 1) {
+                if (CharTable_Get((Addr)kanjiTable, &text, i, j) == 1) {
                     got[0] = text[0];
                     got[1] = text[1];
                     if (got[0] == want[0] && got[1] == want[1]) {
@@ -609,7 +610,7 @@ char *NameEntry_GetPressedKanji(NameEntry *entry)
     }
 
     char *character = 0;
-    CharTable_Get((int)entry->kanjiTable, &character, row, index);
+    CharTable_Get((Addr)entry->kanjiTable, &character, row, index);
     return character;
 }
 
@@ -979,7 +980,7 @@ static inline void FillKanjiTable(NameEntry *nameEntry)
                     char *source = text;
                     for (int j = 0; j < count; j++) {
                         int size = Length(*source);
-                        CharTable_Set((int)nameEntry->kanjiTable, &source, i, j);
+                        CharTable_Set((Addr)nameEntry->kanjiTable, &source, i, j);
                         source += size;
                     }
                 }
@@ -1041,7 +1042,7 @@ NameEntry *NameEntry_Init(NameEntry *nameEntry)
     Layout_SetPartFlagsNamed(&nameEntry->layout, s_select_base_add, g_PartPulse);
     Layout_SetPartPulseStepNamed(&nameEntry->layout, s_select_base_add, 0x20);
     nameEntry->strings = (void *)nameEntry->files;
-    FileRef_Set((PopupDialog *)&nameEntry->text, (int)nameEntry->kanji.data, nameEntry->kanji.size);
+    FileRef_Set((PopupDialog *)&nameEntry->text, (Addr)nameEntry->kanji.data, nameEntry->kanji.size);
     CharTable_Init((CharTable *)nameEntry->kanjiTable, 70);
     FillKanjiTable(nameEntry);
     NameRequest request;
@@ -1537,7 +1538,7 @@ bool NameEntry_UpdateCursor(NameEntry *entry)
                 Se_Play(6);
                 return true;
             } else if (entry->tableMode == 0) {
-                void *letter = (void *)(entry->kanjiKey = (int)(NameEntry_GetTableChar((NameEntry *)entry, 0)));
+                void *letter = (void *)(entry->kanjiKey = (Addr)(NameEntry_GetTableChar((NameEntry *)entry, 0)));
                 if (letter) {
                     CursorPair found;
                     found.x = 0;

@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/reizyu.h"
 #include "game/layout.h"
@@ -37,7 +38,7 @@ void Reizyu_Close(Reizyu *reizyu)
 
 int Reizyu_IsOpen(void)
 {
-    return (int)g_Reizyu;
+    return (Addr)g_Reizyu;
 }
 
 struct R {
@@ -90,7 +91,7 @@ void Reizyu_Dtor(Reizyu *reizyu, int flags)
         TexBank_Free(0x13C);
         ResTable_Remove(0x417);
         LayoutRes_Unload(0x417);
-        Layout_Delete((Layout *)(int)(&reizyu->layout), 2);
+        Layout_Delete((Layout *)(Addr)(&reizyu->layout), 2);
         Task_Dtor((Task *)reizyu, 0);
         if (flags & 1)
             Mem_Free(reizyu);

@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/dispatch.h"
 #include "game/mem_funcs.h"
 #include "game/new_size.h"
@@ -153,7 +154,7 @@ FORCE_INLINE void LoadScript(Script *script)
     script->pc += 1;
     ScriptView *newScript = new ScriptView;
     Script_LoadFile(newScript, script->str);
-    SetResult(script, (int)newScript);
+    SetResult(script, (Addr)newScript);
     SkipString(script);
 }
 
@@ -188,7 +189,7 @@ FORCE_INLINE void ShareVars(Script *script, int *&a, int *&b, int *&c)
 FORCE_INLINE void GetSubCode(Script *script, int *&a)
 {
     script->pc = Script_ReadOpOperand(script, script->pc, &a);
-    SetResult(script, (int)script->owner->subs[*a].pc);
+    SetResult(script, (Addr)script->owner->subs[*a].pc);
 }
 
 FORCE_INLINE void GetOwnerFlags(Script *script, int *&a)

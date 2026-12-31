@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/select_globals.h"
@@ -85,7 +86,7 @@ void DungeonSelect_Detach(void)
 
 int DungeonSelect_Get(void)
 {
-    return (int)g_DungeonSelect;
+    return (Addr)g_DungeonSelect;
 }
 
 typedef struct DungeonSelectParams {
@@ -242,7 +243,7 @@ void DungeonSelect_Unload(DungeonSelect *dungeonSelect)
 
 void DungeonSelect_ReleasePack(int screen)
 {
-    Pak_Release((int)("pack/dungeon_select.pak"));
+    Pak_Release((Addr)("pack/dungeon_select.pak"));
     DungeonSelect_SetState((ScreenState *)(screen + 272), DungeonSelect_CommitSelection_method, 0);
 }
 
@@ -328,7 +329,7 @@ int DungeonSelect_GetFloorName(DungeonSelect *dungeonSelect, int index)
         return 0;
     if ((int)strlen(floor->name) <= 0)
         return 0;
-    return (int)floor;
+    return (Addr)floor;
 }
 
 int DungeonSelect_GetMaxChapter(DungeonSelect *dungeonSelect)
@@ -470,7 +471,7 @@ void DungeonSelect_UpdateIntro(C *screen)
     }
     case 1:
         if (Layout_IsMotionStop(&screen->a) && Layout_IsMotionStop(&screen->b)) {
-            void *newFloorChapter = DungeonSelect_GetNewFloorChapter((int)screen);
+            void *newFloorChapter = DungeonSelect_GetNewFloorChapter((Addr)screen);
             if (newFloorChapter) {
                 PopupDialog_SetNoPause((PopupDialog *)screen->d190, 1);
                 PopupDialog_SetMode((PopupDialog *)screen->d190, 1);

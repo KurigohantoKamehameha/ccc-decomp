@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 struct Config { int f[10]; };
 struct Pool { char pad00[0x5C]; void *f5C; int f60; struct Config config; };
@@ -33,7 +34,7 @@ struct Pool *func_08976CD8(struct Config *config, void *work, int size)
     }
     pool->config = *config;
     buffer = func_08984B80(heap, 0x98, 8);
-    pool->config.f[2] = (int)buffer;
+    pool->config.f[2] = (Addr)buffer;
     if (func_08976E1C(pool, buffer, 0x98) == 0) {
         func_08977070(pool);
         return 0;

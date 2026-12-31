@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/layout_part_pos.h"
 #include "game/vfpu_funcs.h"
@@ -86,7 +87,7 @@ void PopupDialog_Dtor(PopupDialog *dialog, int flags)
         return;
     Layout_Dtor(&dialog->indicator, 2);
     Layout_Delete(&dialog->layout, 2);
-    FileBuf_Dtor((int)dialog, 2);
+    FileBuf_Dtor((Addr)dialog, 2);
     if (flags & 1)
         Mem_Free(dialog);
 }

@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/new_size.h"
 #include "game/unsized.h"
 #include "game/dispatch.h"
@@ -107,7 +108,7 @@ extern char s_e_shi_M[UNSIZED], s_e_shi_M_IES_CULL_NONE[UNSIZED];
 
 void *BattleUnit_GetMasterOrServant(BattleUnit *unit, int wantsServant)
 {
-    int actor = (int)unit->actor;
+    int actor = (Addr)unit->actor;
     void *result = 0;
     switch (wantsServant) {
     case 0:
@@ -162,12 +163,12 @@ int BattleUnit_UpdateHouguLoad(BattleUnit *unit)
             sprintf(path, s_chr_s_0004_mob, Chara_GetName(charaId));
         else
             sprintf(path, s_chr_s_0004_1d_mob, Chara_GetName(charaId), variant);
-        int motionPak = (int)MotionPak_Load(path, 0);
+        int motionPak = (Addr)MotionPak_Load(path, 0);
         MotionSet_SetPak(unit->actor->motionSet, 3, motionPak);
         sprintf(path, s_effect_battle_eb_sp_s_efp, Chara_GetName(charaId));
-        void *effectPack = (void *)(unit->houguPack = (int)ObjFile_FindDataByName(path, 0, 0));
+        void *effectPack = (void *)(unit->houguPack = (Addr)ObjFile_FindDataByName(path, 0, 0));
         if (effectPack)
-            EffectSystem_AddPack((int)effectPack, 0, 0);
+            EffectSystem_AddPack((Addr)effectPack, 0, 0);
         if (unit->kind == CHARA_ARCHER || unit->kind == CHARA_ARCHER_3) {
             sprintf(path, s_battle_interface_s_hougu_dat, Chara_GetName(charaId));
             LayoutRes_Load(path, 0x7D9, (int)1);
@@ -267,7 +268,7 @@ int BattleUnit_LoadPropPair(BattleUnit *unit, int modelFile, int motionFile)
 {
     if (!modelFile || !motionFile)
         return 0;
-    unit->prop = (int)(new X);
+    unit->prop = (Addr)(new X);
     if (!unit->prop)
         return 0;
     if (!BattleProp_LoadModel((BattleProp *)(unit->prop), modelFile, 0.01f)) {
@@ -305,7 +306,7 @@ int BattleUnit_LoadProp(BattleUnit *unit, int modelFile, int motionFile, float s
     }
 
     Data *prop = new Data;
-    unit->prop = (int)prop;
+    unit->prop = (Addr)prop;
     if (!prop) {
         return 0;
     }
@@ -425,7 +426,7 @@ void BattleUnit_PlayMotion(BattleUnit *unit, int id, int mode)
             *actor->model |= 4;
         else
             *actor->model &= ~4;
-        MotionSet_Play((int)actor->model, -1, id, actor->slot, 0, 0.0f);
+        MotionSet_Play((Addr)actor->model, -1, id, actor->slot, 0, 0.0f);
     }
 }
 
@@ -581,7 +582,7 @@ void BattleUnit_RefreshIdle(BattleUnit *unit)
 
 void BattleUnit_StartMotionCamera(BattleUnit *unit, int motion)
 {
-    int camAnim = (int)CamBank_Find((CamBank *)unit->camBank, motion);
+    int camAnim = (Addr)CamBank_Find((CamBank *)unit->camBank, motion);
     if (camAnim) {
         Vec3W from, to;
         float zero = 0, one = 1;
@@ -1923,7 +1924,7 @@ int BattleUnit_IsAlive(BattleUnit *unit)
 
 int BattleUnit_GetCharaKind(BattleUnit *unit)
 {
-    if (!(((int)unit->actor) != 0)) {
+    if (!(((Addr)unit->actor) != 0)) {
         return -1;
     }
     int result = Chara_GetKind(unit->actor);
@@ -2078,7 +2079,7 @@ inline void PlayVoice(int id, int channel, unsigned char loops, int fade, int vo
 
 inline int NameOf(BattleUnit *unit)
 {
-    return (int)Chara_GetName(*(int *)((char *)unit + 0x18));
+    return (Addr)Chara_GetName(*(int *)((char *)unit + 0x18));
 }
 
 void BattleUnit_RequestHougu(BattleUnit *unit)
@@ -2086,7 +2087,7 @@ void BattleUnit_RequestHougu(BattleUnit *unit)
     char path[0x100];
     BattleUnit_ReleaseHougu(unit);
     int n = -1;
-    if (((int)unit->actor))
+    if (((Addr)unit->actor))
         n = Actor_GetVariant(unit->actor);
     if (n < 0) {
         if (unit->kind == CHARA_CASTER_3)
@@ -2347,8 +2348,8 @@ void BattleUnit_Update(BattleUnit *unit)
                     case 0x95:
                     case 0x96:
                     case 0x97:
-                        Model_SetMaterialAlphaByName(&unit->actor->model, (int)s_e_shi_M, materialAlpha);
-                        Model_SetMaterialAlphaByName(&unit->actor->model, (int)s_e_shi_M_IES_CULL_NONE, materialAlpha);
+                        Model_SetMaterialAlphaByName(&unit->actor->model, (Addr)s_e_shi_M, materialAlpha);
+                        Model_SetMaterialAlphaByName(&unit->actor->model, (Addr)s_e_shi_M_IES_CULL_NONE, materialAlpha);
                     }
                     break;
                 }
@@ -2460,7 +2461,7 @@ void BattleUnit_Release(BattleUnit *unit)
     it = unit->files.begin();
     while (it != unit->files.end()) {
         struct BattleFile *file = *it;
-        EffectSystem_RemovePack((int)file);
+        EffectSystem_RemovePack((Addr)file);
         File_Free(file);
         it = unit->files.erase(it);
     }
@@ -2641,7 +2642,7 @@ void BattleUnit_Load(BattleUnit *unit, int id, int charaId, int params, int mode
         unit->script->vars = (int *)Mem_NewArray(unit->script->varCount * 4);
         unit->script->vars[0] = unit->side;
         unit->actions = (int *)(unit->script->base + ((int *)unit->script->base)[2]);
-        unit->actionTimes = (int)(unit->script->base + ((int *)unit->script->base)[3]);
+        unit->actionTimes = (Addr)(unit->script->base + ((int *)unit->script->base)[3]);
         unit->skills = (int *)(unit->script->base + ((int *)unit->script->base)[4]);
         unit->items = (int *)(unit->script->base + ((int *)unit->script->base)[5]);
         unit->script->subCount = 2;
@@ -2679,15 +2680,15 @@ void BattleUnit_Load(BattleUnit *unit, int id, int charaId, int params, int mode
             sprintf(effectPath, s_effect_battle_eb_s_efp, Chara_GetName(unit->kind));
             BattleFilePtr file = (BattleFilePtr)File_Load(effectPath, 0, 0, -1, 0, 0);
             unit->files.push_back(file);
-            EffectSystem_AddPack((int)file, 0, 0);
+            EffectSystem_AddPack((Addr)file, 0, 0);
         }
         LoadCamerasAndLowerFloaters(unit);
         Battle *battle = Battle_Get();
         AddTrapAilment(unit, battle);
         if (unit->kind == CHARA_KIARA) {
             unit->propVisible = 1;
-            BattleUnit_LoadProp(unit, (int)s_chr_kia_kia_skull_psp_Im, (int)s_chr_kia_kia_skull_mob, 0.1f);
-            BattleProp_LoadUvAnim((BattleProp *)unit->prop, (int)s_chr_kia_kia_skull_Imta);
+            BattleUnit_LoadProp(unit, (Addr)s_chr_kia_kia_skull_psp_Im, (Addr)s_chr_kia_kia_skull_mob, 0.1f);
+            BattleProp_LoadUvAnim((BattleProp *)unit->prop, (Addr)s_chr_kia_kia_skull_Imta);
             BattleProp_PlayMotion((BattleProp *)unit->prop, 0, 1);
             BattleUnit_CreateEffect(unit, 0x335200F, 999, -1, 4, 0x100);
         }

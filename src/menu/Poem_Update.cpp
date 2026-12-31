@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/layout.h"
 #include "game/effect.h"
@@ -44,7 +45,7 @@ void Poem_Update(Poem *poem)
         break;
     case 1:
         if (poem->startEffect) {
-            if (!EffectSystem_IsAlive((int)(poem->startEffect))) {
+            if (!EffectSystem_IsAlive((Addr)(poem->startEffect))) {
                 poem->startEffect = 0;
                 poem->phase++;
             }
@@ -66,7 +67,7 @@ void Poem_Update(Poem *poem)
     case 4:
         Layout_PlayMotion(&poem->poem, 0, 1, 0);
         Layout_ClearFlags(&poem->poem, g_LayoutHidden);
-        EffectFollow_SetTarget((int)&poem->lightSource);
+        EffectFollow_SetTarget((Addr)&poem->lightSource);
         poem->phase++;
         break;
     case 5: {

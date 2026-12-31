@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/effect_texture.h"
 #include "game/effect_heap_funcs.h"
 #include "game/effect_pack_globals.h"
@@ -8,7 +9,7 @@
 
 void EffectTexture_ClearCurrent(void)
 {
-    (int)sceVfpuMemset((unsigned char *)(&g_TextureBindCache), 0, 0xC);
+    (Addr) sceVfpuMemset((unsigned char *)(&g_TextureBindCache), 0, 0xC);
 }
 
 struct Mip {

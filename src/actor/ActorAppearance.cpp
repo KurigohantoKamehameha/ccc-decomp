@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/new_size.h"
 #include "game/unsized.h"
 #include "game/model.h"
@@ -138,7 +139,7 @@ void Actor_DrawBlobShadow(Actor *actor, int setState, float y)
     Vec3WA position;
     Mat4A matrix;
     if (setState) {
-        status = (int)sceGuGetAllStatus();
+        status = (Addr)sceGuGetAllStatus();
         sceGuDisable(9);
         sceGuDisable(5);
         sceGuBlendFunc(0, 2, 3, 0, 0);
@@ -180,7 +181,7 @@ void Actor_MakeGray(Actor *actor)
                 Palette *palette = texture->palette;
                 int kind = Palette_GetKind(palette);
                 int format = Palette_GetFormat(texture->palette);
-                Palette_ToGray((void *)kind, (void *)format, (int)texture->palette->colors);
+                Palette_ToGray((void *)kind, (void *)format, (Addr)texture->palette->colors);
             }
         }
     }
@@ -204,7 +205,7 @@ void Actor_MakeSepia(Actor *actor)
                 Palette *palette = texture->palette;
                 int kind = Palette_GetKind(palette);
                 int format = Palette_GetFormat(texture->palette);
-                Palette_ToSepia(kind, format, (int)texture->palette->colors);
+                Palette_ToSepia(kind, format, (Addr)texture->palette->colors);
             }
         }
     }
@@ -365,7 +366,7 @@ void Actor_ShowWeapon(Actor *actor, int weapon, int show)
 
 template <int *names> inline void ShowOnly(Model *model, int shape)
 {
-    if (Model_FindMesh((int)model, (char *)names[shape])) {
+    if (Model_FindMesh((Addr)model, (char *)names[shape])) {
         for (int i = 0; i < 4; i++) {
             if (i != shape)
                 Model_ShowMesh(model, (const char *)names[i], 0);
@@ -958,7 +959,7 @@ inline Palette *GetPalette(Texture *texture)
 void Actor_ApplyCostumeTextures(Actor *actor)
 {
     int ankle = actor->costumeTextures.current, second = actor->costumeTextures.part1;
-    int pants = actor->costumeTextures.part2, mode = (int)actor->costumeTextures.mode;
+    int pants = actor->costumeTextures.part2, mode = (Addr)actor->costumeTextures.mode;
 #define TEXTURES ((CostumeTextures *)actor->costumeTextures.textures)
     switch (mode) {
     case 0:
@@ -1107,7 +1108,7 @@ int Actor_ApplyGlassColor(int id, Actor *actor)
     if (!CostumeColor_GetRgb(id, &r, &g, &b))
         return 0;
     int index = id - 1;
-    pair = (const ColorPair *)((unsigned int)(index * 8) + (unsigned int)g_GlassColors);
+    pair = (const ColorPair *)((unsigned int)(index * 8) + (UAddr)g_GlassColors);
     Actor_SetGlassColor(actor, (const Rgba *)pair->from, pair->to);
     Actor_SetColorIds(actor, id, Actor_GetLegColorId(actor));
     return 1;
@@ -1254,7 +1255,7 @@ void Actor_DrawShadow(Actor *actor)
         alpha = (unsigned int)(light[12] >> 24 & 0xFF) / 255.0f;
     GameCamera_ApplyViewport(g_Camera, 0);
     Shadow_DrawOnGround((Shadow *)self->effect, (CollisionMesh *)BgField_GetShadowCollision(),
-        (int *)BgField_GetShadowSeen(), (int)(((char *)g_Camera) + 0x50), &self->right,
+        (int *)BgField_GetShadowSeen(), (Addr)(((char *)g_Camera) + 0x50), &self->right,
         self->model.alpha / 255.0f * alpha * (v * v));
 }
 

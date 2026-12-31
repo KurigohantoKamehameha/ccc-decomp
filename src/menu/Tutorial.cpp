@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/tutorial.h"
 #include "game/battle_hud_funcs.h"
@@ -41,7 +42,7 @@ int Tutorial_IsLoaded(void)
 
 void Tutorial_Open(int kind)
 {
-    int tutorial = (int)Mem_New(0x6C);
+    int tutorial = (Addr)Mem_New(0x6C);
     if (tutorial == 0) {
         return;
     }

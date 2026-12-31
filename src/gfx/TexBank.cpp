@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/tex_bank.h"
 #include "game/edram_funcs.h"
 #include "game/file_funcs.h"
@@ -73,7 +74,7 @@ TexRef *TexBank_GetImage(int handle)
 #endif
     if (index >= entry->count && id != 0 && id != 1)
         return 0;
-    if (id != 0 && id != 1 && ((int)((TexRef *)entry->textures)[index].texture) == 0)
+    if (id != 0 && id != 1 && ((Addr)((TexRef *)entry->textures)[index].texture) == 0)
         return 0;
     return &((TexRef *)entry->textures)[index];
 }
@@ -111,7 +112,7 @@ unsigned int TexBank_Load(char *name, int id, unsigned int flags)
     new_var2 = flags & 0xff;
     do {
     } while (0);
-    new_var = (int)TexBank_Get(id);
+    new_var = (Addr)TexBank_Get(id);
     existing = (void *)new_var;
     if (existing != ((void *)(0x0 ^ 0))) {
         return 1;

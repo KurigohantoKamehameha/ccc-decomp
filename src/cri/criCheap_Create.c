@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 typedef struct N N;
 extern char D_08A24B70[UNSIZED];
@@ -14,7 +15,7 @@ struct N
 };
 struct N *criCheap_Create(void *mem, int size, int mode)
 {
-  struct N *h = (struct N *) ((((unsigned) mem) + 7) & (~7));
+  struct N *h = (struct N *) ((((UAddr) mem) + 7) & (~7));
   char *end = (((char *) mem) + size) - 1;
   char *first;
   if (h == 0)

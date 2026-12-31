@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/camera.h"
 #include "game/camera_funcs.h"
 #include "game/camera_globals.h"
@@ -81,7 +82,7 @@ int ModelClip_DrawStrip(void *ctx, void *a, int b, int c, TexColorVertex *texCol
     Label_CutShapes();
 #endif
     for (i = 0; i + 2 < n; i++, texColorVertex++) {
-        if (ModelClip_ClipTriangle((int)ctx, (Plane *)a, b, texColorVertex) != 0)
+        if (ModelClip_ClipTriangle((Addr)ctx, (Plane *)a, b, texColorVertex) != 0)
             sceGuDrawArray(GU_TRIANGLE_STRIP, vt, 3, 0, texColorVertex);
     }
 #ifdef CCC_PORT
@@ -103,7 +104,7 @@ int ModelClip_DrawTriangles(void *ctx, void *a, int b, int c, Tri *triangle, uns
     Label_CutShapes();
 #endif
     for (i = 0; i < n; i += 3, triangle++) {
-        if (ModelClip_ClipTriangle((int)ctx, (Plane *)a, b, (TexColorVertex *)triangle) != 0)
+        if (ModelClip_ClipTriangle((Addr)ctx, (Plane *)a, b, (TexColorVertex *)triangle) != 0)
             sceGuDrawArray(GU_TRIANGLE_STRIP, vt, 3, 0, triangle);
     }
 #ifdef CCC_PORT

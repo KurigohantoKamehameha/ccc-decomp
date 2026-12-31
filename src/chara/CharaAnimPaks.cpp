@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/chara_anim_paks.h"
 #include "game/anim_arc_entry_funcs.h"
@@ -189,6 +190,6 @@ extern void CharaAnimPaks_Load(CharaAnimPaks *charaAnimPaks, void *ar, unsigned 
     for (int i = 0; i < charaAnimPaks->count; i++) {
         void *e = AnimArc_GetEntryData((char *)ar, &d, i);
         MaterialAnim_SetData((MaterialAnim *)&charaAnimPaks->anims[i], (MaterialAnimData *)e);
-        MaterialAnim_SetFlag((MaterialAnim *)&charaAnimPaks->anims[i], (unsigned int)g_MaterialAnimEnabled);
+        MaterialAnim_SetFlag((MaterialAnim *)&charaAnimPaks->anims[i], (UAddr)g_MaterialAnimEnabled);
     }
 }

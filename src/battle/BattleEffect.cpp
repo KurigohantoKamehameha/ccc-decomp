@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/battle_effect_paths.h"
 #include "game/battle_effect_funcs.h"
 #include "game/battle_effect_loader_funcs.h"
@@ -93,7 +94,7 @@ void BattleEffect_RequestVs(void)
 int BattleEffect_IsVsLoaded(void)
 {
     if (g_BattleEffectLoader)
-        return BattleEffectLoader_IsVsLoaded((int)g_BattleEffectLoader);
+        return BattleEffectLoader_IsVsLoaded((Addr)g_BattleEffectLoader);
     return 0;
 }
 
@@ -285,11 +286,11 @@ void BattleEffect_Dtor(BattleEffectLoader *effects, int flags)
 
     void *data = ObjFile_FindDataByName(s_effect_battle_eb_cmn_efp, 0, 0);
     if (data)
-        EffectSystem_RemovePack((int)data);
+        EffectSystem_RemovePack((Addr)data);
 
     BattleEffect_ReleaseHouguFields();
     BattleEffect_ReleaseField();
-    Pak_Release((int)BattleEffectPaths_GetCommonPak(&effects->paths));
+    Pak_Release((Addr)BattleEffectPaths_GetCommonPak(&effects->paths));
     ObjFile_ReleaseByFlags(0x40000u, 0);
     ObjFile_ReleaseFlag10();
     if (flags & 1)
@@ -300,7 +301,7 @@ void BattleEffect_UpdateLoad(BattleEffectLoader *loader)
 {
     int r0 = Pak_PendingCount();
     if (!(r0 != 0)) {
-        int data = (int)ObjFile_FindDataByName((const char *)&s_effect_battle_eb_cmn_efp, 0, 0);
+        int data = (Addr)ObjFile_FindDataByName((const char *)&s_effect_battle_eb_cmn_efp, 0, 0);
         if (data != 0) {
             EffectSystem_AddPack(data, 0, 0);
         }

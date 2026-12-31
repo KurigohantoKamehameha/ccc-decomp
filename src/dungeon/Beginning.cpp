@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/beginning.h"
 #include "game/beginning_funcs.h"
 #include "game/beginning_globals.h"
@@ -22,7 +23,7 @@ void Beginning_Open(void)
     if (g_Beginning != 0) {
         return;
     }
-    int memory = (int)Mem_New(0x54);
+    int memory = (Addr)Mem_New(0x54);
     if (memory == 0) {
         return;
     }
@@ -100,7 +101,7 @@ void Beginning_ReleasePack(Beginning *beginning)
     Sound_FreeBank(g_Sound, 0xA9);
     if (beginning->mob)
         Mob_Delete(beginning->mob);
-    Pak_Release((int)"pack/beginning.pak");
+    Pak_Release((Addr) "pack/beginning.pak");
 }
 
 void Beginning_Draw(Beginning *beginning)

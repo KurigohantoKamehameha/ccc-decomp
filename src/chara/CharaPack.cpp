@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/array_funcs.h"
 #include "game/actor_funcs.h"
@@ -82,11 +83,11 @@ void CharaPack_Release(CharaPackView *charaPack)
             sprintf(name, s_pack_chara_pack_s_pak, charaPack->kind[g_CharaNames]);
     }
     if (!charaPack->busy) {
-        Pak_ReleaseByName((int)name);
-        Pak_Release((int)name);
+        Pak_ReleaseByName((Addr)name);
+        Pak_Release((Addr)name);
         if (strlen(extra) != 0) {
-            Pak_ReleaseByName((int)extra);
-            Pak_Release((int)extra);
+            Pak_ReleaseByName((Addr)extra);
+            Pak_Release((Addr)extra);
         }
     }
 }
@@ -136,11 +137,11 @@ void CharaPack_Release2(CharaPackEntry *charaPackEntry)
         else
             sprintf(name, s_pack_chara_pack_s_pak, charaPackEntry->fields.secondaryId[g_CharaNames]);
     }
-    Pak_ReleaseByName((int)name);
-    Pak_Release((int)name);
+    Pak_ReleaseByName((Addr)name);
+    Pak_Release((Addr)name);
     if (strlen(extra) != 0) {
-        Pak_ReleaseByName((int)extra);
-        Pak_Release((int)extra);
+        Pak_ReleaseByName((Addr)extra);
+        Pak_Release((Addr)extra);
     }
 }
 
@@ -452,7 +453,7 @@ void CharaPack_RequestNew(const char *charaId, int variant)
         CharaPackEntry *entry = &g_CharaPackEntries[i];
         if (!entry->fields.data) {
             entry->fields.data = (void *)1;
-            CharaPack_RequestByName((CharaPackInfo *)entry, (int)charaId, variant);
+            CharaPack_RequestByName((CharaPackInfo *)entry, (Addr)charaId, variant);
             do {
             } while (0);
             return;

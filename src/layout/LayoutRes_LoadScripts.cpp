@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/script_state.h"
 #include "game/array_funcs.h"
 #include "game/layout_res.h"
@@ -30,7 +31,7 @@ int LayoutRes_LoadScripts(void *file, LayoutResEntry *entry, int id, int count)
     }
     Script_Update(&script[0], 0);
     script[0].regs[4] = 0;
-    script[0].regs[5] = (int)entry->partNames;
+    script[0].regs[5] = (Addr)entry->partNames;
     for (i = 1; i < count; i++) {
         Script_Update(&script[i], 0);
         script[i].regs[4] = 0;
@@ -44,8 +45,8 @@ int LayoutRes_LoadScripts(void *file, LayoutResEntry *entry, int id, int count)
         }
     }
     entry->id = id;
-    entry->used = (int)used;
-    entry->scripts = (int)script;
+    entry->used = (Addr)used;
+    entry->scripts = (Addr)script;
     entry->count = count;
     return 1;
 }

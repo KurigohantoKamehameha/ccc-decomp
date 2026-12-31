@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/particle_list.h"
 #include "game/emitter.h"
 #include "game/particle.h"
@@ -19,7 +20,7 @@ void ParticleList_Free(int particleList)
 
 void ParticleList_Spawn(void *particleList, ParticleSpawn *particleSpawn)
 {
-    int nodeId = ParticlePool_New((int)particleSpawn);
+    int nodeId = ParticlePool_New((Addr)particleSpawn);
     if (nodeId < 0)
         return;
     ParticlePool_Get(nodeId);

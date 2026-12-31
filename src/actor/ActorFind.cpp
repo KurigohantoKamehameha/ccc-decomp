@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/area_shape.h"
 #include "game/path_funcs.h"
@@ -208,7 +209,7 @@ void Actor_ShowByName(const char *name, int enabled)
         for (i = 0; i < count; ++i) {
             Effect *effect = FieldEffect_GetByActor(name, i);
             if (effect && (effect->key == 0x11F4000 || effect->key == 0x11F4002))
-                FieldEffect_Delete((int)effect);
+                FieldEffect_Delete((Addr)effect);
         }
         ActorMgr_Unlink(actor);
         unsigned int *flags = (unsigned int *)AreaShape_FindByActor(actor);

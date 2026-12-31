@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/new_size.h"
 #include "game/unsized.h"
 #include "game/area_shape_funcs.h"
@@ -302,7 +303,7 @@ void Game_InitSystem(void)
     PrimTask_Create();
     EffectSystem_Init(0, 0);
     EffectSystem_SetFlag10(1);
-    EffectSystem_SetWorkBuffer((int)Edram_New(0x10000, "p:/Game2/Fate/Fate/main.cpp", 0x16E));
+    EffectSystem_SetWorkBuffer((Addr)Edram_New(0x10000, "p:/Game2/Fate/Fate/main.cpp", 0x16E));
     sceRtcGetCurrentClockLocalTime(time);
     srand(time[3]);
     ScreenFilter_Clear();

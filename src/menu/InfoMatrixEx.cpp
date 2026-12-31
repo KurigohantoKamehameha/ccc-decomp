@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/flag_funcs.h"
 #include "game/info_matrix.h"
@@ -112,7 +113,7 @@ int InfoMatrixEx_GetResourceId(InfoMatrix *matrix, int chara)
 
 void InfoMatrixEx_UpdateSurface(InfoMatrix *matrix, void *chara)
 {
-    int resourceId = InfoMatrixEx_GetResourceId(matrix, (int)chara);
+    int resourceId = InfoMatrixEx_GetResourceId(matrix, (Addr)chara);
     Surface_SetResource(&matrix->matrixIcon, resourceId);
 }
 

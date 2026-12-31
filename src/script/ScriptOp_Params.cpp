@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/actor_funcs.h"
 #include "game/camera_globals.h"
 #include "game/field_obj.h"
@@ -553,11 +554,11 @@ int *ScriptOp_Params(Script *script)
         break;
     }
     case 50:
-        GameCamera_SetFovNow((int)g_Camera, F(1) * 0.017453292f);
+        GameCamera_SetFovNow((Addr)g_Camera, F(1) * 0.017453292f);
         script->pc += 2;
         break;
     case 51:
-        GameCamera_SetRollNow((int)g_Camera, F(1));
+        GameCamera_SetRollNow((Addr)g_Camera, F(1));
         script->pc += 2;
         break;
     case 52:

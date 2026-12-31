@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/select.h"
 #include "game/field_funcs.h"
 #include "game/field_ui_funcs.h"
@@ -253,7 +254,7 @@ void Select_Update(Select *select)
     switch (select->step) {
     case 0:
         select->mob->flags &= ~MOB_LOOPS;
-        Mob_Play((Mob *)(int)(select->mob), -1, 1, 0);
+        Mob_Play((Mob *)(Addr)(select->mob), -1, 1, 0);
         select->step = 1;
         play_se(0, 0);
         break;
@@ -272,14 +273,14 @@ void Select_Update(Select *select)
             if (select->targetRow != select->row && areaId >= 0) {
                 select->step = 0x14;
                 ScreenFx_StartFade(0, 0xFF000000U, 0x10, 0);
-                Sound_SetStreamVolume((int)g_Sound, 0, 0x10, 0x2A);
+                Sound_SetStreamVolume((Addr)g_Sound, 0, 0x10, 0x2A);
                 play_se(3, 0);
             } else {
                 play_se(7, 1);
             }
         } else if ((unsigned char)(g_Pad.buttons[PAD_CROSS].state == 0)) {
             play_se(5, 0);
-            Mob_Play((Mob *)(int)(select->mob), -1, 2, 0);
+            Mob_Play((Mob *)(Addr)(select->mob), -1, 2, 0);
             select->step = 0x1E;
         } else if (Pad_IsMenuRepeat(&g_Pad, PAD_UP)) {
             select->previousRow = select->row;
@@ -355,6 +356,6 @@ void Select_UpdateItemColors(Select *select)
     Mob_Draw(select->mob->layout, 0, 0.0f, 0.0f);
     for (k = 0; k < 5; k++)
         Select_DrawTextAtPart(select, select->mob, 0, 0, (const char *)g_SelectFontParts[k],
-            (const char *)(int)StringList_Get((StringList *)g_SelectText, k), col[k]);
+            (const char *)(Addr)StringList_Get((StringList *)g_SelectText, k), col[k]);
     MenuIndicator_Draw((Layout *)select->indicator);
 }

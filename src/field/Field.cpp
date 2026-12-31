@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/area_funcs.h"
 #include "game/battle_param.h"
 #include "game/bg_field.h"
@@ -119,8 +120,8 @@ void Field_ReleaseLevelPak(void)
     char path[0x100];
     memset(path, 0, 0xFF);
     sprintf(path, "%s.pak", g_LevelPakName);
-    Pak_ReleaseByName((int)path);
-    Pak_Release((int)(path));
+    Pak_ReleaseByName((Addr)path);
+    Pak_Release((Addr)(path));
 }
 
 void Field_ReleaseLevelIfChanged(void)
@@ -182,7 +183,7 @@ void Field_ReleaseLevelData(void)
         for (i = 0; i < g_LevelEffects.count; i++) {
             if (g_LevelEffects.data[i]) {
                 if (g_LevelEffects.data[i]->pack) {
-                    EffectSystem_RemovePack((int)g_LevelEffects.data[i]->pack);
+                    EffectSystem_RemovePack((Addr)g_LevelEffects.data[i]->pack);
                     File_Free(g_LevelEffects.data[i]->pack);
                     g_LevelEffects.data[i]->pack = 0;
                 }
@@ -288,7 +289,7 @@ void Field_LoadLevelData(void)
         case 0:
             g_LevelEffects.data[idx] = new FieldPackInit;
             g_LevelEffects.data[idx]->pack = File_Load(entry->name, 0, 0, -1, 0, 0);
-            EffectSystem_AddPack((int)g_LevelEffects.data[idx]->pack, 1, 0);
+            EffectSystem_AddPack((Addr)g_LevelEffects.data[idx]->pack, 1, 0);
             idx++;
             break;
         case 1:
@@ -305,9 +306,9 @@ int Field_LoadTexture(int id, int name)
 
 int Field_LoadLists(void)
 {
-    int dirList = (int)File_Load((const char *)("field_new/FieldLoadList.bin"), 0, 0, -1, 0, 0);
+    int dirList = (Addr)File_Load((const char *)("field_new/FieldLoadList.bin"), 0, 0, -1, 0, 0);
     g_FieldDirList = dirList;
-    int fileList = (int)File_Load((const char *)("field_new/FieldLoadListTable.bin"), 0, 0, -1, 0, 0);
+    int fileList = (Addr)File_Load((const char *)("field_new/FieldLoadListTable.bin"), 0, 0, -1, 0, 0);
     g_FieldFileList = (FieldFileList *)fileList;
     return 0x1;
 }
@@ -338,13 +339,13 @@ void Field_ReleaseMapPak(void *bgFieldArg)
     struct FieldDirectory info;
     char subPath[0x80];
     sprintf(path, "pack/field_map_%03d.pak", g_GameState.area);
-    Pak_ReleaseByName((int)path);
-    Pak_Release((int)path);
+    Pak_ReleaseByName((Addr)path);
+    Pak_Release((Addr)path);
     FieldDirectory_Ctor(&info);
     if (FieldDirectory_Find(g_GameState.area, &info) && info.nameCount > 0 && strlen(bgField->pak)) {
         sprintf(subPath, "%s.pak", bgField->pak);
-        Pak_ReleaseByName((int)subPath);
-        Pak_Release((int)subPath);
+        Pak_ReleaseByName((Addr)subPath);
+        Pak_Release((Addr)subPath);
         memset(bgField->pak, 0, 0x40);
     }
     FieldDirectory_Dtor(&info, 2);
@@ -417,9 +418,9 @@ found:
     pos.w = 1.0f;
     Vfpu_Mat4Translate(&matrix, &matrix, &pos);
     if (fieldObj->collisionData) {
-        fieldObj->collision = (Collision *)FieldAsset_AddCollision((int)fieldObj->collisionData, 0, &matrix);
+        fieldObj->collision = (Collision *)FieldAsset_AddCollision((Addr)fieldObj->collisionData, 0, &matrix);
         ((Slot *)bgField->partCollisions)[index].collision =
-            (void *)FieldAsset_AddCollision((int)fieldObj->collisionData, 0, &matrix);
+            (void *)FieldAsset_AddCollision((Addr)fieldObj->collisionData, 0, &matrix);
         fieldObj->vars[5] = (Model *)((Slot *)bgField->partCollisions)[index].collision;
     }
 }
@@ -498,7 +499,7 @@ void Field_LoadMapTextures(int areaId)
 {
     void *bgField = (void *)BgField_Get();
     if (bgField)
-        BgField_LoadTextures((int)bgField, areaId);
+        BgField_LoadTextures((Addr)bgField, areaId);
 }
 
 void Field_ReleaseMapResources(void)
@@ -510,7 +511,7 @@ void Field_ReleaseMapResources(void)
 
 int Field_LoadParamList(void)
 {
-    int table = (int)File_Load((const char *)("field_new/FieldParamList.bin"), 0, 0, -1, 0, 0);
+    int table = (Addr)File_Load((const char *)("field_new/FieldParamList.bin"), 0, 0, -1, 0, 0);
     g_FieldParamTable = table;
     return 0x1;
 }
@@ -610,8 +611,8 @@ void Field_ReleaseResidentPak(void)
         } else {
             sprintf((char *)path, "pack/school_resident.pak");
         }
-        Pak_ReleaseByName((int)path);
-        Pak_Release((int)path);
+        Pak_ReleaseByName((Addr)path);
+        Pak_Release((Addr)path);
     }
 }
 
@@ -661,7 +662,7 @@ void Field_ReleaseResidentData(void)
         for (i = 0; i < g_ResidentEffects.count; i++) {
             if (g_ResidentEffects.data[i]) {
                 if (g_ResidentEffects.data[i]->pack) {
-                    EffectSystem_RemovePack((int)g_ResidentEffects.data[i]->pack);
+                    EffectSystem_RemovePack((Addr)g_ResidentEffects.data[i]->pack);
                     File_Free(g_ResidentEffects.data[i]->pack);
                     g_ResidentEffects.data[i]->pack = 0;
                 }
@@ -776,7 +777,7 @@ void Field_LoadResident(void)
         case 0:
             g_ResidentEffects.data[effectIndex] = new FieldPackInit;
             g_ResidentEffects.data[effectIndex]->pack = File_Load(entry->name, 0, 0, -1, 0, 0);
-            EffectSystem_AddPack((int)g_ResidentEffects.data[effectIndex]->pack, 1, 0);
+            EffectSystem_AddPack((Addr)g_ResidentEffects.data[effectIndex]->pack, 1, 0);
             effectIndex++;
             break;
         }
@@ -789,7 +790,7 @@ void Field_PlayEncounterEffectStub(void *arg0, int arg1)
 
 int Field_Get(void)
 {
-    return (int)g_FieldScene;
+    return (Addr)g_FieldScene;
 }
 
 void Field_SetSkipNext(unsigned char skip)
@@ -841,7 +842,7 @@ int Field_GetInfo(void)
     scene = (FieldScene *)Field_Get();
     result = 0;
     if (scene != 0) {
-        result = (int)&scene->flags;
+        result = (Addr)&scene->flags;
     }
     return result;
 }
@@ -914,7 +915,7 @@ int Field_GetPoint(int index, int out)
     scene = Field_Get();
     result = 0;
     if (scene != 0) {
-        result = (int)FieldScene_GetPoint(scene, index, (unsigned int *)out);
+        result = (Addr)FieldScene_GetPoint(scene, index, (unsigned int *)out);
     }
     return result;
 }

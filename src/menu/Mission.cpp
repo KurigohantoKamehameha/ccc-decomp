@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/mission.h"
@@ -83,7 +84,7 @@ int Mission_Ctor(Mission *mission, unsigned int kind)
     Task_AddChild(g_RootTask, (Task *)mission);
     Task_SetPriority((Task *)mission, 7);
     Mission_SetState(&mission->state, Mission_LoadAssets_method, 0);
-    return (int)mission;
+    return (Addr)mission;
 }
 
 void Mission_Dtor(Mission *mission, int flags)
@@ -105,7 +106,7 @@ void Mission_LoadAssets(Mission *mission)
     AssetBuffer *text = &g_MissionText;
     g_MissionText.data = 0;
     text->size = 0;
-    int loaded = (int)LayoutRes_Load(s_interface_mission_mission_dat, 0x43E, (int)1);
+    int loaded = (Addr)LayoutRes_Load(s_interface_mission_mission_dat, 0x43E, (int)1);
     ScreenState *state = (ScreenState *)&mission->state;
     if (!loaded || !ResTable_Add(s_interface_mission_mission_mot_mob, 0x43E) ||
         !TexBank_Load((char *)s_interface_mission_mission_txb, 0x272, 0))

@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/file_ref.h"
 #include "game/file_funcs.h"
 #include "game/file_ref_funcs.h"
@@ -7,7 +8,7 @@ int FileRef_Load(int name, FileRef *fileRef, int outSize)
     if (name == 0) {
         return 0;
     }
-    int result = (int)File_Load((const char *)name, 0, (int *)outSize, -1, 0, 0);
+    int result = (Addr)File_Load((const char *)name, 0, (int *)outSize, -1, 0, 0);
     fileRef->data = (void *)result;
     return (result != 0);
 }

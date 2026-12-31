@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/area_route.h"
 #include "game/area_route_funcs.h"
 #include "game/area_route_globals.h"
@@ -19,7 +20,7 @@ void AreaRoute_Open(void)
     if (g_AreaRoute != 0) {
         return;
     }
-    int result = (int)Mem_New(0x54);
+    int result = (Addr)Mem_New(0x54);
     if (result == 0) {
         return;
     }
@@ -103,10 +104,10 @@ void AreaRoute_ReleasePack(AreaRoute *areaRoute)
     LayoutRes_Unload(0x4D);
     TexBank_Free(0xFF);
     ResTable_Remove(0x24);
-    if (!(((int)areaRoute->mob) == 0)) {
+    if (!(((Addr)areaRoute->mob) == 0)) {
         Mob_Delete(areaRoute->mob);
     }
-    Pak_Release((int)("pack/arearoute.pak"));
+    Pak_Release((Addr)("pack/arearoute.pak"));
 }
 
 void AreaRoute_UpdateStub(AreaRoute *areaRoute)

@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/bone_funcs.h"
 #include "game/bone_ref_funcs.h"
 #include "game/model_funcs.h"
@@ -25,7 +26,7 @@ Vec4 *Bone_GetPosition(Model **bone, Vec4 *out, int id, int unused)
 
 int Bone_LoadPosition(Vec4 *out, Model **bone, int id)
 {
-    Bone_GetPosition(bone, out, id, (int)out);
+    Bone_GetPosition(bone, out, id, (Addr)out);
     return 1;
 }
 

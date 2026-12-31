@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/gfx_cmd.h"
 #include "game/gfx_cmd_funcs.h"
 #include "game/gfx_cmd_globals.h"
@@ -242,7 +243,7 @@ void GfxCmd_FlushStub(void)
 void GfxCmd_FlushBack(int arg0, int arg1, int arg2, int arg3)
 {
     int i;
-    int savedStatus = (int)sceGuGetAllStatus();
+    int savedStatus = (Addr)sceGuGetAllStatus();
     GfxCmd_BeginState();
     for (i = 0; i < g_GfxLayerCount; i++)
         GfxCmd_RunLayer(i, 1);
@@ -255,7 +256,7 @@ void GfxCmd_FlushFront(void)
     int i;
     int savedStatus;
     PrimFilter_Capture();
-    savedStatus = (int)sceGuGetAllStatus();
+    savedStatus = (Addr)sceGuGetAllStatus();
     GfxCmd_BeginState();
     for (i = 0; i < g_GfxLayerCount; i++)
         GfxCmd_RunLayer(i, 0);
@@ -269,7 +270,7 @@ int GfxCmd_RunPoly(GfxPolyCmd *gfxPolyCmd)
     int texId2;
     int texRef;
 
-    texRef = (int)Gfx_UseTexture(gfxPolyCmd->texture);
+    texRef = (Addr)Gfx_UseTexture(gfxPolyCmd->texture);
     Gfx_BindTexture((TexRef *)texRef, gfxPolyCmd->blend, gfxPolyCmd->texture);
     if (texRef == 0) {
         sceGuDisable(GU_TEXTURE);
@@ -309,7 +310,7 @@ int GfxCmd_RunCircle(GfxCircleCmd *gfxCircleCmd)
     int i;
     TexColorVertex *p;
     vertex[0].color = gfxCircleCmd->centerColor;
-    texRef = (int)Gfx_UseTexture(gfxCircleCmd->texture);
+    texRef = (Addr)Gfx_UseTexture(gfxCircleCmd->texture);
     Gfx_BindTexture((TexRef *)texRef, gfxCircleCmd->blend, gfxCircleCmd->texture);
     if (!texRef)
         sceGuDisable(GU_TEXTURE);
@@ -401,7 +402,7 @@ int GfxCmd_RunType9Stub(void)
 
 int GfxCmd_RunTriangle(GfxPolyCmd *gfxPolyCmd)
 {
-    int texRef = (int)Gfx_UseTexture(gfxPolyCmd->texture);
+    int texRef = (Addr)Gfx_UseTexture(gfxPolyCmd->texture);
     Gfx_BindTexture((TexRef *)texRef, gfxPolyCmd->blend, gfxPolyCmd->texture);
     if (!(texRef != 0)) {
         sceGuDisable(GU_TEXTURE);

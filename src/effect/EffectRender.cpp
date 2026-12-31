@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/effect_camera_funcs.h"
 #include "game/effect_context_funcs.h"
 #include "game/effect_globals.h"
@@ -33,7 +34,7 @@ void EffectRender_ResetColor(void)
 
 int EffectRender_ResetDepth(void)
 {
-    int result = (int)sceVfpuMemset((unsigned char *)&g_EffectLastDepthTest, -1, 0x4);
+    int result = (Addr)sceVfpuMemset((unsigned char *)&g_EffectLastDepthTest, -1, 0x4);
     D_08AF08B0 = 0;
     return result;
 }
@@ -99,7 +100,7 @@ void EffectRender_Begin(void)
 
 {
     EffectContext_ClearCounters();
-    g_EffectSavedGuState = (int)sceGuGetAllStatus();
+    g_EffectSavedGuState = (Addr)sceGuGetAllStatus();
     sceGuSetStatus(GU_ALPHA_TEST, 1);
     sceGuAlphaFunc(GU_GREATER_EQUAL, 0, 0xff);
     sceGuSetStatus(GU_DEPTH_TEST, 1);
@@ -132,7 +133,7 @@ void EffectRender_End(void)
 
     EffectCamera_GetProjection((Mat4 *)((unsigned int *)proj));
     sceGuSetMatrix(GU_MATRIX_PROJECTION, proj);
-    view = (unsigned int)EffectCamera_GetView((unsigned int *)viewBuf);
+    view = (UAddr)EffectCamera_GetView((unsigned int *)viewBuf);
     sceGuSetMatrix(GU_MATRIX_VIEW, (const void *)view);
     g_EffectSystem = g_EffectSystem & ~EFFECT_SYSTEM_RENDERING;
     sceGuSetAllStatus((void *)g_EffectSavedGuState);

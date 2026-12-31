@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/color_anim.h"
 #include "game/anim_timing.h"
 #include "game/color.h"
@@ -94,13 +95,13 @@ void ColorAnim_Relocate(ColorAnim *colorAnim)
         int i;
         int tracks = 0;
         if (((AnimTiming *)colorAnim->data)->tracks)
-            tracks = (int)((AnimTiming *)colorAnim->data)->tracks + (int)&((AnimTiming *)colorAnim->data)->tracks;
+            tracks = (Addr)((AnimTiming *)colorAnim->data)->tracks + (Addr) & ((AnimTiming *)colorAnim->data)->tracks;
         ((AnimTiming *)colorAnim->data)->tracks = (void *)tracks;
         entry = (ColorAnimTrack *)((AnimTiming *)colorAnim->data)->tracks;
         for (i = 0; i < ((AnimTiming *)colorAnim->data)->trackCount; i++) {
             int keys = 0;
             if (entry[i].keys)
-                keys = (int)entry[i].keys + (int)&entry[i].keys;
+                keys = (Addr)entry[i].keys + (Addr)&entry[i].keys;
             entry[i].keys = (ColorAnimKey *)keys;
         }
         ((AnimTiming *)colorAnim->data)->flags |= ANIM_TIMING_RELOCATED;
@@ -126,7 +127,7 @@ void ColorAnim_Init(ColorKeyAnim *colorKeyAnim, void *keys)
     b = Clamp(b);
     a = Clamp(a);
     if (keys) {
-        key = (ColorKey *)KeyAnim_GetKey((int)keys, 0x10, 0);
+        key = (ColorKey *)KeyAnim_GetKey((Addr)keys, 0x10, 0);
         if (ColorKeys_GetRandomR((char *)keys) != 0.0f || ColorKeys_GetRandomG(keys) != 0.0f ||
             ColorKeys_GetRandomB((char *)keys) != 0.0f || ColorKeys_GetRandomA(keys) != 0.0f) {
             if (ColorKeys_GetRandomR((char *)keys) != 0.0f && ColorKeys_GetRandomG(keys) < 0.0f &&
@@ -146,7 +147,7 @@ void ColorAnim_Init(ColorKeyAnim *colorKeyAnim, void *keys)
         colorKeyAnim->green = key->g;
         colorKeyAnim->blue = key->b;
         colorKeyAnim->alpha = key->a;
-        KeyAnim_CheckKeys((KeyAnim *)colorKeyAnim, (int)keys, 0x10);
+        KeyAnim_CheckKeys((KeyAnim *)colorKeyAnim, (Addr)keys, 0x10);
     }
 }
 

@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/field_model.h"
 #include "game/color_anim_funcs.h"
 #include "game/field_model_funcs.h"
@@ -26,7 +27,7 @@ void FieldModel_PlayAnim(int *fieldModel, int modelIndex, int motionIndex)
     unsigned int *model;
 
     model = (unsigned int *)(*fieldModel + modelIndex * 0x240);
-    Model_AddMotion((Model *)model, (Motion *)((int)((FieldModel *)fieldModel)->motions + motionIndex * 8));
+    Model_AddMotion((Model *)model, (Motion *)((Addr)((FieldModel *)fieldModel)->motions + motionIndex * 8));
     Model_PlayMotion((Model *)model, 0, 0, 1, '\0', 0.0);
 }
 
@@ -165,7 +166,7 @@ char *FieldModel_New(char *name, int instanceCount, short loadFlags, unsigned in
         modelFlags |= MODEL_ONE_LIST_FIELD;
     if (loadFlags & FIELD_MODEL_LOAD_ONE_LIST_CHARA)
         modelFlags |= MODEL_ONE_LIST_CHARA;
-    Model_Load((unsigned int *)fieldModel->models, (unsigned int)name, modelFlags | MODEL_OWN_TEXTURES, 0);
+    Model_Load((unsigned int *)fieldModel->models, (UAddr)name, modelFlags | MODEL_OWN_TEXTURES, 0);
     Model_SetScale(&fieldModel->models->model, scale);
     fieldModel->models->used = 0;
     Model_ShowMesh(&fieldModel->models->model, "brectShape", 0);
@@ -213,7 +214,7 @@ char *FieldModel_New(char *name, int instanceCount, short loadFlags, unsigned in
             sprintf(path, "%s.Imma", base);
             ColorAnim_Load((ColorAnim *)&fieldModel->colorAnim, path);
             for (int i = 0; i < instanceCount; i++)
-                Model_SetColorAnim(&fieldModel->models[i].model, (int)(&fieldModel->colorAnim));
+                Model_SetColorAnim(&fieldModel->models[i].model, (Addr)(&fieldModel->colorAnim));
         }
     }
     return (char *)fieldModel;

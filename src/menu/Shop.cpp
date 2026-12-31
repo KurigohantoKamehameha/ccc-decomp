@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/layout_part_pos.h"
@@ -166,8 +167,8 @@ int Shop_RequestPack(void)
 
 void Shop_ReleasePack(void)
 {
-    Pak_ReleaseByName((int)(&s_pack_shop_pak));
-    Pak_Release((int)(&s_pack_shop_pak));
+    Pak_ReleaseByName((Addr)(&s_pack_shop_pak));
+    Pak_Release((Addr)(&s_pack_shop_pak));
 }
 
 int Shop_Open(void)
@@ -198,7 +199,7 @@ void Shop_Close(void)
 
 int Shop_GetInstance(void)
 {
-    return (int)g_Shop;
+    return (Addr)g_Shop;
 }
 
 inline void ColorIndicator(Shop *self, LayoutColor color)
@@ -264,7 +265,7 @@ void ShopScreen_Dtor(Shop *screen, int flags)
     LayoutRes_Unload(0x404);
     LayoutRes_Unload(0x403);
     ScrollBar_Dtor(&screen->scrollBar, 2);
-    FileBuf_Dtor((int)&screen->text, 2);
+    FileBuf_Dtor((Addr)&screen->text, 2);
     ShopState_Dtor(&screen->state, 2);
     Surface_Dtor(&screen->confirmIcon, 2);
     __vec_delete(screen->skillIcons, 2, sizeof(Surface), Surface_Dtor, 0, 0);
@@ -851,7 +852,7 @@ void Shop_DrawMoney(Shop *menu)
     Pos2W size;
     Layout *lay = &menu->listLayout;
     Pos2W pos(0.0f, 0.0f);
-    Layout_GetPartPos(lay, (int)(void *)Layout_FindPart(lay, g_ShopSharNo0107Part), (Vec2 *)&pos);
+    Layout_GetPartPos(lay, (Addr)(void *)Layout_FindPart(lay, g_ShopSharNo0107Part), (Vec2 *)&pos);
     pos.x -= 7.0f * g_DigitWidth + g_DigitWidth;
     pos.x -= 3.0f;
     pos.y -= 2.0f;
@@ -893,12 +894,12 @@ void Shop_DrawOwnedCount(Shop *shop)
             Item_GetOwned(idx, (const ItemParam **)&item, &number);
         } else if (b) {
             ItemParam *item = 0;
-            Equip_GetOwned(idx, (const EquipParam **)&item, (int)&number);
+            Equip_GetOwned(idx, (const EquipParam **)&item, (Addr)&number);
         }
     }
     Layout *lay = &shop->listLayout;
     Pos2W pos(0.0f, 0.0f);
-    Layout_GetPartPos(lay, (int)(void *)Layout_FindPart(lay, g_ShopSharNo0106Part), (Vec2 *)&pos);
+    Layout_GetPartPos(lay, (Addr)(void *)Layout_FindPart(lay, g_ShopSharNo0106Part), (Vec2 *)&pos);
     pos.x += g_DigitWidth;
     pos.x += 3.0f;
     pos.y -= 2.0f;
@@ -960,11 +961,11 @@ void Shop_Draw(Shop *shop)
                         slotEquip = Equip_GetSlot1();
                     item = slotEquip;
                 } else {
-                    item = (int)Shop_GetEquipAt(shop, index);
+                    item = (Addr)Shop_GetEquipAt(shop, index);
                 }
             } else if (params->selling == 1) {
                 int count = 0;
-                Equip_GetOwned(index, (const EquipParam **)&item, (int)&count);
+                Equip_GetOwned(index, (const EquipParam **)&item, (Addr)&count);
             }
             if (Equip_GetSkillName((EquipParam *)item)) {
                 Layout_ShowPart(layout, 0x55, 1);
@@ -1086,7 +1087,7 @@ void *Shop_LoadAssets(Shop *menu)
     if (!TexBank_Load((char *)s_interface_shop_shop_00_txb, 0x130, 0))
         return menu;
     if (!FileRef_Load(
-            (int)s_interface_shop_msg_bin, (FileRef *)(int *)&g_ShopFiles.text.data, (int)&g_ShopFiles.text.size))
+            (Addr)s_interface_shop_msg_bin, (FileRef *)(int *)&g_ShopFiles.text.data, (Addr)&g_ShopFiles.text.size))
         return menu;
     Sound_LoadBank(g_Sound, 6);
     unsigned int size = 0;
@@ -1830,7 +1831,7 @@ FORCE_INLINE void OpenEquipSlots(Shop *shop)
 
 static inline void ChooseEquipToSell(Shop *shop, ShopParams &params, EquipParam *&equip, int &count)
 {
-    if (Equip_GetOwned(params.scroll + params.row, (const EquipParam **)&equip, (int)&count)) {
+    if (Equip_GetOwned(params.scroll + params.row, (const EquipParam **)&equip, (Addr)&count)) {
         if (Shop_CanSellEquip(equip)) {
             params.itemCategory = equip->category;
             params.itemId = equip->id;
@@ -2624,7 +2625,7 @@ void Shop_DrawEquipList(Shop *shop)
             for (int i = 0; i < count; i++) {
                 EquipParam *equip = 0;
                 int quantity = 0;
-                if (Equip_GetOwned(shopParams->scroll + i, (const EquipParam **)&equip, (int)&quantity)) {
+                if (Equip_GetOwned(shopParams->scroll + i, (const EquipParam **)&equip, (Addr)&quantity)) {
                     Pos2W textPos;
                     Pos2W size;
                     Pos2W namePos(0.0f, 0.0f);
@@ -2828,7 +2829,7 @@ void Shop_DrawDetail(Shop *shop)
             entry = (char *)Shop_GetEquipAt(shop, index);
         } else if (params->selling == 1) {
             count = 0;
-            Equip_GetOwned(params->scroll + params->row, (const EquipParam **)&entry, (int)&count);
+            Equip_GetOwned(params->scroll + params->row, (const EquipParam **)&entry, (Addr)&count);
         }
         if (!entry)
             return;

@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/motion.h"
 #include "game/motion_data.h"
 #include "game/motion_funcs.h"
@@ -9,10 +10,10 @@ void Motion_Relocate(Motion *motion)
     MotionData *header = (MotionData *)motion->data;
     if (!(header->flags & MOTION_DATA_RELOCATED)) {
         {
-            int v = (int)header->parts;
+            int v = (Addr)header->parts;
             int r = 0;
             if (v)
-                r = v + (int)&header->parts;
+                r = v + (Addr)&header->parts;
             header->parts = (MotionPart *)r;
         }
         header = (MotionData *)motion->data;
@@ -22,21 +23,21 @@ void Motion_Relocate(Motion *motion)
                 int r = 0;
                 int v = item[i].positions;
                 if (v)
-                    r = v + (int)&item[i].positions;
+                    r = v + (Addr)&item[i].positions;
                 item[i].positions = r;
             }
             {
                 int r = 0;
                 int v = item[i].rotations;
                 if (v)
-                    r = v + (int)&item[i].rotations;
+                    r = v + (Addr)&item[i].rotations;
                 item[i].rotations = r;
             }
             {
                 int r = 0;
                 int v = item[i].scales;
                 if (v)
-                    r = v + (int)&item[i].scales;
+                    r = v + (Addr)&item[i].scales;
                 item[i].scales = r;
             }
             if (((MotionData *)motion->data)->flags & MOTION_DATA_FOUR_TRACKS) {
@@ -44,7 +45,7 @@ void Motion_Relocate(Motion *motion)
                     int r = 0;
                     int v = item[i].d;
                     if (v)
-                        r = v + (int)&item[i].d;
+                        r = v + (Addr)&item[i].d;
                     item[i].d = r;
                 }
             }

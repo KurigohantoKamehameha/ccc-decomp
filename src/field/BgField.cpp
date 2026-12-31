@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/bg_field.h"
 #include "game/actor.h"
 #include "game/actor_funcs.h"
@@ -101,7 +102,7 @@ void BgField_DestroyInstance(void)
 
 int BgField_Get(void)
 {
-    return (int)g_BgField;
+    return (Addr)g_BgField;
 }
 
 int BgField_IsMapPakReady(int a)
@@ -133,8 +134,8 @@ void BgField_ReleaseSubMapPak(FieldMapPack *fieldMapPack)
     FieldDirectory_Ctor(&dir);
     if (FieldDirectory_Find(g_GameState.area, &dir) != 0 && dir.nameCount > 0 && strlen(fieldMapPack->pak) != 0) {
         sprintf(path, "%s.pak", fieldMapPack->pak);
-        Pak_ReleaseByName((int)path);
-        Pak_Release((int)path);
+        Pak_ReleaseByName((Addr)path);
+        Pak_Release((Addr)path);
         memset(fieldMapPack->pak, 0, 0x40);
     }
     FieldDirectory_Dtor(&dir, 2);
@@ -587,7 +588,7 @@ void *BgField_Ctor(BgField *bgField)
         }
     }
     BgField_ResetState((CtorObj *)bgField);
-    BgField_ReserveParts((int)((CtorObj *)bgField));
+    BgField_ReserveParts((Addr)((CtorObj *)bgField));
     BgField_ClearParts((BgFieldView *)((CtorObj *)bgField));
     ((CtorObj *)bgField)->soundBanksEnd = ((CtorObj *)bgField)->soundBanks;
     BgSoundBankList_Reserve(p168, 10);
@@ -727,7 +728,7 @@ int BgField_GetCollision(void)
     BgField *bgField = (BgField *)BgField_Get();
     if (!bgField)
         return 0;
-    return ((int)bgField->collision);
+    return ((Addr)bgField->collision);
 }
 
 int BgField_GetShadowCollision(void)
@@ -735,7 +736,7 @@ int BgField_GetShadowCollision(void)
     BgField *bgField = (BgField *)BgField_Get();
     if (!bgField)
         return 0;
-    return ((int)bgField->shadowCollision);
+    return ((Addr)bgField->shadowCollision);
 }
 
 int BgField_GetShadowSeen(void)
@@ -743,7 +744,7 @@ int BgField_GetShadowSeen(void)
     BgField *bgField = (BgField *)BgField_Get();
     if (!bgField)
         return 0;
-    return ((int)bgField->shadowSeen);
+    return ((Addr)bgField->shadowSeen);
 }
 
 void *BgField_GetCollisionList(void)
@@ -759,7 +760,7 @@ int BgField_GetDesign(void)
     BgField *bgField = (BgField *)BgField_Get();
     if (!bgField)
         return 0;
-    return ((int)bgField->design);
+    return ((Addr)bgField->design);
 }
 
 int BgField_GetNavigation(void)
@@ -767,7 +768,7 @@ int BgField_GetNavigation(void)
     BgField *bgField = (BgField *)BgField_Get();
     if (!bgField)
         return 0;
-    return ((int)bgField->navigation);
+    return ((Addr)bgField->navigation);
 }
 
 int BgField_GetMap(void)
@@ -775,7 +776,7 @@ int BgField_GetMap(void)
     BgField *bgField = (BgField *)BgField_Get();
     if (!bgField)
         return 0;
-    return ((int)bgField->map);
+    return ((Addr)bgField->map);
 }
 
 int BgField_IsDrawStep(void)
@@ -968,7 +969,7 @@ void BgField_Unload(void *bgField)
     }
     CollisionGroup_Clear((CollisionGroup *)(((UnloadObj *)bgField)->collisionList));
     if (((UnloadObj *)bgField)->navigation) {
-        NavGrid_Free((int)(((UnloadObj *)bgField)->navigation));
+        NavGrid_Free((Addr)(((UnloadObj *)bgField)->navigation));
         ((UnloadObj *)bgField)->navigation = 0;
     }
     UnloadMap((UnloadObj *)bgField);
@@ -1121,16 +1122,16 @@ FORCE_INLINE void LoadColorAnim(BgFieldView *bgField, char *file, int modelCount
 {
     BgFieldModel *model = &bgField->models[modelCount - 1];
     ColorAnim_Load((ColorAnim *)&model->colorAnim, file);
-    Model_SetColorAnim(&model->model, (int)(&model->colorAnim));
+    Model_SetColorAnim(&model->model, (Addr)(&model->colorAnim));
 }
 
 FORCE_INLINE void LoadFieldModel(BgFieldView *bgField, char *file, int modelCount)
 {
     BgFieldModel *models = &bgField->models[modelCount];
     if (modelCount == 0)
-        Model_Load((unsigned int *)(&models->model), (unsigned int)file, MODEL_OWN_TEXTURES | MODEL_ONE_LIST_FIELD, 0);
+        Model_Load((unsigned int *)(&models->model), (UAddr)file, MODEL_OWN_TEXTURES | MODEL_ONE_LIST_FIELD, 0);
     else
-        Model_Load((unsigned int *)(&models->model), (unsigned int)file, MODEL_OWN_TEXTURES, 0);
+        Model_Load((unsigned int *)(&models->model), (UAddr)file, MODEL_OWN_TEXTURES, 0);
     Model_SetScale(&models->model, 0.1f);
     models->flags |= BG_MODEL_SHOWN;
     models->color = models->model.color;
@@ -1144,7 +1145,7 @@ FORCE_INLINE void LoadCollision(BgFieldView *bgField, char *name, char *file)
     } else {
         bgField->collision = CollisionData_Load(file, 0);
         CollisionGroup_Init((CollisionGroup *)bgField->collisionList);
-        CollisionGroup_Add((int)bgField->collision, bgField->collisionList, 1, 0);
+        CollisionGroup_Add((Addr)bgField->collision, bgField->collisionList, 1, 0);
     }
 }
 
@@ -1208,7 +1209,7 @@ FORCE_INLINE void LoadBin(BgFieldView *bgField, char *name, char *file, int id, 
     if (strstr(name, "treasure")) {
         memset(path, 0, 0xFF);
         sprintf(path, "cmn/treasure_%03d.bin", id);
-        Treasure_Load((int)path);
+        Treasure_Load((Addr)path);
     } else if (strstr(name, "lightbox")) {
         bgField->lightBox = 0;
         bgField->lightBox = File_Load(file, 0, 0, -1, 0, 0);

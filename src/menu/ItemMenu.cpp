@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/layout_part_pos.h"
@@ -159,7 +160,7 @@ void ItemMenu_Dtor(ItemMenu *menu, int flags)
     if (menu) {
         menu->vtable = ItemMenu_vtable;
         ItemMenuState_Dtor(&menu->state, 2);
-        FileBuf_Dtor((int)&menu->text, 2);
+        FileBuf_Dtor((Addr)&menu->text, 2);
         ScrollBar_Dtor(&menu->scrollBar, 2);
         ListCursor_Dtor(&menu->equipCursor, 2);
         ListCursor_Dtor(&menu->itemCursor, 2);
@@ -202,10 +203,11 @@ void ItemMenu_LoadAssets(ItemMenu *menu)
         }
         break;
     case 1:
-        if (!FileRef_Load((int)s_interface_item_msg_bin, (FileRef *)&g_ItemMenuText.data, (int)&g_ItemMenuText.size)) {
+        if (!FileRef_Load(
+                (Addr)s_interface_item_msg_bin, (FileRef *)&g_ItemMenuText.data, (Addr)&g_ItemMenuText.size)) {
             ItemMenu_SetState(&menu->state, ItemMenu_Unload_method, 0);
         } else {
-            FileRef_Set((PopupDialog *)((AssetBuffer *)&menu->text), (int)g_ItemMenuText.data, g_ItemMenuText.size);
+            FileRef_Set((PopupDialog *)((AssetBuffer *)&menu->text), (Addr)g_ItemMenuText.data, g_ItemMenuText.size);
             ItemMenu_SetState(&menu->state, ItemMenu_UpdateOpen_method, 0);
         }
         break;
@@ -240,7 +242,7 @@ void ItemMenu_Unload(ItemMenu *menu)
 
 void ItemMenu_ReleasePack(ItemMenu *menu)
 {
-    Pak_Release((int)(&s_pack_itemmenu_pak));
+    Pak_Release((Addr)(&s_pack_itemmenu_pak));
     ItemMenu_SetState(&menu->state, ItemMenu_Finish_method, 0);
 }
 
@@ -261,13 +263,13 @@ int ItemMenu_CountEquips(ItemMenu *itemMenu)
 
 int ItemMenu_GetItemAt(int unused, int index, int *count)
 {
-    int result = (int)Item_GetOwnedInCategory(index, 2, count);
+    int result = (Addr)Item_GetOwnedInCategory(index, 2, count);
     return result;
 }
 
 int ItemMenu_GetEquipAt(int unused, int index, int count)
 {
-    int result = (int)Equip_GetOwnedAt(index, (int *)count);
+    int result = (Addr)Equip_GetOwnedAt(index, (int *)count);
     return result;
 }
 
@@ -563,7 +565,7 @@ int ItemMenu_Ctor(ItemMenu *menu)
     Task_AddChild(g_RootTask, (Task *)menu);
     Task_SetPriority((Task *)menu, 7);
     ItemMenu_SetState(&menu->state, ItemMenu_LoadPack_method, 0);
-    return (int)menu;
+    return (Addr)menu;
 }
 
 inline void SetRes(Surface *surface, int r)
@@ -654,7 +656,7 @@ void ItemMenu_DrawList(ItemMenu *itemMenu)
     else if (itemMenu->tab == 0) {
         for (int i = 0; i < rowCount; i++) {
             int count = 0;
-            EquipEntry *item = (EquipEntry *)ItemMenu_GetItemAt((int)itemMenu, params->itemScroll + i, &count);
+            EquipEntry *item = (EquipEntry *)ItemMenu_GetItemAt((Addr)itemMenu, params->itemScroll + i, &count);
             if (!item)
                 continue;
             int k0 = nameColor.word, k1 = markColor.word, k2 = countColor.word;
@@ -685,7 +687,7 @@ void ItemMenu_DrawList(ItemMenu *itemMenu)
     } else if (itemMenu->tab == 1) {
         for (int i = 0; i < rowCount; i++) {
             int count = 0;
-            EquipEntry *item = (EquipEntry *)ItemMenu_GetEquipAt((int)itemMenu, params->equipScroll + i, (int)&count);
+            EquipEntry *item = (EquipEntry *)ItemMenu_GetEquipAt((Addr)itemMenu, params->equipScroll + i, (Addr)&count);
             if (!item)
                 continue;
             int k0 = nameColor.word, k1 = markColor.word, k2 = countColor.word;
@@ -776,7 +778,7 @@ FORCE_INLINE void DrawDetailMpCost(ItemMenu *itemMenu, ItemMenuParams *params, i
         if (itemMenu->tab == 1) {
             int index = params->equipScroll + params->equipRow;
             int owned = 0;
-            char *equip = (char *)ItemMenu_GetEquipAt((int)itemMenu, index, (int)&owned);
+            char *equip = (char *)ItemMenu_GetEquipAt((Addr)itemMenu, index, (Addr)&owned);
             int first = -1, second = -1;
             Equip_GetEffectIcons((EquipParam *)equip, itemMenu->helpTab, &first, &second);
             if (itemMenu->helpTab == 1) {
@@ -817,7 +819,7 @@ void ItemMenu_DrawDetail(ItemMenu *itemMenu)
             Surface_SetResource(&itemMenu->icons[i].surface50, -1);
     } else {
         int count = 0;
-        char *entry = (char *)ItemMenu_GetEquipAt((int)itemMenu, index, (int)&count);
+        char *entry = (char *)ItemMenu_GetEquipAt((Addr)itemMenu, index, (Addr)&count);
         int icon1 = -1, icon2 = -1;
         Equip_GetSkillIcons((EquipParam *)entry, itemMenu->helpTab, (unsigned int *)&icon1, (unsigned int *)&icon2);
         Surface_SetResource(&itemMenu->icons[0].surface50, icon1);
@@ -828,7 +830,7 @@ void ItemMenu_DrawDetail(ItemMenu *itemMenu)
     pos.y = 0.0f;
     if (itemMenu->tab == 0) {
         int count = 0;
-        char *entry = (char *)ItemMenu_GetItemAt((int)itemMenu, index, &count);
+        char *entry = (char *)ItemMenu_GetItemAt((Addr)itemMenu, index, &count);
         if (entry) {
             if (itemMenu->helpTab == 0)
                 Layout_DrawTextNamed(&itemMenu->layout, g_ItemMenuFont01Part, &g_LayoutTextScale, ((Eq *)entry)->a,
@@ -846,7 +848,7 @@ void ItemMenu_DrawDetail(ItemMenu *itemMenu)
         mp = -1;
     } else {
         int count = 0;
-        char *entry = (char *)ItemMenu_GetEquipAt((int)itemMenu, index, (int)&count);
+        char *entry = (char *)ItemMenu_GetEquipAt((Addr)itemMenu, index, (Addr)&count);
         if (entry) {
             if (itemMenu->helpTab == 0) {
                 const char *text = (const char *)Command_FormatBoostMp((EquipParam *)entry);

@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/effect.h"
 #include "game/effect_camera_funcs.h"
 #include "game/effect_context_funcs.h"
@@ -45,14 +46,14 @@ void EffectContext_Init(void)
 
 void EffectContext_BeginUpdate(Effect *effect)
 {
-    EffectContext_SetEffect((int)effect);
+    EffectContext_SetEffect((Addr)effect);
     EffectContext_UpdateInverse();
     EffectContext_BeginUpdateStub();
 }
 
 void EffectContext_BeginDraw(Effect *effect)
 {
-    EffectContext_SetEffect((int)effect);
+    EffectContext_SetEffect((Addr)effect);
     EffectContext_UpdateWorldView();
 }
 

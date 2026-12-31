@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/collision_group.h"
 #include "game/collision.h"
 #include "game/collision_data_funcs.h"
@@ -66,8 +67,8 @@ int CollisionGroup_RayCast(
         Collision *collision = (Collision *)it->data;
         if (collision->flags & COLLISION_ENABLED) {
             if (collision->flags & COLLISION_HAS_MATRIX) {
-                int hitTri = (int)CollisionData_RayCast((CollisionMesh *)collision->data, a, b, mask,
-                    (int)collision->useGrid, &hit, &normal, (int *)attr, &collision->matrix);
+                int hitTri = (Addr)CollisionData_RayCast((CollisionMesh *)collision->data, a, b, mask,
+                    (Addr)collision->useGrid, &hit, &normal, (int *)attr, &collision->matrix);
                 if (hitTri && best.w <= hit.w) {
                     result = hitTri;
                     if (outNormal)
@@ -75,8 +76,8 @@ int CollisionGroup_RayCast(
                     best = hit;
                 }
             } else {
-                int hitTri = (int)CollisionData_RayCast((CollisionMesh *)collision->data, a, b, mask,
-                    (int)collision->useGrid, &hit, &normal, (int *)attr, 0);
+                int hitTri = (Addr)CollisionData_RayCast((CollisionMesh *)collision->data, a, b, mask,
+                    (Addr)collision->useGrid, &hit, &normal, (int *)attr, 0);
                 if (hitTri && best.w <= hit.w) {
                     result = hitTri;
                     if (outNormal)
@@ -103,8 +104,8 @@ int CollisionGroup_SphereCast(CollisionGroup *collisionGroup, Vec3WA *a, float r
         Collision *collision = (Collision *)it->data;
         if (collision->flags & COLLISION_ENABLED) {
             if (collision->flags & COLLISION_HAS_MATRIX) {
-                int hitTri = (int)CollisionData_SphereCast((CollisionMesh *)collision->data, a, mask,
-                    (int)collision->useGrid, &hit, &normal, (int *)count, &collision->matrix, radius);
+                int hitTri = (Addr)CollisionData_SphereCast((CollisionMesh *)collision->data, a, mask,
+                    (Addr)collision->useGrid, &hit, &normal, (int *)count, &collision->matrix, radius);
                 if (hitTri && best.w <= hit.w) {
                     result = hitTri;
                     if (outNormal)
@@ -112,8 +113,8 @@ int CollisionGroup_SphereCast(CollisionGroup *collisionGroup, Vec3WA *a, float r
                     best = hit;
                 }
             } else {
-                int hitTri = (int)CollisionData_SphereCast((CollisionMesh *)collision->data, a, mask,
-                    (int)collision->useGrid, &hit, &normal, (int *)count, 0, radius);
+                int hitTri = (Addr)CollisionData_SphereCast((CollisionMesh *)collision->data, a, mask,
+                    (Addr)collision->useGrid, &hit, &normal, (int *)count, 0, radius);
                 if (hitTri && best.w <= hit.w) {
                     result = hitTri;
                     if (outNormal)

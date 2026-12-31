@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/effect_follow_funcs.h"
 #include "game/poem.h"
 #include "game/asset_buffer.h"
@@ -45,7 +46,7 @@ void Poem_Start(int kind)
         T *opened = 0;
         T *poem = (T *)Mem_New(0x170);
         if (poem) {
-            Poem_Ctor((int)poem, kind);
+            Poem_Ctor((Addr)poem, kind);
             opened = poem;
         }
         g_PoemCurrent = (Poem *)opened;
@@ -113,8 +114,8 @@ void Poem_Dtor(Poem *poem, unsigned int flags)
         g_PoemCurrent = 0;
         Event_ClearCurrentBusy();
         FadeRect_Dtor(poem->fade, 2);
-        Layout_Delete((Layout *)(int)(&poem->poem), 2);
-        Layout_Delete((Layout *)(int)(&poem->title), 2);
+        Layout_Delete((Layout *)(Addr)(&poem->poem), 2);
+        Layout_Delete((Layout *)(Addr)(&poem->title), 2);
         DestroyLightSource(&poem->lightSource);
         Task_Dtor((Task *)((Poem *)poem), 0);
         if (flags & 1)
@@ -134,7 +135,7 @@ void Poem_Unload(Poem *poem)
     if (poem->ownsEffects)
         EffectSystem_Close();
     for (int i = 1; i >= 0; i--) {
-        EffectSystem_RemovePack((int)poem->effectPacks[i]);
+        EffectSystem_RemovePack((Addr)poem->effectPacks[i]);
         File_Free(poem->effectPacks[i]);
         poem->effectPacks[i] = 0;
     }
@@ -162,7 +163,7 @@ void Poem_GetPartPos(Vec2W *out, Poem *poem, int name)
 Vec2W Poem_GetLightPos(int poem)
 {
     struct Vec2W pos;
-    Poem_GetPartPos(&pos, (Poem *)(void *)poem, (int)"light");
+    Poem_GetPartPos(&pos, (Poem *)(void *)poem, (Addr) "light");
     return pos;
 }
 
@@ -177,7 +178,7 @@ void Poem_UpdateLight(Poem *poem)
             effect->updateCallback = EffectFollow_Update;
             effect->updateArg = poem;
             effect->drawCallback = EffectFollow_Init;
-            effect->drawArg = (int)poem;
+            effect->drawArg = (Addr)poem;
             effect->callbackFlags |= g_EffectCallbackAfterFlag;
         }
     }
@@ -253,7 +254,7 @@ void Poem_LoadAssets2(PoemTask *poemTask)
             !TexBank_Load("interface/poem/poem_ex_tex.txb", 399, 0)) {
             PoemTask_SetState((ScreenState *)poemTask->state, PoemTask_Unload_method, 0);
         } else {
-            poemTask->effectPack = (int)File_Load("effect/field/ef200050.efc", 0, 0, -1, 0, 0);
+            poemTask->effectPack = (Addr)File_Load("effect/field/ef200050.efc", 0, 0, -1, 0, 0);
             EffectSystem_AddPack((int)poemTask->effectPack, 1, 0);
             if (!EffectSystem_IsOpen()) {
                 EffectSystem_Open();

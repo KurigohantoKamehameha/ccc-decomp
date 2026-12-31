@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/by_language.h"
 #include "game/unsized.h"
 #include "game/file_funcs.h"
@@ -86,7 +87,7 @@ void SaveData_FormatSfo(int *dataPtr, int outParams)
     unsigned char unused[4];
 
     saveData = *dataPtr;
-    SaveData_FormatTitle((unsigned int)unused, (char *)(outParams + 0x100), (void *)(saveData + 8));
+    SaveData_FormatTitle((UAddr)unused, (char *)(outParams + 0x100), (void *)(saveData + 8));
     SaveData_FormatDetail(unused, (char *)(outParams + 0x180), (Save *)(unsigned int *)(saveData + 8));
 }
 
@@ -171,7 +172,7 @@ void SaveData_FormatDetail(void *self, char *out, Save *save)
             *dst++ = ch;
             ch = *++src;
         } else {
-            GlyphMap_GetUtf8((int)((char *)&g_GlyphMap1), (unsigned char)ch << 8 | (unsigned char)src[1], dst, &len);
+            GlyphMap_GetUtf8((Addr)((char *)&g_GlyphMap1), (unsigned char)ch << 8 | (unsigned char)src[1], dst, &len);
             if (len == 1)
                 src++;
             else
@@ -275,7 +276,7 @@ void SaveData_FormatTitle(int unused, char *out, void *save)
             continue;
         } else {
             GlyphMap_GetUtf8(
-                (int)((char *)&g_GlyphMap1), (short)((unsigned char)*src << 8 | (unsigned char)src[1]), dst, &len);
+                (Addr)((char *)&g_GlyphMap1), (short)((unsigned char)*src << 8 | (unsigned char)src[1]), dst, &len);
             if (len == 1)
                 src++;
             else
@@ -289,7 +290,7 @@ void SaveData_FormatTitle(int unused, char *out, void *save)
 void SaveData_InitParams(SaveDialog *saveDialog, SaveDataParams *params)
 {
     memset(params, 0, sizeof(SaveDataParams));
-    SaveData_SetSystemParams((int)g_SystemDialog, (Param *)params);
+    SaveData_SetSystemParams((Addr)g_SystemDialog, (Param *)params);
     params->size = sizeof(SaveDataParams);
     params->overwriteMode = 1;
     strcpy(params->gameName, "NPJH50505");
@@ -310,7 +311,7 @@ void SaveData_InitParams(SaveDialog *saveDialog, SaveDataParams *params)
 void SaveData_InitExtraParams(SaveDialog *saveDialog, SaveDataParams *params, int mode)
 {
     memset(params, 0, sizeof(SaveDataParams));
-    SaveData_SetSystemParams((int)g_SystemDialog, (Param *)params);
+    SaveData_SetSystemParams((Addr)g_SystemDialog, (Param *)params);
     params->size = sizeof(SaveDataParams);
     params->overwriteMode = 1;
     strcpy(params->gameName, "NPJH50247");

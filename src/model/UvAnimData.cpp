@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/uv_anim_data.h"
 #include "game/anim_timing.h"
 #include "game/file_buffer_funcs.h"
@@ -34,7 +35,7 @@ void UvAnimData_Dtor(UvAnimData *uvAnimData, int flag)
 void UvAnimData_Release(UvAnimData *uvAnimData)
 {
     if (((AnimTiming *)uvAnimData->data)) {
-        File_Free((void *)(int)((AnimTiming *)uvAnimData->data));
+        File_Free((void *)(Addr)((AnimTiming *)uvAnimData->data));
         uvAnimData->data = (void *)0;
     }
 }
@@ -151,13 +152,13 @@ void UvAnimData_Relocate(UvAnimData *uvAnimData)
         int i;
         int p = 0;
         if (((AnimTiming *)uvAnimData->data)->tracks)
-            p = (int)((AnimTiming *)uvAnimData->data)->tracks + (int)&((AnimTiming *)uvAnimData->data)->tracks;
+            p = (Addr)((AnimTiming *)uvAnimData->data)->tracks + (Addr) & ((AnimTiming *)uvAnimData->data)->tracks;
         ((AnimTiming *)uvAnimData->data)->tracks = (void *)p;
         entry = (UvAnimTrack *)((AnimTiming *)uvAnimData->data)->tracks;
         for (i = 0; i < ((AnimTiming *)uvAnimData->data)->trackCount; i++) {
             int q = 0;
             if (entry[i].keys)
-                q = (int)entry[i].keys + (int)&entry[i].keys;
+                q = (Addr)entry[i].keys + (Addr)&entry[i].keys;
             entry[i].keys = (UvAnimKey *)q;
         }
         ((AnimTiming *)uvAnimData->data)->flags |= ANIM_TIMING_RELOCATED;

@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/field_model.h"
 #include "game/script_context.h"
 #include "game/bg_field_funcs.h"
@@ -43,7 +44,7 @@ FORCE_INLINE void LoadPropCollision(Script *script)
 {
     int slot = script->pc[2];
     script->pc += 3;
-    FieldAsset_SetCollision((int)CollisionData_Load(script->pc, 0), slot);
+    FieldAsset_SetCollision((Addr)CollisionData_Load(script->pc, 0), slot);
     SkipString(script);
 }
 
@@ -85,7 +86,7 @@ FORCE_INLINE void ChangeModelMotion(Script *script)
     script->pc += 3;
     int *name = script->pc;
     if (name && (bgField = (BgField *)BgField_Get()))
-        BgField_ChangeModelMotion(bgField, index, (int)name);
+        BgField_ChangeModelMotion(bgField, index, (Addr)name);
     SkipString(script);
 }
 
@@ -96,7 +97,7 @@ FORCE_INLINE void ChangeModelTexAnim(Script *script)
     script->pc += 3;
     int *name = script->pc;
     if (name && (bgField = (BgField *)BgField_Get()))
-        BgField_ChangeModelTexAnim(bgField, index, (unsigned int)name);
+        BgField_ChangeModelTexAnim(bgField, index, (UAddr)name);
     SkipString(script);
 }
 
@@ -238,7 +239,7 @@ int *ScriptOp_Field(Script *script)
         break;
     case 5:
         if (g_ScriptContext.actor)
-            BgField_CheckTraps((int)g_ScriptContext.actor);
+            BgField_CheckTraps((Addr)g_ScriptContext.actor);
         script->pc += 1;
         break;
     case 6: {
@@ -268,7 +269,7 @@ int *ScriptOp_Field(Script *script)
         int count = script->pc[2];
         int slot = script->pc[6];
         script->pc += 7;
-        FieldAsset_SetModel((int)FieldModel_New((char *)script->pc, count, (short)flags, 0, 1.0f), slot);
+        FieldAsset_SetModel((Addr)FieldModel_New((char *)script->pc, count, (short)flags, 0, 1.0f), slot);
         SkipString(script);
         break;
     }

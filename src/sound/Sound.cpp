@@ -1,6 +1,7 @@
 #ifdef CCC_PORT
 #include "subtitles.h"
 #endif
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/sound.h"
 #include "game/at3_funcs.h"
@@ -55,7 +56,7 @@ int Sound_PlayAt3(Atrac *atrac)
     g_At3Playing[atrac->channel] = 1;
     g_At3Stopping[atrac->channel] = 0;
     g_At3Positions[atrac->channel] = 0;
-    atrac->file.data = (int)ObjFile_FindDataByName(atrac->name, 0, &atrac->file.size);
+    atrac->file.data = (Addr)ObjFile_FindDataByName(atrac->name, 0, &atrac->file.size);
     g_At3Threads[atrac->channel] =
         sceKernelCreateThread("ATRAC3 play thread", (int (*)(unsigned int, void *))Atrac_Decode, 0x10, 0x10000, 0, 0);
     if (g_At3Threads[atrac->channel] < 0)
@@ -345,7 +346,7 @@ void Sound_SetSeVolume(Sound *sound, void *handle, int volume)
             if ((FULL_VOLUME < clamped) != 0)
                 clamped = FULL_VOLUME;
         }
-        SeVoice_SetVolume((int)handle, clamped);
+        SeVoice_SetVolume((Addr)handle, clamped);
     }
 }
 
@@ -360,7 +361,7 @@ void Sound_FadeSeVolume(Sound *sound, void *handle, int volume, int frames)
             if ((FULL_VOLUME < clamped) != 0)
                 clamped = FULL_VOLUME;
         }
-        SeVoice_FadeVolume((int)handle, clamped, frames);
+        SeVoice_FadeVolume((Addr)handle, clamped, frames);
     }
 }
 
@@ -584,7 +585,7 @@ void Sound_Init(Sound *sound)
 
 void Sound_Shutdown(Sound *sound)
 {
-    SoundSystem_Shutdown((int)sound);
+    SoundSystem_Shutdown((Addr)sound);
 }
 
 void *Sound_LoadFile(void *x, char *path)
@@ -612,7 +613,7 @@ int Sound_LoadPbd(Sound *sound, const char *basePath)
     SoundBankEntry *bank = (SoundBankEntry *)Mem_New(0x14);
     bank->header = Sound_LoadFile(loadPbdSnd, headerPath);
     bank->body = Sound_LoadFile(loadPbdSnd, bodyPath);
-    bank->id = SeVoice_BindBank((int)bank, (int)bank->header, (int)bank->body);
+    bank->id = SeVoice_BindBank((Addr)bank, (Addr)bank->header, (Addr)bank->body);
     int bad = 0;
     if (bank->id < 0)
         bad = 1;
@@ -728,7 +729,7 @@ void Sound_Update(Sound *sound)
 
 void Sound_PlaySeAt(int p0, int p1, float arg2, float arg3, float arg4, float arg5)
 {
-    Sound_PlaySeAtPos((int)g_Sound, p0, (void *)p1, arg2, arg3, arg4, arg5);
+    Sound_PlaySeAtPos((Addr)g_Sound, p0, (void *)p1, arg2, arg3, arg4, arg5);
 }
 
 int SoundBank_FindByName(int name)

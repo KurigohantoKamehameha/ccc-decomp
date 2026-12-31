@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/effect_handle_funcs.h"
 #include "game/effect_heap_funcs.h"
 #include "game/effect_ref_funcs.h"
@@ -5,7 +6,7 @@
 
 int EffectHandle_New(void)
 {
-    int handle = (int)EffectHeap_New(0x4);
+    int handle = (Addr)EffectHeap_New(0x4);
     sceVfpuMemset((unsigned char *)handle, 0, 0x4);
     return handle;
 }

@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/chara_ids.h"
 #include "game/character_assets.h"
@@ -142,8 +143,8 @@ void MainMenuPacks_Unload(CharacterAssets *assets)
     memcpy(playerPath, &assets->playerPack, length);
     extension = g_MainMenuPakExt;
     memcpy(playerPath + length, extension, strlen(extension));
-    Pak_ReleaseByName((int)playerPath);
-    Pak_Release((int)playerPath);
+    Pak_ReleaseByName((Addr)playerPath);
+    Pak_Release((Addr)playerPath);
     memset(partnerPath, 0, 0x80);
     length = strlen((const char *)&assets->partnerPack);
     memcpy(partnerPath, &assets->partnerPack, length);
@@ -152,8 +153,8 @@ void MainMenuPacks_Unload(CharacterAssets *assets)
         extension = g_MainMenuPakExt2;
         memcpy(end, extension, strlen(extension));
     }
-    Pak_ReleaseByName((int)partnerPath);
-    Pak_Release((int)partnerPath);
+    Pak_ReleaseByName((Addr)partnerPath);
+    Pak_Release((Addr)partnerPath);
     memset(&assets->partnerTexture, 0, 0x80);
     memset(&assets->partnerPack, 0, 0x80);
     memset(&assets->playerTexture, 0, 0x80);
@@ -179,10 +180,10 @@ int MainMenuPacks_GetPlayerId(CharacterAssets *assets)
 int MainMenuPacks_StartLoad(CharacterAssets *assets)
 {
     if (assets->state == 2) {
-        Pak_ReleaseByName((int)assets->partnerPack);
-        Pak_Release((int)assets->partnerPack);
-        Pak_ReleaseByName((int)assets->playerPack);
-        Pak_Release((int)assets->playerPack);
+        Pak_ReleaseByName((Addr)assets->partnerPack);
+        Pak_Release((Addr)assets->partnerPack);
+        Pak_ReleaseByName((Addr)assets->playerPack);
+        Pak_Release((Addr)assets->playerPack);
     }
     MainMenuPacks_Release();
     int player = g_Save.playerId;

@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/force_inline.h"
 #include "game/actor.h"
@@ -864,32 +865,32 @@ void LookAt_ApplyHead(ActorMotion *motion)
         Model_SetBoneWorldMatrix(motion->model, (void *)bone, &matrix);
         switch (motion->charaId) {
         case CHARA_SAKURA:
-            Model_RebuildBonesSkipping((int)motion->model, part, (unsigned int)g_HeadSkipBonesSakura, 3);
+            Model_RebuildBonesSkipping((Addr)motion->model, part, (UAddr)g_HeadSkipBonesSakura, 3);
             break;
         case CHARA_WOMAN:
         case CHARA_RIN:
             if (motion->yaw.current <= 5.0f && motion->yaw.current >= -5.0f && motion->pitch.current != 0.0f)
-                Model_RebuildBonesSkipping((int)motion->model, part, (unsigned int)g_HeadSkipBonesWomanRin, 4);
+                Model_RebuildBonesSkipping((Addr)motion->model, part, (UAddr)g_HeadSkipBonesWomanRin, 4);
             else
-                Model_RebuildBonesSkipping((int)motion->model, part, 0, 0);
+                Model_RebuildBonesSkipping((Addr)motion->model, part, 0, 0);
             break;
         case CHARA_JINAKO:
-            Model_RebuildBonesSkipping((int)motion->model, part, (unsigned int)g_HeadSkipBonesJinako, 2);
+            Model_RebuildBonesSkipping((Addr)motion->model, part, (UAddr)g_HeadSkipBonesJinako, 2);
             break;
         case CHARA_RANI:
-            Model_RebuildBonesSkipping((int)motion->model, part, (unsigned int)g_HeadSkipBonesRani, 3);
+            Model_RebuildBonesSkipping((Addr)motion->model, part, (UAddr)g_HeadSkipBonesRani, 3);
             break;
         case 6:
         case 25:
-            Model_RebuildBonesSkipping((int)motion->model, part, (unsigned int)g_HeadSkipBones6And25, 6);
+            Model_RebuildBonesSkipping((Addr)motion->model, part, (UAddr)g_HeadSkipBones6And25, 6);
             break;
         case 23:
         case 27:
-            Model_RebuildBonesSkipping((int)motion->model, part, (unsigned int)g_HeadSkipBones23And27, 1);
+            Model_RebuildBonesSkipping((Addr)motion->model, part, (UAddr)g_HeadSkipBones23And27, 1);
             break;
 
         default:
-            Model_RebuildBonesSkipping((int)motion->model, part, 0, 0);
+            Model_RebuildBonesSkipping((Addr)motion->model, part, 0, 0);
             break;
         }
     }
@@ -1188,8 +1189,8 @@ void LookAt_ApplyBody(ActorMotion *motion)
         matrix.rows.w = position;
         Model_SetBoneWorldMatrix(motion->model, bone, &matrix);
         if (motion->charaId == CHARA_JULIUS)
-            Model_RebuildBonesPruned(motion->model, boneId, (int)g_BodySkipBonesJulius, 6);
+            Model_RebuildBonesPruned(motion->model, boneId, (Addr)g_BodySkipBonesJulius, 6);
         else
-            Model_RebuildBonesPruned(motion->model, boneId, (int)g_BodySkipBones, 1);
+            Model_RebuildBonesPruned(motion->model, boneId, (Addr)g_BodySkipBones, 1);
     }
 }

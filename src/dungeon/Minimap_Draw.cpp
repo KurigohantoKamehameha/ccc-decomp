@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/gfx_cmd_funcs.h"
 #include "game/actor_flags.h"
 #include "game/angle.h"
@@ -123,9 +124,9 @@ static inline void DrawTile(int field, int priority, int area, TexColorVertex (&
 static inline void DrawActorMark(int priority, int markedId, Actor *actor, int color, int kind, float dx, float dy)
 {
     if (kind == 2) {
-        GfxCmd_PushCallback((int)Gfx_SetLinearFilter, 0, priority);
+        GfxCmd_PushCallback((Addr)Gfx_SetLinearFilter, 0, priority);
         PUSH(color, 0, 0, 0x1160006, 0, priority, dx, dy, 1.0f, 1.0f, 3.1415927f - Actor_GetYaw(actor));
-        GfxCmd_PushCallback((int)Gfx_SetNearestFilter, 0, priority);
+        GfxCmd_PushCallback((Addr)Gfx_SetNearestFilter, 0, priority);
     } else if (markedId == actor->id) {
         PUSH(color, 0, 0, 0x1160008, 0, priority, dx, dy, 2.0f, 2.0f, 0.0f);
     } else {
@@ -419,7 +420,7 @@ void Minimap_Draw(Minimap *map, Marks *marks, float screenX, float screenY, Vec3
     }
     Actor *player = Actor_FindByKind(ACTOR_KIND_PLAYER);
     if (player) {
-        GfxCmd_PushCallback((int)Gfx_SetLinearFilter, 0, priority);
+        GfxCmd_PushCallback((Addr)Gfx_SetLinearFilter, 0, priority);
         if (mode == 0) {
             float angle = 3.1415927f - Actor_GetYaw(player);
             PUSH(seenColor, 0, 0, g_MinimapPlayerImages[mode], 0, priority, screenX, screenY, 1.0f, 1.0f, angle);
@@ -431,6 +432,6 @@ void Minimap_Draw(Minimap *map, Marks *marks, float screenX, float screenY, Vec3
             float angle = 3.1415927f - Actor_GetYaw(player);
             PUSH(seenColor, 0, 0, g_MinimapEdgePlayerImages[mode], 0, priority, dx, dy, 1.0f, 1.0f, angle);
         }
-        GfxCmd_PushCallback((int)Gfx_SetNearestFilter, 0, priority);
+        GfxCmd_PushCallback((Addr)Gfx_SetNearestFilter, 0, priority);
     }
 }

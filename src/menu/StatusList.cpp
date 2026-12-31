@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/game_flags.h"
 #include "game/actor_flags.h"
 #include "game/actor_kinds.h"
@@ -26,7 +27,7 @@ void StatusList_Create(void)
     if (g_StatusPool != 0) {
         return;
     }
-    int fixedPool = (int)FixedPool_New(0x20, 0xB);
+    int fixedPool = (Addr)FixedPool_New(0x20, 0xB);
     g_StatusPool = fixedPool;
     DList_Init(&g_StatusList);
 }
@@ -55,7 +56,7 @@ void StatusList_RemoveByKey(int kind)
         FieldStatus *status = (FieldStatus *)node->data;
         node = node->next;
         if (status->kind == kind)
-            StatusList_Remove((int)status);
+            StatusList_Remove((Addr)status);
     }
 }
 
@@ -193,7 +194,7 @@ void StatusList_Update(void)
             }
             if (fieldStatus->count != -1 && --fieldStatus->count <= 0) {
                 FieldTrap_ClearPoisonOn();
-                StatusList_Remove((int)fieldStatus);
+                StatusList_Remove((Addr)fieldStatus);
             }
             break;
         case 4:
@@ -213,14 +214,14 @@ void StatusList_Update(void)
             }
             if (fieldStatus->count != -1 && --fieldStatus->count <= 0) {
                 FieldTrap_ClearStunOn();
-                StatusList_Remove((int)fieldStatus);
+                StatusList_Remove((Addr)fieldStatus);
             }
             break;
         default:
             if (fieldStatus->count != -1 && --fieldStatus->count <= 0) {
                 Se(0x6D);
                 DungeonHud_PushCharaMsg(fieldStatus->charaMsg);
-                StatusList_Remove((int)fieldStatus);
+                StatusList_Remove((Addr)fieldStatus);
             }
             break;
         }

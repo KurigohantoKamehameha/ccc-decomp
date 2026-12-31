@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/layout.h"
 #include "game/layout_funcs.h"
@@ -22,7 +23,7 @@ bool ReizyuLeo_Open(void)
         struct ReizyuLeo *reizyuLeo = 0;
         struct ReizyuLeo *created = (struct ReizyuLeo *)Mem_New(0xB0);
         if (created) {
-            ReizyuLeo_LoadAssets((int)created);
+            ReizyuLeo_LoadAssets((Addr)created);
             reizyuLeo = created;
         }
         g_ReizyuLeo = reizyuLeo;
@@ -40,7 +41,7 @@ void ReizyuLeo_Close(ReizyuLeo *reizyuLeo)
 
 int ReizyuLeo_IsOpen(void)
 {
-    return (int)g_ReizyuLeo;
+    return (Addr)g_ReizyuLeo;
 }
 
 struct R {
@@ -72,8 +73,8 @@ int ReizyuLeo_LoadAssets(int reizyu)
     layout = reizyu + 0x50;
     *(unsigned char **)(reizyu + 0x44) = (unsigned char *)&ReizyuLeo_vtable;
     Layout_Init((Layout *)layout);
-    loaded = (int)LayoutRes_Load(s_interface_reizyu_leo_rei_10_dat, 0x447, (int)1);
-    if (((loaded != 0) && (loaded = (int)ResTable_Add(s_interface_reizyu_leo_rei_10_mot_mob, 0x446), loaded != 0)) &&
+    loaded = (Addr)LayoutRes_Load(s_interface_reizyu_leo_rei_10_dat, 0x447, (int)1);
+    if (((loaded != 0) && (loaded = (Addr)ResTable_Add(s_interface_reizyu_leo_rei_10_mot_mob, 0x446), loaded != 0)) &&
         (loaded = TexBank_Load(s_interface_reizyu_leo_rei_10_txb, 0x146, 0), loaded != 0)) {
         Layout_Setup((Layout *)layout, 0x447, 0x446, 0x146, 1, 1);
         Layout_PlayMotion((Layout *)layout, 0, 1, 0);

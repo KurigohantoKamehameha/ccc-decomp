@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/dispatch.h"
 #include "game/game_camera.h"
 #include "game/actor.h"
@@ -71,7 +72,7 @@ void *GameCamera_Ctor(GameCamera *camera)
     Task_Ctor((Task *)camera, 0);
     camera->vtable = &GameCamera_vtable;
     Camera_Ctor((Camera *)(void *)((char *)&camera->camera));
-    GameCamera_Register((int)camera);
+    GameCamera_Register((Addr)camera);
     return camera;
 }
 
@@ -760,7 +761,7 @@ inline void Calc(GameCameraView *camera, Vec3WA *eye, Vec3WA *at, const BattleCa
 void GameCamera_StartKeyShot(GameCameraView *view, int kind)
 {
     using namespace vec_ops;
-    int battle = (int)Battle_Get();
+    int battle = (Addr)Battle_Get();
     if (!battle)
         return;
     Vec3WA t;
@@ -1016,7 +1017,7 @@ void GameCamera_UpdateOnPath(GameCamera *camera)
     if (!actor)
         return;
     Actor_GetPos(actor, &p);
-    const Vec3 *q = (const Vec3 *)Field_GetPoint(camera->pathId, (int)&pointCount);
+    const Vec3 *q = (const Vec3 *)Field_GetPoint(camera->pathId, (Addr)&pointCount);
     if (!q)
         return;
     float bestDist = 999999.9f;
@@ -1252,7 +1253,7 @@ inline void Nrm(Vec3WA &o, const Vec3WA &a)
 void GameCamera_UpdateBattleKey(GameCameraView *view)
 {
     using namespace vec_ops;
-    int battle = (int)Battle_Get();
+    int battle = (Addr)Battle_Get();
     if (!battle)
         return;
     Vec3WA t;
@@ -2169,7 +2170,7 @@ void GameCamera_UpdateFollow(GameCamera *cam)
             Actor_GetPos(a, &pos);
         else {
             Actor_GetPos(a, &from);
-            float *p = (float *)Field_GetPoint(cam->pathId, (int)&cnt);
+            float *p = (float *)Field_GetPoint(cam->pathId, (Addr)&cnt);
             if (p) {
                 float best_d = 999999.9f;
                 int m = 0;

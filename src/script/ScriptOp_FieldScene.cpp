@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/actor_actions.h"
 #include "game/actor_funcs.h"
 #include "game/area_shape.h"
@@ -54,7 +55,7 @@ FORCE_INLINE void SetResult(Script *script, int value)
 FORCE_INLINE int CodeAddress(Script *script, int word)
 {
     int offset = script->pc[word];
-    return (int)(script->base + offset);
+    return (Addr)(script->base + offset);
 }
 
 FORCE_INLINE void GetMarkerDistance(Script *script, int *&fromId, int *&toId)
@@ -202,7 +203,7 @@ FORCE_INLINE void StartPaletteAnim(Script *script, int *&id)
 {
     int *pc = Script_ReadOpOperand(script, script->pc, &id);
     script->pc = pc;
-    BgField_StartCurrentPaletteAnim(*id, (int)(pc + 5), pc[0], pc[1], pc[2], pc[3], ((float *)pc)[4]);
+    BgField_StartCurrentPaletteAnim(*id, (Addr)(pc + 5), pc[0], pc[1], pc[2], pc[3], ((float *)pc)[4]);
     SkipStringAt(script, 5);
 }
 
@@ -359,7 +360,7 @@ int *ScriptOp_FieldScene(Script *script)
         break;
     case 15:
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        BgField_SetCurrentShapeVisible(*a, (int)script->pc, (unsigned char)(*b != 0));
+        BgField_SetCurrentShapeVisible(*a, (Addr)script->pc, (unsigned char)(*b != 0));
         SkipStringAt(script, 0);
         break;
     case 16:
@@ -399,7 +400,7 @@ int *ScriptOp_FieldScene(Script *script)
     case 27:
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
         script->pc = Script_ReadOperand(script, script->pc, &c);
-        FieldAsset_LoadProp((int)script->pc, *a, *b, *c);
+        FieldAsset_LoadProp((Addr)script->pc, *a, *b, *c);
         SkipStringAt(script, 0);
         break;
     case 28: {
@@ -486,7 +487,7 @@ int *ScriptOp_FieldScene(Script *script)
         break;
     case 44:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        SetResult(script, Treasure_Open((int)script, *a));
+        SetResult(script, Treasure_Open((Addr)script, *a));
         break;
     case 45:
         StartBattleWithNamed(script);
@@ -539,7 +540,7 @@ int *ScriptOp_FieldScene(Script *script)
     }
     case 60:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        SetResult(script, Field_LoadTexture(*a, (int)script->pc));
+        SetResult(script, Field_LoadTexture(*a, (Addr)script->pc));
         SkipStringAt(script, 0);
         break;
     case 61:
@@ -603,7 +604,7 @@ int *ScriptOp_FieldScene(Script *script)
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
         {
             int off = *a;
-            Dialog_OpenItem((int)(script->base + off), 1, 2);
+            Dialog_OpenItem((Addr)(script->base + off), 1, 2);
         }
         break;
     case 90:

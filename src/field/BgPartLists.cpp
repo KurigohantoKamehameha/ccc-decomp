@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/bg_field.h"
 #include "game/bg_field_funcs.h"
 #include "game/mem_funcs.h"
@@ -163,7 +164,7 @@ void BgField_AddPart(BgField *bgField, const Part &part)
 void BgField_AddAnimPart(BgField *bgField, const AnimPart &part)
 {
     BgFieldLists *lists = (BgFieldLists *)bgField;
-    if (!BgField_HasAnimPart((int)bgField, (int)&part))
+    if (!BgField_HasAnimPart((Addr)bgField, (Addr)&part))
         lists->animParts.PushBack(part);
 }
 

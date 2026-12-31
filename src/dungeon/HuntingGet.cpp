@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/hunting_get.h"
 #include "game/hunting_funcs.h"
 #include "game/hunting_get_funcs.h"
@@ -105,11 +106,11 @@ void HuntingGet_Unload(HuntingGet *huntingGet)
     switch (huntingGet->state) {
     case 0:
     case 1:
-        Pak_Release((int)&s_pack_hunting_get_pak);
+        Pak_Release((Addr)&s_pack_hunting_get_pak);
         break;
     case 2:
     case 3:
-        Pak_Release((int)&s_pack_hunting_title_pak);
+        Pak_Release((Addr)&s_pack_hunting_title_pak);
         break;
     }
 }

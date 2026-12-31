@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/force_anim_funcs.h"
 #include "game/force_anim_globals.h"
 #include "game/force_keys_funcs.h"
@@ -19,7 +20,7 @@ void ForceAnim_Init(void *anim, void *keys)
 {
     KeyAnim_Clear((KeyAnim *)((ForceKeyAnim *)anim));
     if (keys) {
-        struct ForceKey *key = (ForceKey *)KeyAnim_GetKey((int)keys, 0x18, 0);
+        struct ForceKey *key = (ForceKey *)KeyAnim_GetKey((Addr)keys, 0x18, 0);
         float random;
         {
             unsigned char b = ForceKeys_IsAccelerating((char *)keys);
@@ -29,7 +30,7 @@ void ForceAnim_Init(void *anim, void *keys)
         ((ForceKeyAnim *)anim)->force = key->force;
         ((ForceKeyAnim *)anim)->strength =
             (((ForceKeyAnim *)anim)->flags & FORCE_ANIM_ACCELERATES) ? 0.0f : key->strength;
-        KeyAnim_CheckKeys((KeyAnim *)((ForceKeyAnim *)anim), (int)keys, 0x18);
+        KeyAnim_CheckKeys((KeyAnim *)((ForceKeyAnim *)anim), (Addr)keys, 0x18);
         if (ForceKeys_GetKind((char *)keys) == PARTICLE_FORCE_ROTATED) {
             ((ForceKeyAnim *)anim)->angle = Random_Float01() * D_08A1F750 * 2.0f;
         }
@@ -59,7 +60,7 @@ void ForceAnim_Interpolate(
         Vfpu_Vec3Lerp((Vec3 *)out, &forceKey[0].force, &forceKey[1].force, ratio);
     } else if (curve == KEY_CURVE_SPLINE) {
         ForceKey *k0, *k1, *k2, *k3;
-        KeyAnim_GetSplineKeys((int)((void *)forceKeyAnim), (unsigned int)keys, stride, (unsigned int *)&k0,
+        KeyAnim_GetSplineKeys((Addr)((void *)forceKeyAnim), (UAddr)keys, stride, (unsigned int *)&k0,
             (unsigned int *)&k1, (unsigned int *)&k2, (unsigned int *)&k3);
         sceVfpuVector3Hermite(out, &k0->force, &k1->force, &k2->force, &k3->force, ratio);
     }
@@ -87,7 +88,7 @@ void ForceAnim_Update(ForceKeyAnim *forceKeyAnim, char *keys)
         f = forceKeyAnim->time - g_ParticleStep;
         if (f != forceKeyAnim->time) {
             if (!key)
-                key = (ForceKey *)KeyAnim_GetKey((int)keys, 0x18, forceKeyAnim->key);
+                key = (ForceKey *)KeyAnim_GetKey((Addr)keys, 0x18, forceKeyAnim->key);
             if (key[1].frame < KEY_FRAME_END) {
                 float g = KeyAnim_GetRatio((KeyAnim *)forceKeyAnim, keys, 0x18);
                 float v = Lerp(key->strength, key[1].strength, g);

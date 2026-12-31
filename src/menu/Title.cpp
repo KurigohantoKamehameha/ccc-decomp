@@ -1,4 +1,5 @@
 #define State Title
+#include "game/addr.h"
 #include "game/new_size.h"
 #include "game/unsized.h"
 #include "game/effect.h"
@@ -122,8 +123,8 @@ void Title_LoadAssets(void)
         Mob_MoveRootParts(LayoutRes_Get(0x42, 1), (const Vec3A *)&pos);
         Mob_SetFrame(LayoutRes_Get(0x42, 1), 0x10E);
         Mob_SetPriority(LayoutRes_Get(0x42, 1), 0);
-        FileRef_Load((int)s_interface_title_msg_bin, (FileRef *)&g_TitleText, (int)&g_TitleTextSize);
-        g_TitleEffectPack = (int)File_Load(s_effect_field_ef_title_efp, 0, 0, -1, 0, 0);
+        FileRef_Load((Addr)s_interface_title_msg_bin, (FileRef *)&g_TitleText, (Addr)&g_TitleTextSize);
+        g_TitleEffectPack = (Addr)File_Load(s_effect_field_ef_title_efp, 0, 0, -1, 0, 0);
         EffectSystem_AddPack((int)g_TitleEffectPack, 1, 0);
         if (g_Camera) {
             GameCamera_SetMode(g_Camera, 5, 0);
@@ -243,7 +244,7 @@ void Title_Dtor(Title *title, int flags)
     if (title) {
         title->vtable = Title_vtable;
         Title_DeleteEffects(title);
-        FileBuf_Dtor((int)&title->text, 2);
+        FileBuf_Dtor((Addr)&title->text, 2);
         Task_Dtor((Task *)title, 0);
         if (flags & 1)
             Mem_Free(title);
@@ -277,9 +278,9 @@ void Title_UpdateLoadSave(Title *title)
             Save_LoadFromDialog();
             title->installState = 60;
             Title_StartFade(title, 0, 0xFF, 0x1E);
-            Sound_StopVoiceById((int)g_Sound, 0, 0x1E);
+            Sound_StopVoiceById((Addr)g_Sound, 0, 0x1E);
             int bgm = title->bgm;
-            Sound_ReleaseSe((int)g_Sound, bgm, 0x1A);
+            Sound_ReleaseSe((Addr)g_Sound, bgm, 0x1A);
         } else {
             Mob_Play(title->mob, -1, 7, 0);
             title->installState = 50;
@@ -309,7 +310,7 @@ void Title_Draw(Title *title)
     Mob_RestorePriorities(title->menuMob->layout);
     Mob_Draw(title->mob->layout, 0, 0, 0);
     Pos2 pos(0.0f, 0.0f);
-    LayoutMob_GetPartPosNamed(title->mob, (int)s_font, (Vec4 *)&pos);
+    LayoutMob_GetPartPosNamed(title->mob, (Addr)s_font, (Vec4 *)&pos);
     LayoutColor color = LayoutMob_GetPartColorNamed(title->mob, s_font);
     Pos2 scale(1.0f, 1.0f);
     for (int i = 0; i < 5; i++) {
@@ -460,8 +461,8 @@ void Title_UpdateMenu(Title *title)
             title->state = 1;
             title->installState = 60;
             Title_StartFade(title, 0xFF, 0xFF, 2);
-            Sound_StopVoiceById((int)g_Sound, 0, 2);
-            Sound_ReleaseSe((int)g_Sound, title->bgm, 0x1A);
+            Sound_StopVoiceById((Addr)g_Sound, 0, 2);
+            Sound_ReleaseSe((Addr)g_Sound, title->bgm, 0x1A);
         }
 #endif
         break;
@@ -497,9 +498,9 @@ void Title_UpdateMenu(Title *title)
                 title->step = 50;
                 Play(3, false);
                 Title_StartFade(title, 0, 0xFF, 30);
-                Sound_StopVoiceById((int)g_Sound, 0, 30);
+                Sound_StopVoiceById((Addr)g_Sound, 0, 30);
                 int bgm = title->bgm;
-                Sound_ReleaseSe((int)g_Sound, bgm, 0x1A);
+                Sound_ReleaseSe((Addr)g_Sound, bgm, 0x1A);
                 break;
             }
             case 1:
@@ -567,7 +568,7 @@ void Title_CheckInstall(Title *title)
             if (task)
                 InstallTask_Start((InstallTask *)task);
             self->installState = 11;
-            Sound_StopVoiceById((int)g_Sound, 0, 30);
+            Sound_StopVoiceById((Addr)g_Sound, 0, 30);
             Se_Play(SE_CONFIRM);
             InstallEntry_Dtor(&entry, 2);
         } else if (IsPressed(PAD_SQUARE)) {
@@ -735,5 +736,5 @@ void Title_RequestPack(void)
 
 void Title_ReleasePack(void)
 {
-    Pak_Release((int)"pack/title.pak");
+    Pak_Release((Addr) "pack/title.pak");
 }

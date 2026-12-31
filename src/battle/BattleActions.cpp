@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/battle_param.h"
 #include "game/force_inline.h"
@@ -182,7 +183,7 @@ int Battle_UpdateAction(Battle *battle)
         result = Battle_UpdateExtraSkill(battle);
     }
     if (battle->resultFlags)
-        Battle_Finish((Battle *)(int)battle);
+        Battle_Finish((Battle *)(Addr)battle);
     return result;
 }
 
@@ -248,7 +249,7 @@ void Battle_StartExtraAttack(Battle *battle)
     unit->hitCount = 0;
     unit->damageTotal = 0;
     unit->hitFlags = 0;
-    int foe = ((int)unit->foe);
+    int foe = ((Addr)unit->foe);
     int count = ++battle->side[battle->extraAttacker].extraAttackCount;
     if (count == 1) {
         battle->stateFlags |= BATTLE_STEP_EXTRA_ATTACK;
@@ -529,7 +530,7 @@ void Battle_StartFoeSkill10(Battle *battle)
     if (id != -1) {
         Battle_StartSkill(g_Battle, 1, id);
         int diff = strcmp(ChaData_Text0(id), ChaData_Text1(id)) != 0;
-        BattleHud_SetHelpText(battle->hud, (const char *)(int)ChaData_Text1(id), (void *)diff);
+        BattleHud_SetHelpText(battle->hud, (const char *)(Addr)ChaData_Text1(id), (void *)diff);
         for (int i = 0; i < 2; i++) {
             if (battle->hud->GetSlot(i)->state != -1 && battle->hud->GetSlot(i)->chain != -1)
                 battle->hud->CloseChain(i);
@@ -567,7 +568,7 @@ inline void StartShownSkill(Battle *battle, int skillId, bool isPlayer)
         Battle_StartSkill(g_Battle, isPlayer, skillId);
         int hasRuby = strcmp(ChaData_Text0(skillId), ChaData_Text1(skillId)) != 0;
         BattleHud *battleHud = battle->hud;
-        BattleHud_SetHelpText(battleHud, (const char *)(int)ChaData_Text1(skillId), (void *)hasRuby);
+        BattleHud_SetHelpText(battleHud, (const char *)(Addr)ChaData_Text1(skillId), (void *)hasRuby);
         for (int i = 0; i < 2; i++) {
             if (battle->hud->GetSlot(i)->state != -1 && battle->hud->GetSlot(i)->chain != -1)
                 battle->hud->CloseChain(i);
@@ -839,13 +840,13 @@ FORCE_INLINE void CheckBlockedCmd(Battle *battle, bool (&done)[2], int i, Battle
 {
     if (unit->stunTurns > 0)
         LogBlocked(battle, done, i, 2);
-    else if (HasBit(unit->statusMask, UNIT_LOCKED_ATTACK) && BattleCmd_IsAttack((int)c))
+    else if (HasBit(unit->statusMask, UNIT_LOCKED_ATTACK) && BattleCmd_IsAttack((Addr)c))
         LogBlocked(battle, done, i, 3);
-    else if ((unit->statusMask & UNIT_LOCKED_BREAK) && BattleCmd_IsBreak((int)c))
+    else if ((unit->statusMask & UNIT_LOCKED_BREAK) && BattleCmd_IsBreak((Addr)c))
         LogBlocked(battle, done, i, 3);
-    else if (HasBit(unit->statusMask, UNIT_LOCKED_GUARD) && BattleCmd_IsGuard((int)c))
+    else if (HasBit(unit->statusMask, UNIT_LOCKED_GUARD) && BattleCmd_IsGuard((Addr)c))
         LogBlocked(battle, done, i, 3);
-    else if (HasBit(unit->statusMask, UNIT_LOCKED_SKILL) && BattleCmd_IsSkill((int)c))
+    else if (HasBit(unit->statusMask, UNIT_LOCKED_SKILL) && BattleCmd_IsSkill((Addr)c))
         LogBlocked(battle, done, i, 3);
     else if (HasBit(unit->ailmentFlags, AILMENT_PARALYSIS) && IsParalyzedAt(battle->side, i, battle->actionIdx))
         LogBlocked(battle, done, i, 4);
@@ -1307,7 +1308,7 @@ int Battle_StartUnitAction(Battle *battle, int side, int keepGuard)
         if (!Battle_IsSkillClashFor(side, 1)) {
             char *text = ChaData_Text0(skill);
             bool differs = strcmp(text, ChaData_Text1(skill)) != 0;
-            BattleHud_SetHelpText(battle->hud, (const char *)(int)ChaData_Text1(skill), (void *)differs);
+            BattleHud_SetHelpText(battle->hud, (const char *)(Addr)ChaData_Text1(skill), (void *)differs);
         }
         battle->side[side].skillUsed[battle->actionIdx] = 1;
         battle->skillSide = side;
@@ -2146,7 +2147,7 @@ int Battle_UpdateFoeAction(Battle *battle)
     int r = 0;
     if (BattleUnit_IsActionDone(units[1])) {
         r = 1;
-        Battle_Finish((Battle *)(int)battle);
+        Battle_Finish((Battle *)(Addr)battle);
         battle->outcome = 1;
     }
     return r;
@@ -2229,7 +2230,7 @@ int Battle_UpdateReturn(Battle *battle)
 {
     int i = 0;
     BattleUnit **units = battle->units;
-    unsigned int cursor = (unsigned int)battle;
+    unsigned int cursor = (UAddr)battle;
     do {
         int timer = ((TimerView *)cursor)->timer;
         if (timer > 0) {
@@ -2267,7 +2268,7 @@ void Battle_StartFoeHougu(Battle *battle)
     if (skillId != -1) {
         Battle_StartSkill(g_Battle, 1, skillId);
         int hasRuby = 0 != strcmp(ChaData_Text0(skillId), ChaData_Text1(skillId));
-        BattleHud_SetHelpText(battle->hud, (const char *)(int)ChaData_Text1(skillId), (void *)hasRuby);
+        BattleHud_SetHelpText(battle->hud, (const char *)(Addr)ChaData_Text1(skillId), (void *)hasRuby);
     }
     BattleUnit_StartAction(units[0], 0);
     BattleUnit *unit = units[0];
@@ -2637,7 +2638,7 @@ int Battle_JudgeSkills(Battle *battle, int *cmds, int slot, unsigned char *out)
                 if (usable[i]) {
                     unit = Battle_UnitAt(battle->units, i);
                     speeds[i] =
-                        (float)(Chara_GetAgility((Actor *)((int)unit->actor)) * SkillData_Get1C(skills[i])) / 100.0f;
+                        (float)(Chara_GetAgility((Actor *)((Addr)unit->actor)) * SkillData_Get1C(skills[i])) / 100.0f;
                 } else
                     skills[i] = -1;
             }
@@ -2849,7 +2850,7 @@ int Battle_CountUnitSkills(int index)
         int has = Battle_UnitAt(battle->units, index) != 0;
         if (has) {
             BattleUnit *unit = Battle_UnitAt(battle->units, index);
-            result = Chara_CountSkills((int)unit->actor);
+            result = Chara_CountSkills((Addr)unit->actor);
         }
     }
     return result;

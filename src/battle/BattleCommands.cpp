@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/battle.h"
 #include "game/battle_cmd_funcs.h"
 #include "game/battle_effect_funcs.h"
@@ -42,7 +43,7 @@ int Battle_GetCmdMpCost(Battle *battle, int side, int slot)
         int action = BattleCmd_GetSkillSlot(command);
         if (action != -1) {
             BattleUnit *unit = Battle_UnitAt(battle->units, side);
-            int actor = (int)unit->actor;
+            int actor = (Addr)unit->actor;
             int value = Chara_GetSkill((Actor *)actor, action, 1, 0);
             result = Skill_GetMpCost(value, (Actor *)actor, 0);
         }
@@ -488,7 +489,7 @@ inline int Pick(int id, int other)
 
 inline BattleCmds *At(int i, BattleCmds *battleCmds)
 {
-    return (BattleCmds *)(i + (int)battleCmds);
+    return (BattleCmds *)(i + (Addr)battleCmds);
 }
 
 inline int Pick3(int id, BattleCmds *battleCmds, int i)
@@ -558,7 +559,7 @@ int Battle_HasHouguCmd(int index, unsigned char includeUsed)
     int i = 0;
     BattleSide *sides = battle->side;
     int *commands = sides[index].cmd;
-    unsigned int usedAddress = (unsigned int)sides[index].used;
+    unsigned int usedAddress = (UAddr)sides[index].used;
     for (; i < 6; ++i, ++commands) {
         if (BattleCmd_IsHougu(*commands) && (includeUsed || !*(unsigned char *)(usedAddress + i))) {
             found = 1;

@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/chara_assets_funcs.h"
 #include "game/chara_assets_globals.h"
@@ -153,8 +154,8 @@ void CharaAssets_FreeAll(CharacterAssets *assets)
     memcpy(playerPath, &assets->playerPack, length);
     extension = g_CharaAssetsPakExt;
     memcpy(playerPath + length, extension, strlen(extension));
-    Pak_ReleaseByName((int)playerPath);
-    Pak_Release((int)playerPath);
+    Pak_ReleaseByName((Addr)playerPath);
+    Pak_Release((Addr)playerPath);
     memset(partnerPath, 0, 0x80);
     length = strlen((const char *)&assets->partnerPack);
     memcpy(partnerPath, &assets->partnerPack, length);
@@ -163,8 +164,8 @@ void CharaAssets_FreeAll(CharacterAssets *assets)
         extension = g_CharaAssetsPakExt2;
         memcpy(end, extension, strlen(extension));
     }
-    Pak_ReleaseByName((int)partnerPath);
-    Pak_Release((int)partnerPath);
+    Pak_ReleaseByName((Addr)partnerPath);
+    Pak_Release((Addr)partnerPath);
     memset(&assets->partnerTexture, 0, 0x80);
     memset(&assets->partnerPack, 0, 0x80);
     memset(&assets->playerTexture, 0, 0x80);
@@ -190,10 +191,10 @@ int CharaAssets_GetPlayerId(CharacterAssets *assets)
 int CharaAssets_StartLoad(CharacterAssets *assets)
 {
     if (assets->state == 2) {
-        Pak_ReleaseByName((int)assets->partnerPack);
-        Pak_Release((int)assets->partnerPack);
-        Pak_ReleaseByName((int)assets->playerPack);
-        Pak_Release((int)assets->playerPack);
+        Pak_ReleaseByName((Addr)assets->partnerPack);
+        Pak_Release((Addr)assets->partnerPack);
+        Pak_ReleaseByName((Addr)assets->playerPack);
+        Pak_Release((Addr)assets->playerPack);
     }
     CharaAssets_Free();
     int player = g_Save.playerId != 0;

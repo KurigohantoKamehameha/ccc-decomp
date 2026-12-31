@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/by_language.h"
 #include "game/unsized.h"
 #include "game/dispatch.h"
@@ -204,7 +205,7 @@ void StatusMenu_Update(StatusMenu *menu)
             pos.x = 0;
             pos.y = 0;
             Layout_GetPartPos(
-                &menu->layout, (int)(void *)Layout_FindPart(&menu->layout, g_StatusMenuSharCsr00Part), (Vec2 *)&pos);
+                &menu->layout, (Addr)(void *)Layout_FindPart(&menu->layout, g_StatusMenuSharCsr00Part), (Vec2 *)&pos);
             Pos2W off;
             float x = menu->column, y = menu->row;
             off.x = x * 217.0f;
@@ -283,7 +284,7 @@ void StatusMenu_Dtor(StatusMenu *menu, unsigned int mode)
     if (menu) {
         menu->vtable = &StatusMenu_vtable;
         StatusMenuState_Dtor(&menu->state, 2);
-        FileBuf_Dtor((int)&menu->text, 2);
+        FileBuf_Dtor((Addr)&menu->text, 2);
         Layout_Dtor(&menu->indicator, 2);
         StatusExtraPanel *extra = &menu->extra;
         StatusServantPanel *servant = &menu->servant;
@@ -295,8 +296,8 @@ void StatusMenu_Dtor(StatusMenu *menu, unsigned int mode)
             __vec_delete(menu->extra.rows, 10, sizeof(Surface), Surface_Dtor, 0, 0);
         }
         if (servant) {
-            Gauge_Dtor((int)&menu->servant.mpGauge, 2);
-            Gauge_Dtor((int)&menu->servant.hpGauge, 2);
+            Gauge_Dtor((Addr)&menu->servant.mpGauge, 2);
+            Gauge_Dtor((Addr)&menu->servant.hpGauge, 2);
             Surface_Dtor(&menu->servant.skillIcon, 2);
             __vec_delete(menu->servant.slashes, 2, sizeof(Surface), Surface_Dtor, 0, 0);
             __vec_delete(menu->servant.bars, 5, sizeof(Surface), Surface_Dtor, 0, 0);
@@ -305,8 +306,8 @@ void StatusMenu_Dtor(StatusMenu *menu, unsigned int mode)
             __vec_delete(menu->servant.frames, 5, sizeof(Surface), Surface_Dtor, 0, 0);
         }
         if (player) {
-            Gauge_Dtor((int)&menu->player.mpGauge, 2);
-            Gauge_Dtor((int)&menu->player.hpGauge, 2);
+            Gauge_Dtor((Addr)&menu->player.mpGauge, 2);
+            Gauge_Dtor((Addr)&menu->player.hpGauge, 2);
             __vec_delete(menu->player.equippedMarks, 2, sizeof(Surface), Surface_Dtor, 0, 0);
             __vec_delete(menu->player.equipIcons, 2, sizeof(Surface), Surface_Dtor, 0, 0);
             Surface_Dtor(&menu->player.slash, 2);
@@ -350,10 +351,11 @@ void StatusMenu_LoadAssets(StatusMenu *menu)
         break;
     case 1:
         if (!FileRef_Load(
-                (int)s_interface_status_msg_bin, (FileRef *)&g_StatusMenuText.data, (int)&g_StatusMenuText.size)) {
+                (Addr)s_interface_status_msg_bin, (FileRef *)&g_StatusMenuText.data, (Addr)&g_StatusMenuText.size)) {
             StatusMenu_SetState(&menu->state, StatusMenu_Unload_method, 0);
         } else {
-            FileRef_Set((PopupDialog *)((AssetBuffer *)&menu->text), (int)g_StatusMenuText.data, g_StatusMenuText.size);
+            FileRef_Set(
+                (PopupDialog *)((AssetBuffer *)&menu->text), (Addr)g_StatusMenuText.data, g_StatusMenuText.size);
             StatusMenu_SetState(&menu->state, StatusMenu_UpdateOpen_method, 0);
         }
         break;
@@ -427,7 +429,7 @@ void StatusMenu_Unload(StatusMenu *menu)
     CharaAssets_Free();
     StatusMenu_ReleaseGauges(&menu->player);
     StatusMenu_ReleaseServantGauges(&menu->servant);
-    StatusMenu_ReleaseExtraPanel((int)&menu->extra);
+    StatusMenu_ReleaseExtraPanel((Addr)&menu->extra);
     MenuIndicator_Release(&menu->indicator);
     Layout_Release(&menu->layout);
     FileRef_Free((FileRef *)&g_StatusMenuText);
@@ -439,7 +441,7 @@ void StatusMenu_Unload(StatusMenu *menu)
 
 void StatusMenu_ReleasePack(StatusMenu *menu)
 {
-    Pak_Release((int)(&s_pack_statusmenu_pak));
+    Pak_Release((Addr)(&s_pack_statusmenu_pak));
     StatusMenu_SetState(&menu->state, StatusMenu_Finish_method, 0);
 }
 

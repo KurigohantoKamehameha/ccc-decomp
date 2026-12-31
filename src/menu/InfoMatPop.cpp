@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/info_mat_pop.h"
@@ -63,7 +64,7 @@ unsigned char InfoMatPop_LoadAssets(void)
         return 0;
     if (!TexBank_Load((char *)s_interface_infomatpop_0000_txb, 0x139, 0))
         return 0;
-    int loaded = FileRef_Load((int)s_interface_infomatpop_msg_bin, (FileRef *)&assets->data, (int)&assets->size);
+    int loaded = FileRef_Load((Addr)s_interface_infomatpop_msg_bin, (FileRef *)&assets->data, (Addr)&assets->size);
     if (loaded != 0)
         goto success;
     return 0;
@@ -241,7 +242,7 @@ void InfoMatPop_Dtor(InfoMatPop *pop, int flags)
 {
     if (pop) {
         pop->vtable = InfoMatPop_vtable;
-        FileBuf_Dtor((int)&pop->text, 2);
+        FileBuf_Dtor((Addr)&pop->text, 2);
         InfoMatPopState_Dtor(&pop->state, 2);
         __vec_delete(&pop->icons, 4, 0x50, Surface_Dtor, 0, 0);
         Layout_Delete(&pop->layout, 2);
@@ -433,7 +434,7 @@ void InfoMatPop_UpdateOpen(InfoMatPop *pop)
         break;
     case 6:
         InfoMatPop_Unload();
-        Pak_Release((int)s_pack_infomatrix_pop_pak);
+        Pak_Release((Addr)s_pack_infomatrix_pop_pak);
         InfoMatPop_SetPhase(&pop->state, 7);
         break;
     case 7:
@@ -519,7 +520,7 @@ void InfoMatPop_Update(InfoMatPop *infoMatPop)
     Vec2WA pos;
     pos.x = 0;
     pos.y = 0;
-    Layout_GetPartPos(layout, (int)(void *)Layout_FindPart(layout, name), (Vec2 *)&pos);
+    Layout_GetPartPos(layout, (Addr)(void *)Layout_FindPart(layout, name), (Vec2 *)&pos);
     pos.x -= 8.0f;
     pos.y -= 8.0f;
     LayoutColor partColor = Layout_GetPartColorNamed(layout, name);

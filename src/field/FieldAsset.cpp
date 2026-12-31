@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/collision_list_funcs.h"
 #include "game/asset_table_funcs.h"
 #include "game/field_asset_funcs.h"
@@ -88,7 +89,7 @@ int FieldAsset_GetPropCount(void)
 int FieldAsset_GetProp(int index)
 {
     if (index < g_PropCount) {
-        return (int)PropTable_Get(index);
+        return (Addr)PropTable_Get(index);
     }
     return 0;
 }
@@ -122,6 +123,6 @@ void FieldAsset_RestorePropColors(void)
 
 int FieldAsset_AddCollision(int data, int arg1, void *matrix)
 {
-    int result = CollisionList_Add(data, 0, (int)matrix);
+    int result = CollisionList_Add(data, 0, (Addr)matrix);
     return result;
 }

@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/day_result.h"
 #include "game/asset_selection.h"
 #include "game/camera_globals.h"
@@ -94,7 +95,7 @@ void DayResult_Dtor(DayResult *dayResult, int mode)
     if (dayResult) {
         dayResult->vtable = DayResult_vtable;
         FileBuf_Release((FileBuffer *)((char *)dayResult + 0xB8));
-        FileBuf_Dtor((int)((char *)dayResult + 0xB8), 2);
+        FileBuf_Dtor((Addr)((char *)dayResult + 0xB8), 2);
         Surface_Dtor((Surface *)((char *)dayResult + 0x50), 2);
         Task_Dtor((Task *)dayResult, 0);
         if (mode & 1)
@@ -107,7 +108,7 @@ void DayResult_UpdateAnimation(DayResult *dayResult)
     int frame;
     switch (dayResult->state) {
     case 0:
-        Mob_Play((Mob *)(int)(dayResult->mob), -1, 0, 0);
+        Mob_Play((Mob *)(Addr)(dayResult->mob), -1, 0, 0);
         dayResult->state = 10;
         break;
     case 10:
@@ -273,14 +274,14 @@ void DayResult_SetCharaFaces(DayResult *dayResult)
     int part;
     DayResult_GetCharaFaces(dayResult, &leftFace, &rightFace);
     if (leftFace != -1) {
-        part = Mob_FindPart((Script *)(int)(dayResult->mob->layout), g_DayResultFaceParts[1]);
+        part = Mob_FindPart((Script *)(Addr)(dayResult->mob->layout), g_DayResultFaceParts[1]);
         if (part != -1)
-            Mob_SetPartImage((Script *)(int)(dayResult->mob->layout), part, 0, leftFace);
+            Mob_SetPartImage((Script *)(Addr)(dayResult->mob->layout), part, 0, leftFace);
     }
     if (rightFace != -1) {
-        part = Mob_FindPart((Script *)(int)(dayResult->mob->layout), g_DayResultFaceParts[0]);
+        part = Mob_FindPart((Script *)(Addr)(dayResult->mob->layout), g_DayResultFaceParts[0]);
         if (part != -1)
-            Mob_SetPartImage((Script *)(int)(dayResult->mob->layout), part, 0, rightFace);
+            Mob_SetPartImage((Script *)(Addr)(dayResult->mob->layout), part, 0, rightFace);
     }
 }
 
@@ -292,7 +293,7 @@ inline void SetPartImage(DayResult *dayResult, const char *part, int image)
 static inline void CreateResultMob(DayResult *dayResult)
 {
     int i, part;
-    FileBuf_Load((FileRef *)&dayResult->file, (int)"interface/dayresult/d_result.bin");
+    FileBuf_Load((FileRef *)&dayResult->file, (Addr) "interface/dayresult/d_result.bin");
     dayResult->mob = ((Mob_CreateOrFail(1, LayoutRes_Get(0x36, 1), -1, 0, 0)));
     ((Mob *)(dayResult->mob)->packs)->flags = 0x17;
     Task_AddChild(g_RootTask, (Task *)dayResult);

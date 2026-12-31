@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/heap3_funcs.h"
 #include "game/mem_globals.h"
 #include "game/pack_file_funcs.h"
@@ -171,7 +172,7 @@ void TexData_Relocate(void *texData)
     }
     if (header->paletteCount) {
         {
-            header->palettes = header->palettes ? header->palettes + (int)&header->palettes : 0;
+            header->palettes = header->palettes ? header->palettes + (Addr)&header->palettes : 0;
             b = (PaletteView *)header->palettes;
             for (i = 0; i < header->paletteCount; i++) {
                 R(b[i].rel);

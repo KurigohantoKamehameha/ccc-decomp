@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/effect_pack.h"
 #include "game/effect_pack_funcs.h"
 #include "game/effect_pack_pool_funcs.h"
@@ -8,7 +9,7 @@ char *EffectPackPool_Init(char *base, int capacity)
 {
     int i;
     char *end;
-    base = (char *)(((int)base + 0x1F) & ~0x1F);
+    base = (char *)(((Addr)base + 0x1F) & ~0x1F);
     end = base + capacity * 0x24;
     g_EffectPackPool.items = (struct EffectPack *)base;
     g_EffectPackPool.capacity = capacity;

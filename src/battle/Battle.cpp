@@ -1,6 +1,7 @@
 #ifdef CCC_PORT
 #include "subtitles.h"
 #endif
+#include "game/addr.h"
 #include "game/new_size.h"
 #include "game/unsized.h"
 #include "game/battle_effect_paths.h"
@@ -488,7 +489,7 @@ bool Battle_New(BattleParam *battleParam)
         Battle *r = 0;
         Battle *battle = (Battle *)Mem_New(sizeof(Battle));
         if (battle) {
-            Battle_Ctor(battle, (int)battleParam);
+            Battle_Ctor(battle, (Addr)battleParam);
             r = battle;
         }
         g_Battle = r;
@@ -814,7 +815,7 @@ void Battle_Init(Battle *battle, BattleParam *arg)
     GameCamera_SetFov(g_Camera, 0.785398185f);
     GameCamera_SetRoll(g_Camera, 0.0f);
     GameCamera_HaltShake(g_Camera);
-    Battle_OpenEffects((int)battle);
+    Battle_OpenEffects((Addr)battle);
     g_Battle = battle;
     for (int i = 0; i < 4; i++) {
         battle->units[i] = 0;
@@ -1447,7 +1448,7 @@ FORCE_INLINE void UpdateRunningBattle(Battle *battle, int fieldSlot)
             BattleHud_ShowEven(battle->hud);
             battle->endFlags = 0;
             BattleCameraView view = g_Battle->camera->evenView;
-            GameCamera_StartKeyMove1((int)g_Camera, 0);
+            GameCamera_StartKeyMove1((Addr)g_Camera, 0);
             if (view.freezeFrames > 0) {
                 battle->freezeFrames = view.freezeFrames;
                 battle->timeFlags |= BATTLE_TIME_FROZEN;
@@ -1460,7 +1461,7 @@ FORCE_INLINE void UpdateRunningBattle(Battle *battle, int fieldSlot)
             BattleHud_ShowEven(battle->hud);
             battle->endFlags = 0;
             BattleCameraView view = g_Battle->camera->finishView;
-            GameCamera_StartKeyMove0((int)g_Camera, 0);
+            GameCamera_StartKeyMove0((Addr)g_Camera, 0);
             FreezeAndStopUnits(battle, view);
             bothHit = 1;
         } else
@@ -1479,7 +1480,7 @@ void Battle_Update(Battle *battle)
         break;
     case 1:
         Battle_LockMemory();
-        BattleEffect_Open((int)&battle->battleId);
+        BattleEffect_Open((Addr)&battle->battleId);
         battle->loadState = 2;
         break;
     case 2:
@@ -1648,7 +1649,7 @@ FORCE_INLINE void ApplyStartFlags(Battle *view)
     if (Flag_Get(0x14BA))
         view->flags |= 0x1000;
     if (g_Battle->flags & BATTLE_ZONE_TRAP_ON)
-        view->effect = (int)EffectSystem_Create(0x22C300B, 1);
+        view->effect = (Addr)EffectSystem_Create(0x22C300B, 1);
     if (view->flags & BATTLE_ENEMY_STUNNED)
         BattleUnit_TryAddEffect(view->unitArray.At(1), 9, 0xFF, 0, 1, 1, 0, 0, 0);
     if (view->flags & BATTLE_ENEMY_STUNNED_LONGER)
@@ -1754,7 +1755,7 @@ int Battle_Load(Battle *battle)
             BattleUnit *unit;
             if (field) {
                 unit = battle->unitArray.At(i);
-                unit->fieldLink = (int)field->extraFile;
+                unit->fieldLink = (Addr)field->extraFile;
             }
             unit = battle->unitArray.At(i);
             unit->position = pos[i];
@@ -1771,14 +1772,14 @@ int Battle_Load(Battle *battle)
             if (i == 0) {
                 BattleUnit_SetMaster(battle->unitArray.At(i), 2);
                 if (battle->unitArray.At(2)) {
-                    int leader = (int)battle->unitArray.At(2)->actor;
+                    int leader = (Addr)battle->unitArray.At(2)->actor;
                     unit = battle->unitArray.At(i);
                     unit->actor->leader = (Actor *)leader;
                 }
             } else if (i == 1) {
                 BattleUnit_SetMaster(battle->unitArray.At(i), 3);
                 if (battle->unitArray.At(3)) {
-                    int leader = (int)battle->unitArray.At(3)->actor;
+                    int leader = (Addr)battle->unitArray.At(3)->actor;
                     unit = battle->unitArray.At(i);
                     unit->actor->leader = (Actor *)leader;
                 }
@@ -1997,7 +1998,7 @@ void Battle_StartResult(Battle *battle)
 
 void Battle_StartFromField(Actor *actor, Actor *actor2, int side, int kind, int flags, int turnLimit, float angle)
 {
-    Field_StartBattle((int)actor, (int)actor2, side, kind, angle);
+    Field_StartBattle((Addr)actor, (Addr)actor2, side, kind, angle);
     BattleStart_SetFlags(flags);
     BattleStart_SetParam(turnLimit);
     GameState_Set(0);
@@ -2025,7 +2026,7 @@ void BattleEvent_UpdateDisplay(BattleUnit *unit, bool submit)
         ((EventActor *)unit->actor)->Draw();
         if (submit && BattleUnit_HasShadow(unit->state, unit->kind)) {
             RenderQueue_Select(1);
-            int actor = (int)unit->actor;
+            int actor = (Addr)unit->actor;
             DrawCommand *cmd = (DrawCommand *)*g_RenderQueue;
             cmd->op = 27;
             cmd->callback = (void (*)(int))BattleUnit_DrawShadow;

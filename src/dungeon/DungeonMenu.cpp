@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/dungeon_menu.h"
 #include "game/actor_actions.h"
 #include "game/actor_funcs.h"
@@ -162,9 +163,9 @@ void DungeonMenu_SetupMob(DungeonMenu *dungeonMenu)
             Mob_SetPartImage(dungeonMenu->mob->layout, part, 0, images[i]);
         }
     }
-    LayoutMob_ShowPartNamed(dungeonMenu->mob, (int)"mp", 0);
-    LayoutMob_ShowPartNamed(dungeonMenu->mob, (int)"stock", 0);
-    LayoutMob_ShowPartNamed(dungeonMenu->mob, (int)"list_no_00", 0);
+    LayoutMob_ShowPartNamed(dungeonMenu->mob, (Addr) "mp", 0);
+    LayoutMob_ShowPartNamed(dungeonMenu->mob, (Addr) "stock", 0);
+    LayoutMob_ShowPartNamed(dungeonMenu->mob, (Addr) "list_no_00", 0);
     Task_AddChild(g_RootTask, (Task *)dungeonMenu);
     Task_SetPriority((Task *)dungeonMenu, 7);
     Task_SetEnabled((Task *)dungeonMenu, 0);
@@ -330,10 +331,10 @@ int DungeonMenu_CanUseSkill(DungeonMenu *dungeonMenu, int row)
         selected = row;
     int blocked = 1;
     skill = (void *)Master_GetEquipSkill((Actor *)actor, selected, 1);
-    if (DungeonMenu_IsSkillBlocked(dungeonMenu, (int)skill) == blocked)
+    if (DungeonMenu_IsSkillBlocked(dungeonMenu, (Addr)skill) == blocked)
         return 0;
-    effectOp = SkillData_Get0E((int)skill);
-    target = SkillData_Get0C((int)skill);
+    effectOp = SkillData_Get0E((Addr)skill);
+    target = SkillData_Get0C((Addr)skill);
     return DungeonMenu_CanApplyEffect(dungeonMenu, effectOp, target);
 }
 
@@ -655,16 +656,16 @@ void DungeonMenu_UpdateSkillList(DungeonMenu *dungeonMenu)
         if (dungeonMenu->mob->flags & MOB_ENDED) {
             Actor *actor = Actor_FindByKind(ACTOR_KIND_PLAYER);
             void *equipSkill = (void *)Master_GetEquipSkill(actor, dungeonMenu->skillRow, 1);
-            int cost = Skill_GetMpCost((int)equipSkill, actor, 0);
+            int cost = Skill_GetMpCost((Addr)equipSkill, actor, 0);
             if (!(Chara_GetMp(actor) < cost) && actor) {
                 Chara_AddMp(actor, -cost);
-                actor->usedSkill = (int)equipSkill;
+                actor->usedSkill = (Addr)equipSkill;
                 actor->skillCost = cost;
                 if (actor->partner)
-                    actor->partner->usedSkill = (int)equipSkill;
+                    actor->partner->usedSkill = (Addr)equipSkill;
                 void *motionSet = actor->motionSet;
                 int frames =
-                    (int)(MotionSet_GetLength((MotionSet *)motionSet, -1, SkillData_Get18((int)equipSkill)) * 0.5f);
+                    (int)(MotionSet_GetLength((MotionSet *)motionSet, -1, SkillData_Get18((Addr)equipSkill)) * 0.5f);
                 if (frames == 0)
                     frames = 45;
                 Actor_SetAction(actor, ACTION_USE_SKILL, 1);
@@ -843,7 +844,7 @@ void DungeonMenu_DrawSkillList(DungeonMenu *dungeonMenu)
         Vec2A mpPos;
         mpPos.x = 0.0f;
         mpPos.y = 0.0f;
-        LayoutMob_GetPartPosNamed(dungeonMenu->mob, (int)"mp", (Vec4 *)&mpPos);
+        LayoutMob_GetPartPosNamed(dungeonMenu->mob, (Addr) "mp", (Vec4 *)&mpPos);
         for (int i = 0; i < shownCount; i++) {
             int textColor, iconColor;
             int row = first + i;

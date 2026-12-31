@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/layout.h"
 #include "game/poem.h"
@@ -43,9 +44,9 @@ void Poem_LoadAssets(Poem *poem)
     Sound_LoadBank(g_Sound, 0xB);
     poem->effectPacks[0] = File_Load("effect/field/ef050060.efc", 0, 0, -1, 0, 0);
     yes = 1;
-    EffectSystem_AddPack((int)poem->effectPacks[0], 1, 0);
+    EffectSystem_AddPack((Addr)poem->effectPacks[0], 1, 0);
     poem->effectPacks[1] = File_Load("effect/field/ef050560.efc", 0, 0, -1, 0, 0);
-    EffectSystem_AddPack((int)poem->effectPacks[1], 1, 0);
+    EffectSystem_AddPack((Addr)poem->effectPacks[1], 1, 0);
     if (!EffectSystem_IsOpen()) {
         EffectSystem_Open();
         poem->ownsEffects = yes;

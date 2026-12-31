@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/vec.h"
 #include "game/script.h"
 #include "game/libc_funcs.h"
@@ -77,7 +78,7 @@ FORCE_INLINE void StartUvTween(Script *script, int *&a, Vec2A &from, Vec2A &to, 
     to.y = values[5];
     step.x = values[6];
     step.y = values[7];
-    Model_StartUvTween(model, (int)name, p[0], p[1], (Vec2W *)&from, (Vec2W *)&to, (Vec2W *)&step,
+    Model_StartUvTween(model, (Addr)name, p[0], p[1], (Vec2W *)&from, (Vec2W *)&to, (Vec2W *)&step,
         values[8] * DEG_TO_RAD, values[9] * DEG_TO_RAD, values[10] * DEG_TO_RAD);
     script->pc += 11;
 }
@@ -89,7 +90,7 @@ FORCE_INLINE void StartColorTween(Script *script, int *&a)
     int *name = script->pc;
     SkipStringReread(script);
     int *p = script->pc;
-    Model_StartColorTween(model, (int)name, p[0], p[1], p[2], p[3], p[4]);
+    Model_StartColorTween(model, (Addr)name, p[0], p[1], p[2], p[3], p[4]);
     script->pc += 5;
 }
 

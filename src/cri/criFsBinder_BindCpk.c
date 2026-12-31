@@ -1,3 +1,5 @@
+#include "game/addr.h"
+
 typedef long long ll;
 typedef struct { int f0, f4; ll f8; unsigned f10, f14; int f18, f1C; } A;
 typedef struct { int f0, f4; ll f8; unsigned long long f10, f18; int f20, f24, f28, f2C, f30, f34; ll f38; } O;
@@ -33,12 +35,12 @@ int criFsBinder_BindCpk(int bnd, int src, const char *path, char *work, unsigned
     a.f1C = o.f24; a.f10 = o.f10; a.f14 = o.f18;
     if (flag != 0 && o.f2C != 0) { a.f0 = o.f2C; enc = 1; a.f18 = o.f30; a.f8 = o.f38; }
     else { a.f0 = o.f0; a.f18 = o.f20; a.f8 = o.f8; enc = 0; }
-    p = (char *)(((int)b->f3C->f1F8 + 31) & ~31);
+    p = (char *)(((Addr)b->f3C->f1F8 + 31) & ~31);
     func_08970240(src, path, &a, x, p, 0x100);
     q = p + strlen(p) + 1;
     k = b->f3C;
     k->f1E0 = p;
-    q = (char *)(((int)q + 31) & ~31);
+    q = (char *)(((Addr)q + 31) & ~31);
     w = work + 0x338;
     if (w < q) w = q;
     k->a = a;

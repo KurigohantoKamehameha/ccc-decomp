@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/load_wait_state_funcs.h"
 #include "game/new_size.h"
 #include "game/unsized.h"
@@ -230,6 +231,6 @@ void GameFlow_InitOnOpenedStub(void)
 void GameFlow_Init(void)
 {
     GameFlow_SetState((int (*)(void))GameFlow_New);
-    GameFlow_SetOnClose((GameFlow *)GameFlow_Get(), (int)GameFlow_InitOnCloseStub);
-    GameFlow_SetOnOpened((GameFlow *)GameFlow_Get(), (int)GameFlow_InitOnOpenedStub);
+    GameFlow_SetOnClose((GameFlow *)GameFlow_Get(), (Addr)GameFlow_InitOnCloseStub);
+    GameFlow_SetOnOpened((GameFlow *)GameFlow_Get(), (Addr)GameFlow_InitOnOpenedStub);
 }

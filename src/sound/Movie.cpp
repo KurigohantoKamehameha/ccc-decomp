@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/frame_funcs.h"
 #include "game/game_flow_funcs.h"
@@ -272,14 +273,14 @@ int Movie_DecodeLoop(
 {
     int ret = 0;
     while (MovieRing_IsFull((MovieRing *)movieRing) != 1) {
-        ret = Movie_CheckEndFlag((int)sync);
+        ret = Movie_CheckEndFlag((Addr)sync);
         if (ret)
             goto fail;
         sceKernelDelayThreadCB(1000);
     }
     for (;;) {
         if (g_MovieBuffered != 1) {
-            g_MovieBuffered = Movie_CheckBuffered((int *)movieTime, (int)movieRing, (int)sync);
+            g_MovieBuffered = Movie_CheckBuffered((int *)movieTime, (Addr)movieRing, (Addr)sync);
         } else if (skip) {
             sceMpegAvcDecodeFlush(mpeg);
             Movie_RaiseAllFlags(sync);
@@ -296,7 +297,7 @@ int Movie_DecodeLoop(
             sceMpegRingbufferAvailableSize(mpegRing) == RING_PACKETS) {
             MovieSync_SetFlag((MovieSync *)sync, MOVIE_FLAG_STREAM_END);
             for (;;) {
-                ret = Movie_StopVideo((unsigned int)mpeg, (unsigned int *)movieTime);
+                ret = Movie_StopVideo((UAddr)mpeg, (unsigned int *)movieTime);
                 if (ret < 0)
                     goto fail;
                 if (ret == 0)
@@ -304,11 +305,11 @@ int Movie_DecodeLoop(
                 MovieSync_WaitVblank(sync);
             }
         }
-        ret = Movie_CheckEndFlag((int)sync);
+        ret = Movie_CheckEndFlag((Addr)sync);
         if (ret)
             goto fail;
         if (g_MovieHasAudio == 1) {
-            ret = Movie_DecodeAudio((unsigned int)mpeg, (int)streams, (int)movieTime, g_MovieAudioFirst);
+            ret = Movie_DecodeAudio((UAddr)mpeg, (Addr)streams, (Addr)movieTime, g_MovieAudioFirst);
             if (ret >= 0)
                 g_MovieAudioFirst = 0;
             else if (ret != MPEG_ERROR_NO_DATA)
@@ -474,7 +475,7 @@ int Movie_Init(const char *name)
     if (!(g_MovieFile = func_0897E9C8(0, path, D_08A1D298)))
         goto fail;
     g_MovieInitFlags |= MOVIE_INIT_FILE;
-    if (Movie_QueryStream(&g_MovieMpeg, (int)&D_08ADFD40, &streamSize, &streamOffset))
+    if (Movie_QueryStream(&g_MovieMpeg, (Addr)&D_08ADFD40, &streamSize, &streamOffset))
         goto fail;
     if (!(g_MovieStreams[0] = sceMpegRegistStream(&g_MovieMpeg, 0, 0)))
         goto fail;
@@ -508,25 +509,25 @@ int Movie_Init(const char *name)
     movieVideo = g_MovieVideo = (MovieVideo *)Heap_NewOrFail(Heap_Get(HEAP_GAME), 0x40, 2, 0x10, HEAP_FILE, 0x9D);
     if (!movieVideo)
         goto fail;
-    if (Movie_InitFrameBuffer((MovieVideo *)movieVideo, &g_MovieMpeg, 4, g_MovieAvcMode.pixelMode, (int)g_MovieSync) <
+    if (Movie_InitFrameBuffer((MovieVideo *)movieVideo, &g_MovieMpeg, 4, g_MovieAvcMode.pixelMode, (Addr)g_MovieSync) <
         0)
         goto fail;
     if (g_MovieHasAudio == 1) {
         audio = g_MovieAudio = (MovieAudio *)Heap_NewOrFail(Heap_Get(HEAP_GAME), 0x28, 2, 0x10, HEAP_FILE, 0x9D);
         if (!audio)
             goto fail;
-        if (MovieAudio_Init((MovieAudio *)audio, outSize, 4, (int)g_MovieSync) < 0)
+        if (MovieAudio_Init((MovieAudio *)audio, outSize, 4, (Addr)g_MovieSync) < 0)
             goto fail;
     }
     ring = g_MovieRing = (MovieRing *)Heap_NewOrFail(Heap_Get(HEAP_GAME), 0x10, 2, 0x10, HEAP_FILE, 0x9D);
     if (!ring)
         goto fail;
-    if (MovieRing_Setup((MovieRing *)ring, (int)&g_MovieMpegRing, (int)g_MovieSync) < 0)
+    if (MovieRing_Setup((MovieRing *)ring, (Addr)&g_MovieMpegRing, (Addr)g_MovieSync) < 0)
         goto fail;
     movieTime = g_MovieTime = (MovieTime *)Heap_NewOrFail(Heap_Get(HEAP_GAME), 0x20, 2, 0x10, HEAP_FILE, 0x9D);
     if (!movieTime)
         goto fail;
-    if (MovieTime_Init((MovieTime *)movieTime, (int)g_MovieVideo, (int)g_MovieAudio, 6) < 0)
+    if (MovieTime_Init((MovieTime *)movieTime, (Addr)g_MovieVideo, (Addr)g_MovieAudio, 6) < 0)
         goto fail;
     CreateThreads();
     if (func_0897EACC((void *)g_MovieFile, streamOffset, 0) < D_08A1D230)
@@ -558,11 +559,11 @@ int Movie_DecodeAudio(unsigned int mpeg, int stream, int time, int isFirst)
     if (result == 0) {
         result = 1;
     } else {
-        result = sceMpegGetAtracAu(mpeg, (unsigned int)((MovieStreamPair *)stream)->audioStream,
-            (unsigned int)((MovieStreamPair *)stream)->audioAu, attr);
+        result = sceMpegGetAtracAu(
+            mpeg, (UAddr)((MovieStreamPair *)stream)->audioStream, (UAddr)((MovieStreamPair *)stream)->audioAu, attr);
         if (result == 0) {
             MovieAudio_GetWriteBuffer((void *)((MovieTime *)time)->audio, &buffer);
-            result = sceMpegAtracDecode(mpeg, (unsigned int)((MovieStreamPair *)stream)->audioAu, buffer, isFirst);
+            result = sceMpegAtracDecode(mpeg, (UAddr)((MovieStreamPair *)stream)->audioAu, buffer, isFirst);
             if (result == 0) {
                 MovieAudio_SetTime(((MovieTime *)time)->audio, ((MovieStreamPair *)stream)->audioAu->pts);
                 result = 0;
@@ -845,7 +846,7 @@ int Movie_FillRing(int argc, MovieRing **argp)
                 MovieRing_ReportBadRead(movieRing);
                 size = 0;
             }
-            pos += (int)((Packet *)0 + size);
+            pos += (Addr)((Packet *)0 + size);
             size = movieRing->streamSize;
         } else {
             size = movieRing->streamSize;
@@ -873,7 +874,7 @@ void Movie_StartDemo(void *owner)
         int demoId = g_GameState.demoId;
         memset(buf, 0, sizeof(buf));
         sprintf(buf, "movie/demo%02d.pmf", demoId);
-        Movie_Play((int)buf);
+        Movie_Play((Addr)buf);
         GameFlow_RequestNext((GameFlow *)GameFlow_Get());
         ((O *)owner)->done = 1;
     }

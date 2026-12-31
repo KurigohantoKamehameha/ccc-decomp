@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/battle_mem_funcs.h"
 #include "game/battle_mem_globals.h"
 #include "game/mem_funcs.h"
@@ -65,7 +66,7 @@ inline unsigned int BattleMem_Take(BattleMem *pool, unsigned int size)
     unsigned int end = pool->used + size;
     if (end >= pool->size)
         return 0;
-    unsigned int address = (unsigned int)pool->data + pool->used;
+    unsigned int address = (UAddr)pool->data + pool->used;
     pool->used = end;
     return address;
 }

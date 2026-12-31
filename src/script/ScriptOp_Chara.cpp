@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/script_context.h"
 #include "game/angle_funcs.h"
 #include "game/mat4_funcs.h"
@@ -127,7 +128,7 @@ FORCE_INLINE void FindActorByKind(Script *script, int *pc, int *&operand)
     script->pc = Script_ReadOpOperand(script, pc, &operand);
     int kind = *operand;
     Actor *actor = Actor_FindByKind(kind);
-    SetResult(script, (int)actor);
+    SetResult(script, (Addr)actor);
 }
 
 FORCE_INLINE void SetFoundActorFlags(Script *script, int *pc, int *&address, int *&flags)
@@ -981,7 +982,7 @@ FORCE_INLINE void SetHair(Script *script, int *pc, int *&hair, int *&show)
 FORCE_INLINE void IsPartyDown(Script *script)
 {
     Actor *actor = (Actor *)Party_IsDown();
-    SetResult(script, (int)actor);
+    SetResult(script, (Addr)actor);
     script->pc += 1;
 }
 
@@ -1611,7 +1612,7 @@ FORCE_INLINE void RespawnEnemy(Script *script, int *pc)
     if (actor && (actor->flags & ACTOR_WAITING_RESPAWN) && actor->respawnEvent != -1) {
         actor->respawnTime = 0;
         Pos3W soundPosition;
-        Sound_PlaySeAt(0x3F, (int)Vec3_CopyIfSet(&soundPosition, &actor->spawnPos.x), 5.0f, 24.0f, 1.0f, 0.0f);
+        Sound_PlaySeAt(0x3F, (Addr)Vec3_CopyIfSet(&soundPosition, &actor->spawnPos.x), 5.0f, 24.0f, 1.0f, 0.0f);
         Actor_SetPosVec(actor, &actor->spawnPos.x);
         Actor_SetAiState(actor, 0);
         ActorMgr_Link(actor);
@@ -2127,13 +2128,13 @@ int *ScriptOp_Chara(Script *script)
     switch ((pc[0] >> 8) & 0xFF) {
     case 0: {
         Actor *act = Actor_FindByNameOrId((const char *)(pc + 1));
-        SetResult(script, (int)act);
+        SetResult(script, (Addr)act);
         SkipOpAndName(script);
         break;
     }
     case 1: {
         Actor *act = Actor_FindTargetableByName((const char *)(pc + 1));
-        SetResult(script, (int)act);
+        SetResult(script, (Addr)act);
         SkipOpAndName(script);
         break;
     }
@@ -2154,7 +2155,7 @@ int *ScriptOp_Chara(Script *script)
         break;
     case 14: {
         Actor *act = Actor_FindByName((const char *)(pc + 1));
-        SetResult(script, (int)act);
+        SetResult(script, (Addr)act);
         SkipOpAndName(script);
         break;
     }
@@ -2195,14 +2196,14 @@ int *ScriptOp_Chara(Script *script)
         int servantIndex = CharaParam_FindIndex(servantId);
         if (playerId != -1) {
             cur = Chara_LoadModel(
-                *a, *a * 2, playerId, -1, playerIndex, 1, (int)playerParam, 1, 1, outfit, 1, 0, 0, 0, 0);
+                *a, *a * 2, playerId, -1, playerIndex, 1, (Addr)playerParam, 1, 1, outfit, 1, 0, 0, 0, 0);
             if (cur)
                 PlaceSpawnedPlayer(cur, a, b);
         }
         if (servantId == -1)
             break;
         Actor *servant = Chara_LoadModel(
-            *a, *a * 2 + 1, servantId, -1, servantIndex, 1, (int)servantParam, 1, 1, costume, 1, 0, 0, 0, 0);
+            *a, *a * 2 + 1, servantId, -1, servantIndex, 1, (Addr)servantParam, 1, 1, costume, 1, 0, 0, 0, 0);
         if (servant)
             PlaceSpawnedServant(servant, cur, servantId);
         break;

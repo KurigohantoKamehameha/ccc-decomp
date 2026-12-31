@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/effect.h"
 #include "game/effect_context_funcs.h"
 #include "game/effect_funcs.h"
@@ -185,7 +186,7 @@ void Effect_ResetTransform(Effect *effect)
 
 int Effect_ClearTracks(Effect *effect)
 {
-    int result = (int)sceVfpuMemset((unsigned char *)effect->trackIds, -1, sizeof(effect->trackIds));
+    int result = (Addr)sceVfpuMemset((unsigned char *)effect->trackIds, -1, sizeof(effect->trackIds));
     effect->trackCount = 0;
     effect->lights = 0;
     return result;
@@ -310,7 +311,7 @@ void Effect_Update(Effect *effect, float dt)
                 if (effect->flags & EFFECT_ENDING) {
                     track->flags |= EFFECT_TRACK_ENDING;
                 }
-                if (EffectTrack_Update((EffectTrackView *)track, (unsigned int)effect->time, (int)effect->data, dt)) {
+                if (EffectTrack_Update((EffectTrackView *)track, (unsigned int)effect->time, (Addr)effect->data, dt)) {
                     active++;
                 }
             }
@@ -336,7 +337,7 @@ void Effect_Draw(Effect *effect)
         ok = (*(int (**)(Effect *, int))&effect->drawCallback)(effect, effect->drawArg);
     if (ok && (effect->flags & EFFECT_VISIBLE) && effect->trackCount) {
         int i = 0;
-        int status = (int)sceGuGetAllStatus();
+        int status = (Addr)sceGuGetAllStatus();
         sceGuSetStatus(GU_ALPHA_TEST, 1);
         sceGuAlphaFunc(GU_GREATER_EQUAL, 0, 0xFF);
         sceGuSetStatus(GU_DEPTH_TEST, 1);
@@ -395,7 +396,7 @@ void Effect_Delete(Effect *effect)
         effect->boneFlags = 0;
         effect->callbackFlags = 0;
     }
-    EffectLists_Delete((int)effect);
+    EffectLists_Delete((Addr)effect);
 }
 
 void Effect_RequestEnd(Effect *effect)
@@ -423,7 +424,7 @@ void Effect_CreateTracks(Effect *effect)
     i = 0;
     while (entry->id != KEY_FRAME_END) {
         if (i < 0x20) {
-            int trackId = EffectTrackPool_New((int)effect->data, (int)entry);
+            int trackId = EffectTrackPool_New((Addr)effect->data, (Addr)entry);
             if (trackId >= 0) {
                 effect->trackIds[i] = trackId;
                 effect->trackCount++;

@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/field_map.h"
 #include "game/area_funcs.h"
@@ -79,8 +80,8 @@ void FieldMap_ReleasePak(FieldMap *map)
 {
     char path[256];
     sprintf(path, s_pack_field_map_03d_pak, map->mapId);
-    Pak_ReleaseByName((int)path);
-    Pak_Release((int)(path));
+    Pak_ReleaseByName((Addr)path);
+    Pak_Release((Addr)(path));
 }
 
 void FieldMap_Release(FieldMap *map)
@@ -346,17 +347,16 @@ FORCE_INLINE void LoadColorAnim(FieldMap *map, char *filePath, int modelCount)
 {
     BgFieldModel *model = &map->models[modelCount - 1];
     ColorAnim_LoadAtHeapEnd((ColorAnim *)&model->colorAnim, filePath);
-    Model_SetColorAnim(&model->model, (int)(&model->colorAnim));
+    Model_SetColorAnim(&model->model, (Addr)(&model->colorAnim));
 }
 
 FORCE_INLINE void LoadFieldModel(FieldMap *map, char *filePath, int idValue, int modelCount, int i)
 {
     BgFieldModel *model = &map->models[modelCount];
     if (modelCount == 0)
-        Model_Load(
-            (unsigned int *)(&model->model), (unsigned int)filePath, MODEL_OWN_TEXTURES | MODEL_ONE_LIST_FIELD, 0);
+        Model_Load((unsigned int *)(&model->model), (UAddr)filePath, MODEL_OWN_TEXTURES | MODEL_ONE_LIST_FIELD, 0);
     else
-        Model_Load((unsigned int *)(&model->model), (unsigned int)filePath, MODEL_OWN_TEXTURES, 0);
+        Model_Load((unsigned int *)(&model->model), (UAddr)filePath, MODEL_OWN_TEXTURES, 0);
     if (idValue == 0xAC && i == 0)
         Model_ShowMesh(&model->model, s_floor00Shape, 0);
     Model_SetScale(&model->model, 0.1f);

@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/tex_ref.h"
 #include "game/frame_globals.h"
 #include "game/mem_funcs.h"
@@ -41,7 +42,7 @@ void TexRef_QueueClut(TexRef *texRef)
             *(int *)*g_RenderQueue = 0;
             blocks = TexRef_GetClutBlocks(texRef);
             cmd = (int *)*g_RenderQueue;
-            colors = (int)texRef->texture->palette->colors;
+            colors = (Addr)texRef->texture->palette->colors;
             cmd[0] = QUEUE_CLUT_LOAD;
             cmd[1] = blocks;
             cmd[2] = colors;
@@ -95,7 +96,7 @@ void TexRef_QueueImage(TexRef *texRef, int arg1)
     if ((texRef->flags & TEX_REF_TEXTURE) && !(texRef->texture->image->flags & TEX_IMAGE_TILED)) {
         QueueTexMode(texRef->texture->image->format, 0, 0, texRef->texture->image->swizzled);
         QueueTexImage(0, texRef->texture->image->width, texRef->texture->image->height,
-            texRef->texture->image->bufferWidth, (int)texRef->texture->image->data);
+            texRef->texture->image->bufferWidth, (Addr)texRef->texture->image->data);
         if ((unsigned)texRef->texture->image->format == GU_FORMAT_CLUT4 ||
             (unsigned)texRef->texture->image->format == GU_FORMAT_CLUT8 ||
             (unsigned)texRef->texture->image->format == GU_FORMAT_CLUT16 ||
@@ -120,7 +121,7 @@ void TexRef_BindImage(TexRef *texRef, int arg1)
                 texRef->texture->image->bufferWidth, texRef->texture->image->data);
         }
     } else if (texRef->flags & TEX_REF_SCREEN) {
-        int vram = (int)sceGeEdramGetAddr();
+        int vram = (Addr)sceGeEdramGetAddr();
         int off = (((*(int *)&g_FrameIndex) % 2) ^ 1) * VRAM_FRAME1;
         int texturePtr = vram + off;
         sceGuTexMode(GU_FORMAT_5551, 0, 0, 0);
@@ -136,7 +137,7 @@ unsigned int *TexRef_WriteImageCmds(TexRef *texRef, unsigned int *cursor, int un
     *cursor++ = texRef->texture->image->swizzled | 0xC2000000;
     *cursor++ = 0xC3000000 | (((texRef->texture->image->format >> 8) & 1) << 8) | texRef->texture->image->format;
     int hb = __builtin_allegrex_clz(texRef->texture->image->height);
-    unsigned int dataAddr = (unsigned int)texRef->texture->image->data;
+    unsigned int dataAddr = (UAddr)texRef->texture->image->data;
     int wb = __builtin_allegrex_clz(texRef->texture->image->width);
     int logWidth = 31 - wb;
     int logHeight = 31 - hb;
@@ -157,7 +158,7 @@ unsigned int *TexRef_WriteClutCmds(TexRef *texRef, unsigned int *cursor)
         unsigned int blocks, colors;
         *cursor++ = texRef->texture->palette->format | 0xC500FF00;
         blocks = TexRef_GetClutBlocks(texRef);
-        colors = (unsigned int)texRef->texture->palette->colors;
+        colors = (UAddr)texRef->texture->palette->colors;
         *cursor++ = 0xB1000000 | ((colors >> 24) & 0xF) << 16;
         *cursor++ = 0xB0000000 | (colors & 0xFFFFFF);
         *cursor++ = 0xC4000000 | blocks;

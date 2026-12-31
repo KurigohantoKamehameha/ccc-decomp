@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/mode_select.h"
 #include "game/chunk_funcs.h"
@@ -47,7 +48,7 @@ void ModeSelect_Open(void)
     if (g_ModeSelect != 0) {
         return;
     }
-    int result = (int)Mem_New(0x200);
+    int result = (Addr)Mem_New(0x200);
     if (result == 0) {
         return;
     }
@@ -82,7 +83,7 @@ void ModeSelect_LoadAssets(ModeSelect *select)
     position[2] = 0.0f;
     select->state = 0;
 
-    FileBuf_Load(&select->text, (int)s_interface_modeselect_modeselect_bin);
+    FileBuf_Load(&select->text, (Addr)s_interface_modeselect_modeselect_bin);
     TexBank_Load((char *)s_interface_modeselect_modeselect_txb, 0x105, 0);
     LayoutRes_Load(s_interface_modeselect_modeselect_00_dat, 0x4B, (int)1);
     int pack = 0x22;
@@ -199,7 +200,7 @@ void ModeSelect_Dtor(ModeSelect *select, int flags)
         ModeSelect_Unload(select);
         g_ModeSelect = 0;
         PopupDialog_Dtor(&select->dialog, 2);
-        FileBuf_Dtor((int)&select->text, 2);
+        FileBuf_Dtor((Addr)&select->text, 2);
         Layout_Dtor(&select->indicator, 2);
         Task_Dtor((Task *)select, 0);
         if (flags & 1)

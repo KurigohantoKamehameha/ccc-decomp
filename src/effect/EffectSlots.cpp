@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/actor_funcs.h"
 #include "game/effect.h"
@@ -23,9 +24,9 @@ EffectSlot *EffectSlots_Find(Effect *effect)
 {
     EffectSlot *slot = g_EffectSlots;
     for (int i = 0; i < 36; i++, slot++) {
-        if ((int)slot->effect == 0)
+        if ((Addr)slot->effect == 0)
             continue;
-        if ((int)slot->effect == (int)effect)
+        if ((Addr)slot->effect == (Addr)effect)
             return slot;
     }
     return 0;
@@ -152,7 +153,7 @@ int EffectSlots_IsEventEffect(void *effect)
 
 int EffectSlots_Spawn(void *arg)
 {
-    void *key = EffectSystem_Create((int)arg, 1);
+    void *key = EffectSystem_Create((Addr)arg, 1);
     int result = -1;
     int i;
     EffectSlot *slot;
@@ -239,7 +240,7 @@ void EffectSlots_DeleteByTarget(int target)
     int i;
     EffectSlot *slot;
     for (i = 0, slot = g_EffectSlots; i < 36; i++, slot++) {
-        if (slot->effect && ((int)slot->effect->target) == target) {
+        if (slot->effect && ((Addr)slot->effect->target) == target) {
             Effect_Delete(slot->effect);
             *slot = EffectSlot();
         }
@@ -311,7 +312,7 @@ Effect *EffectSlots_GetByActor(const char *name, int nth)
 {
     int count = 0;
     Effect *effect = 0;
-    int actor = (int)Actor_FindByName(name);
+    int actor = (Addr)Actor_FindByName(name);
     int i;
     for (i = 0; i < 0x24; i++) {
         if (g_EffectSlots[i].effect && g_EffectSlots[i].effect->target == (void *)actor) {

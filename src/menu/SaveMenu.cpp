@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/force_inline.h"
@@ -173,7 +174,7 @@ void SaveMenu_Dtor(SaveMenu *menu, int flags)
         GameFlagGuard_Dtor(menu->flagGuard, 2);
         PopupDialog_Dtor(&menu->dialog, 2);
         SaveMenuState_Dtor(&menu->state, 2);
-        FileBuf_Dtor((int)&menu->text, 2);
+        FileBuf_Dtor((Addr)&menu->text, 2);
         FadeRect_Dtor(&menu->fade, 2);
         Layout_Dtor(&menu->indicator, 2);
         Layout_Delete(&menu->layout, 2);
@@ -234,10 +235,11 @@ void SaveMenu_LoadAssets(SaveMenu *menu)
         break;
     }
     case 1:
-        if (!FileRef_Load((int)s_interface_save_msg_bin, (FileRef *)&g_SaveMenuText.data, (int)&g_SaveMenuText.size)) {
+        if (!FileRef_Load(
+                (Addr)s_interface_save_msg_bin, (FileRef *)&g_SaveMenuText.data, (Addr)&g_SaveMenuText.size)) {
             SaveMenu_SetState(&menu->state, SaveMenu_Unload_method, 0);
         } else {
-            FileRef_Set((PopupDialog *)((AssetBuffer *)&menu->text), (int)g_SaveMenuText.data, g_SaveMenuText.size);
+            FileRef_Set((PopupDialog *)((AssetBuffer *)&menu->text), (Addr)g_SaveMenuText.data, g_SaveMenuText.size);
             SaveMenu_SetState(&menu->state, SaveMenu_UpdateOpen_method, 0);
         }
         break;
@@ -299,7 +301,7 @@ void SaveMenu_Unload(SaveMenu *menu)
 
 void SaveMenu_ReleasePack(SaveMenu *menu)
 {
-    Pak_Release((int)(&s_pack_savemenu_pak));
+    Pak_Release((Addr)(&s_pack_savemenu_pak));
     SaveMenu_SetState(&menu->state, SaveMenu_Finish_method, 0);
 }
 

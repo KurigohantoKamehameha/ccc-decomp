@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/motion_pak.h"
 #include "game/chara_model_pak_globals.h"
 #include "game/field_model_globals.h"
@@ -36,7 +37,7 @@ inline Motion *NewPool(int c)
 {
     Motion *motion = 0;
     int n;
-    int p = (int)New((n = c) * sizeof(Motion) + g_ArrayHeaderSize);
+    int p = (Addr)New((n = c) * sizeof(Motion) + g_ArrayHeaderSize);
     if (p) {
         int zd = g_ArrayHeaderSize;
         motion = (Motion *)func_0898854C((char *)(p + zd), n, sizeof(Motion), (void *(*)(void *))Motion_Ctor, 0);
@@ -100,7 +101,7 @@ void MotionPak_Relocate(MotionPak *motionPak)
     if (motionPak == 0)
         return;
     for (i = 0; i < motionPak->count; i++) {
-        int data = (int)PackFile_GetData((ObjFilePack *)motionPak->file, i);
+        int data = (Addr)PackFile_GetData((ObjFilePack *)motionPak->file, i);
         if (data) {
             Motion *motion;
             ((Motion *)motionPak->motions)[i].data = (void *)data;
@@ -120,8 +121,8 @@ MotionPak *MotionPak_AddRef(MotionPak *motionPak)
 
 int MotionPak_ArrayNew(int p0)
 {
-    int r0 = (int)Heap_Get(HEAP_GAME);
-    int r1 = (int)Heap_NewOrFail(
+    int r0 = (Addr)Heap_Get(HEAP_GAME);
+    int r1 = (Addr)Heap_NewOrFail(
         (void *)r0, p0, 0x24, 0x10, (const char *)("p:/Game2/Fate/Fate//IePSPlib/System/IePSPMemory.h"), 0x9D);
     return r1;
 }

@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/color.h"
 #include "game/edram_funcs.h"
@@ -56,7 +57,7 @@ void Gfx_PushScissorRect(float dx, float dy, float height, float width, int laye
 void Gfx_PushScreenScissor(void *layer, void *priority)
 {
     // Original bug: height comes before width, so this leaves only 272 of the 480 columns.
-    Gfx_PushScissorRect(0.0f, 0.0f, 480.0f, 272.0f, (int)layer, (int)priority);
+    Gfx_PushScissorRect(0.0f, 0.0f, 480.0f, 272.0f, (Addr)layer, (Addr)priority);
 }
 
 void Gfx_OnVblank(void)
@@ -320,7 +321,7 @@ void *Gfx_UseTexture(unsigned int id)
     if (!texRef)
         return 0;
     TexRef_BindImage((TexRef *)texRef, id);
-    g_CurrentTexture = (int)texRef;
+    g_CurrentTexture = (Addr)texRef;
     g_CurrentTextureId = id;
     return texRef;
 }

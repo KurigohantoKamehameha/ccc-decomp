@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/key_anim_funcs.h"
 #include "game/particle_globals.h"
 #include "game/random_funcs.h"
@@ -16,8 +17,8 @@ void RotAnim_Interpolate(RotKeyAnim *rotKeyAnim, Vec3 *out, void *keys, unsigned
         Vfpu_Vec3Lerp(out, &((VecKey *)key)[0].value, &((VecKey *)key)[1].value, ratio);
     } else if (curve == KEY_CURVE_SPLINE) {
         VecKey *k0, *k1, *k2, *k3;
-        KeyAnim_GetSplineKeys((int)((void *)rotKeyAnim), (unsigned int)keys, stride, (unsigned int *)&k0,
-            (unsigned int *)&k1, (unsigned int *)&k2, (unsigned int *)&k3);
+        KeyAnim_GetSplineKeys((Addr)((void *)rotKeyAnim), (UAddr)keys, stride, (unsigned int *)&k0, (unsigned int *)&k1,
+            (unsigned int *)&k2, (unsigned int *)&k3);
         sceVfpuVector3Hermite((void *)out, &k0->value, &k1->value, &k2->value, &k3->value, ratio);
     }
 }

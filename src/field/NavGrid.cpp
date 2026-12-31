@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/dispatch.h"
 #include "game/nav_grid.h"
 #include "game/file_buffer_funcs.h"
@@ -25,10 +26,10 @@ void *NavGrid_Load(char *name)
         return 0;
     if (!(grid->flags & NAV_GRID_RELOCATED)) {
         int i;
-        grid->cells = grid->cells ? (int *)((char *)grid->cells + (int)&grid->cells) : 0;
-        grid->routes = grid->routes ? (short **)((char *)grid->routes + (int)&grid->routes) : 0;
+        grid->cells = grid->cells ? (int *)((char *)grid->cells + (Addr)&grid->cells) : 0;
+        grid->routes = grid->routes ? (short **)((char *)grid->routes + (Addr)&grid->routes) : 0;
         for (i = 0; i < grid->cellCount; i++) {
-            grid->routes[i] = grid->routes[i] ? (short *)((char *)grid->routes[i] + (int)&grid->routes[i]) : 0;
+            grid->routes[i] = grid->routes[i] ? (short *)((char *)grid->routes[i] + (Addr)&grid->routes[i]) : 0;
         }
         grid->flags |= NAV_GRID_RELOCATED;
     }

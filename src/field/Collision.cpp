@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/collision.h"
 #include "game/collision_data_funcs.h"
 #include "game/collision_funcs.h"
@@ -35,7 +36,7 @@ void *Collision_RayCast(Collision *collision, Vec3WA *a, Vec3WA *b, int mask, Ve
     if (!(shape->flags & COLLISION_ENABLED))
         return 0;
     if (shape->flags & COLLISION_HAS_MATRIX) {
-        hitTri = CollisionData_RayCast((CollisionMesh *)shape->data, a, b, mask, (int)shape->useGrid, &hit, &normal,
+        hitTri = CollisionData_RayCast((CollisionMesh *)shape->data, a, b, mask, (Addr)shape->useGrid, &hit, &normal,
             (int *)attr, (Mat4 *)((int *)&shape->matrix));
         if (hitTri) {
             if (!(best.w <= hit.w))
@@ -47,7 +48,7 @@ void *Collision_RayCast(Collision *collision, Vec3WA *a, Vec3WA *b, int mask, Ve
         }
     } else {
         hitTri = CollisionData_RayCast(
-            (CollisionMesh *)shape->data, a, b, mask, (int)shape->useGrid, &hit, &normal, (int *)attr, 0);
+            (CollisionMesh *)shape->data, a, b, mask, (Addr)shape->useGrid, &hit, &normal, (int *)attr, 0);
         if (hitTri) {
             if (!(best.w <= hit.w))
                 return 0;
@@ -75,7 +76,7 @@ void *Collision_SphereCast(
     if (!shape || !(shape->flags & COLLISION_ENABLED))
         return 0;
     if (shape->flags & COLLISION_HAS_MATRIX) {
-        hitTri = CollisionData_SphereCast((CollisionMesh *)shape->data, a, mask, (int)shape->useGrid, &hit, &normal,
+        hitTri = CollisionData_SphereCast((CollisionMesh *)shape->data, a, mask, (Addr)shape->useGrid, &hit, &normal,
             (int *)count, (Mat4 *)((int *)&shape->matrix), radius);
         if (hitTri) {
             if (!(best.w <= hit.w))
@@ -87,7 +88,7 @@ void *Collision_SphereCast(
         }
     } else {
         hitTri = CollisionData_SphereCast(
-            (CollisionMesh *)shape->data, a, mask, (int)shape->useGrid, &hit, &normal, (int *)count, 0, radius);
+            (CollisionMesh *)shape->data, a, mask, (Addr)shape->useGrid, &hit, &normal, (int *)count, 0, radius);
         if (hitTri) {
             if (!(best.w <= hit.w))
                 return 0;

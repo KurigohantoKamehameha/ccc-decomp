@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/progress.h"
@@ -104,7 +105,7 @@ int Progress_Ctor(Progress *progress, unsigned int kind)
     Task_AddChild(g_RootTask, (Task *)progress);
     Task_SetPriority((Task *)progress, 7);
     Progress_SetState(&progress->state, Progress_LoadPack_method, 0);
-    return (int)progress;
+    return (Addr)progress;
 }
 
 void Progress_Dtor(Progress *progress, int flags)

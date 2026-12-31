@@ -1,9 +1,10 @@
+#include "game/addr.h"
 #include "game/libc_funcs.h"
 #include "game/sg_text_funcs.h"
 
 void *SgText_Ctor(void *text, int unused0, int unused1, int unused2)
 {
-    SgText_Clear((int)text, unused0, unused1, unused2);
+    SgText_Clear((Addr)text, unused0, unused1, unused2);
     return text;
 }
 

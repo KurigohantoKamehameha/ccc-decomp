@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/string_list.h"
 #include "game/file_funcs.h"
 #include "game/string_list_funcs.h"
@@ -5,8 +6,8 @@
 int StringList_Load(char *name)
 {
     int *r = (int *)File_Load(name, 0, 0, -1, 0, 0);
-    r[1] = (int)(r + 2);
-    return (int)r;
+    r[1] = (Addr)(r + 2);
+    return (Addr)r;
 }
 
 void StringList_Free(int ptr)

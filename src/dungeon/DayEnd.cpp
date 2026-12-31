@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/day_end.h"
 #include "game/day_end_funcs.h"
 #include "game/day_end_global_funcs.h"
@@ -65,7 +66,7 @@ void DayEnd_Dtor(DayEnd *dayEnd, int flags)
     if (dayEnd) {
         dayEnd->vtable = DayEnd_vtable;
         DayEndState_Dtor(dayEnd->state, 2);
-        Layout_Delete((Layout *)(int)(&dayEnd->layout), 2);
+        Layout_Delete((Layout *)(Addr)(&dayEnd->layout), 2);
         Task_Dtor((Task *)dayEnd, 0);
         if (flags & 1)
             Mem_Free(dayEnd);

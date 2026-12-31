@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/msg_dialog.h"
 #include "game/libc_funcs.h"
 #include "game/mem_funcs.h"
@@ -68,7 +69,7 @@ void MsgDialog_SetupParams(MsgDialog *unused, MsgDialogParam *param, MsgDialogIn
 {
     int size = sizeof(MsgDialogParam);
     memset(param, 0, sizeof(MsgDialogParam));
-    SaveData_SetSystemParams((int)g_SystemDialog, (Param *)param);
+    SaveData_SetSystemParams((Addr)g_SystemDialog, (Param *)param);
     param->size = size;
     if (info.hasMessage == 0) {
         param->mode = MSG_DIALOG_ERROR;

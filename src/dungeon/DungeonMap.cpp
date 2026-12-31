@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/file_buffer.h"
 #include "game/dungeon_map.h"
 #include "game/collision.h"
@@ -22,8 +23,8 @@ void DungeonMap_Relocate(void *mapArg)
     H *map = (H *)mapArg;
     if (!map || (map->flags & 1))
         return;
-    map->entries = map->entries ? map->entries + (int)&map->entries : 0;
-    map->cells = map->cells ? map->cells + (int)&map->cells : 0;
+    map->entries = map->entries ? map->entries + (Addr)&map->entries : 0;
+    map->cells = map->cells ? map->cells + (Addr)&map->cells : 0;
     map->flags |= 1;
 }
 

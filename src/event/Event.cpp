@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/dispatch.h"
 #include "game/event.h"
 #include "game/actor.h"
@@ -67,7 +68,7 @@ unsigned char Event_IsActive(void)
 
 int Event_Get(void)
 {
-    return (int)g_Event;
+    return (Addr)g_Event;
 }
 
 struct T;
@@ -161,7 +162,7 @@ void Event_Draw(Event *event)
 {
     Script *script = Field_GetScript();
     if (script)
-        RenderTask_DrawAll((int)script);
+        RenderTask_DrawAll((Addr)script);
     Event_DrawPictures(event);
 }
 
@@ -382,7 +383,7 @@ void Event_ReloadServant(Event *event, int kind)
         int role = -1;
         char *params = 0;
         Chara_ReleaseResources(actor, 1);
-        int charaData = (int)CharaData_Find(id);
+        int charaData = (Addr)CharaData_Find(id);
         if (charaData)
             CharaData_Free((CharacterData *)charaData);
         if (actorKind == 1) {
@@ -391,8 +392,8 @@ void Event_ReloadServant(Event *event, int kind)
             role = 1;
         }
         CharaPack_ReleaseByCharaId(id);
-        CharaPack_Spawn(group, actorKind, id, role, linkId, paramIndex, 1, (int)params, level, 0, costume, modelVariant,
-            -1, 0, 0, 1, 1, 1, 1);
+        CharaPack_Spawn(group, actorKind, id, role, linkId, paramIndex, 1, (Addr)params, level, 0, costume,
+            modelVariant, -1, 0, 0, 1, 1, 1, 1);
         actor = Actor_FindByName("servant");
         if (actor) {
             Actor_SetPosVec(actor, &pos);
@@ -441,7 +442,7 @@ void Event_ReloadServantEx(Event *event, int costume)
         int role = -1;
         char *params = 0;
         Chara_ReleaseResources(actor, 1);
-        int charaData = (int)CharaData_Find(id);
+        int charaData = (Addr)CharaData_Find(id);
         if (charaData)
             CharaData_Free((CharacterData *)charaData);
         switch (actorKind) {
@@ -458,11 +459,11 @@ void Event_ReloadServantEx(Event *event, int costume)
         if (assetFlags & 2) {
             EventRes_ReleaseServantExPak(event->res);
             CharaPack_ResetBySecondaryId(id);
-            CharaPack_Spawn(group, actorKind, id, role, linkId, paramIndex, 1, (int)params, level, 0, costume,
+            CharaPack_Spawn(group, actorKind, id, role, linkId, paramIndex, 1, (Addr)params, level, 0, costume,
                 modelVariant, -1, 0, 0, 0, 0, 0, 1);
         } else {
             CharaPack_ReleaseByCharaId(id);
-            CharaPack_Spawn(group, actorKind, id, role, linkId, paramIndex, 1, (int)params, level, 0, costume,
+            CharaPack_Spawn(group, actorKind, id, role, linkId, paramIndex, 1, (Addr)params, level, 0, costume,
                 modelVariant, -1, 0, 0, 0, 0, 0, 0);
         }
         CharaPack_SetPosition(actorKind, (const CharaPackVector *)&pos);
@@ -543,7 +544,7 @@ void Event_PlayCamera(Event *event, int index)
     void *camBank = (void *)EventRes_GetCamBank(event->res, index)->handle;
     if (!camBank)
         return;
-    int anim = (int)CamBank_Find((CamBank *)camBank, 0);
+    int anim = (Addr)CamBank_Find((CamBank *)camBank, 0);
     if (anim) {
         float zero = 0;
         Vec3WView pos(zero, zero, zero);
@@ -568,7 +569,7 @@ void Event_PlayCameraAt(Event *event, int index, Vec3W *pos, float yaw)
     void *camBank = (void *)EventRes_GetCamBank(event->res, index)->handle;
     if (!camBank)
         return;
-    int anim = (int)CamBank_Find((CamBank *)camBank, 0);
+    int anim = (Addr)CamBank_Find((CamBank *)camBank, 0);
     if (anim) {
         GameCamera *camera = g_Camera;
         int loops = 0;
@@ -717,7 +718,7 @@ int Event_HasEffectFile(Event *event, int id)
     int i;
     if (EventRes_GetCount(event->res, 4) > 0) {
         for (i = 0; i < 15; i++) {
-            if ((int)EventRes_GetEffectFile(event->res, i)->data == id) {
+            if ((Addr)EventRes_GetEffectFile(event->res, i)->data == id) {
                 found = 1;
                 break;
             }
@@ -892,7 +893,7 @@ static inline void AddLoadedPart(EventRes *eventRes, EventLoadCmd *cmd, int key)
 {
     switch (cmd->type) {
     case 0:
-        EventRes_AddModel(eventRes, (int)cmd->data, key);
+        EventRes_AddModel(eventRes, (Addr)cmd->data, key);
         break;
     case 2:
         EventRes_AddPicture(eventRes, cmd->data, key);
@@ -908,10 +909,10 @@ static inline void AddLoadedPart(EventRes *eventRes, EventLoadCmd *cmd, int key)
         break;
     case 5:
         if (g_Sound)
-            EventRes_AddSoundBank(eventRes, (int)cmd->data, key);
+            EventRes_AddSoundBank(eventRes, (Addr)cmd->data, key);
         break;
     case 6:
-        EventRes_AddCamBank(eventRes, (int)cmd->data, key);
+        EventRes_AddCamBank(eventRes, (Addr)cmd->data, key);
         break;
     case 7:
         if (eventRes->ready)
@@ -1146,7 +1147,7 @@ void Event_RestoreActors(Event *event)
             int slot = -1;
             char *params = 0;
             Chara_ReleaseResources(actor, 1);
-            int data = (int)CharaData_Find(id);
+            int data = (Addr)CharaData_Find(id);
             if (data)
                 CharaData_Free((CharacterData *)data);
             if (kind == 0) {
@@ -1169,7 +1170,7 @@ void Event_RestoreActors(Event *event)
                 variant = 4;
             bool hasAltData = CharaPack_GetAltData(id);
             CharaPack_ResetBySecondaryId(id);
-            CharaPack_Spawn(group, kind, id, slot, linkId, index, 1, (int)params, level, 0, costume, variant, -1, 0, 0,
+            CharaPack_Spawn(group, kind, id, slot, linkId, index, 1, (Addr)params, level, 0, costume, variant, -1, 0, 0,
                 hasAltData, 0, 0, isAsync);
             actor = Actor_FindById(((Q *)event)->e[i].id);
             if (actor) {

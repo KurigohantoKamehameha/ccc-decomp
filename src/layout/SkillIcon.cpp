@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/skill_icon.h"
@@ -41,7 +42,7 @@ bool SkillIcon_Create(void)
 
 int SkillIcon_Get(void)
 {
-    return (int)g_SkillIcon;
+    return (Addr)g_SkillIcon;
 }
 
 void SkillIcon_ScriptShow(SkillIcon *icon)
@@ -165,7 +166,7 @@ void SkillIcon_Dtor(SkillIcon *icon, int flags)
         Layout_Release(&icon->layout);
         LayoutRes_Unload(0x22);
         SkillIconState_Dtor(&icon->state, 2);
-        Layout_Delete((Layout *)(int)(&icon->layout), 2);
+        Layout_Delete((Layout *)(Addr)(&icon->layout), 2);
         Task_Dtor((Task *)icon, 0);
         if (flags & 1)
             Mem_Free(icon);

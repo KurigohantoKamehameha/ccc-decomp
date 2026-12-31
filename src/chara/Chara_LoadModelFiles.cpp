@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/character_data.h"
 #include "game/chara_data_flags.h"
@@ -48,9 +49,9 @@ void Chara_LoadModelFiles(CharacterData *model, int flags, int unused, int motio
         } else
             sprintf(path, s_chr_s_04d_psp_Im_2, g_CharaNames[model->id], model->variant);
         if (async)
-            Model_Load((unsigned int *)model->resource, (unsigned int)path, 0x400A, async);
+            Model_Load((unsigned int *)model->resource, (UAddr)path, 0x400A, async);
         else
-            Model_Load((unsigned int *)model->resource, (unsigned int)path, 0xA, 0);
+            Model_Load((unsigned int *)model->resource, (UAddr)path, 0xA, 0);
         int id = model->group;
         if (id != -1) {
             for (DListNode *node = g_CharaDataList.next; node != &g_CharaDataList; node = node->next) {
@@ -107,7 +108,7 @@ void Chara_LoadModelFiles(CharacterData *model, int flags, int unused, int motio
                     sprintf(path, s_effect_field_ef_s_ex_efp, base);
                 else
                     sprintf(path, s_effect_field_ef_s_efp, base);
-                model->effectPack = (int)File_Load(path, 0, 0, -1, 0, 0);
+                model->effectPack = (Addr)File_Load(path, 0, 0, -1, 0, 0);
                 if (async)
                     EffectSystem_AddPack((int)model->effectPack, 1, 1);
                 else

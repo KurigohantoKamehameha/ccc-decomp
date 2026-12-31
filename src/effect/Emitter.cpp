@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/emitter.h"
 #include "game/bone_funcs.h"
 #include "game/bone_ref_funcs.h"
@@ -144,19 +145,19 @@ void Emitter_DrawByKind(Emitter *emitter, int pack)
 {
     switch (emitter->kind) {
     case EMITTER_BURST:
-        Emitter_DrawKind4((int)emitter, pack);
+        Emitter_DrawKind4((Addr)emitter, pack);
         break;
     case EMITTER_DISTORTION:
-        Emitter_DrawKind6((int)emitter, pack);
+        Emitter_DrawKind6((Addr)emitter, pack);
         break;
     case EMITTER_FLARES:
         Emitter_DrawFlares(emitter, (void *)pack);
         break;
     case EMITTER_BLUR:
-        Emitter_DrawBlur((int)emitter, pack);
+        Emitter_DrawBlur((Addr)emitter, pack);
         break;
     case EMITTER_ZOOM:
-        Emitter_DrawKind9((int)emitter, pack);
+        Emitter_DrawKind9((Addr)emitter, pack);
         break;
     }
 }
@@ -449,7 +450,7 @@ void Emitter_GetSpawnBase(Emitter *emitter, Vec3 *out, Vec3 *outOrigin, Particle
         if (particle && !(emitter->flags2 & EMITTER_FOLLOW_MASK)) {
             Vec3 tmp;
             if (Mode((Emitter *)EmitterPool_GetParent(emitter->id))) {
-                Particle_GetAttachPos(particle, &tmp, emitter, (int)effect->pack, emitter->rate.interval <= 0.0f);
+                Particle_GetAttachPos(particle, &tmp, emitter, (Addr)effect->pack, emitter->rate.interval <= 0.0f);
             } else {
                 Vec3 *chosen = !(emitter->rate.interval <= 0.0f) ? &particle->position : &particle->previousPosition;
                 tmp = *chosen;
@@ -846,13 +847,13 @@ int Emitter_Setup(Emitter *emitter, char *base, EmitterEntry *entry, short paren
             emitter->gravity = data->gravity * 0.01f;
             emitter->kind = data->kind;
             p = data->positionOffset ? base + data->positionOffset : 0;
-            emitter->positionKeys = (int)p;
+            emitter->positionKeys = (Addr)p;
             p = data->shapeOffset ? base + data->shapeOffset : 0;
-            emitter->shapeKeys = (int)p;
+            emitter->shapeKeys = (Addr)p;
             p = data->directionOffset ? base + data->directionOffset : 0;
-            emitter->directionKeys = (int)p;
+            emitter->directionKeys = (Addr)p;
             p = data->rateOffset ? base + data->rateOffset : 0;
-            emitter->rateKeys = (int)p;
+            emitter->rateKeys = (Addr)p;
             p = data->textureOffset ? base + data->textureOffset : 0;
             emitter->textureKeys = p;
             p = data->scaleOffset ? base + data->scaleOffset : 0;
@@ -982,9 +983,9 @@ void Emitter_DrawKind6(int emitter, int pack)
 
 void Emitter_DrawFlares(Emitter *emitter, void *pack)
 {
-    unsigned int edram = (unsigned int)sceGeEdramGetAddr();
+    unsigned int edram = (UAddr)sceGeEdramGetAddr();
     int v = (edram + (int)g_EffectWorkBuffer.screenY + (int)g_EffectWorkBuffer.screenX + 0x883C0) & 0xFFFF;
-    unsigned short *p = (unsigned short *)KeyAnim_GetKey((int)((void *)emitter->directionKeys), 0x1C, 0);
+    unsigned short *p = (unsigned short *)KeyAnim_GetKey((Addr)((void *)emitter->directionKeys), 0x1C, 0);
     if (*p != 0 && v >= *p) {
         g_EffectWorkBuffer.flags &= ~EFFECT_WORK_FLARE_VISIBLE;
     }
@@ -1018,8 +1019,8 @@ void Emitter_DrawFlares(Emitter *emitter, void *pack)
         sceGuDepthMask(1);
         sceGuDisable(GU_DEPTH_TEST);
         for (i = 0; i < g_EffectWorkBuffer.count; i++) {
-            short *q = (short *)KeyAnim_GetKey((int)emitter->textureKeys, 0xC, i);
-            EffectPack_BindTexture((EffectPack *)pack, q[4], 0, (int)((void *)emitter->textureWrap));
+            short *q = (short *)KeyAnim_GetKey((Addr)emitter->textureKeys, 0xC, i);
+            EffectPack_BindTexture((EffectPack *)pack, q[4], 0, (Addr)((void *)emitter->textureWrap));
             sceGuColor(g_EffectWorkBuffer.colors[i]);
             sceGuDrawArray(GU_TRIANGLE_STRIP, (void *)vtype, 4, 0, &g_EffectWorkBuffer.quads[i]);
         }

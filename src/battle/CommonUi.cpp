@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/common_ui_funcs.h"
 #include "game/common_ui_globals.h"
@@ -36,7 +37,7 @@ int CommonUi_GetMotionPak(int i)
 
 void CommonUi_ShowNoise(bool shows)
 {
-    LayoutScript_ShowPartNamed((Layout *)LayoutRes_Get(0x20, 1), (int)s_noiz, shows);
+    LayoutScript_ShowPartNamed((Layout *)LayoutRes_Get(0x20, 1), (Addr)s_noiz, shows);
 }
 
 void CommonUi_Load(void)
@@ -74,9 +75,9 @@ void CommonUi_Load(void)
     Mob_SetFrame(LayoutRes_Get(0x35, 1), 0x120);
     Mob_SetFrame(LayoutRes_Get(0x25, 1), 0x10D);
     Layout *layout = (Layout *)LayoutRes_Get(0x20, 1);
-    int frame = LayoutScript_GetPartPriorityNamed(layout, (int)s_noiz);
-    LayoutScript_SetPartPriorityNamed((Layout *)LayoutRes_Get(0x20, 1), (int)s_noiz, frame + 1);
-    LayoutScript_ShowPartNamed((Layout *)LayoutRes_Get(0x20, 1), (int)s_noiz, 0);
+    int frame = LayoutScript_GetPartPriorityNamed(layout, (Addr)s_noiz);
+    LayoutScript_SetPartPriorityNamed((Layout *)LayoutRes_Get(0x20, 1), (Addr)s_noiz, frame + 1);
+    LayoutScript_ShowPartNamed((Layout *)LayoutRes_Get(0x20, 1), (Addr)s_noiz, 0);
     layout = (Layout *)LayoutRes_Get(0x34, 1);
     zero.x = 0.0f;
     zero.y = 0.0f;
@@ -97,8 +98,8 @@ void CommonUi_Load(void)
     FieldObj_LoadScript(s_obj_cmn_0000_dat, 0);
     for (int i = 0; i < 1; i++)
         g_CommonUiSounds[i] = 0;
-    g_CommonMotionPaks[0] = (int)MotionPak_Load(s_chr_cmn_0000_mob, 0);
-    g_CommonMotionPaks[1] = (int)MotionPak_Load(s_chr_cmn_0001_mob, 0);
+    g_CommonMotionPaks[0] = (Addr)MotionPak_Load(s_chr_cmn_0000_mob, 0);
+    g_CommonMotionPaks[1] = (Addr)MotionPak_Load(s_chr_cmn_0001_mob, 0);
     File_Load(s_chr_cmn_proc_dat, 0, 0, -1, 0, 0);
     Sound_LoadBank(g_Sound, 0);
     Sound_LoadBank(g_Sound, 1);

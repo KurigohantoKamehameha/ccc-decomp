@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/dispatch.h"
 #include "game/poem_task.h"
 #include "game/effect.h"
@@ -67,7 +68,7 @@ int PoemTask_Ctor(PoemTask *poemTask)
     Task_AddChild((Task *)g_RootTask, (Task *)poemTask);
     Task_SetPriority((Task *)poemTask, 7);
     PoemTask_SetState(state, Poem_LoadAssets2_method, 0);
-    return (int)poemTask;
+    return (Addr)poemTask;
 }
 
 inline void DestroyLightSource(PoemLightSource *lightSource)
@@ -82,7 +83,7 @@ void PoemTask_Dtor(PoemTask *poemTask, unsigned int flags)
         poemTask->vtable = PoemTask_vtable;
         poemTask->lightSource.vtable = PoemTask_ifaceVtable;
         PoemTaskState_Dtor(poemTask->state, 2);
-        Layout_Delete((Layout *)(int)(&poemTask->layout), 2);
+        Layout_Delete((Layout *)(Addr)(&poemTask->layout), 2);
         DestroyLightSource(&poemTask->lightSource);
         Task_Dtor((Task *)poemTask, 0);
         if (flags & 1)
@@ -96,7 +97,7 @@ void PoemTask_UpdateOpen(PoemTask *poemTask)
     case 0:
         Layout_Setup(&poemTask->layout, 0x410, 0x41A, 0x18F, 1, 1);
         Layout_PlayMotion(&poemTask->layout, 0, 1, 0);
-        EffectFollow_SetTarget((int)&poemTask->lightSource);
+        EffectFollow_SetTarget((Addr)&poemTask->lightSource);
         PoemTask_SetPhase((PoemTask *)poemTask->state, 1);
         break;
     case 1:
@@ -143,7 +144,7 @@ void PoemTask_SpawnLight(PoemTask *poemTask)
             effect->updateCallback = EffectFollow_Update;
             effect->updateArg = poemTask;
             effect->drawCallback = EffectFollow_Init;
-            effect->drawArg = (int)poemTask;
+            effect->drawArg = (Addr)poemTask;
             effect->callbackFlags |= g_EffectCallbackAfterFlag;
         }
     }

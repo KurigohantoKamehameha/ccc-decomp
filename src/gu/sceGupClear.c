@@ -1,3 +1,5 @@
+#include "game/addr.h"
+
 typedef struct GuCtx
 {
   unsigned *start;
@@ -47,8 +49,8 @@ inline static void *mem(GuCtx *c, int n)
 {
   unsigned *p = c->current;
   unsigned *q = (unsigned *) ((((char *) p) + n) + 8);
-  p[0] = 0x10000000 | (((((unsigned) q) >> 24) & 15) << 16);
-  p[1] = 0x08000000 | (((unsigned) q) & 0xFFFFFF);
+  p[0] = 0x10000000 | (((((UAddr) q) >> 24) & 15) << 16);
+  p[1] = 0x08000000 | (((UAddr) q) & 0xFFFFFF);
   c->current = q;
   return p + 2;
 }
@@ -71,7 +73,7 @@ inline static void draw(GuCtx *c, int a, int b, int d, int prim, int n, V *v)
   sc(c, 0xD3000001 | (((d << 10) | (b << 9)) | (a << 8)));
   sc(c, 0x1280011C);
   if (v)
-    sa(c, 0x01000000, (unsigned) v);
+    sa(c, 0x01000000, (UAddr) v);
   s2(c, 4, (prim << 16) | n);
   sc(c, 0xD3000000);
 }

@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/by_language.h"
 #include "game/unsized.h"
 #include "game/cha_data_funcs.h"
@@ -1765,7 +1766,7 @@ unsigned int TextField_CalcHeight(int text, unsigned int wrap)
     lines = 0;
 #ifdef CCC_PORT
     if (Language_Get() == LANGUAGE_ENGLISH) {
-        text = (int)English_Follow((const char *)text);
+        text = (Addr)English_Follow((const char *)text);
         wrap = 0x43;
     }
 #endif

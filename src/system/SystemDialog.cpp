@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/system_dialog.h"
 #include "game/mem_funcs.h"
 #include "game/msg_dialog_funcs.h"
@@ -39,7 +40,7 @@ int SystemDialog_Ctor(SystemDialog *systemDialog)
     }
     systemDialog->msgDialog = msgDialog;
     Task_AddChild((Task *)g_SystemDialog, (Task *)msgDialog);
-    return (int)systemDialog;
+    return (Addr)systemDialog;
 }
 
 void SystemDialog_Dtor(SystemDialog *systemDialog, int flag)

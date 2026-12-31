@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/particle.h"
 #include "game/bone_funcs.h"
 #include "game/color.h"
@@ -214,7 +215,7 @@ void Particle_DrawPoint(Particle *particle, int emitter, int pack)
     if (g_EffectTexCount != texCount) {
         g_EffectTexCount = texCount;
     }
-    Particle_DrawPointShape((int)particle, (int)texCount, particle->node & 0xFFFF);
+    Particle_DrawPointShape((Addr)particle, (int)texCount, particle->node & 0xFFFF);
 }
 
 void Particle_DrawModel(Particle *particle, Emitter *emitter, int arg2)
@@ -249,7 +250,7 @@ void Particle_DrawTrail(Particle *particle, Emitter *emitter, void *pack)
         scale.x *= ((Effect *)EffectContext_GetEffect())->scale.x;
         scale.y *= ((Effect *)EffectContext_GetEffect())->scale.y;
     }
-    Trail_Draw(particle->model, (int)scale.z, (int)matrix, texCount, matrix->color, scale.y, scale.x);
+    Trail_Draw(particle->model, (int)scale.z, (Addr)matrix, texCount, matrix->color, scale.y, scale.x);
 }
 
 typedef struct Quad0 {
@@ -331,7 +332,7 @@ void Particle_InitTrail(int particle, void *arg1)
     maxPoints = 0x1E;
     ((Particle *)particle)->state |= PARTICLE_IS_TRAIL;
     sceVfpuMemcpy((unsigned int *)pos, (const unsigned int *)&((Particle *)particle)->velocity, 0xC);
-    trail = (unsigned int)Trail_New(maxPoints, (const Vec3 *)pos);
+    trail = (UAddr)Trail_New(maxPoints, (const Vec3 *)pos);
     ((Particle *)particle)->model = (void *)trail;
 }
 
@@ -383,7 +384,7 @@ void Particle_BuildFlare(void *o, Emitter *emitter)
 
 void Particle_UpdateBlur(void *o, Emitter *emitter)
 {
-    Particle_UpdateBlurStub((int)emitter);
+    Particle_UpdateBlurStub((Addr)emitter);
 }
 
 void Particle_Clear(Particle *particle)
@@ -407,7 +408,7 @@ void Particle_Draw(Particle *particle, Emitter *emitter, int pack)
             Particle_DrawQuad(particle, emitter, (void *)pack);
             break;
         case EMITTER_POINTS:
-            Particle_DrawPoint(particle, (int)emitter, pack);
+            Particle_DrawPoint(particle, (Addr)emitter, pack);
             break;
         case EMITTER_MODELS:
             Particle_DrawModel(particle, emitter, pack);
@@ -616,7 +617,7 @@ void Particle_UpdateMove(void *particle, Emitter *emitter)
         if (r != 0.0f) {
             switch (ForceKeys_GetKind((char *)emitter->forceKeys)) {
             case PARTICLE_FORCE_WORLD:
-                Particle_GetForceWorld((int)particle, &force, r);
+                Particle_GetForceWorld((Addr)particle, &force, r);
                 break;
             case PARTICLE_FORCE_LOCAL:
                 Particle_GetForceLocal((Particle *)particle, &force, r);
@@ -1309,13 +1310,13 @@ bool Particle_Setup(Particle *particle, ParticleSpawn *particleSpawn)
     int each = 1;
     if (emitter->kind == EMITTER_BLUR)
         each = 0;
-    TextureAnim_Init((TextureKeyAnim *)particle->textureAnim, (int)emitter->textureKeys);
-    ScaleAnim_Init((ScaleKeyAnim *)particle->scaleAnim, (int)emitter->scaleKeys, each);
-    SpeedAnim_Init((SpeedKeyAnim *)particle->speedAnim, (int)emitter->speedKeys);
+    TextureAnim_Init((TextureKeyAnim *)particle->textureAnim, (Addr)emitter->textureKeys);
+    ScaleAnim_Init((ScaleKeyAnim *)particle->scaleAnim, (Addr)emitter->scaleKeys, each);
+    SpeedAnim_Init((SpeedKeyAnim *)particle->speedAnim, (Addr)emitter->speedKeys);
     ColorAnim_Init((ColorKeyAnim *)particle->colorAnim, emitter->colorKeys);
     ForceAnim_Init(particle->forceAnim, emitter->forceKeys);
-    RotAnim_Init((RotKeyAnim *)particle->rotationAnim, (int)emitter->rotationKeys);
-    OffsetAnim_Init(particle->offsetAnim, (int)emitter->offsetKeys);
+    RotAnim_Init((RotKeyAnim *)particle->rotationAnim, (Addr)emitter->rotationKeys);
+    OffsetAnim_Init(particle->offsetAnim, (Addr)emitter->offsetKeys);
     switch (emitter->kind) {
     case EMITTER_MODELS:
         Particle_InitModel(particle, emitter);
@@ -1324,7 +1325,7 @@ bool Particle_Setup(Particle *particle, ParticleSpawn *particleSpawn)
         Particle_InitBurst(particle, emitter);
         break;
     case EMITTER_TRAILS:
-        Particle_InitTrail((int)particle, emitter);
+        Particle_InitTrail((Addr)particle, emitter);
         break;
     case EMITTER_LIGHTS:
     case EMITTER_DISTORTION:
@@ -1360,7 +1361,7 @@ void Particle_Update(void *particle, Emitter *emitter)
         if (emitter->flags2 & EMITTER_FOLLOW_MASK &&
             PositionKeys_GetAttachKind((char *)emitter->positionKeys) == ATTACH_PARENT_PARTICLE) {
             void *parentEmitter = (void *)EmitterPool_Get(emitter->parentEmitter);
-            if (!parentEmitter || !Emitter_HasParticle((int)parentEmitter, ((Particle *)particle)->parent)) {
+            if (!parentEmitter || !Emitter_HasParticle((Addr)parentEmitter, ((Particle *)particle)->parent)) {
                 ((Particle *)particle)->state &= ~PARTICLE_ENDLESS;
                 ((Particle *)particle)->life = 0.0f;
             }
@@ -1379,24 +1380,24 @@ void Particle_Update(void *particle, Emitter *emitter)
         }
         if (KeyAnim_IsActive((KeyAnim *)(((Particle *)particle)->textureAnim)))
             TextureAnim_Update(
-                (TextureKeyAnim *)(((Particle *)particle)->textureAnim), (int)((char *)emitter->textureKeys));
+                (TextureKeyAnim *)(((Particle *)particle)->textureAnim), (Addr)((char *)emitter->textureKeys));
         if (KeyAnim_IsActive((KeyAnim *)(((Particle *)particle)->uvAnim)))
-            UvAnim_Update(((Particle *)particle)->uvAnim, (int)((char *)emitter->uvKeys));
+            UvAnim_Update(((Particle *)particle)->uvAnim, (Addr)((char *)emitter->uvKeys));
         if (KeyAnim_IsActive((KeyAnim *)(((Particle *)particle)->uvAnim2)))
-            UvAnim_Update(((Particle *)particle)->uvAnim2, (int)((char *)emitter->uvKeys2));
+            UvAnim_Update(((Particle *)particle)->uvAnim2, (Addr)((char *)emitter->uvKeys2));
         if (KeyAnim_IsActive((KeyAnim *)(((Particle *)particle)->scaleAnim)))
-            ScaleAnim_Update((ScaleKeyAnim *)(((Particle *)particle)->scaleAnim), (int)((char *)emitter->scaleKeys));
+            ScaleAnim_Update((ScaleKeyAnim *)(((Particle *)particle)->scaleAnim), (Addr)((char *)emitter->scaleKeys));
         if (KeyAnim_IsActive((KeyAnim *)(((Particle *)particle)->speedAnim)))
-            SpeedAnim_Update((SpeedKeyAnim *)(((Particle *)particle)->speedAnim), (int)((char *)emitter->speedKeys));
+            SpeedAnim_Update((SpeedKeyAnim *)(((Particle *)particle)->speedAnim), (Addr)((char *)emitter->speedKeys));
         if (KeyAnim_IsActive((KeyAnim *)(((Particle *)particle)->rotationAnim)))
-            RotAnim_Update((RotKeyAnim *)(((Particle *)particle)->rotationAnim), (int)((char *)emitter->rotationKeys));
+            RotAnim_Update((RotKeyAnim *)(((Particle *)particle)->rotationAnim), (Addr)((char *)emitter->rotationKeys));
         if (KeyAnim_IsActive((KeyAnim *)(((Particle *)particle)->colorAnim)))
-            ColorAnim_Update(((Particle *)particle)->colorAnim, (int)((char *)emitter->colorKeys));
+            ColorAnim_Update(((Particle *)particle)->colorAnim, (Addr)((char *)emitter->colorKeys));
         if (KeyAnim_IsActive((KeyAnim *)(((Particle *)particle)->forceAnim)) ||
             KeyAnim_IsFlag4((KeyAnim *)(((Particle *)particle)->forceAnim)))
             ForceAnim_Update((ForceKeyAnim *)(((Particle *)particle)->forceAnim), (char *)emitter->forceKeys);
         if (KeyAnim_IsActive((KeyAnim *)(((Particle *)particle)->offsetAnim)))
-            OffsetAnim_Update(((Particle *)particle)->offsetAnim, (int)((char *)emitter->offsetKeys));
+            OffsetAnim_Update(((Particle *)particle)->offsetAnim, (Addr)((char *)emitter->offsetKeys));
         Particle_UpdateMove(particle, emitter);
         {
             int k = kind;
@@ -1723,7 +1724,7 @@ unsigned char Particle_CheckVisible(Particle *particle, Emitter *emitter, float 
             visible = Particle_CheckVisiblePoint(particle, emitter, matrix, outDepth);
             break;
         case EMITTER_TRAILS:
-            visible = Particle_GetDepth((int)particle, emitter, (int *)matrix, outDepth);
+            visible = Particle_GetDepth((Addr)particle, emitter, (int *)matrix, outDepth);
             break;
         case EMITTER_LIGHTS:
         case EMITTER_FLARES:
@@ -1781,7 +1782,7 @@ void Particle_InitModel(Particle *particle, void *arg1)
     int pack;
     void *model;
     particle->state |= PARTICLE_IS_MODEL;
-    pack = (int)(((Effect *)EffectContext_GetEffect())->pack);
+    pack = (Addr)(((Effect *)EffectContext_GetEffect())->pack);
     model = particle->model = (void *)EffectPack_CloneModel(pack, particle->texture);
     if (model) {
         EffectModel_ClearVisible((EffectModel *)model);

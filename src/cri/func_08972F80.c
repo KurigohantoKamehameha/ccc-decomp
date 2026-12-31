@@ -1,3 +1,5 @@
+#include "game/addr.h"
+
 struct Settings { int enabled; char *path; char *path2; char buffer[0x100]; char buffer2[0x100]; };
 extern void *D_08AF0D5C;
 extern struct Settings D_08AF0D64;
@@ -25,7 +27,7 @@ int func_08972F80(const char *path, const char *path2)
         D_08AF0D64.path2 = D_08AF0D64.buffer2;
     }
     none = 0;
-    if ((int)path != none)
+    if ((Addr)path != none)
         D_08AF0D64.enabled = 1;
     else
         D_08AF0D64.enabled = 0;

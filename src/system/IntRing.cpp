@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/int_ring.h"
 #include "game/int_ring_funcs.h"
 #include "game/int_ring_globals.h"
@@ -6,7 +7,7 @@
 
 void *IntRing_Ctor(void *intRing)
 {
-    ((IntRing *)intRing)->vtable = (int)&IntRing_vtable;
+    ((IntRing *)intRing)->vtable = (Addr)&IntRing_vtable;
     ((IntRing *)intRing)->data = 0;
     ((IntRing *)intRing)->size = 0;
     ((IntRing *)intRing)->index = 0;
@@ -16,7 +17,7 @@ void *IntRing_Ctor(void *intRing)
 void IntRing_Dtor(IntRing *intRing, int flag)
 {
     if (intRing) {
-        intRing->vtable = (int)((void *)IntRing_vtable);
+        intRing->vtable = (Addr)((void *)IntRing_vtable);
         IntRing_Clear(intRing);
         if (flag & 1)
             Mem_Free(intRing);
@@ -32,7 +33,7 @@ int IntRing_NewOrFail(IntRing *intRing, int size)
         return 0;
     }
     intRing->size = size;
-    int data = (int)Mem_NewArray((size << 2));
+    int data = (Addr)Mem_NewArray((size << 2));
     (*(int *)&intRing->data) = data;
     return (data != 0);
 }

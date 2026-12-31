@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/by_language.h"
 #include "game/layout.h"
 #include "game/array_funcs.h"
@@ -1708,15 +1709,15 @@ int Layout_DrawPart(MobLayout *layout, MobPart *part, int color, int index, floa
 #endif
             if (keys) {
                 if (part->flags & 0x1000) {
-                    GfxCmd_PushCallback((int)Gfx_SetRecolorGray, layout->layer, part->priority);
+                    GfxCmd_PushCallback((Addr)Gfx_SetRecolorGray, layout->layer, part->priority);
                     GfxCmd_PushRecolor(0xFF000000, layout->layer, part->priority);
                     color = alpha << 24 | 0xFFFFFF;
                 } else if (keys[index].flags & MOB_KEY_SEPIA) {
-                    GfxCmd_PushCallback((int)Gfx_SetRecolorSepia, layout->layer, part->priority);
+                    GfxCmd_PushCallback((Addr)Gfx_SetRecolorSepia, layout->layer, part->priority);
                     GfxCmd_PushRecolor(color, layout->layer, part->priority);
                     color = alpha << 24 | 0xFFFFFF;
                 } else if (keys[index].flags & MOB_KEY_GRAY) {
-                    GfxCmd_PushCallback((int)Gfx_SetRecolorGray, layout->layer, part->priority);
+                    GfxCmd_PushCallback((Addr)Gfx_SetRecolorGray, layout->layer, part->priority);
                     GfxCmd_PushRecolor(color, layout->layer, part->priority);
                     color = alpha << 24 | 0xFFFFFF;
                 }
@@ -1724,12 +1725,12 @@ int Layout_DrawPart(MobLayout *layout, MobPart *part, int color, int index, floa
             DRAW_COLORED(color, part->blend)
             if (keys) {
                 if ((keys[index].flags & (MOB_KEY_SEPIA | MOB_KEY_GRAY)) || (part->flags & 0x1000))
-                    GfxCmd_PushCallback((int)Gfx_ClearRecolorMode, layout->layer, part->priority);
+                    GfxCmd_PushCallback((Addr)Gfx_ClearRecolorMode, layout->layer, part->priority);
                 if (keys[index].color2 >> 24 & 0xFF) {
-                    GfxCmd_PushCallback((int)Gfx_SetRecolorFill, layout->layer, part->priority);
+                    GfxCmd_PushCallback((Addr)Gfx_SetRecolorFill, layout->layer, part->priority);
                     GfxCmd_PushRecolor(keys[index].color2, layout->layer, part->priority);
                     DRAW_COLORED(keys[index].color2, 0)
-                    GfxCmd_PushCallback((int)Gfx_ClearRecolorMode, layout->layer, part->priority);
+                    GfxCmd_PushCallback((Addr)Gfx_ClearRecolorMode, layout->layer, part->priority);
                 }
             }
         }

@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/asset_table_funcs.h"
 #include "game/asset_table_globals.h"
 #include "game/field_model_funcs.h"
@@ -70,7 +71,7 @@ void AssetTable_Clear(void)
         offset = 0;
         do {
             if ((*((void **)((*(int *)&g_AssetCollisions) + offset))) != (void *)0x0) {
-                File_Free((void *)(int)(*((void **)((*(int *)&g_AssetCollisions) + offset))));
+                File_Free((void *)(Addr)(*((void **)((*(int *)&g_AssetCollisions) + offset))));
                 *((unsigned int *)((*(int *)&g_AssetCollisions) + offset)) = 0;
             }
             if ((*((int **)((*(int *)&g_AssetModels) + offset))) != (int *)0x0) {

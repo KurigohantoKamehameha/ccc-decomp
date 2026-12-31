@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/array_funcs.h"
 #include "game/layout_res.h"
 #include "game/field_obj_globals.h"
@@ -183,7 +184,7 @@ int LayoutRes_CreateVars(LayoutRes *res)
     int i;
     if (res->vars)
         return 1;
-    ((LayoutResEntry *)res)->vars = (int)Mem_NewArray(((E *)((LayoutResEntry *)res)->scripts)->taskCount * 4);
+    ((LayoutResEntry *)res)->vars = (Addr)Mem_NewArray(((E *)((LayoutResEntry *)res)->scripts)->taskCount * 4);
     if (((LayoutResEntry *)res)->vars == 0)
         return 0;
     memset((void *)((LayoutResEntry *)res)->vars, 0, res->scripts->taskCount * 4);

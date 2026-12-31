@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/particle.h"
 #include "game/particle_funcs.h"
 #include "game/particle_pool_funcs.h"
@@ -9,7 +10,7 @@ char *ParticlePool_InitList(char *base, int capacity)
 {
     int i;
     char *end;
-    base = (char *)(((int)base + 0x1F) & ~0x1F);
+    base = (char *)(((Addr)base + 0x1F) & ~0x1F);
     end = base + capacity * 0x250;
     g_ParticlePool.items = (struct Particle *)base;
     g_ParticlePool.capacity = capacity;
@@ -90,7 +91,7 @@ void ParticlePool_Free(int index)
 int ParticlePool_Get(int index)
 {
     if ((short)index >= 0 && (short)index < g_ParticlePool.capacity) {
-        return (int)g_ParticlePool.items + ((short)index * sizeof(Particle));
+        return (Addr)g_ParticlePool.items + ((short)index * sizeof(Particle));
     }
     return 0;
 }
@@ -140,7 +141,7 @@ char *ParticlePool_Init(int base, int capacity)
 {
     int i;
     int size;
-    g_ParticleNodes = (ParticleNode *)(((int)ParticlePool_InitList((char *)base, capacity) + 0x1F) & ~0x1F);
+    g_ParticleNodes = (ParticleNode *)(((Addr)ParticlePool_InitList((char *)base, capacity) + 0x1F) & ~0x1F);
     size = capacity * sizeof(ParticleNode);
     sceVfpuMemset((unsigned char *)g_ParticleNodes, 0, size);
     for (i = 0; i < capacity; i++)
@@ -157,5 +158,5 @@ int ParticlePool_GetMatrix(int index)
     if (slot >= g_ParticlePool.capacity) {
         return 0;
     }
-    return (int)&g_ParticleNodes[slot];
+    return (Addr)&g_ParticleNodes[slot];
 }

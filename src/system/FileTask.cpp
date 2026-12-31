@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/file_task.h"
 #include "game/binder_funcs.h"
 #include "game/d_list_funcs.h"
@@ -110,7 +111,7 @@ void FileTask_Update(void)
         strcpy(path, task->name);
         switch ((int)task->state) {
         case FILE_TASK_NEW:
-            Binder_GetFileSize((int)path, (int)&task->size);
+            Binder_GetFileSize((Addr)path, (Addr)&task->size);
             if (task->flags & FILE_COMPRESSED)
                 task->data = Heap_NewTaggedOrFail(Heap_Get(task->heap), (int)task->size, 3, 0x10,
                     "p:/Game2/Fate/Fate/IePSPlib/System/ielib_objftask.cpp", 0xF7);
@@ -125,7 +126,7 @@ void FileTask_Update(void)
             task->state = FILE_TASK_READ;
         case FILE_TASK_READ:
             if (Binder_LoadFile(
-                    (void *)g_FileTaskLoader, (int)path, D_089BE708, task->size, (int)task->data, task->size))
+                    (void *)g_FileTaskLoader, (Addr)path, D_089BE708, task->size, (Addr)task->data, task->size))
                 break;
             task->state = FILE_TASK_READING;
         case FILE_TASK_READING:
@@ -142,10 +143,10 @@ void FileTask_Update(void)
             task->state = FILE_TASK_REGISTER;
         case FILE_TASK_REGISTER: {
             if (task->flags & FILE_EXACT_NAME)
-                ObjFile_CreateEntry((const char *)task, (int)task->data, task->flags, (int)task->size, task->heap);
+                ObjFile_CreateEntry((const char *)task, (Addr)task->data, task->flags, (int)task->size, task->heap);
             else if (task->flags & FILE_COMPRESSED)
                 ObjFile_CreateBufferEntry(
-                    (const char *)task, (int)task->data, task->flags, (int)task->size, task->heap);
+                    (const char *)task, (Addr)task->data, task->flags, (int)task->size, task->heap);
             else
                 ObjFile_CreatePackEntry((const char *)task, task->data, task->flags, (int)task->size, task->heap,
                     task->create, task->release);

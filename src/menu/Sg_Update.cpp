@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/layout.h"
 #include "game/sg.h"
 #include "game/text_field_funcs.h"
@@ -23,7 +24,7 @@ void Sg_Update(Sg *sg)
         Layout_Update(&sg->profileLayout);
         SgParams params = sg->params;
         if (params.textPage >= 0) {
-            int lastLine = TextField_CalcHeight((int)((char *)sg + params.textPage * 0x800 + 0xDD0), 0x1C) - 7;
+            int lastLine = TextField_CalcHeight((Addr)((char *)sg + params.textPage * 0x800 + 0xDD0), 0x1C) - 7;
             if (lastLine < 0)
                 lastLine = 0;
             int direction = MenuInput_SelectUpDown(&params.scroll, lastLine, 0, 0);

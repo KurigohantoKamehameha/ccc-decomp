@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/effect_model.h"
 #include "game/effect_heap_funcs.h"
 #include "game/effect_model_funcs.h"
@@ -347,7 +348,7 @@ void EffectModel_Draw(EffectModel *effectModel)
 {
     if (effectModel->visible) {
         Model *model = (Model *)effectModel->model;
-        int status = (int)sceGuGetAllStatus();
+        int status = (Addr)sceGuGetAllStatus();
         float matrix[16];
         if (model->alpha / 255.0f == 1.0f) {
             sceGuEnable(GU_DEPTH_TEST);
@@ -403,13 +404,13 @@ void EffectModel_SetColor(EffectModel *effectModel, int color)
 void EffectModel_Prepare(EffectModel *effectModel)
 {
     if (!(effectModel == 0)) {
-        if (!(((int)effectModel->model) == 0)) {
+        if (!(((Addr)effectModel->model) == 0)) {
             Model_Relocate((Model *)effectModel->model);
         }
-        if (!(((int)effectModel->motion) == 0)) {
+        if (!(((Addr)effectModel->motion) == 0)) {
             Motion_Relocate((Motion *)effectModel->motion);
         }
-        if (!(((int)effectModel->uvAnim) == 0)) {
+        if (!(((Addr)effectModel->uvAnim) == 0)) {
             UvAnimData_Relocate((UvAnimData *)effectModel->uvAnim);
         }
     }

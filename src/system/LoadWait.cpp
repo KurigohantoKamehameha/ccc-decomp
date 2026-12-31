@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/game_flow_funcs.h"
 #include "game/load_screen_funcs.h"
 #include "game/load_wait_funcs.h"
@@ -50,7 +51,7 @@ void LoadWait_Update(void)
     if (pending != 0) {
         return;
     }
-    int gameFlow = (int)GameFlow_Get();
+    int gameFlow = (Addr)GameFlow_Get();
     GameFlow_CloseLoadState((GameFlow *)gameFlow);
 }
 

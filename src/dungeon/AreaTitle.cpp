@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/area_title.h"
 #include "game/area_title_funcs.h"
 #include "game/area_title_globals.h"
@@ -40,7 +41,7 @@ void AreaTitle_Close(void)
 
 int AreaTitle_Get(void)
 {
-    return (int)g_AreaTitle;
+    return (Addr)g_AreaTitle;
 }
 
 void AreaTitle_Update(AreaTitle *areaTitle)

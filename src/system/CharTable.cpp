@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/char_table.h"
 #include "game/char_table_funcs.h"
 #include "game/char_table_globals.h"
@@ -100,7 +101,7 @@ int CharTable_GetSlot(void *charTable, unsigned int row, unsigned int col)
     if (entries && row < (unsigned int)((CharTable *)charTable)->count) {
         CharTableRow *slot = &entries[row];
         if (col < (unsigned int)slot->count) {
-            return (int)((int *)slot->data + col);
+            return (Addr)((int *)slot->data + col);
         }
     }
     return 0;
@@ -112,7 +113,7 @@ int CharTable_FindSlot(void *charTable, unsigned int row, unsigned int col)
     if (entries && row < (unsigned int)((CharTable *)charTable)->count) {
         CharTableRow *slot = &entries[row];
         if (col < (unsigned int)slot->count) {
-            return (int)((int *)slot->data + col);
+            return (Addr)((int *)slot->data + col);
         }
     }
     return 0;

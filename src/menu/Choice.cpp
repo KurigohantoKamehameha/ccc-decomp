@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/render_task.h"
 #include "game/text_funcs.h"
@@ -146,7 +147,7 @@ void Choice_LoadAssets(Choice *choice)
 void Choice_DrawAll(Choice *choice, int unused, int unused2, int unused3)
 {
     int i;
-    Mob_Draw((Script *)(int)(((struct Mob *)choice->mob)->layout), 0.0f, 0.0f, 0);
+    Mob_Draw((Script *)(Addr)(((struct Mob *)choice->mob)->layout), 0.0f, 0.0f, 0);
     for (i = 0; i < choice->rowCount; i++)
         Choice_Draw(choice, i);
     MenuIndicator_Draw(&choice->surface);
@@ -286,7 +287,7 @@ void Choice_UpdateInput(Choice *choice)
 {
     switch (choice->step) {
     case 0:
-        Mob_Play((Mob *)(int)((Mob *)choice->mob), -1, 3, 0);
+        Mob_Play((Mob *)(Addr)((Mob *)choice->mob), -1, 3, 0);
         choice->step = 1;
         break;
     case 1:
@@ -308,7 +309,7 @@ void Choice_UpdateInput(Choice *choice)
             } else {
                 choice->step = 0x14;
                 PlaySeB(3, false);
-                Mob_Play((Mob *)(int)((Mob *)choice->mob), -1, 4, 0);
+                Mob_Play((Mob *)(Addr)((Mob *)choice->mob), -1, 4, 0);
             }
         } else if (Pad_IsMenuRepeat(&g_Pad, PAD_UP) && choice->rowCount >= 2) {
             choice->row--;

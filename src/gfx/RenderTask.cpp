@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/render_task.h"
 #include "game/dialog_box_funcs.h"
@@ -565,7 +566,7 @@ int RenderTask_DrawMob(int mobLayout, RenderTask *renderTask)
 {
     int r = 1;
     unsigned long data;
-    data = ((int)renderTask->data);
+    data = ((Addr)renderTask->data);
     if (renderTask->frame != (-1)) {
         if (1) {
             Mob_Draw((Script *)data, 0.0f, 0.0f, 0);
@@ -717,7 +718,7 @@ int RenderTask_DrawImage(MobLayout *mobLayout, RenderTask *item)
                 Draw(mobLayout, item, verts);
             }
         } else {
-            float halfWidth = (float)((int)item->param >> 1);
+            float halfWidth = (float)((Addr)item->param >> 1);
             float halfHeight = (float)(item->param2 >> 1);
             point.x = -halfWidth;
             point.y = -halfHeight;
@@ -776,7 +777,7 @@ int RenderTask_DrawNameIcon(MobLayout *layout, RenderTask *renderTask)
 {
     const char *name = (const char *)renderTask->data;
     int r = 1;
-    if (!name || ((MobPart *)layout->parts)[(int)renderTask->param].frame == -1)
+    if (!name || ((MobPart *)layout->parts)[(Addr)renderTask->param].frame == -1)
         return r;
     {
         MobPart *part = &((MobPart *)((MobLayout *)LayoutRes_Get(0x20, 1))->parts)[renderTask->param2];
@@ -815,7 +816,7 @@ int RenderTask_DrawNameIcon(MobLayout *layout, RenderTask *renderTask)
 int RenderTask_DrawNameText(MobLayout *mobLayout, RenderTask *renderTask)
 {
     const char *text = ((const char *)renderTask->data);
-    if (text && ((MobPart *)mobLayout->parts)[(int)renderTask->param].frame != -1) {
+    if (text && ((MobPart *)mobLayout->parts)[(Addr)renderTask->param].frame != -1) {
         MobPart *part = &((MobPart *)((MobLayout *)LayoutRes_Get(0x24, 1))->parts)[renderTask->param2];
         if (part->color.rgba[3]) {
             Text_Draw(part->mtx[12], part->mtx[13] + 17.0f, part->baseScaleX, part->baseScaleY, -1, -1, text, 5,
@@ -858,7 +859,7 @@ int RenderTask_DrawText2Color(MobLayout *mobLayout, RenderTask *task)
         Mat4A matrix;
         memcpy(&matrix, &task->matrix, sizeof(Mat4A));
         RenderTask_ApplyCamera(&matrix, task);
-        c1.word = (unsigned int)task->param;
+        c1.word = (UAddr)task->param;
         c2.word = (unsigned int)task->param2;
         c1.a = task->color.current.a;
         c2.a = task->color.current.a;
@@ -1151,7 +1152,7 @@ int RenderTask_DrawPortrait(void *a0, RenderTask *renderTask)
 {
     if (renderTask->frame != -1) {
         MobLayout *res = (MobLayout *)LayoutRes_Get(0x20, 1);
-        RenderTask *part = &((RenderTask *)res->parts)[(int)renderTask->param];
+        RenderTask *part = &((RenderTask *)res->parts)[(Addr)renderTask->param];
         if (part->color.current.a) {
             int hi = renderTask->frame >> 16;
             int lo = renderTask->frame & 0xFFFF;

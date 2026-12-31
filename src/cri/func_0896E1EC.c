@@ -1,3 +1,5 @@
+#include "game/addr.h"
+
 typedef struct { int f0, f4, f8, fC, f10, f14, f18, f1C, f20; } Cfg;
 typedef struct { int f0, f4, f8; } Lc;
 typedef struct { int f0, f4, f8, fC; } Tc;
@@ -19,7 +21,7 @@ int func_0896E1EC(Cfg *c, char *work, int size)
     if (size < need) { func_08984A78(0, D_08A21470, -3); return -3; }
     n = c->f20 < 0x1C ? 0x1C : c->f20;
     func_0896E498(c, &s1);
-    p = (char *)(((int)work + 7) & ~7);
+    p = (char *)(((Addr)work + 7) & ~7);
     { int sz = func_08978558(c->f1C);
     criFsIo_Initialize(c->f1C, p, sz);
     l.f0 = c->f8; l.f4 = s1; l.f8 = n; p += sz;

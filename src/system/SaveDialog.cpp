@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/save_dialog.h"
 #include "game/file_funcs.h"
 #include "game/heap_funcs.h"
@@ -154,7 +155,7 @@ void SaveDialog_SetupSave(SaveDialog *saveDialog, SaveDataParams *params)
     params->mode = SAVE_DATA_LIST_SAVE;
     // Copies 8 bytes too many: the end lies behind g_Save and behind the buffer.
     sceVfpuMemcpy((unsigned int *)&((SaveFile *)saveDialog->info)->save, (const unsigned int *)&g_Save, 0x67418);
-    SaveData_FormatSfo((int *)saveDialog, (int)params);
+    SaveData_FormatSfo((int *)saveDialog, (Addr)params);
     sceVfpuMemset((unsigned char *)&saveDialog->dataBuffer, 0, 0x14);
     saveDialog->dataBuffer = SaveData_LoadIconFile(saveDialog, 2, &saveDialog->dataSize);
     saveDialog->dataBufferSize = saveDialog->dataSize;
@@ -184,14 +185,14 @@ void SaveDialog_SetupSave(SaveDialog *saveDialog, SaveDataParams *params)
 
 void SaveDialog_SetupLoad(SaveDialog *saveDialog, void *paramsArg)
 {
-    int unused = (int)saveDialog;
+    int unused = (Addr)saveDialog;
     SaveDataParams *params = (SaveDataParams *)paramsArg;
     params->mode = SAVE_DATA_LIST_LOAD;
 }
 
 void SaveDialog_SetupDelete(SaveDialog *saveDialog, void *paramsArg)
 {
-    int unused = (int)saveDialog;
+    int unused = (Addr)saveDialog;
     SaveDataParams *params = (SaveDataParams *)paramsArg;
     params->mode = SAVE_DATA_LIST_DELETE;
 }

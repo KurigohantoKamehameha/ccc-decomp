@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/script_state.h"
 #include "game/motion_set.h"
@@ -134,9 +135,9 @@ int Actor_CanPaySkillCost(Actor *actor, int *requiredCost)
     int index = 0;
     do {
         SkillData *skill = (SkillData *)Master_GetEquipSkill(actor, index, 2);
-        int kind = SkillData_Get12((int)skill);
+        int kind = SkillData_Get12((Addr)skill);
         if (kind >= 106 && kind < 109) {
-            int cost = SkillData_Get08((int)skill);
+            int cost = SkillData_Get08((Addr)skill);
             if (maxCost < cost) {
                 maxCost = cost;
             }
@@ -508,7 +509,7 @@ void Actor_RunAiScript(Actor *actor, int *program, int hold)
 {
     int done = 0;
     for (; *program != -1; program++) {
-        int *command = (int *)((int)actor->script.base + *program);
+        int *command = (int *)((Addr)actor->script.base + *program);
         int run = 1;
         while (run) {
             Actor *subject = actor;
@@ -701,7 +702,7 @@ void Actor_RunAiScript(Actor *actor, int *program, int hold)
                 run = 1;
                 if (Actor_CheckAiCondition(subject, n, command[2])) {
                     int offset = command[3];
-                    command = (int *)((int)actor->script.base + offset);
+                    command = (int *)((Addr)actor->script.base + offset);
                 } else
                     command += 4;
                 break;
@@ -1098,7 +1099,7 @@ static inline void PlaySpawnSound(Vec3A &origin, const Vec3A *position)
 {
     if (position)
         origin = *position;
-    Sound_PlaySeAtPos((int)g_Sound, 63, &origin, 5.0f, 24.0f, 1.0f, 0.0f);
+    Sound_PlaySeAtPos((Addr)g_Sound, 63, &origin, 5.0f, 24.0f, 1.0f, 0.0f);
 }
 
 void Actor_UpdateRespawn(Actor *actor)
@@ -1180,7 +1181,7 @@ inline Script *NewSubScripts(Actor *actor)
 {
     Script *subs = 0;
     int count = actor->script2.subCount;
-    int block = (int)Heap3_NewArrayTagged(count * sizeof(Script) + g_ArrayHeaderSize, 1);
+    int block = (Addr)Heap3_NewArrayTagged(count * sizeof(Script) + g_ArrayHeaderSize, 1);
     if (block) {
         int header = g_ArrayHeaderSize;
         subs = (Script *)func_0898854C((void *)(block + header), count, sizeof(Script), Script_Init, 0);
@@ -1198,12 +1199,12 @@ void Actor_InitAiScript(Actor *actor)
         *script = *Field_GetScript();
         int *base = 0;
         base = (int *)actor->script2.base;
-        actor->aiStates = (int)((char *)base + base[actor->scriptMarker + 2]);
+        actor->aiStates = (Addr)((char *)base + base[actor->scriptMarker + 2]);
         found = true;
     }
     if (!found) {
         *script = actor->script;
-        actor->aiStates = (int)(actor->script2.base + *(int *)actor->aiStates);
+        actor->aiStates = (Addr)(actor->script2.base + *(int *)actor->aiStates);
     }
     actor->script2.exitCode = 0;
     actor->script2.owner = script;
@@ -1260,7 +1261,7 @@ void Actor_ResetAiDash(Actor *actor)
     actor->dashTimer = PickDashDelay(actor->aiParams);
     actor->aiFlags &= ~ACTOR_AI_DASH;
     if (actor->fx) {
-        FieldEffect_Delete((int)((void *)actor->fx));
+        FieldEffect_Delete((Addr)((void *)actor->fx));
         actor->fx = 0;
     }
     actor->speedScale = 1.0f;
@@ -1294,7 +1295,7 @@ void Actor_SetPath(Actor *actor, const char *name)
 {
     actor->pathFrom = 0;
     actor->pathTo = -1;
-    actor->pathId = Field_FindPoint((int)name);
+    actor->pathId = Field_FindPoint((Addr)name);
     actor->aiFlags = actor->aiFlags & ~ACTOR_AI_PATH_DONE;
 }
 
@@ -1312,7 +1313,7 @@ int Actor_IsOnPath(Actor *actor)
     if (path == -1)
         return 0;
     Vec3A result, start, end;
-    const Vec3 *points = (const Vec3 *)Field_GetPoint(path, (int)&count);
+    const Vec3 *points = (const Vec3 *)Field_GetPoint(path, (Addr)&count);
     if (!points)
         return 0;
     Actor_GetPos(actor, &actor->aiPos);
@@ -1455,7 +1456,7 @@ static inline void RunEnterScript(Script *script, TriggerZone *best)
         short id = best->Id();
         if (FieldTrigger_GetLastId() != id) {
             ClearPadToggle();
-            FieldTrigger_SetCurrent((int)best, id);
+            FieldTrigger_SetCurrent((Addr)best, id);
             Script_PrepareSubAt(script, 1, *((int *)script->base + id + 2));
             Script_UpdateSub(script, 1);
             if (Event_IsActive()) {
@@ -1511,13 +1512,13 @@ static inline void EnterDesignZone(Script *script, TriggerZone *zone, int id, in
     if (current && !force) {
         Script *sub = &script->subs[2];
         if (sub->base + entry[2] == sub->base + *((int *)script->base + current->Id() + 2)) {
-            FieldTrigger_SetZone((int)zone);
+            FieldTrigger_SetZone((Addr)zone);
             return;
         }
     }
     Script_PrepareSubAt(script, 2, entry[2]);
     Script_UpdateSub(script, 2);
-    FieldTrigger_SetZone((int)zone);
+    FieldTrigger_SetZone((Addr)zone);
 }
 
 void Actor_UpdateTriggerZone(Actor *actor, int force)
@@ -1674,13 +1675,13 @@ void Actor_EnterTriggerZone(Actor *actor)
             if (current) {
                 Script *sub = &script->subs[2];
                 if (sub->base + entry[2] == sub->base + *((int *)script->base + current->Id() + 2)) {
-                    FieldTrigger_SetZone((int)zone);
+                    FieldTrigger_SetZone((Addr)zone);
                     continue;
                 }
             }
             Script_PrepareSubAt(script, 2, entry[2]);
             Script_UpdateSub(script, 2);
-            FieldTrigger_SetZone((int)zone);
+            FieldTrigger_SetZone((Addr)zone);
         }
         continue;
     }
@@ -1838,7 +1839,7 @@ void Actor_FollowPath(Actor *actor)
     int count;
     short direction = 0;
     if (actor->pathId != -1) {
-        const Vec3 *points = (const Vec3 *)Field_GetPoint(actor->pathId, (int)&count);
+        const Vec3 *points = (const Vec3 *)Field_GetPoint(actor->pathId, (Addr)&count);
         if (points) {
             float reach = actor->speed + 0.1f;
             if (actor->pathTo == -1)

@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/effect_system_funcs.h"
 #include "game/game_state_funcs.h"
 #include "game/libc_funcs.h"
@@ -34,7 +35,7 @@ int GameState_GetAiValue(void)
 
 int GameState_Reset(void)
 {
-    int result = (int)memset(&g_GameState, 0, 0x64);
+    int result = (Addr)memset(&g_GameState, 0, 0x64);
     g_GameState.nextArea = -1;
     g_GameState.fC = -1;
     return result;

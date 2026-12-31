@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/motion_set.h"
 #include "game/actor.h"
@@ -628,7 +629,7 @@ void Actor_PlayFootstep(Actor *actor, int stepped)
         int sound = 49;
         if (actor->stateFlags & ACTOR_STATE_SECOND_FOOT_RAISED)
             sound = 50;
-        Sound_PlaySeAtPos((int)g_Sound, sound, &actor->position, 5.0f, 24.0f, 1.0f, 0.5f);
+        Sound_PlaySeAtPos((Addr)g_Sound, sound, &actor->position, 5.0f, 24.0f, 1.0f, 0.5f);
     } else {
         if ((g_GameState.flags & GAME_DUNGEON) && Chara_GetKind(actor) == 2)
             return;
@@ -759,11 +760,11 @@ void Actor_AddHitId(Actor *actor, int v)
 
 void Actor_FollowFieldPath(Actor *self, const char *name, float speed, int flags)
 {
-    int id = Field_FindPoint((int)name);
+    int id = Field_FindPoint((Addr)name);
     int scratch;
 
     if (id != -1) {
-        Vec3 *position = (Vec3 *)Field_GetPoint(id, (int)&scratch);
+        Vec3 *position = (Vec3 *)Field_GetPoint(id, (Addr)&scratch);
         Actor_SetPos(self, position->x, position->y, position->z);
 
         self->followPath = id;
@@ -808,7 +809,7 @@ void Actor_DeleteEffect(Actor *actor)
     if (actor->fx == 0) {
         return;
     }
-    FieldEffect_Delete((int)actor->fx);
+    FieldEffect_Delete((Addr)actor->fx);
     actor->fx = 0;
 }
 
@@ -1193,7 +1194,7 @@ void Actor_UpdatePathFollow(Actor *actor)
     Pos3W *pt = &t, *pt2 = &t2;
     if (!(actor->followFlags & ACTOR_FOLLOW_ACTIVE) || (actor->followFlags & ACTOR_FOLLOW_DONE))
         return;
-    const Vec3 *points = (const Vec3 *)Field_GetPoint(actor->followPath, (int)&count);
+    const Vec3 *points = (const Vec3 *)Field_GetPoint(actor->followPath, (Addr)&count);
     if (!points)
         return;
     const Vec3 *segment = &actor->followIndex[points];
@@ -1730,7 +1731,7 @@ void Actor_UpdateGround(Actor *actor)
     from.y = actor->pos.y + 100.0f;
     from.z = actor->pos.z;
     Set(to, actor->pos.x, actor->pos.y - 100.0f, actor->pos.z);
-    actor->onGround = (int)(CollisionData_RayCast((CollisionMesh *)mesh, (Vec3WA *)&from, (Vec3WA *)&to, 1, 1, &hit,
+    actor->onGround = (Addr)(CollisionData_RayCast((CollisionMesh *)mesh, (Vec3WA *)&from, (Vec3WA *)&to, 1, 1, &hit,
         (Vec3WA *)&actor->groundNormal, &actor->groundAttr, 0));
     if (actor->onGround) {
         // Original bug: always true for the area; && was meant.
@@ -1754,7 +1755,7 @@ void Actor_UpdateGround(Actor *actor)
             from.y = actor->pos.y + 100.0f;
             from.z = actor->pos.z;
             Set(to, actor->pos.x, actor->pos.y - 100.0f, actor->pos.z);
-            actor->onGround = (int)(CollisionData_RayCast((CollisionMesh *)mesh, (Vec3WA *)&from, (Vec3WA *)&to, 1, 1,
+            actor->onGround = (Addr)(CollisionData_RayCast((CollisionMesh *)mesh, (Vec3WA *)&from, (Vec3WA *)&to, 1, 1,
                 &hit, (Vec3WA *)&actor->groundNormal, &actor->groundAttr, 0));
             if (actor->onGround)
                 actor->pos.y = hit.y;

@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/new_size.h"
 #include "game/palette_list.h"
 #include "game/heap3_funcs.h"
@@ -99,7 +100,7 @@ inline PaletteListEntry *NewPool(int count)
 {
     PaletteListEntry *entry = 0;
     int n;
-    int mem = (int)Heap3_NewArrayTagged((n = count) * 8 + g_ArrayHeaderSize, 1);
+    int mem = (Addr)Heap3_NewArrayTagged((n = count) * 8 + g_ArrayHeaderSize, 1);
     if (mem) {
         int zd = g_ArrayHeaderSize;
         entry = (PaletteListEntry *)func_0898854C((char *)(mem + zd), n, 8, (void (*)())PaletteSlot_Ctor, 0);
@@ -141,7 +142,7 @@ int PaletteList_CopyFromTextures(PaletteList *paletteList, void *entries, int co
                 palette = new (1) P1;
             else
                 palette = new P1;
-            if (palette && Palette_Copy16x32((Palette *)header, (int)palette))
+            if (palette && Palette_Copy16x32((Palette *)header, (Addr)palette))
                 ((PaletteListEntry *)paletteList->entries)[i].palette = palette;
             ((PaletteListEntry *)paletteList->entries)[i].kind = kind;
             break;

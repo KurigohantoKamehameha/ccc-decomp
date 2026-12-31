@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/npc_pack_funcs.h"
 #include "game/pak_funcs.h"
@@ -44,8 +45,8 @@ void NpcPack_Release(void)
         break;
     }
     if (path) {
-        Pak_ReleaseByName((int)path);
-        Pak_Release((int)path);
+        Pak_ReleaseByName((Addr)path);
+        Pak_Release((Addr)path);
     }
 }
 

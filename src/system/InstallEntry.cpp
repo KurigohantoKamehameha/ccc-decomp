@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/install_entry_funcs.h"
 #include "game/libc_funcs.h"
 #include "game/mem_funcs.h"
@@ -14,7 +15,7 @@ void *InstallEntry_Ctor(void *entry, char *name, unsigned char flag)
         }
         memcpy(entry, name, 0xc);
     }
-    *(unsigned char *)((int)entry + 0xd) = flag != '\0';
+    *(unsigned char *)((Addr)entry + 0xd) = flag != '\0';
     return entry;
 }
 

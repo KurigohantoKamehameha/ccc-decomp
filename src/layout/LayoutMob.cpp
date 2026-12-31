@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/render_task.h"
 #include "game/mob_part.h"
 #include "game/layout_funcs.h"
@@ -114,7 +115,7 @@ bool LayoutMob_ShowPartNamed(Mob *mob, int name, bool shows)
 
 bool LayoutMob_ShowPart(Mob *mob, void *part, bool shows)
 {
-    struct MobPart *mobPart = LayoutMob_GetPart(mob, (int)part);
+    struct MobPart *mobPart = LayoutMob_GetPart(mob, (Addr)part);
     if (!mobPart)
         return false;
     if (shows == true)

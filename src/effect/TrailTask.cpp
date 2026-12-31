@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/mem_funcs.h"
 #include "game/render_queue_funcs.h"
 #include "game/render_queue_globals.h"
@@ -55,8 +56,8 @@ void TrailTask_Draw(int task)
     *(int *)*g_RenderQueue = 0;
     cmd = (int *)*g_RenderQueue;
     cmd[0] = QUEUE_CALLBACK;
-    cmd[1] = (int)&TrailStrip_DrawNow;
-    cmd[2] = (int)&((TrailTask *)task)->strip;
+    cmd[1] = (Addr)&TrailStrip_DrawNow;
+    cmd[2] = (Addr) & ((TrailTask *)task)->strip;
     *g_RenderQueue += 12;
     *(int *)*g_RenderQueue = 0;
 }

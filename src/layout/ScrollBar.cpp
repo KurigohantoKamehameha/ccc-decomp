@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/scroll_bar.h"
 #include "game/gfx_funcs.h"
 #include "game/gfx_vertex.h"
@@ -188,7 +189,7 @@ void ScrollBar_DrawRect(ScrollBar *bar, float x, float y, float width, float hei
     vertices[3].x = right;
     void *texture = (void *)state->current.drawMode;
     vertices[3].y = top;
-    Gfx_DrawPoly(vertices, 0.0f, 0.0f, (int)texture, 0, -1, state->current.layer, state->current.priority);
+    Gfx_DrawPoly(vertices, 0.0f, 0.0f, (Addr)texture, 0, -1, state->current.layer, state->current.priority);
 }
 
 void ScrollBar_Draw(ScrollBar *bar)

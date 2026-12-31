@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/render_task.h"
 #include "game/layout_funcs.h"
 #include "game/layout_script_funcs.h"
@@ -29,7 +30,7 @@ MobPart *LayoutScript_GetPart(Script *script, int part)
 
 bool LayoutScript_ShowPart(void *script, void *part, bool on)
 {
-    struct MobPart *mobPart = (MobPart *)LayoutScript_GetPart((Script *)script, (int)part);
+    struct MobPart *mobPart = (MobPart *)LayoutScript_GetPart((Script *)script, (Addr)part);
     if (!mobPart)
         return false;
     if (on == true)
@@ -55,7 +56,7 @@ void LayoutScript_SetLayer(void *scriptArg, int layer, int unused)
 
 int LayoutScript_GetPartPriorityNamed(Layout *script, int name)
 {
-    return LayoutScript_GetPartPriority((int)script, LayoutScript_FindPart((Script *)script, (const char *)name));
+    return LayoutScript_GetPartPriority((Addr)script, LayoutScript_FindPart((Script *)script, (const char *)name));
 }
 
 int LayoutScript_GetPartPriority(int script, int part)
@@ -69,7 +70,7 @@ int LayoutScript_GetPartPriority(int script, int part)
 
 void LayoutScript_SetPartPriorityNamed(Layout *script, int name, int priority)
 {
-    LayoutScript_SetPartPriority((int)script, LayoutScript_FindPart((Script *)script, (const char *)name), priority);
+    LayoutScript_SetPartPriority((Addr)script, LayoutScript_FindPart((Script *)script, (const char *)name), priority);
 }
 
 void LayoutScript_SetPartPriority(int script, int part, int priority)

@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/dispatch.h"
 #include "game/install_task.h"
 #include "game/install_funcs.h"
@@ -77,11 +78,11 @@ int InstallTask_Ctor(int task, unsigned int param_2, unsigned int param_3, unsig
     Install_Init((unsigned int *)install, (unsigned char *)param_2, param_3);
     Task_AddChild((Task *)g_RootTask, (Task *)task);
     Task_SetPriority((Task *)task, 7);
-    Install_SetTitleId(install, (int)((char *)param_4));
-    Install_SetDirName(install, (int)((char *)param_5));
-    Install_SetTitle(install, (int)((char *)param_6));
-    Install_SetSaveTitle(install, (int)((char *)param_7));
-    Install_SetDetail(install, (int)((char *)param_8));
+    Install_SetTitleId(install, (Addr)((char *)param_4));
+    Install_SetDirName(install, (Addr)((char *)param_5));
+    Install_SetTitle(install, (Addr)((char *)param_6));
+    Install_SetSaveTitle(install, (Addr)((char *)param_7));
+    Install_SetDetail(install, (Addr)((char *)param_8));
     Install_SetParentalLevel((Install *)install, parentalLevel);
     return task;
 }

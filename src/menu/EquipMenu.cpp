@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/layout_part_pos.h"
@@ -154,7 +155,7 @@ int EquipMenu_Ctor(EquipMenu *menu, unsigned int savedScroll, unsigned int saved
     PopupDialog_SetMode(dialog, 1);
     PopupDialog_SetLayer(dialog, 1);
     Task_SetState(&menu->state, EquipMenu_LoadPack_method, 0);
-    return (int)menu;
+    return (Addr)menu;
 }
 
 void EquipMenu_Dtor(EquipMenu *menu, int flags)
@@ -163,7 +164,7 @@ void EquipMenu_Dtor(EquipMenu *menu, int flags)
         menu->vtable = EquipMenu_vtable;
         PopupDialog_Dtor(&menu->dialog, 2);
         ScrollBar_Dtor(&menu->scrollBar, 2);
-        FileBuf_Dtor((int)&menu->text, 2);
+        FileBuf_Dtor((Addr)&menu->text, 2);
         EquipMenuState_Dtor(&menu->state, 2);
         ListCursor_Dtor(&menu->cursor, 2);
         Layout_Dtor(&menu->indicator, 2);

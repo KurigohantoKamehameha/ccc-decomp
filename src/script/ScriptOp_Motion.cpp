@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/dialog_box_funcs.h"
 #include "game/message_speed_funcs.h"
 #include "game/render_task.h"
@@ -99,14 +100,14 @@ FORCE_INLINE void SetTaskParamAddress(Script *script)
 FORCE_INLINE void SetTaskParam2Address(Script *script)
 {
     int i = Script_Arg(script, script->pc[1]);
-    script->owner->tasks[i].param2 = (int)CodeAddress(script, 2);
+    script->owner->tasks[i].param2 = (Addr)CodeAddress(script, 2);
     script->pc += 3;
 }
 
 FORCE_INLINE void SetTaskParam3Address(Script *script)
 {
     int i = Script_Arg(script, script->pc[1]);
-    script->owner->tasks[i].param3 = (int)CodeAddress(script, 2);
+    script->owner->tasks[i].param3 = (Addr)CodeAddress(script, 2);
     script->pc += 3;
 }
 
@@ -282,7 +283,7 @@ FORCE_INLINE void SetTextSize(Script *script, int &width, int &height)
 
 FORCE_INLINE void SetScreenFilter(Script *script)
 {
-    ScreenFilter_Set((int)CodeAddress(script, 1));
+    ScreenFilter_Set((Addr)CodeAddress(script, 1));
     script->pc += 2;
 }
 

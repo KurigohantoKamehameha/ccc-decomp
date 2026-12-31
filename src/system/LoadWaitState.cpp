@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/new_size.h"
 #include "game/unsized.h"
 #include "game/flow_state_globals.h"
@@ -53,12 +54,12 @@ void LoadWaitState_Dtor(unsigned int *state, unsigned int flag)
     unsigned int heap;
 
     if (state != (unsigned int *)0x0) {
-        *state = (unsigned int)&LoadWaitState_vtable;
+        *state = (UAddr)&LoadWaitState_vtable;
         LoadWait_Close();
         LoadWait_Destroy();
-        *state = (unsigned int)&FlowState_vtable;
+        *state = (UAddr)&FlowState_vtable;
         if ((flag & 1) != 0) {
-            heap = (unsigned int)Heap_Get(HEAP_GAME);
+            heap = (UAddr)Heap_Get(HEAP_GAME);
             Heap_FreeOrFail((void *)heap, state);
         }
     }

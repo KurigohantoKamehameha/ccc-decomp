@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/actor_funcs.h"
 #include "game/area_shape.h"
 #include "game/design_parts.h"
@@ -46,7 +47,7 @@ void Treasure_Release(void)
 
 int Treasure_Load(int path)
 {
-    int table = (int)File_Load((const char *)path, 0, 0, -1, 0, 0);
+    int table = (Addr)File_Load((const char *)path, 0, 0, -1, 0, 0);
     g_TreasureTable = (TreasureEntry *)table;
     return table;
 }
@@ -88,7 +89,7 @@ int Treasure_OpenByGroup(Script *script, int groupId)
     if (areaShape == 0) {
         return 0;
     }
-    int result = Treasure_Open((int)script, (((areaShape->shape->id & 0xFFFF) << 16) >> 16));
+    int result = Treasure_Open((Addr)script, (((areaShape->shape->id & 0xFFFF) << 16) >> 16));
     return result;
 }
 

@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/by_language.h"
 #include "game/render_task.h"
 #include "game/backlog.h"
@@ -61,7 +62,7 @@ void Backlog_DestroyInstance(void)
 
 int Backlog_Get(void)
 {
-    return (int)g_Backlog;
+    return (Addr)g_Backlog;
 }
 
 void Backlog_SetBuffer(Backlog *backlog, int log)

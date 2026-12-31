@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/obj_file.h"
 #include "game/heap_funcs.h"
 #include "game/libc_funcs.h"
@@ -265,10 +266,10 @@ int ObjFile_FindValueByKey(int key)
         if (entry->flags & FILE_IS_PACK) {
             int i;
             for (i = 0; i < entry->pack.count; i++) {
-                if (key == (int)PackFile_GetData(&entry->pack, i))
+                if (key == (Addr)PackFile_GetData(&entry->pack, i))
                     return entry->packRefs[i];
             }
-        } else if (key == (int)entry->source.data) {
+        } else if (key == (Addr)entry->source.data) {
             return entry->refs;
         }
     }

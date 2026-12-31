@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/effect_heap_funcs.h"
 #include "game/elem_funcs.h"
 #include "game/emitter.h"
@@ -34,7 +35,7 @@ void Elem_ClearNoFail(Item *item)
         EffectHeap_Free(emitter->quads);
         emitter->quads = 0;
     }
-    ParticleList_Free((int)&emitter->particles);
+    ParticleList_Free((Addr)&emitter->particles);
 }
 
 static inline void SetId(Emitter *emitter, short id)

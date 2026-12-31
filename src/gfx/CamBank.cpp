@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/cam_bank.h"
 #include "game/cam_anim_funcs.h"
 #include "game/cam_bank_funcs.h"
@@ -14,11 +15,11 @@ void *CamBank_Load(int path)
     if (camBank == 0) {
         return camBank;
     }
-    int file = (int)PackFile_Load((const char *)path, 0, 0, -1, 0, 0, 0);
+    int file = (Addr)PackFile_Load((const char *)path, 0, 0, -1, 0, 0, 0);
     camBank->file = (void *)file;
     int count = PackFile_GetCount((ObjFilePack *)file);
     camBank->count = count;
-    int items = (int)Mem_NewArray((count << 3));
+    int items = (Addr)Mem_NewArray((count << 3));
     camBank->items = (void *)items;
     CamBank_Relocate(camBank);
     return camBank;
@@ -32,7 +33,7 @@ void CamBank_Relocate(CamBank *camBank)
     for (i = 0; i < camBank->count; i++) {
         ((CamBankEntry *)camBank->items)[i].anim = (void *)PackFile_GetData((ObjFilePack *)camBank->file, i);
         if (((CamBankEntry *)camBank->items)[i].anim) {
-            CamAnim_Relocate((CamAnim *)(int)(((CamBankEntry *)camBank->items)[i].anim));
+            CamAnim_Relocate((CamAnim *)(Addr)(((CamBankEntry *)camBank->items)[i].anim));
             ((CamBankEntry *)camBank->items)[i].id = atoi(PackFile_GetName((ObjFilePack *)camBank->file, i));
         }
     }
@@ -44,7 +45,7 @@ void CamBank_Delete(CamBank *camBank)
         if (camBank->items)
             Mem_FreeHeap3(camBank->items);
         if (((ObjFilePack *)camBank->file)) {
-            File_Free((void *)(int)(((ObjFilePack *)camBank->file)->data));
+            File_Free((void *)(Addr)(((ObjFilePack *)camBank->file)->data));
             Mem_Free(((ObjFilePack *)camBank->file));
         }
         Mem_Free(camBank);

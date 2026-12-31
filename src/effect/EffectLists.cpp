@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/battle_effect_globals.h"
 #include "game/effect_list_funcs.h"
 #include "game/effect_lists_funcs.h"
@@ -35,8 +36,8 @@ void EffectLists_Destroy(int isBattle)
 
 void *EffectLists_NewEffect(int data, int list, EffectPack *effectPack, int flag)
 {
-    int effectList = (int)EffectLists_GetCurrent();
-    Effect *effect = (Effect *)EffectList_New((EffectList *)effectList, data, list, (int)effectPack, flag);
+    int effectList = (Addr)EffectLists_GetCurrent();
+    Effect *effect = (Effect *)EffectList_New((EffectList *)effectList, data, list, (Addr)effectPack, flag);
     if (effect == 0) {
         return effect;
     }

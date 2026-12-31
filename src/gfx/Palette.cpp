@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/palette.h"
 #include "game/color4444_funcs.h"
 #include "game/color5551_funcs.h"
@@ -212,14 +213,14 @@ int Palette_CopyIf16x32(void *dst, Palette *palette)
         return 0;
     if (Palette_GetKind(palette) != PALETTE_16_COLORS_32BIT)
         return 0;
-    return Palette_Copy16x32(palette, (int)dst);
+    return Palette_Copy16x32(palette, (Addr)dst);
 }
 
 void Palette_ToGray(void *kind, void *format, int colors)
 {
-    int count = Palette_GetColorCount((int)kind);
+    int count = Palette_GetColorCount((Addr)kind);
     for (int i = 0; i < count; i++)
-        Palette_ColorToGray((int)kind, (int)format, (void *)colors, i);
+        Palette_ColorToGray((Addr)kind, (Addr)format, (void *)colors, i);
 }
 
 void Palette_ToSepia(int kind, int format, int colors)

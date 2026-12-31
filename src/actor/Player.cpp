@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/chara_pack_funcs.h"
 #include "game/chara_data_funcs.h"
 #include "game/action.h"
@@ -124,9 +125,9 @@ int Player_UseSkill(void *skill, int arg)
     EmptyAction action;
     int one = 1;
     action.source.kind = one;
-    action.source.skill = (int)skill;
-    if (FieldStatus_IsKnownType(SkillData_Get12((int)skill)))
-        FieldStatus_Add((int)skill, SkillData_Get12((int)skill), arg, 1);
+    action.source.skill = (Addr)skill;
+    if (FieldStatus_IsKnownType(SkillData_Get12((Addr)skill)))
+        FieldStatus_Add((Addr)skill, SkillData_Get12((Addr)skill), arg, 1);
     Actor_ApplyFieldEffect(&action);
     return one;
 }

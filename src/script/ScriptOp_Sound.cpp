@@ -1,6 +1,7 @@
 #ifdef CCC_PORT
 #include "subtitles.h"
 #endif
+#include "game/addr.h"
 #include "game/pak_funcs.h"
 #include "game/save.h"
 #include "game/save_funcs.h"
@@ -112,7 +113,7 @@ FORCE_INLINE void StopSe(Script *script, int *&a)
 {
     script->pc = Script_ReadOpOperand(script, script->pc, &a);
     int handle = *a;
-    Sound_ReleaseSe((int)g_Sound, handle, 0);
+    Sound_ReleaseSe((Addr)g_Sound, handle, 0);
 }
 
 FORCE_INLINE void FadeOutSe(Script *script, int *&a, int *&b)
@@ -120,7 +121,7 @@ FORCE_INLINE void FadeOutSe(Script *script, int *&a, int *&b)
     script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
     int handle = *a;
     int fade = *b;
-    Sound_ReleaseSe((int)g_Sound, handle, fade);
+    Sound_ReleaseSe((Addr)g_Sound, handle, fade);
 }
 
 FORCE_INLINE void SilenceStreams(Script *script)
@@ -151,7 +152,7 @@ FORCE_INLINE void FadeStreamVolume(Script *script, int *&a, int *&b, int *&c)
     int channel = *a;
     int fadeFrames = *b;
     int volume = *c;
-    Sound_SetStreamVolume((int)g_Sound, channel, fadeFrames, volume);
+    Sound_SetStreamVolume((Addr)g_Sound, channel, fadeFrames, volume);
 }
 
 FORCE_INLINE void StopAllSe(Script *script)
