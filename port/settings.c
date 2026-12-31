@@ -11,6 +11,8 @@
 #define NEW_FILE_NAME "settings.new"
 #define GAMMA_STEP 0.15f
 #define MAX_FILE 8192
+// Goes up whenever the usual keys change
+#define KEY_LAYOUT 1
 #define MOST_KEY 511
 #define MOST_BUTTON 127
 
@@ -67,19 +69,20 @@ static const Setting s_Settings[SETTING_COUNT] = {
     [SETTING_CALMS_SHAKES] = {"calm shakes", 0, 0, 1},
     [SETTING_CALMS_FLASHES] = {"calm flashes", 0, 0, 1},
     [SETTING_SYMBOLS] = {"button symbols", SYMBOLS_AUTOMATIC, SYMBOLS_AUTOMATIC, SYMBOLS_KEYBOARD},
+    [SETTING_KEY_LAYOUT] = {"key layout", KEY_LAYOUT, 0, KEY_LAYOUT},
     [SETTING_KEYS + INPUT_UP] = {"key up", 82, 0, MOST_KEY},
     [SETTING_KEYS + INPUT_DOWN] = {"key down", 81, 0, MOST_KEY},
     [SETTING_KEYS + INPUT_LEFT] = {"key left", 80, 0, MOST_KEY},
     [SETTING_KEYS + INPUT_RIGHT] = {"key right", 79, 0, MOST_KEY},
-    [SETTING_KEYS + INPUT_CIRCLE] = {"key circle", 15, 0, MOST_KEY},
-    [SETTING_KEYS + INPUT_CROSS] = {"key cross", 14, 0, MOST_KEY},
-    [SETTING_KEYS + INPUT_SQUARE] = {"key square", 13, 0, MOST_KEY},
-    [SETTING_KEYS + INPUT_TRIANGLE] = {"key triangle", 12, 0, MOST_KEY},
+    [SETTING_KEYS + INPUT_CIRCLE] = {"key circle", 44, 0, MOST_KEY},
+    [SETTING_KEYS + INPUT_CROSS] = {"key cross", 6, 0, MOST_KEY},
+    [SETTING_KEYS + INPUT_SQUARE] = {"key square", 21, 0, MOST_KEY},
+    [SETTING_KEYS + INPUT_TRIANGLE] = {"key triangle", 43, 0, MOST_KEY},
     [SETTING_KEYS + INPUT_L] = {"key l", 20, 0, MOST_KEY},
     [SETTING_KEYS + INPUT_R] = {"key r", 8, 0, MOST_KEY},
     [SETTING_KEYS + INPUT_START] = {"key start", 40, 0, MOST_KEY},
-    [SETTING_KEYS + INPUT_SELECT] = {"key select", 42, 0, MOST_KEY},
-    [SETTING_KEYS + INPUT_FAST] = {"key fast", 224, 0, MOST_KEY},
+    [SETTING_KEYS + INPUT_SELECT] = {"key select", 16, 0, MOST_KEY},
+    [SETTING_KEYS + INPUT_FAST] = {"key fast", 9, 0, MOST_KEY},
     [SETTING_KEYS + INPUT_AUTO] = {"key auto", 23, 0, MOST_KEY},
     [SETTING_KEYS + INPUT_QUICK_SAVE] = {"key quick save", 62, 0, MOST_KEY},
     [SETTING_KEYS + INPUT_QUICK_LOAD] = {"key quick load", 66, 0, MOST_KEY},
@@ -142,6 +145,30 @@ static void ReadLine(const char *line)
     }
 }
 
+// Keys nobody has changed get what is usual now.
+static void RenewKeys(void)
+{
+    static const struct {
+        SettingId id;
+        int key;
+    } old[] = {{SETTING_KEYS + INPUT_CIRCLE, 15}, {SETTING_KEYS + INPUT_CROSS, 14}, {SETTING_KEYS + INPUT_SQUARE, 13},
+        {SETTING_KEYS + INPUT_TRIANGLE, 12}, {SETTING_KEYS + INPUT_SELECT, 42}, {SETTING_KEYS + INPUT_FAST, 224}};
+    size_t i;
+    int k;
+    if (s_Values[SETTING_KEY_LAYOUT].chosen == KEY_LAYOUT)
+        return;
+    for (i = 0; i < sizeof(old) / sizeof(old[0]); i++) {
+        const int key = s_Settings[old[i].id].usual;
+        int isFree = s_Values[old[i].id].chosen == old[i].key;
+        for (k = 0; k < INPUT_COUNT; k++)
+            isFree &= s_Values[SETTING_KEYS + k].chosen != key;
+        if (isFree)
+            s_Values[old[i].id].chosen = key;
+    }
+    s_Values[SETTING_KEY_LAYOUT].chosen = KEY_LAYOUT;
+    s_IsChanged = 1;
+}
+
 void Settings_Load(void)
 {
     static char text[MAX_FILE];
@@ -154,8 +181,10 @@ void Settings_Load(void)
         size = Platform_ReadAt(file, 0, text, sizeof(text) - 1);
         text[size < 0 ? 0 : size] = 0;
         Platform_Close(file);
+        s_Values[SETTING_KEY_LAYOUT].chosen = 0;
         for (line = strtok(text, "\r\n"); line; line = strtok(0, "\r\n"))
             ReadLine(line);
+        RenewKeys();
     }
     for (i = 0; i < SETTING_COUNT; i++)
         s_Values[i].now = s_Values[i].chosen;

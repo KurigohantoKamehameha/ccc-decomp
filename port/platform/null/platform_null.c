@@ -229,8 +229,8 @@ PlatformDevice Platform_GetButtonLabel(uint32_t button, char *name, int size)
     static const char *const names[4][8] = {
         {"○", "×", "□", "△", "L1", "R1", "Start", "Back"},
         {"A", "B", "X", "Y", "LB", "RB", "Start", "Back"},
-        {"Space", "Escape", "J", "I", "Q", "E", "Return", "Tab"},
-        {"Left Click", "Right Click", "J", "I", "Q", "E", "Return", "Tab"},
+        {"Space", "C", "R", "Tab", "Q", "E", "Return", "M"},
+        {"Left Click", "Right Click", "R", "Tab", "Q", "E", "Return", "M"},
     };
     int i;
     for (i = 0; i < 8; i++) {

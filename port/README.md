@@ -86,7 +86,7 @@ environment variables `CCC_DATA_FOLDER` and `CCC_SAVE_FOLDER` choose other folde
 The game can be played in Japanese and in English. The English texts come from your own disc image with the English patch (version 1.0, by its
 team, not part of this project). Drop it on the program as well, in any order: what differs from the Japanese disc, about 160 MB, is then kept in
 `data/english/`. The PC Settings change the language (System); the game starts again and goes on in the same place. Saves work in both. The English
-image also works alone. As on the English PSP, × means yes and ○ means no then, on the controller and for the keys of these two buttons.
+image also works alone. As on the English PSP, × means yes and ○ means no then on the controller.
 
 All of it stays next to the program, so its folder can be moved as a whole. Only where the program may not write, such as in `Program Files` or in a
 Linux package, does it use the player's own folder: `%APPDATA%\fate-extra-ccc` or `~/.local/share/fate-extra-ccc`.
@@ -101,23 +101,25 @@ save folder from the PSP (`NPJH50247DATA00`, or `ULUS10576DATA00` of the America
 | Keyboard | PSP |
 |---|---|
 | Arrow keys, W A S D | D-pad, stick |
-| I, J, K, L | Triangle, Square, Cross, Circle |
 | Space or left mouse button | Circle: confirm |
-| Escape or right mouse button | Cross: back |
+| C, Escape or right mouse button | Cross: back, jump |
+| Tab | Triangle: main menu |
+| R or B | Square: skills and items in battle, items in the dungeon, the log in scenes |
+| M | Select: map of the dungeon |
+| Enter | Start: skips a scene, shows hints |
 | pointing with the mouse | chooses a row, an answer or a battle command; a click beside the rows does nothing |
 | clicking a prompt, a tab or a picture | what it says: `□ > HELP`, the pages of the information matrix, the gallery, a floor of the dungeon |
 | Mouse wheel | up, down |
-| Q, E | L, R |
-| hold Ctrl, or the right trigger of a gamepad | runs scenes of the story and battles twice as fast, without sound |
+| Q, E | L, R: tabs, camera |
+| hold F, or the right trigger of a gamepad | runs scenes of the story and battles twice as fast, without sound |
 | T, or the left trigger of a gamepad | auto mode on or off: dialogues turn their pages when the voice has ended |
 | Left, right, confirm or a click in the backlog | chooses a line with a voice and plays it again |
 | F5, F9 | quick save, quick load; only where the player can walk around |
-| Enter, Backspace or Tab | Start, Select |
 | F11 or Alt+Enter, F12 | full screen, save a picture into `pictures/` |
 | H, or pressing the left stick of a gamepad | hide or show the interface; in a scene any button brings it back |
 | P, or pressing the right stick | photo mode: the game stands still, mouse or right stick look around, L and R or the wheel zoom, ○ takes a picture, × goes back |
 
-Keys and buttons can be changed in the PC Settings. Space, Escape, Tab and the mouse keep working next to the chosen ones.
+Keys and buttons can be changed in the PC Settings. Space, Escape, B and the mouse keep working next to the chosen ones.
 
 In dungeons the right stick or the mouse turns the camera. The pointer comes back as soon as a menu opens.
 

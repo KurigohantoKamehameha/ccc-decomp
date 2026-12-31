@@ -105,6 +105,8 @@ typedef enum SettingId {
     SETTING_CALMS_SHAKES,
     SETTING_CALMS_FLASHES,
     SETTING_SYMBOLS,
+    // Not a row either: which set of usual keys the file was written with
+    SETTING_KEY_LAYOUT,
     // One for each InputAction: the number of the key on every keyboard for USB, and the platform's number of the button.
     // 0 is for none.
     SETTING_KEYS,

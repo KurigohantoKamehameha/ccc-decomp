@@ -474,6 +474,14 @@ static uint32_t GetMouseButton(int button)
     return button == SDL_BUTTON_LEFT ? PAD_CIRCLE : button == SDL_BUTTON_RIGHT ? PAD_CROSS : 0;
 }
 
+// On the screen for names Tab chooses the usual ones.
+static uint32_t GetKeyButtons(SDL_Scancode key)
+{
+    if (!IsButton(key))
+        return 0;
+    return s_Typing && key == SDL_SCANCODE_TAB ? PAD_SELECT : Input_GetKeyButtons(key);
+}
+
 static void HandleKey(const SDL_KeyboardEvent *key)
 {
     s_Device = PLATFORM_DEVICE_KEYBOARD;
@@ -488,8 +496,8 @@ static void HandleKey(const SDL_KeyboardEvent *key)
         return;
     if (!s_Typing)
         Input_NoteKey(key->scancode);
-    if (IsButton(key->scancode) && !(key->mod & SDL_KMOD_ALT))
-        Tap(Input_GetKeyButtons(key->scancode));
+    if (!(key->mod & SDL_KMOD_ALT))
+        Tap(GetKeyButtons(key->scancode));
     if (key->scancode == SDL_SCANCODE_F11 || (key->scancode == SDL_SCANCODE_RETURN && key->mod & SDL_KMOD_ALT))
         Window_Toggle();
     else if (key->scancode == SDL_SCANCODE_F12)
@@ -760,8 +768,8 @@ void Platform_ReadPad(PlatformPad *pad)
     if (Input_IsSilent(s_Gamepad))
         return;
     for (i = 1; i < count; i++) {
-        if (keys[i] && IsButton(i))
-            pad->buttons |= Input_GetKeyButtons(i);
+        if (keys[i])
+            pad->buttons |= GetKeyButtons(i);
     }
     if (SDL_GetModState() & SDL_KMOD_ALT)
         pad->buttons &= ~PAD_START;

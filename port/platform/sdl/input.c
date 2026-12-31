@@ -14,7 +14,8 @@ typedef struct FixedKey {
 static const FixedKey s_FixedKeys[] = {
     {SDL_SCANCODE_SPACE, INPUT_CIRCLE},
     {SDL_SCANCODE_ESCAPE, INPUT_CROSS},
-    {SDL_SCANCODE_TAB, INPUT_SELECT},
+    // Where other games have it, for the log of a scene
+    {SDL_SCANCODE_B, INPUT_SQUARE},
 };
 
 static const uint32_t s_Bits[INPUT_BUTTON_COUNT] = {
@@ -47,7 +48,7 @@ static int IsChosen(SDL_Scancode key)
     return 0;
 }
 
-// Outside Japan × means yes and ○ means no.
+// Outside Japan × means yes and ○ means no. Keys have no such signs on them, so theirs keep their meaning.
 static uint32_t PutConfirm(uint32_t buttons, int isSwapped)
 {
     const uint32_t both = PAD_CIRCLE | PAD_CROSS;
@@ -64,7 +65,6 @@ uint32_t Input_GetKeyButtons(SDL_Scancode key)
         if (Settings_Get(SETTING_KEYS + i) == (int)key)
             buttons |= s_Bits[i];
     }
-    buttons = PutConfirm(buttons, 0);
     for (i = 0; i < SDL_arraysize(s_FixedKeys); i++) {
         if (s_FixedKeys[i].key == key && !IsChosen(key))
             buttons |= s_Bits[s_FixedKeys[i].action];
@@ -271,26 +271,15 @@ int Platform_GetLabelChange(void)
 }
 
 // The first one with that meaning, or 0
-static int FindCode(uint32_t button, SettingId first, int isSwapped)
+static int FindCode(uint32_t button, SettingId first)
 {
     int i;
     for (i = 0; i < INPUT_FAST; i++) {
-        if (Settings_Get(first + i) && PutConfirm(s_Bits[i], isSwapped) == button)
+        const uint32_t bit = first == SETTING_KEYS ? s_Bits[i] : PutConfirm(s_Bits[i], Settings_Get(SETTING_SWAPS_CONFIRM));
+        if (Settings_Get(first + i) && bit == button)
             return Settings_Get(first + i);
     }
     return 0;
-}
-
-// The fixed keys are the ones most players know from other games, until they choose their own.
-static SDL_Scancode FindKey(uint32_t button)
-{
-    unsigned int i;
-    for (i = 0; i < SDL_arraysize(s_FixedKeys); i++) {
-        const int setting = SETTING_KEYS + s_FixedKeys[i].action;
-        if (s_Bits[s_FixedKeys[i].action] == button && !IsChosen(s_FixedKeys[i].key) && Settings_Get(setting) == Settings_GetDefault(setting))
-            return s_FixedKeys[i].key;
-    }
-    return FindCode(button, SETTING_KEYS, 0);
 }
 
 PlatformDevice Platform_GetButtonLabel(uint32_t button, char *name, int size)
@@ -302,9 +291,9 @@ PlatformDevice Platform_GetButtonLabel(uint32_t button, char *name, int size)
     if (isMouse && (button == PAD_CIRCLE || button == PAD_CROSS)) {
         SDL_strlcpy(name, button == PAD_CIRCLE ? "Left Click" : "Right Click", size);
     } else if (!isGamepad) {
-        Platform_GetInputName(PLATFORM_DEVICE_KEYBOARD, FindKey(button), name, size);
+        Platform_GetInputName(PLATFORM_DEVICE_KEYBOARD, FindCode(button, SETTING_KEYS), name, size);
     } else {
-        const int code = FindCode(button, SETTING_BUTTONS, Settings_Get(SETTING_SWAPS_CONFIRM));
+        const int code = FindCode(button, SETTING_BUTTONS);
         if (kind == SYMBOLS_PLAYSTATION)
             type = SDL_GAMEPAD_TYPE_PS4;
         else if (kind == SYMBOLS_AUTOMATIC && Platform_GetDevice() == PLATFORM_DEVICE_GAMEPAD)
