@@ -1,4 +1,5 @@
 #include "game/ref.h"
+#include "game/addr.h"
 #include "game/movie_video.h"
 #include "game/gfx_funcs.h"
 #include "game/heap_funcs.h"
@@ -16,7 +17,7 @@ extern "C" {
 extern int sceKernelClearEventFlag(int, int);
 int sceKernelDeleteSema(int);
 int sceKernelDeleteEventFlag(int);
-extern int sceKernelWaitSema(int, int, int);
+extern int sceKernelWaitSema(int, int, Addr);
 extern int sceKernelSignalSema(int, int);
 extern int sceKernelDelayThread(unsigned int);
 extern int sceKernelExitThread(int);

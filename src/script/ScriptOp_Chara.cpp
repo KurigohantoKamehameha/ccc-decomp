@@ -72,7 +72,7 @@ void CharaPack_ReleaseByKind(int);
 unsigned char CharaPack_GetAltData(int);
 void CharaPack_ResetBySecondaryId(int);
 extern int g_SavedCostumePart2;
-void CharaPack_RequestNew(int, int);
+void CharaPack_RequestNew(Addr, int);
 
 void CharaPack_SaveTransformById(int);
 void CharaPack_UnloadByCharaId(int);

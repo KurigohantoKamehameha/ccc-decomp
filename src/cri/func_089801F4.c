@@ -1,4 +1,5 @@
-void func_089788F4(int, int, int*); int func_08978928(int, int); int func_08978984(int, int, int, int, int*); void func_08985F94(int);
+#include "game/addr.h"
+void func_089788F4(Addr, int, int*); int func_08978928(Addr, int); int func_08978984(Addr, int, int, int, int*); void func_08985F94(int);
 struct S { int f0; int f4; int f8; int fC; int f10; char p[0x55 - 0x14]; signed char f55, f56; char q[0x5C - 0x57]; int f5C; };
 int func_089801F4(struct S* s){
  int st; int r;

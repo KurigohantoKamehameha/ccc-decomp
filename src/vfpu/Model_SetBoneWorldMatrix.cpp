@@ -1,4 +1,5 @@
 #include "game/ref.h"
+#include "game/addr.h"
 #include "game/types.h"
 #include "game/libc_funcs.h"
 #include "game/vfpu_funcs.h"
@@ -111,8 +112,8 @@ static inline void MultiplyAttachment(Mat4 *out, const Mat4 *local, const Mat4 *
 }
 
 extern "C" Vec3 Model_GetBoneOffset(ModelTransform *, int);
-extern "C" Bone *Model_GetBone(ModelTransform *, int);
-extern "C" Mat4 *Model_GetBoneMatrix(ModelTransform *, int);
+extern "C" Bone *Model_GetBone(ModelTransform *, Addr);
+extern "C" Mat4 *Model_GetBoneMatrix(ModelTransform *, Addr);
 extern "C" Mat4 *Model_GetSkinMatrix(ModelTransform *, int);
 
 extern "C" void Model_SetBoneWorldMatrix(ModelTransform *model, int index, const Mat4 *transform)

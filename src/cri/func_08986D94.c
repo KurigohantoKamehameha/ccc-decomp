@@ -1,4 +1,5 @@
-unsigned int func_08986D94(unsigned int a, unsigned int b)
+#include "game/addr.h"
+UAddr func_08986D94(unsigned int a, unsigned int b)
 {
   unsigned int r = a % b;
   long long new_var;

@@ -1,4 +1,5 @@
 #include "game/ref.h"
+#include "game/addr.h"
 
 struct Path { unsigned short f0; int f4, f8, fC; };
 struct Node { REF(char) name; int next, value; };
@@ -9,7 +10,7 @@ struct Res { REF(struct Out) f0; int f4, f8; };
 struct In { int f0; REF(char) f4; int f8; REF(struct Out) fC; int f10; };
 extern int D_08AF2550;
 extern int func_08982A80(struct Dec *, char *, int *, int *);
-extern int func_08982CB4(struct Dec *, struct Node *, int);
+extern int func_08982CB4(struct Dec *, struct Node *, Addr);
 extern int func_08983070(struct Dec *, int, int *);
 extern int func_08983184(struct Path *, int);
 extern int func_08982978(struct Dec *, struct Node *, int);

@@ -10,7 +10,7 @@ extern int func_089700CC(void);
 extern void *func_08973BC0(int);
 extern void func_08973C38(void *);
 extern void func_08972A78(int, int, struct Info *, int *);
-extern void func_08970240(int, int, struct Info *, int, char *, int);
+extern void func_08970240(Addr, int, struct Info *, int, char *, int);
 extern int strlen(const char *);
 extern int func_089702B8(int);
 extern void func_08974914(struct List *, char *, int);

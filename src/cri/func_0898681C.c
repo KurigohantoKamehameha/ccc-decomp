@@ -1,4 +1,5 @@
 #include "game/ref.h"
+#include "game/addr.h"
 
 typedef struct I I;
 typedef struct E E;
@@ -28,7 +29,7 @@ struct T
   unsigned f30;
   REF(struct E) f34;
 };
-int func_0898681C(struct T *t, unsigned idx, int i)
+Addr func_0898681C(struct T *t, unsigned idx, int i)
 {
   struct E *e = &t->f34[i];
   int r;

@@ -1,7 +1,8 @@
-extern void func_0897C300(int, int *);
-extern void func_0897C448(int, int *);
-extern void func_0897C4A8(int, int *);
-extern int func_0897AC98(int);
+#include "game/addr.h"
+extern void func_0897C300(Addr, int *);
+extern void func_0897C448(Addr, int *);
+extern void func_0897C4A8(Addr, int *);
+extern int func_0897AC98(Addr);
 
 int func_089707C4(int loader, int *out, int *error)
 {

@@ -1,10 +1,11 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 struct Toc { int table; };
 struct Entry { int dir, name; };
 extern const char D_08A2499C[UNSIZED], D_08A249F0[UNSIZED];
 extern int func_0898114C(struct Toc *);
 extern int func_08980A68(int, int, const char *);
-extern int func_08980DCC(const char *, int, int);
+extern int func_08980DCC(const char *, Addr, Addr);
 extern int func_0898118C(struct Toc *, struct Entry *, int);
 
 int func_08981348(struct Toc *toc, struct Entry *entry, const char *path)

@@ -1,4 +1,5 @@
 #include "game/ref.h"
+#include "game/addr.h"
 
 extern int D_08A2C490;
 extern int D_08AF4A7C[];
@@ -10,7 +11,7 @@ struct Tone { char pad00[0x10]; unsigned keyLow, keyHigh; };
 extern REF(struct Sound) D_08AF4878[0x80];
 extern int func_0899C2AC(void *, int, struct Program **);
 extern int _sceSsSdphd_getToneParam(void *, int, struct Tone **);
-extern int func_0899BADC(int, int, int, unsigned, int, int, int, int);
+extern int func_0899BADC(int, int, int, unsigned, int, int, int, Addr);
 
 unsigned sceSsNoteOn(int bank, int channel, int programIndex, unsigned key, int velocity, int pan, int group)
 {

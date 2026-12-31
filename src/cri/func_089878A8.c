@@ -1,9 +1,10 @@
 #include "game/ref.h"
+#include "game/addr.h"
 
 struct Val { unsigned char type; char pad[7]; union { unsigned char uc; signed char sc; unsigned short us; short ss; unsigned u; int i; long long ll; float f; double d; REF(char) s; int w[4]; } u; char pad2[8]; };
 extern int D_08AF2A7C, D_08AF2A80;
-extern void func_08986264(int, int, int, struct Val *);
-extern char *func_0898681C(int, int, int);
+extern void func_08986264(Addr, int, int, struct Val *);
+extern char *func_0898681C(Addr, int, int);
 int strcmp(const char *, const char *);
 #define CMP(a, b) ((a) < (b) ? 1 : ((a) > (b) ? -1 : 0))
 #define CMP_INT(a, b) { int less = (a) < (b); int greater = (a) > (b); r = less ? 1 : (greater ? -1 : 0); break; }

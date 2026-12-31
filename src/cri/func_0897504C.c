@@ -1,8 +1,9 @@
 #include "game/ref.h"
+#include "game/addr.h"
 
 struct Work { char pad00[0x174]; int size; char pad178[0x20]; REF(void) heap; };
 extern const char D_08A22558[], D_08A225AC[], D_08A2260C[];
-extern void func_08974F1C(struct Work *, int, int *, int *, int *);
+extern void func_08974F1C(struct Work *, Addr, int *, int *, int *);
 extern int func_08984910(int, const char *, int);
 extern int func_089848EC(int, const char *);
 

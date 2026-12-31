@@ -1,10 +1,11 @@
 #include "game/ref.h"
+#include "game/addr.h"
 
 typedef int s32;
 typedef signed char s8;
 typedef s32 M2C_UNK;
-M2C_UNK criCs_Enter(s32);
-M2C_UNK criCs_Leave(s32);
+M2C_UNK criCs_Enter(Addr);
+M2C_UNK criCs_Leave(Addr);
 extern s32 D_08AF0D54;
 s32 func_089730A8(void *arg0, void *arg1)
 {

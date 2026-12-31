@@ -67,7 +67,7 @@ int sceMpegQueryMemSize(int);
 int sceMpegRingbufferConstruct(void *, int, void *, int, void *, void *);
 int sceMpegCreate(void *, void *, int, void *, int, int, int);
 int sceMpegAvcDecodeMode(void *, void *);
-int func_0897E9C8(int, const char *, const char *);
+int func_0897E9C8(Addr, const char *, const char *);
 void *sceMpegRegistStream(void *, int, int);
 void *sceMpegMallocAvcEsBuf(void *);
 int sceMpegInitAu(void *, void *, void *);

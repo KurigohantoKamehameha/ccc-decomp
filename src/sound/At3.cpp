@@ -1,10 +1,11 @@
+#include "game/addr.h"
 #include "game/at3_funcs.h"
 #include "game/at3_globals.h"
 #include "game/heap_funcs.h"
 #include "game/sound.h"
 
 extern "C" {
-int sceKernelWaitThreadEnd(int, int);
+int sceKernelWaitThreadEnd(int, Addr);
 }
 
 inline void *New(unsigned size, int align)

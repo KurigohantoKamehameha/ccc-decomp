@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 struct Writer { char pad00[0xC]; int work[31]; int binder, group, status; unsigned kind; int handle, thread; char padA0[8]; char a8, a9, aa, ab; char ac; char padAD[3]; int fB0; char padB4[8]; int path, fC0; };
 extern const char D_08A24680[UNSIZED], D_08A24604[UNSIZED], D_08A24610[UNSIZED], D_08A24638[UNSIZED];
@@ -5,9 +6,9 @@ extern void func_08984A78(int, const char *, int);
 extern void func_089848EC(int, const char *);
 extern int func_08978794(int, unsigned *, int *);
 extern int func_0897DE38(unsigned);
-extern int func_0897FF34(int, int, int, int, int, int, int, int, int, long long, long long, int, long long);
-extern int func_0897FF1C(int);
-extern int func_0897FF2C(int);
+extern int func_0897FF34(Addr, int, int, int, int, int, int, int, int, long long, long long, int, long long);
+extern int func_0897FF1C(Addr);
+extern int func_0897FF2C(Addr);
 extern void func_0897FB74(void);
 extern void func_0897F2D0(int *, int, void (*)(void), struct Writer *);
 

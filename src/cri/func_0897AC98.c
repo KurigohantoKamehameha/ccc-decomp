@@ -1,11 +1,12 @@
 #include "game/ref.h"
+#include "game/addr.h"
 #include "game/unsized.h"
 extern int D_08AF14D8;
 extern const char D_08A239B0[UNSIZED], D_08A239BC[UNSIZED];
 extern void func_08984A78(int, const char *, int);
 extern void func_0897AD98(void *);
-extern void *func_0897C704(int);
-extern void func_0897C654(int);
+extern void *func_0897C704(Addr);
+extern void func_0897C654(Addr);
 extern int func_0897B170(void *, long long, long long, int, long long);
 extern void func_0897AE04(void *);
 extern void func_08984F9C(void *, void *);

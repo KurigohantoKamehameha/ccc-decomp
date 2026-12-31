@@ -7,7 +7,7 @@ typedef struct { int f0, f4, f8; } Bn;
 extern Bn D_08AF0D1C; extern const char D_08A21470[], D_08A2147C[];
 extern int func_0897D99C(int), func_089766A8(int), func_0896DDD4(Cfg *, int *), func_08978558(int), func_0897A608(Lc *, int *); extern void func_0896E498(Cfg *, int *);
 extern int criFsLoader_Initialize(Lc *, char *, int), func_089782F8(int), func_08978294(int, int), criFsGroupLoader_Initialize(int, int, char *, int);
-extern int func_0896F400(int, int), func_08973D34(int, int, int), func_0897F07C(int, int *), criFsStdio_Initialize(int, char *, int), func_0898066C(int, int, int *), criFsWriter_Initialize(int, int, char *, int);
+extern int func_0896F400(int, int), func_08973D34(Addr, Addr, int), func_0897F07C(int, int *), criFsStdio_Initialize(int, char *, int), func_0898066C(int, int, int *), criFsWriter_Initialize(int, int, char *, int);
 extern int criFsBinder_Initialize(int, int, char *, int); extern void criFsIo_Initialize(int, char *, int);
 extern void func_08985684(Tc *); extern void func_089859AC(void (*)(void), int); extern void func_0896F874(int); extern void func_08984A78(int, const char *, int); extern void func_0896E660(void);
 int func_0896E1EC(Cfg *c, char *work, int size)

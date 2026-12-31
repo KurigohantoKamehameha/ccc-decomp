@@ -94,7 +94,7 @@ struct PropMatrix {
     int m[16];
 };
 
-void BattleProp_SetMatrix(int, PropMatrix);
+void BattleProp_SetMatrix(Addr, PropMatrix);
 #define BattleProp_SetMatrix(prop, matrix) BattleProp_SetMatrix(prop, *(PropMatrix *)(matrix))
 #else
 void BattleProp_SetMatrix(int, Mat4A *);

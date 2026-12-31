@@ -1,4 +1,5 @@
 #include "game/ref.h"
+#include "game/addr.h"
 #include "game/types.h"
 #include "game/vfpu_funcs.h"
 
@@ -57,7 +58,7 @@ struct ModelTransform {
     unsigned materialBytes;
 };
 
-extern "C" Mat4 *Model_GetBoneMatrix(ModelTransform *, int);
+extern "C" Mat4 *Model_GetBoneMatrix(ModelTransform *, Addr);
 
 extern "C" void Model_GetBoneWorldMatrix(ModelTransform *model, int index, Mat4 *out)
 {

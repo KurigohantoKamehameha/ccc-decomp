@@ -1,10 +1,11 @@
 #include "game/ref.h"
+#include "game/addr.h"
 
 extern int func_089707C4(int, void *, int *);
 extern int func_08978788(void) __attribute__((pure));
-extern void func_08979A94(int, int);
+extern void func_08979A94(Addr, int);
 extern void func_08976310(void *, int, int, long long);
-extern char func_089789F0(int, int, long long *);
+extern char func_089789F0(Addr, int, long long *);
 struct Work
 {
   int state;

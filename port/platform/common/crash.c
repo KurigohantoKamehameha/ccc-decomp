@@ -1,9 +1,17 @@
 // Says where the program was when it crashes. Feed the addresses to `addr2line -fipe ccc`.
 #define _GNU_SOURCE
 #ifdef _WIN32
+#include <stdint.h>
 #include <stdio.h>
 #include <windows.h>
 
+#ifdef _WIN64
+#define STACK_REGISTER Rsp
+#define PLACE_REGISTER Rip
+#else
+#define STACK_REGISTER Esp
+#define PLACE_REGISTER Eip
+#endif
 #define MAX_LINES 40
 #define MAX_WORDS 2048
 
@@ -12,15 +20,16 @@ static LONG WINAPI LogCrash(EXCEPTION_POINTERS *info)
 {
     const char *base = (const char *)GetModuleHandle(0);
     const IMAGE_NT_HEADERS *headers = (const IMAGE_NT_HEADERS *)(base + ((const IMAGE_DOS_HEADER *)base)->e_lfanew);
-    const DWORD start = (DWORD)base + headers->OptionalHeader.BaseOfCode;
-    const DWORD end = start + headers->OptionalHeader.SizeOfCode;
-    const DWORD *stack = (const DWORD *)info->ContextRecord->Esp;
+    const uintptr_t start = (uintptr_t)base + headers->OptionalHeader.BaseOfCode;
+    const uintptr_t end = start + headers->OptionalHeader.SizeOfCode;
+    const uintptr_t *stack = (const uintptr_t *)info->ContextRecord->STACK_REGISTER;
     int lines = 0;
     int i;
-    fprintf(stderr, "crash %08lX, called from:\nccc [0x%lx]\n", info->ExceptionRecord->ExceptionCode, info->ContextRecord->Eip);
-    for (i = 0; i < MAX_WORDS && lines < MAX_LINES && !IsBadReadPtr(stack + i, 4); i++) {
+    fprintf(stderr, "crash %08lX, called from:\nccc [%p]\n", info->ExceptionRecord->ExceptionCode,
+        (void *)info->ContextRecord->PLACE_REGISTER);
+    for (i = 0; i < MAX_WORDS && lines < MAX_LINES && !IsBadReadPtr(stack + i, sizeof(*stack)); i++) {
         if (stack[i] >= start && stack[i] < end) {
-            fprintf(stderr, "ccc [0x%lx]\n", stack[i]);
+            fprintf(stderr, "ccc [%p]\n", (void *)stack[i]);
             lines++;
         }
     }

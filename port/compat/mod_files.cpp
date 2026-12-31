@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "mod_files.h"
 
 #include "../psp/mods.h"
@@ -9,8 +10,8 @@
 #include <stdlib.h>
 
 extern "C" {
-int func_08972DA0(int binder, int path, int size);
-int func_0897AF9C(void *loader, int binder, int path, long long offset, long long size, int to, long long room);
+int func_08972DA0(Addr binder, Addr path, Addr size);
+int func_0897AF9C(void *loader, int binder, Addr path, long long offset, long long size, Addr to, long long room);
 void func_0897C300(void *loader, int *state);
 void func_0896E640(void);
 int sceKernelDelayThread(unsigned int);

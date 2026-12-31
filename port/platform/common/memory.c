@@ -12,9 +12,13 @@
 // claims everything up to the end of the game's memory as one empty section; it takes no space in the file.
 #define PROGRAM_START 0x00400000
 #define GAME_MEMORY_END 0x0F000000
+#ifdef _WIN64
+#define SYMBOL "g_GameMemory"
+#else
+#define SYMBOL "_g_GameMemory"
+#endif
 __asm__(".section .game,\"bw\"\n"
-        ".globl _g_GameMemory\n"
-        "_g_GameMemory: .space " STRINGIFY(GAME_MEMORY_END) " - " STRINGIFY(PROGRAM_START) "\n"
+        ".globl " SYMBOL "\n" SYMBOL ": .space " STRINGIFY(GAME_MEMORY_END) " - " STRINGIFY(PROGRAM_START) "\n"
         ".text\n");
 extern char g_GameMemory[];
 

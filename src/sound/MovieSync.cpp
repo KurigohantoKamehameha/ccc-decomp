@@ -1,4 +1,5 @@
 #include "game/ref.h"
+#include "game/addr.h"
 #include "game/movie_sync.h"
 #include "game/heap_funcs.h"
 #include "game/movie_flags.h"
@@ -8,10 +9,10 @@
 #include "game/new_size.h"
 
 extern "C" {
-int sceKernelCreateEventFlag(const char *, int, int, int);
+int sceKernelCreateEventFlag(const char *, int, int, Addr);
 extern int sceKernelDeleteEventFlag(int id);
 extern int sceKernelClearEventFlag(int, int);
-extern int sceKernelWaitEventFlag(int, int, int, int, int);
+extern int sceKernelWaitEventFlag(int, int, int, Addr, Addr);
 extern int sceKernelSetEventFlag(int, int);
 extern int sceDisplayWaitVblankStart();
 }

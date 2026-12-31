@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 struct Request { int kind, id; };
 struct Info { int f[8]; int size; int f24; };
@@ -6,8 +7,8 @@ extern int D_08AF0D54;
 extern void func_08984A78(int, const char *, int);
 extern void func_089848EC(int, const char *);
 extern void *func_08972F38(void *);
-extern void criCs_Enter(int);
-extern void criCs_Leave(int);
+extern void criCs_Enter(Addr);
+extern void criCs_Leave(Addr);
 extern int func_08975E84(void *, void *, int);
 extern int func_08975C3C(void *, void *, int);
 extern int func_08975CB4(void *, void *, int);

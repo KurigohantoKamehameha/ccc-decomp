@@ -43,8 +43,10 @@ foreach(source ${VFPU_SOURCES})
 endforeach()
 
 set(DATA_FLAGS)
-if(WIN32 OR APPLE)
+if(APPLE OR (WIN32 AND CMAKE_SIZEOF_VOID_P EQUAL 4))
     set(DATA_FLAGS --underscore)
+elseif(NOT WIN32)
+    set(DATA_FLAGS --elf)
 endif()
 add_custom_command(OUTPUT ${GEN}/data.s ${GEN}/pointed_functions.c
     COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tools/gen_data.py ${GEN}/data.s ${GEN}/pointed_functions.c ${DATA_FLAGS}
@@ -176,6 +178,10 @@ if(CCC_LINK)
     add_executable(ccc main.c language.c settings.c install/archive.c install/disc.c install/install.c install/english_patch.c install/game_cipher.c install/json.c install/translation.c setup/painter.c setup/setup.c setup/texts.c $<TARGET_OBJECTS:ccc_game> $<TARGET_OBJECTS:ccc_missing> $<TARGET_OBJECTS:ccc_psp>)
     target_link_libraries(ccc PRIVATE ccc_platform ${CODEC_LIBRARIES})
     set_target_properties(ccc PROPERTIES LINKER_LANGUAGE CXX)
+    if(WIN32 AND NOT CMAKE_SIZEOF_VOID_P EQUAL 4)
+        add_custom_command(TARGET ccc POST_BUILD
+            COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tools/low_addresses.py $<TARGET_FILE:ccc> VERBATIM)
+    endif()
     if(WIN32 AND TARGET SDL3::SDL3-shared)
         add_custom_command(TARGET ccc POST_BUILD
             COMMAND ${CMAKE_COMMAND} -E copy_if_different $<TARGET_FILE:SDL3::SDL3-shared> $<TARGET_FILE_DIR:ccc> VERBATIM)

@@ -1,4 +1,5 @@
 #include "game/ref.h"
+#include "game/addr.h"
 
 struct Tone
 {
@@ -59,7 +60,7 @@ struct Source
 extern REF(struct Sound) D_08AF4878[0x80];
 extern int _sceSsSdphd_getToneParam(void *, int, struct Tone **);
 extern int func_0899C18C(void *, int, struct Wave **);
-int func_0899BF44(int bank, int index, struct Source *source)
+Addr func_0899BF44(int bank, int index, struct Source *source)
 {
   struct Tone *tone;
   struct Wave *wave;

@@ -31,7 +31,7 @@ extern int g_VblankCount;
 extern int sceKernelDelayThread(unsigned int);
 extern int sceKernelDelayThreadCB(unsigned int);
 extern int sceDisplayWaitVblankStartCB(void);
-extern void func_0899E8F4(int, void (*)(void), int);
+extern void func_0899E8F4(int, void (*)(void), Addr);
 extern void scePowerSetClockFrequency630(int, int, int);
 extern int g_ClearColor;
 extern int g_ClearDepth;

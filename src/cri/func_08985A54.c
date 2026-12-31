@@ -1,12 +1,13 @@
 #include "game/ref.h"
+#include "game/addr.h"
 
 typedef void (*Callback)(void);
 struct Callbacks { REF_OF(Callback) current[8]; int changed; REF_OF(Callback) next[8]; };
 extern struct Callbacks D_08AF28BC;
 extern int D_08AF2970;
 extern int func_08985944(void);
-extern void criCs_Enter(int);
-extern void criCs_Leave(int);
+extern void criCs_Enter(Addr);
+extern void criCs_Leave(Addr);
 
 void func_08985A54(void)
 {

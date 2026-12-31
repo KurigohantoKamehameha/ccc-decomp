@@ -1,5 +1,6 @@
+#include "game/addr.h"
 typedef struct { int f0, f4; long long f8; unsigned f10, f14; int f18; } Item;
-int func_0897C300(int a, int *state); int func_0897C448(int a, Item *item); int func_08978794(int a, int *b, int *c); int func_089789F0(int a, int b, long long *size);
+int func_0897C300(Addr a, int *state); int func_0897C448(Addr a, Item *item); int func_08978794(int a, int *b, int *c); int func_089789F0(Addr a, int b, long long *size);
 static inline void clamp(unsigned *p, long long m) { long long n = *p; if (n <= m) m = n; *p = m; }
 void func_0897109C(int a, Item *item, int c, int *status)
 {

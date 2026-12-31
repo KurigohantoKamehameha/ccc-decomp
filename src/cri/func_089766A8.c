@@ -10,7 +10,7 @@ extern int func_08976F28(void *, Cfg *);
 extern int func_08976AB0(void *, int);
 extern int func_08976ADC(void *, int);
 extern int func_08976B08(void *, int);
-extern int func_08977268(int, int);
+extern int func_08977268(Addr, int);
 extern int func_089848EC(int, const char *);
 
 extern char D_08AF1168[1][0xFC], D_08AF12FC[1][0x12C], D_08AF1264[1][0x98], D_08AF1148[1][0x20];

@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 struct Writer
 {
@@ -11,10 +12,10 @@ struct Writer
 };
 extern const char D_08A246CC[UNSIZED];
 extern int func_08984348(void *, int);
-extern void func_0898005C(int);
-extern int func_0897FF1C(int);
-extern int func_0897FF24(int);
-extern int func_0897FF2C(int);
+extern void func_0898005C(Addr);
+extern int func_0897FF1C(Addr);
+extern int func_0897FF24(Addr);
+extern int func_0897FF2C(Addr);
 extern void func_0897F584(void *);
 extern void func_089848EC(int, const char *);
 int func_0897FB74(struct Writer *writer)

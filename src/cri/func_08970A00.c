@@ -6,7 +6,7 @@ typedef struct { char a[0x20]; char f20[0x1CC]; int f1EC; REF(H) f1F0; } K;
 typedef struct { char a[0x1C]; int f1C; char b[0x18]; REF(void) f38; REF(K) f3C; } B;
 extern void *memset(void *, int, UAddr);
 extern char *func_0897063C(int, int, H *, char *);
-extern int criFsBinder_BindCpk(int, int, int, char *, int, int *, int);
+extern int criFsBinder_BindCpk(int, int, Addr, char *, int, int *, int);
 extern void func_08973C38(void *); extern B *func_08974404(Addr);
 extern void func_08976310(char *, int, int, long long); extern void func_08970988(H *);
 extern void func_089701E4(int, int, int, int, int *); extern char *func_08973BC0(int);

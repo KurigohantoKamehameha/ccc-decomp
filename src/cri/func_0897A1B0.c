@@ -1,7 +1,11 @@
 #include "game/ref.h"
 #include "game/addr.h"
 
+#ifdef CCC_PORT
+#include <stddef.h>
+#else
 typedef unsigned int size_t;
+#endif
 extern REF_FUNCTION(int, D_08AF149C, (void));
 extern REF(char) D_08AF14A0;
 extern char D_08AF14A4[];

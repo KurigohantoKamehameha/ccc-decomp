@@ -5,7 +5,7 @@ extern char D_08A21DA8[UNSIZED];
 extern char D_08A21DB4[UNSIZED];
 void func_08984A78(int, const char *, int);
 int func_08974404(Addr);
-int func_08970E3C(int);
+int func_08970E3C(Addr);
 struct S
 {
   char p[0x1C];

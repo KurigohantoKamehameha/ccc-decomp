@@ -20,7 +20,7 @@ extern void func_0896F974(Binder *, unsigned int);
 extern void func_0896E640(void);
 extern int sceKernelDelayThread(unsigned int);
 extern int sceKernelCheckCallback(void);
-extern int func_08972DA0(int, Addr, Addr);
+extern int func_08972DA0(Addr, Addr, Addr);
 int func_0897AF9C(void *, int, Addr, long long, long long, Addr, long long);
 extern int sceUmdGetDriveStat(void);
 int func_089717E4(Addr, int *);

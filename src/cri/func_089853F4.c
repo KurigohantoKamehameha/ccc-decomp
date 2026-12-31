@@ -26,7 +26,7 @@ struct Server
 };
 extern void *memset(void *, int, UAddr);
 extern int func_089855C0(void);
-extern void *criThread_Create(void *, int, int, int (*)(void), void *, int);
+extern void *criThread_Create(void *, int, int, int (*)(void), void *, Addr);
 struct Server *func_089853F4(void *work, int size, struct Config *in)
 {
   struct Config config = *in;

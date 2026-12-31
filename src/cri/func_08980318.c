@@ -1,6 +1,7 @@
+#include "game/addr.h"
 typedef struct { int f0, f4, f8, fC, f10, f14; long long f18, f20, f28, f30, f38, f40, f48; int f50; char f54; char g[4]; signed char f59; } S;
-extern int func_08978B14(int, int, long long, long long, int, long long);
-extern int func_08978B4C(int, int, int *), func_08978B84(int, int, long long *);
+extern int func_08978B14(Addr, int, long long, long long, int, long long);
+extern int func_08978B4C(Addr, int, int *), func_08978B84(Addr, int, long long *);
 static inline long long mn(long long a, long long b) { return a > b ? b : a; }
 int func_08980318(S *s)
 {

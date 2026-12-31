@@ -1,2 +1,3 @@
-struct G { int g[6]; }; struct Q { int f0, f4, f8, fC; struct G g; int f28; char p[0x28]; int f54; }; int func_08972850(int, struct Q*, int, int); void func_08972B10(struct G*, int);
+#include "game/addr.h"
+struct G { int g[6]; }; struct Q { int f0, f4, f8, fC; struct G g; int f28; char p[0x28]; int f54; }; int func_08972850(int, struct Q*, Addr, Addr); void func_08972B10(struct G*, Addr);
 int func_08972CB0(int h, int a, int b, struct G* out, int c, int d){ struct Q q; int r; q.f8 = a; q.f28 = 0; q.f54 = 0; q.f0 = b; q.f4 = 0; q.fC = 0; q.g.g[0] = 0; q.g.g[5] = 0; r = func_08972850(h, &q, d, c); if (r == 0 && b != 0) { if (out != 0) *out = q.g; else func_08972B10(&q.g, b); } else if (out != 0) { out->g[0] = 0; out->g[1] = 0; out->g[2] = 0; out->g[3] = 0; out->g[4] = 0; out->g[5] = 0; } return r; }

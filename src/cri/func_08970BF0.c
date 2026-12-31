@@ -11,16 +11,16 @@ extern struct Binder *func_08974404(Addr);
 extern void func_08984A78(int, const char *, int);
 extern void func_089848EC(int, const char *);
 extern int func_0897AA30(struct Loader **);
-extern int func_0896FAC4(struct Loader *, int, int *);
+extern int func_0896FAC4(struct Loader *, Addr, int *);
 extern void func_0896FA58(struct Loader *);
 extern void func_0897AC98(struct Loader *);
 extern void func_08970988(struct Item *);
 extern int func_08983CD4(void);
 extern void func_08974B28(int *);
-extern void func_08974914(int *, int, int);
+extern void func_08974914(int *, Addr, int);
 extern void *func_08974BD8(int *, int, struct Work *);
-extern void criCs_Enter(int);
-extern void criCs_Leave(int);
+extern void criCs_Enter(Addr);
+extern void criCs_Leave(Addr);
 
 int func_08970BF0(int id)
 {

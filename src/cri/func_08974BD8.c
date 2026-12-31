@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 struct Part { int path, f04; long long offset; int f10, f14, binder; };
 struct Reader { int state; char pad04[0x1C]; char f20[8]; char f28[0xA0]; char fC8[0xC]; char fD4[0x48]; char f11C[0x24]; char f140[0xC]; int mode, path, f154; long long offset, f160; int binder, f16C; };
@@ -16,7 +17,7 @@ extern int func_089744A8(struct Reader *);
 extern int func_08976218(struct Reader *);
 extern void func_0897524C(struct Reader *);
 
-int func_08974BD8(struct Reader *reader, int binder, struct Part *part)
+Addr func_08974BD8(struct Reader *reader, int binder, struct Part *part)
 {
     if (reader->state == 0x12 || reader->state == -1) {
         reader->state = 0;

@@ -4,11 +4,11 @@ typedef struct { int f0, f4; long long f8; unsigned f10, f14; int f18, f1C; } A;
 typedef struct { int f0, f4; long long f8; int f10, f14; int g[2]; } B;
 typedef struct { int f0, f4; long long f8; unsigned long long f10, f18; int f20, f24, f28, f2C, f30, f34; long long f38; } O;
 typedef struct { char p[0x18]; int f18; char q[12]; int f28; } N;
-extern void func_0896F42C(A *); extern int func_08972B4C(N *, int, int, A *, B *, int *);
+extern void func_0896F42C(A *); extern int func_08972B4C(N *, Addr, int, A *, B *, int *);
 extern void *memset(void *, int, UAddr);
-extern void func_08970F40(A *, int *); extern int func_089732C0(int, int, int *), func_08970FD4(A *), func_08983CD4(void), func_089702B8(int);
+extern void func_08970F40(A *, int *); extern int func_089732C0(int, Addr, int *), func_08970FD4(A *), func_08983CD4(void), func_089702B8(int);
 extern void func_089848EC(int, const char *), func_08970EB4(int, int); extern const char D_08A22214[];
-extern int func_089844F0(int, int, int), func_0897D7B0(int, int, int, int);
+extern int func_089844F0(int, int, int), func_0897D7B0(Addr, int, Addr, Addr);
 static inline void set(O *o, int a, int b, long long c) { o->f30 = b; o->f2C = a; o->f38 = c; }
 int func_089733A8(N *h, int path, O *o, int buf, int cap, int *id)
 {

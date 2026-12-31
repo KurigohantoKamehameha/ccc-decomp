@@ -1,4 +1,5 @@
 #include "game/ref.h"
+#include "game/addr.h"
 #include "game/unsized.h"
 extern int D_08A2C490;
 extern int D_08AF4A78;
@@ -8,7 +9,7 @@ extern const char D_08A212E8[];
 extern int sceKernelCreateLwMutex(void *, const char *, int, int, void *);
 extern int sceKernelDeleteLwMutex(void *);
 extern int sceSasInitWithGrain(int);
-extern int func_0899C6D0(int);
+extern int func_0899C6D0(Addr);
 extern int _sceSsVoice_init(int);
 extern void func_0899C6BC(int, int);
 

@@ -1,6 +1,7 @@
+#include "game/addr.h"
 extern int D_08AF28B8;
 extern int D_08AF2900;
-extern int func_08985574(int);
+extern int func_08985574(Addr);
 extern int func_08985A54();
 extern void func_08985960(void)
 {

@@ -17,9 +17,9 @@ struct T
   int fC;
 };
 unsigned int func_0897C1E8(Addr);
-void func_0897C300(int, int *);
-void func_0897AC98(int);
-void func_08984F9C(int, struct T *);
+void func_0897C300(Addr, int *);
+void func_0897AC98(Addr);
+void func_08984F9C(Addr, struct T *);
 struct T *func_089777E0(struct T *t, int force)
 {
   int st;

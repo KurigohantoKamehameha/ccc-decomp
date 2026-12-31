@@ -1,3 +1,4 @@
+#include "game/addr.h"
 typedef struct S1 S1;
 struct S1;
 struct S1
@@ -7,7 +8,7 @@ struct S1
   char pad8[0x148];
   int f150;
 };
-extern int func_0897C448(int, void *);
+extern int func_0897C448(Addr, void *);
 extern void *func_08975F3C(S1 *p0)
 {
   char *new_var;

@@ -1,11 +1,12 @@
 #include "game/ref.h"
+#include "game/addr.h"
 
 extern REF(int) D_08AF14DC;
 extern REF(int) D_08AF14E0;
 extern int D_08A2B7E4;
-extern void func_0897C6CC(int, unsigned *, int *);
+extern void func_0897C6CC(Addr, unsigned *, int *);
 extern void func_0897C104(void *, unsigned, int);
-extern void func_0897C8A8(int, int, int, long long);
+extern void func_0897C8A8(Addr, int, int, long long);
 extern void func_08985F94(int);
 struct Loader
 {

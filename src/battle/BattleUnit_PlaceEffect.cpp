@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/effect.h"
 #include "game/battle.h"
 #include "game/vec.h"
@@ -17,7 +18,7 @@ struct __attribute__((aligned(16))) Mat {
 typedef Mat Mi;
 
 extern "C" {
-Mi BattleUnit_GetEffectMatrix(BattleUnit *, int, int);
+Mi BattleUnit_GetEffectMatrix(BattleUnit *, int, Addr);
 }
 
 inline void ScaleMatrix(Mi &matrix, Vec4A &scale)

@@ -1,4 +1,5 @@
 #include "game/ref.h"
+#include "game/addr.h"
 #include "game/actor_flag_groups.h"
 #include "game/actor_funcs.h"
 #include "game/bg_field_funcs.h"
@@ -38,7 +39,7 @@
 using namespace vec_ops;
 
 extern "C" {
-void DungeonHud_DrawNumberAt(float, Vec4 *, int, int, int, int, int, int);
+void DungeonHud_DrawNumberAt(float, Vec4 *, int, int, int, int, Addr, int);
 }
 
 void Proc_UpdateAnimations(void)

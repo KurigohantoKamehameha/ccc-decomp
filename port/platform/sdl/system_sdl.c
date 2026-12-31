@@ -188,6 +188,8 @@ void Platform_ListFolder(
     SDL_EnumerateDirectory(full, TakeEntry, &list);
 }
 
+// Other 64-bit systems start their threads in common/low_threads.c.
+#if defined(_WIN32) || __SIZEOF_POINTER__ == 4
 typedef struct ThreadStart {
     void (*entry)(void *);
     void *argument;
@@ -217,6 +219,7 @@ int Platform_StartThread(void (*entry)(void *), void *argument, int stackSize)
     SDL_DetachThread(thread);
     return thread != 0;
 }
+#endif
 
 int Platform_GetCoreCount(void)
 {

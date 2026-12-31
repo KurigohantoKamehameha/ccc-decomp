@@ -2,7 +2,7 @@
 
 extern const char D_08A23A88[];
 extern int func_089848EC(int, const char *);
-extern int func_0897B460(int, Addr, long long, int, Addr, int);
+extern int func_0897B460(Addr, Addr, long long, int, Addr, int);
 
 int func_0897B3D0(int a0, long long start, long long size, Addr a6, long long offset)
 {

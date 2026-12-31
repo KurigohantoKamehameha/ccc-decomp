@@ -21,8 +21,9 @@ GLOBAL_INLINE void *operator new(NewSize size)
 
 struct X {
     char d[0x5F0];
-    ORIGINAL_CTOR(X, (int a, int b, int c, int d, int e, int f, int g, unsigned short h),
-        (void *, int, int, int, int, int, int, int, unsigned short), (self, a, b, c, d, e, f, g, h), InstallTask_Ctor);
+    ORIGINAL_CTOR(X, (UAddr a, unsigned int b, UAddr c, UAddr d, UAddr e, UAddr f, UAddr g, unsigned short h),
+        (void *, UAddr, unsigned int, UAddr, UAddr, UAddr, UAddr, UAddr, unsigned short),
+        (self, a, b, c, d, e, f, g, h), InstallTask_Ctor);
 };
 
 int InstallTask_Create(int a, int b, int c, int d, int e, int f, int g, unsigned short h)

@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/movie_flags.h"
 #include "game/libc_funcs.h"
 #include "game/movie_flags_funcs.h"
@@ -6,7 +7,7 @@
 extern "C" {
 int sceKernelCreateMutex(const char *name, int attr, int count, void *opt);
 int sceKernelDeleteMutex(int);
-extern int sceKernelLockMutex(int, int, int);
+extern int sceKernelLockMutex(int, int, Addr);
 extern int sceKernelUnlockMutex(int, int);
 }
 

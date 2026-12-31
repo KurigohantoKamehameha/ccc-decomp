@@ -1,14 +1,15 @@
 #include "game/ref.h"
+#include "game/addr.h"
 
 struct Holder { int loader, f04; long long size; };
 extern int D_08AF2534;
 extern int func_0897E590(struct Holder **);
 extern int func_0897AA30(struct Holder *);
-extern void func_0897C424(int, int);
-extern int func_0897B12C(int, int, int);
-extern int func_0897B170(int, long long, long long, int, long long);
-extern int func_0897E820(int, int);
-extern int func_0897B1B8(int, long long *);
+extern void func_0897C424(Addr, int);
+extern int func_0897B12C(Addr, int, int);
+extern int func_0897B170(Addr, long long, long long, int, long long);
+extern int func_0897E820(Addr, int);
+extern int func_0897B1B8(Addr, long long *);
 extern void func_0897E60C(struct Holder *);
 
 struct Holder *func_0897E6C8(int binder, int path)

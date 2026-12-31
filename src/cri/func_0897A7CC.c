@@ -14,7 +14,7 @@ extern char D_08A2386C[];
 extern char D_08A23878[];
 extern int func_0897A608(struct Config *, int *);
 extern int func_08984BB0(int, int);
-extern void *func_08984BEC(int, int, int, int);
+extern void *func_08984BEC(int, int, Addr, int);
 extern int func_08984A78(int, char *, int);
 extern void *memset(void *, int, UAddr);
 int func_0897A7CC(struct Config *config, Addr buf, int size)

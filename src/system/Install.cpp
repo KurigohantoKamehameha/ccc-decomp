@@ -18,13 +18,17 @@
 
 extern "C" {
 extern int func_08970620(int, int, const char *, int, int, int *);
-extern int func_08970A00(int, int, const char *, int, const char *, int, int, int *);
+extern int func_08970A00(int, int, const char *, int, const char *, Addr, int, int *);
 int sceUtilityGamedataInstallGetStatus(void);
 int sceKernelPowerTick(int);
 int sceUtilityGamedataInstallShutdownStart(void);
 int sceUtilityGamedataInstallUpdate(int);
 extern int sceUtilityGamedataInstallInitStart(Install *);
+#ifdef CCC_PORT
+void MsgDialogTask_Request(void *, MsgDialogInfo);
+#else
 void MsgDialogTask_Request(void *, MsgDialogInfo *);
+#endif
 }
 
 int Install_SetMessage(Addr name, unsigned char off)
@@ -52,7 +56,11 @@ int Install_SetMessage(Addr name, unsigned char off)
                 FileBuf_Load(&c, (Addr) "interface/cmn/install.bin");
                 int *text = (int *)Chunk_Find((int *)&c, name);
                 sprintf(p.message, "%s", text);
+#ifdef CCC_PORT
+                MsgDialogTask_Request(msgDialog, p);
+#else
                 MsgDialogTask_Request(msgDialog, &p);
+#endif
                 FileBuf_Release((FileBuffer *)&c);
             }
             FileBuf_Dtor((Addr)&c, 2);

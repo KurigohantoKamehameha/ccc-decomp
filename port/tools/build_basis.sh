@@ -1,15 +1,18 @@
 #!/bin/sh
 # build_basis.sh SOURCE PRESET OUTPUT: builds the decoder for the pictures of texture packs (KTX2) as a static library.
 # SOURCE is a checkout of Basis Universal (https://github.com/BinomialLLC/basis_universal, Apache License 2.0); only its folders
-# transcoder and zstd are used. PRESET is linux-x86 or windows-x86. The compiler flags are those of port/cmake/.
+# transcoder and zstd are used. PRESET is linux-x86, windows-x86, linux-x64 or windows-x64. The compiler flags are those of port/cmake/.
 set -e
 source=$(cd "$1" && pwd)
 mkdir -p "$3/lib" "$3/include"
 output=$(cd "$3" && pwd)
-flags="-O2 -msse2 -mfpmath=sse -malign-double -fno-strict-aliasing -ffunction-sections -fdata-sections -w"
+x86="-msse2 -mfpmath=sse -malign-double"
+flags="-O2 -fno-strict-aliasing -ffunction-sections -fdata-sections -w"
 case $2 in
-linux-x86) tools="" && flags="$flags -m32 -fno-pic" ;;
-windows-x86) tools=i686-w64-mingw32- && flags="$flags -mno-ms-bitfields" ;;
+linux-x86) tools="" && flags="$flags $x86 -m32 -fno-pic" ;;
+windows-x86) tools=i686-w64-mingw32- && flags="$flags $x86 -mno-ms-bitfields" ;;
+linux-x64) tools="" && flags="$flags -fno-pic" ;;
+windows-x64) tools=x86_64-w64-mingw32- && flags="$flags -mno-ms-bitfields" ;;
 *) echo "unknown preset $2" && exit 1 ;;
 esac
 # The port only asks for plain colours, so everything that makes another compressed format stays out.

@@ -14,7 +14,7 @@
 extern "C" {
 int sceKernelDeleteSema(int);
 int sceKernelSignalSema(int, int);
-int sceKernelWaitSema(int, int, int);
+int sceKernelWaitSema(int, int, Addr);
 int sceKernelDelayThread(unsigned int);
 int func_0899A090(int);
 int sceKernelExitThread(int);

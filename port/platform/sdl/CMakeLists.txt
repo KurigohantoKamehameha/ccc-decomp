@@ -6,7 +6,8 @@ target_sources(ccc_platform PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/platform_sdl.c $
     ${CMAKE_CURRENT_SOURCE_DIR}/gamepad_extras.c ${CMAKE_CURRENT_SOURCE_DIR}/haptics.c ${CMAKE_CURRENT_SOURCE_DIR}/shortcut.c
     ${CMAKE_CURRENT_SOURCE_DIR}/../common/haptic_mix.c
     ${CMAKE_CURRENT_SOURCE_DIR}/graphics_sdl.c ${CMAKE_CURRENT_SOURCE_DIR}/movie.c ${CMAKE_CURRENT_SOURCE_DIR}/graphics_gpu.c ${CMAKE_CURRENT_SOURCE_DIR}/graphics_gl.c
-    ${CMAKE_CURRENT_SOURCE_DIR}/../common/memory.c ${CMAKE_CURRENT_SOURCE_DIR}/../common/crash.c)
+    ${CMAKE_CURRENT_SOURCE_DIR}/../common/memory.c ${CMAKE_CURRENT_SOURCE_DIR}/../common/crash.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/../common/low_threads.c)
 target_link_libraries(ccc_platform PUBLIC SDL3::SDL3)
 if(WIN32)
     target_link_libraries(ccc_platform PUBLIC imm32 ole32 uuid)

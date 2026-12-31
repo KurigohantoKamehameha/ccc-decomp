@@ -1,4 +1,5 @@
 #include "game/ref.h"
+#include "game/addr.h"
 #include "game/unsized.h"
 struct Config { int path; REF(char) name; int f08, f0C, f10, f14; REF_FUNCTION(void, start, (void)); int f1C; REF_FUNCTION(void, stop, (void)); int f24; };
 extern const char D_08A24034[UNSIZED], D_08A24060[UNSIZED], D_08A2406C[UNSIZED], D_08A24074[UNSIZED], D_08A240B4[UNSIZED], D_08A240B8[UNSIZED], D_08A24088[UNSIZED], D_08A240D4[UNSIZED];
@@ -11,7 +12,7 @@ extern void func_08984930(int, const char *, int, int);
 extern void func_089845E4(char *, int, const char *, const char *, ...);
 extern void crifsioutil_RegisterCallbacks(void);
 extern void crifsioutil_UnregisterCallbacks(void);
-extern void *func_08976CD8(struct Config *, int, int);
+extern void *func_08976CD8(struct Config *, Addr, int);
 extern void func_08977268(void *, int);
 
 void *func_0897DC00(int kind, int path, int work, int size)

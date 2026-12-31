@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/unsized.h"
 struct Loader { char pad00[0x220]; int result, error, f228, f22C, f230, count, f238, f23C, f240, done; char pad248[0xC]; int state; char pad258[0x68]; int retry; };
 extern const char D_08A22E54[UNSIZED];
@@ -5,7 +6,7 @@ extern int func_08977B2C(struct Loader *);
 extern int func_08977D34(struct Loader *);
 extern void func_08978050(struct Loader *);
 extern void func_089781F8(struct Loader *);
-extern void func_089775B4(struct Loader *, int, long long, int, int);
+extern void func_089775B4(struct Loader *, Addr, long long, int, int);
 extern void func_089848EC(int, const char *);
 
 int func_0897809C(struct Loader *loader)

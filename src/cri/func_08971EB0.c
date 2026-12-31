@@ -1,12 +1,13 @@
+#include "game/addr.h"
 extern int func_08978794(int, int *, int *);
-extern int func_089788F4(int, int, int *);
-extern int func_089706F8(int, int *, int *, unsigned *);
+extern int func_089788F4(Addr, int, int *);
+extern int func_089706F8(Addr, int *, int *, unsigned *);
 extern void func_0896FA58(int);
-extern int func_0897C448(int, int *);
-extern void func_089789F0(int, int, long long *);
-extern void func_0897C424(int, int);
+extern int func_0897C448(Addr, int *);
+extern void func_089789F0(Addr, int, long long *);
+extern void func_0897C424(Addr, int);
 extern void func_0897B06C(int, int, int, long long, long long, int, long long);
-extern void func_0897AC98(int);
+extern void func_0897AC98(Addr);
 long long func_08971EB0(int id)
 {
   int binder;

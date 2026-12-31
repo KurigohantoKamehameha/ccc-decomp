@@ -1,11 +1,12 @@
+#include "game/addr.h"
 struct Tables { int low, high; int lowCount, highCount; unsigned short align; };
 struct Found { int id, size, extract; int f0C; long long offset; int f18; };
 extern int D_08A2B7F8;
-extern int func_089819A0(int, int, int);
+extern int func_089819A0(Addr, int, int);
 extern long long func_08981AD8(struct Tables *, int, int, unsigned short);
-extern int func_089864D0(int, int, int);
-extern int func_089865BC(int, int, int);
-extern unsigned func_089861C4(int);
+extern int func_089864D0(Addr, int, int);
+extern int func_089865BC(Addr, int, int);
+extern unsigned func_089861C4(Addr);
 
 int func_0898240C(struct Tables *tables, struct Found *found, int id)
 {

@@ -1,4 +1,5 @@
 #include "game/ref.h"
+#include "game/addr.h"
 #include "game/types.h"
 #include "game/psp_funcs.h"
 #include "game/render_queue_funcs.h"
@@ -86,9 +87,9 @@ struct Mesh {
 
 extern "C" REF(REF(int)) g_RenderQueue;
 extern "C" int Model_EmitMaterial(ModelTransform *, int);
-extern "C" void Model_SetBoneMatrices(ModelTransform *, int, int, int);
+extern "C" void Model_SetBoneMatrices(ModelTransform *, int, Addr, int);
 extern "C" int Model_GetVertexFormat(ModelTransform *, int, int);
-extern "C" Mat4 *Model_GetBoneMatrix(ModelTransform *, int);
+extern "C" Mat4 *Model_GetBoneMatrix(ModelTransform *, Addr);
 
 static inline void AdvanceCommand(int words)
 {

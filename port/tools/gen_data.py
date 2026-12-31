@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write the names of the game's tables, strings and variables as one assembler file, and the functions they point to as a C file.
 
-usage: gen_data.py DATA_OUT FUNCTIONS_OUT [--underscore]
+usage: gen_data.py DATA_OUT FUNCTIONS_OUT [--underscore] [--elf]
        gen_data.py --list JP_DUMP             (JP_DUMP is your own decrypted executable, bin/jp_dump.bin)
 
 Both files hold only names and places, none of the game's data: psp/game_data.c reads that from the player's own executable when the
@@ -73,7 +73,7 @@ def write_data(path, names, under):
             out.append('.space %d' % (b - a))
     # The program itself starts video memory at this offset; the name is an address, not a variable.
     out += ['.globl %sD_EC000' % under, '.set %sD_EC000, 0xEC000' % under]
-    if not under:
+    if '--elf' in sys.argv:
         out.append('.section .note.GNU-stack,"",%progbits')
     open(path, 'w').write('\n'.join(out) + '\n')
 

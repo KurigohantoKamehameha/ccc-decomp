@@ -1,10 +1,11 @@
 #include "game/ref.h"
+#include "game/addr.h"
 
 struct Reader { int id, handle; int f08, status, f10, error, f18, f1C; int f20, f24; long long size; char pad30[0x35]; char f65; char pad66[5]; char f6B, f6C; char pad6D[7]; REF_FUNCTION(void, callback, (int, struct Reader *, int, int, int, int, int)); int arg; };
 extern int D_08AF1504;
-extern int func_089788F4(int, int, int *);
-extern int func_08978984(int, int, int, int, int *);
-extern void func_089789F0(int, int, long long *);
+extern int func_089788F4(Addr, int, int *);
+extern int func_08978984(Addr, int, int, int, int *);
+extern void func_089789F0(Addr, int, long long *);
 
 int func_0897CA44(struct Reader *reader)
 {

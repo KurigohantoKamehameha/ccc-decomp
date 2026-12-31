@@ -7,7 +7,7 @@ struct ThreadConfig { REF_FUNCTION(void, run, (void)); REF(void) runArg; REF_FUN
 extern void *memset(void *, int, UAddr);
 extern void *func_0897729C(struct Pool *);
 extern void *criCond_Create(void *, int);
-extern void *func_089853F4(int, int, struct ThreadConfig *);
+extern void *func_089853F4(Addr, int, struct ThreadConfig *);
 extern void func_08977070(struct Pool *);
 extern void func_08977214(void);
 extern void func_08977230(void);

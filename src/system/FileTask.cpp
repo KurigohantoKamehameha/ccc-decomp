@@ -15,8 +15,8 @@
 extern "C" {
 extern void func_0897AA14(int *);
 extern void func_0897C4D0(int, int);
-extern void func_0897AC98(int);
-int func_0897C300(int, int *);
+extern void func_0897AC98(Addr);
+int func_0897C300(Addr, int *);
 void func_0897C1E8(Addr);
 void func_0896E640(void);
 extern const long long D_089BE708;

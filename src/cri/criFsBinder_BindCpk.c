@@ -8,9 +8,9 @@ typedef struct { A a; int f20[112]; REF(char) f1E0; REF(char) f1E4; int f1E8; in
 typedef struct { int a[5]; int f14, f18, f1C, f20, f24; int c[5]; REF(K) f3C; } B;
 extern int D_08AF0D5C, D_08AF0D54; extern const char D_08A21C38[], D_08A21C44[];
 extern int func_0896EB50(void); extern void *memset(void *, int, UAddr); extern unsigned strlen(const char *);
-extern void criCs_Enter(int), criCs_Leave(int);
-extern B *func_0896FF9C(int, const char *, char *, char *, int, int);
-extern int func_089733A8(int, int, O *, int, int, int *), func_08970240(int, const char *, A *, int, char *, int), func_089702B8(int);
+extern void criCs_Enter(Addr), criCs_Leave(Addr);
+extern B *func_0896FF9C(Addr, const char *, char *, char *, int, int);
+extern int func_089733A8(Addr, int, O *, int, int, int *), func_08970240(Addr, const char *, A *, int, char *, int), func_089702B8(int);
 extern int func_08974914(int *, char *, int), func_08974BD8(int *, char *, K *), func_0896ED08(B *), func_08973C38(char *), func_08970180(int, const char *, unsigned *);
 extern char *func_08973BC0(unsigned); extern void func_089848EC(int, const char *), func_08984A78(int, const char *, int);
 int criFsBinder_BindCpk(int bnd, int src, const char *path, char *work, unsigned size, int *id, int flag)

@@ -1,4 +1,5 @@
 #include "game/ref.h"
+#include "game/addr.h"
 #include "game/types.h"
 
 struct Bone {
@@ -110,7 +111,7 @@ struct Mesh {
     char pad30[8];
 };
 
-extern "C" Mat4 *Model_GetBoneMatrix(ModelTransform *, int);
+extern "C" Mat4 *Model_GetBoneMatrix(ModelTransform *, Addr);
 
 struct MatrixPatch {
     int type;
@@ -127,7 +128,7 @@ struct MatrixTable {
     int listCount;
 };
 
-extern "C" int Model_PatchMaterialCmd(ModelTransform *, int, int, unsigned char *);
+extern "C" int Model_PatchMaterialCmd(ModelTransform *, Addr, int, unsigned char *);
 extern "C" void sceKernelDcacheWritebackRange(void *, unsigned);
 
 static inline unsigned MatrixWord(unsigned opcode, float value)

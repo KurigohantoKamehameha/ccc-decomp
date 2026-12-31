@@ -1,2 +1,3 @@
-extern char D_08A24360[1]; void func_08984A78(int, const char*, int); long long func_0897EC10(void*, long long, long long, int, long long); long long func_0897ECA8(void*, long long, int, long long); struct S { char p[0x10]; int f10; int f14; char q[8]; long long f20; };
+#include "game/addr.h"
+extern char D_08A24360[1]; void func_08984A78(int, const char*, int); long long func_0897EC10(void*, long long, long long, int, long long); long long func_0897ECA8(void*, long long, Addr, long long); struct S { char p[0x10]; int f10; int f14; char q[8]; long long f20; };
 long long func_0897EF9C(struct S* s, long long b, int c, long long d){ long long r; int bad = s == 0; if (bad) { func_08984A78(0, D_08A24360, -2); return -1; } if (s->f10 != 0 && s->f14 != 0) { r = func_0897ECA8(s, b, c, d); } else { r = func_0897EC10(s, s->f20, b, c, d); if (r >= 0) s->f20 += r; } return r; }

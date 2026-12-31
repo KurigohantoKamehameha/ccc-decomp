@@ -9,8 +9,8 @@ extern void *memset(void *, int, UAddr);
 extern void func_08984A78(int, const char *, int);
 extern void *func_0898707C(struct Heap *, int, const char *, int, int);
 extern void *func_08986D94(void *, int);
-extern int func_089876B0(int, int);
-extern int func_08987D10(struct Object *, void *, int, void *, void *, int, int, struct Heap *, int);
+extern int func_089876B0(Addr, int);
+extern int func_08987D10(struct Object *, void *, int, void *, void *, Addr, int, struct Heap *, int);
 extern void func_08986F98(struct Object *);
 
 struct Object *func_08986DBC(struct Heap *heap, int arg, int data, int size)
