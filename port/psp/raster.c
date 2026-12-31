@@ -132,8 +132,9 @@ static uint32_t Pack(uint32_t c, int format)
 // The library's floorf is a slow call on processors that cannot be assumed to have an instruction for it.
 static inline int Floor(float value)
 {
-    int whole = (int)value;
-    return whole - (value < (float)whole);
+    // Without a sign, because a triangle far outside the picture can have the lowest number there is.
+    const uint32_t whole = (uint32_t)(int)value;
+    return (int)(whole - (value < (float)(int)whole));
 }
 
 static int Wrap(int value, int size, int isClamped)
@@ -160,8 +161,8 @@ static uint32_t Sample(const Setup *s, float u, float v, int level, int isLinear
     }
     if (!isLinear)
         return s->fetch(t, Wrap(Floor(u), t->width, s->clampU), Wrap(Floor(v), t->height, s->clampV));
-    x = Floor(u * 16) - 8;
-    y = Floor(v * 16) - 8;
+    x = (int)((uint32_t)Floor(u * 16) - 8);
+    y = (int)((uint32_t)Floor(v * 16) - 8);
     shareX = x & 15;
     shareY = y & 15;
     nextX = Wrap((x >> 4) + 1, t->width, s->clampU);

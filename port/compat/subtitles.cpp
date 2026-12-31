@@ -38,7 +38,8 @@ struct PlaceRule {
     int layer;
 };
 
-static const PlaceRule s_Rules[PLACE_COUNT] = {{280, true, 3, 1}, {45, false, 3, 1}, {282, true, 1, 4}, {50, false, 1, 1}};
+// The patch has the third one at 282, where the picture ends before the letters do.
+static const PlaceRule s_Rules[PLACE_COUNT] = {{280, true, 3, 1}, {45, false, 3, 1}, {278, true, 1, 4}, {50, false, 1, 1}};
 
 struct Shown {
     const unsigned char *lines;

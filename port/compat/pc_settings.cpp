@@ -8,6 +8,8 @@
 #include "game/menu_indicator_funcs.h"
 #include "game/menu_input_funcs.h"
 #include "game/option_menu.h"
+#include "game/render_task.h"
+#include "game/script.h"
 #include "game/se_funcs.h"
 #include "game/se_ids.h"
 #include "game/vec.h"
@@ -849,10 +851,23 @@ static void DrawRows(OptionMenu *menu)
     }
 }
 
+// The English patch puts the row of the data install far outside the picture, but here it is needed.
+static void BringBackRow(OptionMenu *menu)
+{
+    Layout *layout = &menu->layout;
+    if (Language_Get() != LANGUAGE_ENGLISH || !layout->mob)
+        return;
+    const RenderTask &above = layout->mob->layout->tasks[Layout_FindPart(layout, g_OptionBgParts[PC_SETTINGS_ROW - 1])];
+    RenderTask &row = layout->mob->layout->tasks[Layout_FindPart(layout, g_OptionBgParts[PC_SETTINGS_ROW])];
+    row.position[0] = above.position[0];
+    row.matrix.m[12] = above.matrix.m[12];
+}
+
 bool PcSettings_Draw(OptionMenu *menu)
 {
     LayoutColor like;
     Vec2 place;
+    BringBackRow(menu);
     if (s_Page == PAGE_NONE)
         return false;
     GetRowPlace(menu, BACK_ROW, &place, &like);
