@@ -27,11 +27,9 @@ You need your own disc image (.iso) of the Japanese game or of the game with the
 1. Unpack this folder to a place where you may write.
 2. Start {program}. It asks for everything once and copies what it needs, about 1 GB.
 
-With the Japanese image you also need one of these, or both:
-- For Japanese, the decrypted executable EBOOT.BIN. PPSSPP can write it from your game: Settings, Tools, Developer tools, "Dump decrypted
-  EBOOT.BIN on game boot".
-- For English, the ZIP file of the English patch, as its team hands it out.
-"PC SETTINGS" in the options of the game changes the language. A file you get later can be dropped on the program at any time.
+The Japanese disc needs nothing else. For English, choose the ZIP file of the English patch too, as its team hands it out. It only fits the disc
+version, not the one of the PlayStation Store. "PC SETTINGS" in the options of the game changes the language. A file you get later can be
+dropped on the program at any time.
 
 To update, replace the files of this folder with the new ones. Your saves and settings are in the folder "save".
 {extra}

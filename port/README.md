@@ -84,15 +84,16 @@ The option to redraw movies uses two networks of [Anime4K](https://github.com/bl
 
 At its first start the program shows its own window for this, which looks the same on every system and works with mouse, keyboard and gamepad
 (`setup/`). It asks for the language and for your own disc image (`.iso`), by a button or by dropping the file on it, and copies the three files
-the game reads, about 1 GB, into `data/` next to itself. The image is not needed after that. Then there is one question left:
+the game reads, about 1 GB, into `data/` next to itself. The image is not needed after that. Then it depends on the image:
 
-- **The Japanese game** also needs its decrypted executable once, because the game's tables and texts are in it: from the image if it is
-  decrypted there, otherwise as a file of its own, which PPSSPP can write (Developer tools: Dump decrypted EBOOT.BIN on game boot). The program
-  does not decrypt anything itself.
+- **The Japanese game** needs nothing else. The program opens the two encrypted files, `EBOOT.BIN` and `GAME.DNS`, by itself
+  (`install/game_cipher.c`), for the disc and for the PlayStation Store version. It knows only the keys of these files and checks that they are
+  unchanged. If the executable is another one, a decrypted `EBOOT.BIN` from PPSSPP can be chosen (Developer tools: Dump decrypted EBOOT.BIN on
+  game boot).
 - **The English patch** (version 1.0, by its team, not part of this project) can be applied right there: choose the ZIP file as its team hands it
-  out, and its three options: Praetor or Maestro, Meltlilith or Meltryllis, and the small letters made for a real PSP. This needs no executable.
-  It keeps what differs from the Japanese disc, about 130 MB, in `data/english/`. Dropping the ZIP file on the program later adds it, or changes
-  its options. It only fits the disc version: the executable in the PlayStation Store version is encrypted in another way.
+  out, and its three options: Praetor or Maestro, Meltlilith or Meltryllis, and the small letters made for a real PSP. It keeps what differs from
+  the Japanese disc, about 130 MB, in `data/english/`. Dropping the ZIP file on the program later adds it, or changes its options. It only fits
+  the disc version: the executable of the PlayStation Store version is encrypted in another way.
 - A disc image that has the patch already works as it is, alone or beside the Japanese game.
 
 With both languages, the PC Settings change between them (System); the game starts again and goes on in the same place. Saves work in both. As
@@ -195,8 +196,6 @@ build/port/linux-x86-test/ccc --window 960x544 --drop 60:game.iso,120:patch.zip 
 
 Its texts are in `setup/texts.c`. After a change, `tools/check_installer_texts.py` looks for missing ones and `tools/make_installer_letters.py`
 takes the letters out of the two fonts, M PLUS 1p and Orbitron.
-
-`GAME.DNS` on the image must not be encrypted. The original Japanese disc has it encrypted; the English patch does not.
 
 - `cmake --build --preset compile-only -t layout` compares the sizes of the game's structures with the PSP's. After a change in `include/game`,
   `tools/struct_layout.py` writes the numbers again; it needs the original compiler.

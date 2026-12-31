@@ -33,15 +33,15 @@ static const char *const s_Texts[][2] = {
     {"Japanese game", "日本語版"},
     {"English game", "英語版"},
     // Languages
-    {"Your disc is the Japanese one. Choose at least one of these. Both together let you change the language in the game.",
-        "日本語版のディスクです。一つ以上選んでください。両方選ぶと、ゲーム内で言語を変更できます。"},
-    {"This is not the disc version, but one such as that of the PlayStation Store. The English patch does not fit it. For English, use an image of the "
-     "disc, or one with the patch already in it.",
-        "ディスク版ではなく、PlayStation Store版などのイメージです。英語パッチは適用できません。"
+    {"This is the Japanese game. For English, add the ZIP file of the English patch. You can then change the language in the game.",
+        "日本語版です。英語でも遊ぶには、英語パッチのZIPファイルを追加してください。ゲーム内で言語を変更できるようになります。"},
+    {"This is the Japanese game, but not the unchanged disc version. The English patch does not fit it. For English, use an image of the disc, or one "
+     "with the patch already in it.",
+        "日本語版ですが、未変更のディスク版ではないため、英語パッチは適用できません。"
         "英語で遊ぶには、ディスク版か、パッチ適用済みのイメージが必要です。"},
+    {"The executable on this image cannot be read. Please choose a decrypted EBOOT.BIN of the game, which PPSSPP can write.",
+        "このイメージの実行ファイルを読み込めません。PPSSPPで書き出した復号済みのEBOOT.BINを選択してください。"},
     {"English patch (.zip)", "英語パッチ（.zip）"},
-    {"English: the ZIP file of the patch, as its team hands it out", "英語：パッチの配布ZIPファイル"},
-    {"Japanese: the decrypted EBOOT.BIN, which PPSSPP can write", "日本語：PPSSPPで書き出した復号済みEBOOT.BIN"},
     {"Executable (EBOOT.BIN)", "実行ファイル（EBOOT.BIN）"},
     {"Chosen", "選択済み"},
     {"Nero calls you", "「奏者」の英訳"},
@@ -79,8 +79,8 @@ static const char *const s_Texts[][2] = {
     {"Unpacking was cancelled.", "書き出しをキャンセルしました。"},
     {"This is not the disc image of the Japanese Fate/Extra CCC (NPJH-50505).", "日本版「フェイト／エクストラ CCC」（NPJH-50505）のディスクイメージではありません。"},
     {"This disc image is incomplete: a file of the game is missing.", "ディスクイメージが不完全です。ゲームのファイルが足りません。"},
-    {"GAME.DNS on this disc image is still encrypted. Please choose an image where it is decrypted.",
-        "このディスクイメージのGAME.DNSは暗号化されています。復号済みのイメージを選択してください。"},
+    {"GAME.DNS on this disc image is encrypted in an unknown way. Is it an unchanged image of your game?",
+        "このディスクイメージのGAME.DNSは、対応していない方法で暗号化されています。未変更のイメージですか？"},
     {"GAME.DNS cannot be read. Is it still encrypted on this disc image?", "GAME.DNSを読み込めません。暗号化されたままではありませんか？"},
     {"The data folder next to the program cannot be written to.", "プログラムと同じ場所のdataフォルダーに書き込めません。"},
     {"The disc image cannot be read to its end. It may be damaged.", "ディスクイメージを最後まで読み込めません。破損している可能性があります。"},

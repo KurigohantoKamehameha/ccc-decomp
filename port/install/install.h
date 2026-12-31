@@ -15,10 +15,10 @@ InstallState Install_GetState(void);
 typedef enum InstallFile {
     INSTALL_FILE_UNKNOWN,
     INSTALL_FILE_JAPANESE,
-    // The same from the PlayStation Store or changed: the English patch does not fit its executable
-    INSTALL_FILE_JAPANESE_OTHER,
-    // The same, with an executable that can be used as it is
-    INSTALL_FILE_JAPANESE_DECRYPTED,
+    // Complete as well, but the English patch does not fit it: the PlayStation Store version, or one that was decrypted
+    INSTALL_FILE_JAPANESE_ALONE,
+    // Its executable cannot be read and has to come as a file of its own.
+    INSTALL_FILE_JAPANESE_LOCKED,
     INSTALL_FILE_ENGLISH,
     INSTALL_FILE_EXECUTABLE,
     INSTALL_FILE_TEXTURES,

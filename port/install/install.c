@@ -7,6 +7,7 @@
 #include "../setup/setup.h"
 #include "disc.h"
 #include "english_patch.h"
+#include "game_cipher.h"
 #include "translation.h"
 
 #include <stdio.h>
@@ -14,6 +15,7 @@
 #include <string.h>
 
 #define CHUNK 0x100000
+#define MOST_BLOCKS 0x10000
 #define GAME_ID "NPJH-50505"
 #define MOST_EXECUTABLE 0x1000000
 #define MOST_MOVIE 0x4000000
@@ -26,14 +28,15 @@ typedef struct DataFile {
     const char *path;
     int64_t offset;
     int64_t size;
+    int isEncrypted;
 } DataFile;
 
 // All the game reads from its disc. Nearly everything is in the archive.
 #define ARCHIVE 0
 static DataFile s_Files[] = {
-    {"PSP_GAME/INSDIR/GAME.DNS", 0, 0},
-    {"PSP_GAME/USRDIR/MOVIE/DEMO01.PMF", 0, 0},
-    {"PSP_GAME/USRDIR/MOVIE/DEMO02.PMF", 0, 0},
+    {"PSP_GAME/INSDIR/GAME.DNS", 0, 0, 0},
+    {"PSP_GAME/USRDIR/MOVIE/DEMO01.PMF", 0, 0, 0},
+    {"PSP_GAME/USRDIR/MOVIE/DEMO02.PMF", 0, 0, 0},
 };
 #define FILE_COUNT ((int)(sizeof(s_Files) / sizeof(s_Files[0])))
 
@@ -62,6 +65,41 @@ InstallState Install_GetState(void)
     return IsThere(GAME_DATA_PATH) || IsThere(GAME_DATA_ENGLISH_PATH) ? INSTALL_COMPLETE : INSTALL_NEEDS_EXECUTABLE;
 }
 
+// Reads a file of the disc as the game sees it.
+static int ReadData(const DataFile *data, int64_t offset, void *to, int size)
+{
+    static uint8_t blocks[MOST_BLOCKS];
+    int done = 0;
+    if (!data->isEncrypted)
+        return Disc_Read(data->offset + offset, to, size);
+    while (done < size) {
+        const int before = (int)((offset + done) % GAME_CIPHER_BLOCK);
+        const int64_t at = offset + done - before;
+        const int part = size - done < MOST_BLOCKS - before ? size - done : MOST_BLOCKS - before;
+        const int whole = (before + part + GAME_CIPHER_BLOCK - 1) / GAME_CIPHER_BLOCK * GAME_CIPHER_BLOCK;
+        if (Disc_Read(data->offset + GAME_CIPHER_HEAD + at, blocks, whole) != whole)
+            return done;
+        GameCipher_OpenArchive(blocks, whole, at);
+        memcpy((uint8_t *)to + done, blocks + before, (size_t)part);
+        done += part;
+    }
+    return size;
+}
+
+// Most images have the archive encrypted.
+static int CheckArchive(DataFile *archive)
+{
+    uint8_t head[GAME_CIPHER_HEAD];
+    archive->isEncrypted = 0;
+    if (Disc_Read(archive->offset, head, sizeof(head)) != sizeof(head) || memcmp(head, ENCRYPTED_MARK, 4))
+        return 1;
+    if (!GameCipher_IsArchive(head) || archive->size < GAME_CIPHER_HEAD + (int64_t)GAME_CIPHER_ARCHIVE_SIZE)
+        return 0;
+    archive->isEncrypted = 1;
+    archive->size = GAME_CIPHER_ARCHIVE_SIZE;
+    return 1;
+}
+
 static const char *CheckDisc(void)
 {
     char start[sizeof(GAME_ID) - 1];
@@ -74,10 +112,10 @@ static const char *CheckDisc(void)
     for (i = 0; i < FILE_COUNT; i++) {
         if (!Disc_Find(s_Files[i].path, &s_Files[i].offset, &s_Files[i].size))
             return "This disc image is incomplete: a file of the game is missing.";
+        if (i == ARCHIVE && !CheckArchive(&s_Files[i]))
+            return "GAME.DNS on this disc image is encrypted in an unknown way. Is it an unchanged image of your game?";
         s_Total += s_Files[i].size;
     }
-    if (Disc_Read(s_Files[0].offset, start, 4) == 4 && !memcmp(start, ENCRYPTED_MARK, 4))
-        return "GAME.DNS on this disc image is still encrypted. Please choose an image where it is decrypted.";
     return 0;
 }
 
@@ -100,7 +138,7 @@ static const char *CopyFile(const DataFile *data)
         return "The data folder next to the program cannot be written to.";
     while (at < data->size && !problem) {
         int size = data->size - at < CHUNK ? (int)(data->size - at) : CHUNK;
-        if (Disc_Read(data->offset + at, chunk, size) != size)
+        if (ReadData(data, at, chunk, size) != size)
             problem = "The disc image cannot be read to its end. It may be damaged.";
         else if (Platform_Write(file, chunk, size) != size)
             problem = "The data could not be written. Is the drive full? The game needs about 1 GB.";
@@ -191,7 +229,7 @@ static const char *InstallExecutable(const char *path)
     return problem;
 }
 
-// Most images have it encrypted. That is no problem yet, because it can also come as a file of its own.
+// On most images it is encrypted. The English patch needs it that way, so it is opened later.
 static uint8_t *LoadExecutableFromDisc(int *length, GameDataKind *kind)
 {
     int64_t offset, size;
@@ -214,7 +252,7 @@ static int ReadInstalledArchive(void *file, int64_t offset, void *to, int size)
 static int ReadArchiveOnDisc(void *unused, int64_t offset, void *to, int size)
 {
     (void)unused;
-    return Disc_Read(s_Files[ARCHIVE].offset + offset, to, size);
+    return ReadData(&s_Files[ARCHIVE], offset, to, size);
 }
 
 static int IsSameAsInstalled(const DataFile *data)
@@ -225,7 +263,7 @@ static int IsSameAsInstalled(const DataFile *data)
     int64_t at;
     for (at = 0; isSame && at < data->size; at += CHUNK) {
         const int size = data->size - at < CHUNK ? (int)(data->size - at) : CHUNK;
-        isSame = Platform_ReadAt(file, at, chunks[0], size) == size && Disc_Read(data->offset + at, chunks[1], size) == size &&
+        isSame = Platform_ReadAt(file, at, chunks[0], size) == size && ReadData(data, at, chunks[1], size) == size &&
                  !memcmp(chunks[0], chunks[1], (size_t)size);
     }
     if (file)
@@ -424,23 +462,29 @@ const char *Install_Check(const char *path, InstallFile *kind)
     if (!problem) {
         uint8_t *data = LoadExecutableFromDisc(&size, &executable);
         const int isFromDisc = data && Hash_Make64(data, size, 0) == DISC_EXECUTABLE_MARK;
+        *kind = executable == GAME_DATA_ENGLISH                                               ? INSTALL_FILE_ENGLISH :
+            isFromDisc                                                                        ? INSTALL_FILE_JAPANESE :
+            executable == GAME_DATA_GOOD || (data && GameCipher_OpenExecutable(data, &size)) ? INSTALL_FILE_JAPANESE_ALONE :
+                                                                                                INSTALL_FILE_JAPANESE_LOCKED;
         free(data);
-        *kind = executable == GAME_DATA_ENGLISH ? INSTALL_FILE_ENGLISH :
-            executable == GAME_DATA_GOOD        ? INSTALL_FILE_JAPANESE_DECRYPTED :
-            isFromDisc                          ? INSTALL_FILE_JAPANESE :
-                                                  INSTALL_FILE_JAPANESE_OTHER;
     }
     Disc_Close();
     return problem;
 }
 
-// The image is new and all of its files are there. Keeps the executable too, in one of two places.
-static const char *KeepExecutable(const uint8_t *executable, int size, GameDataKind kind)
+// The image is new and all of its files are there. The encrypted executable is kept for the English patch.
+static const char *KeepExecutable(uint8_t *executable, int size, GameDataKind kind)
 {
+    const char *problem = 0;
     Platform_Remove(PLATFORM_FOLDER_DATA, DISC_EXECUTABLE_PATH);
-    if (kind == GAME_DATA_ENCRYPTED)
-        return SaveExecutable(DISC_EXECUTABLE_PATH, executable, size);
-    return kind == GAME_DATA_GOOD || kind == GAME_DATA_ENGLISH ? SaveExecutable(GAME_DATA_PATH, executable, size) : 0;
+    if (kind == GAME_DATA_ENCRYPTED) {
+        problem = SaveExecutable(DISC_EXECUTABLE_PATH, executable, size);
+        if (GameCipher_OpenExecutable(executable, &size))
+            kind = GameData_Check(executable, size);
+    }
+    if (problem || (kind != GAME_DATA_GOOD && kind != GAME_DATA_ENGLISH))
+        return problem;
+    return SaveExecutable(GAME_DATA_PATH, executable, size);
 }
 
 const char *Install_Run(const char *path)

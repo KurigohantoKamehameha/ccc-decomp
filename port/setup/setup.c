@@ -277,7 +277,7 @@ static int BelongsHere(InstallFile kind)
 {
     switch (kind) {
     case INSTALL_FILE_EXECUTABLE:
-        return s_Page == PAGE_LANGUAGES;
+        return s_Page == PAGE_LANGUAGES && s_Choice.imageKind == INSTALL_FILE_JAPANESE_LOCKED;
     case INSTALL_FILE_PATCH:
         return s_Page == PAGE_LANGUAGES && s_Choice.imageKind == INSTALL_FILE_JAPANESE;
     case INSTALL_FILE_TEXTURES:
@@ -330,8 +330,8 @@ static void AskForFile(const char *label, PlatformFileKind kind)
 
 static int NeedsLanguages(void)
 {
-    return s_Choice.imageKind == INSTALL_FILE_JAPANESE || s_Choice.imageKind == INSTALL_FILE_JAPANESE_OTHER ||
-           s_Choice.imageKind == INSTALL_FILE_JAPANESE_DECRYPTED;
+    return s_Choice.imageKind == INSTALL_FILE_JAPANESE || s_Choice.imageKind == INSTALL_FILE_JAPANESE_ALONE ||
+           s_Choice.imageKind == INSTALL_FILE_JAPANESE_LOCKED;
 }
 
 static void DrawLanguage(void)
@@ -388,19 +388,17 @@ static void DrawDisc(void)
 
 static void DrawLanguages(void)
 {
-    const int hasExecutable = s_Choice.executable[0] || s_Choice.imageKind == INSTALL_FILE_JAPANESE_DECRYPTED;
+    const int isLocked = s_Choice.imageKind == INSTALL_FILE_JAPANESE_LOCKED;
     const int canPatch = s_Choice.imageKind == INSTALL_FILE_JAPANESE;
     float y;
     DrawPage("Languages");
-    y = DrawIntro(s_Choice.imageKind == INSTALL_FILE_JAPANESE_OTHER
-            ? "This is not the disc version, but one such as that of the PlayStation Store. The English patch does not fit it. For English, use an image "
-              "of the disc, or one with the patch already in it."
-            : "Your disc is the Japanese one. Choose at least one of these. Both together let you change the language in the game.");
-    if (AddRow(y, "Japanese: the decrypted EBOOT.BIN, which PPSSPP can write", hasExecutable ? "Chosen" : "Choose...", hasExecutable))
+    y = DrawIntro(isLocked ? "The executable on this image cannot be read. Please choose a decrypted EBOOT.BIN of the game, which PPSSPP can write."
+            : canPatch     ? "This is the Japanese game. For English, add the ZIP file of the English patch. You can then change the language in the game."
+                           : "This is the Japanese game, but not the unchanged disc version. The English patch does not fit it. For English, use an image "
+                             "of the disc, or one with the patch already in it.");
+    if (isLocked && AddRow(y, "Executable (EBOOT.BIN)", s_Choice.executable[0] ? "Chosen" : "Choose...", s_Choice.executable[0] != 0))
         AskForFile("Executable (EBOOT.BIN)", PLATFORM_FILE_EXECUTABLE);
-    y += ROW_STEP;
-    if (canPatch && AddRow(y, "English: the ZIP file of the patch, as its team hands it out", s_Choice.patch[0] ? "Chosen" : "Choose...",
-                        s_Choice.patch[0] != 0))
+    if (canPatch && AddRow(y, "English patch (.zip)", s_Choice.patch[0] ? "Chosen" : "Choose...", s_Choice.patch[0] != 0))
         AskForFile("English patch (.zip)", PLATFORM_FILE_PATCH);
     if (canPatch && s_Choice.patch[0]) {
         y += ROW_STEP;
@@ -412,7 +410,7 @@ static void DrawLanguages(void)
             s_Choice.options = (s_Choice.options & ~PATCH_SMALL_RUBY) | (isSmall ? PATCH_SMALL_RUBY : 0);
         }
     }
-    if ((hasExecutable || s_Choice.patch[0]) && AddButton(LEFT + WIDE - BUTTON_WIDTH, BUTTON_TOP, BUTTON_WIDTH, "Next")) {
+    if ((!isLocked || s_Choice.executable[0]) && AddButton(LEFT + WIDE - BUTTON_WIDTH, BUTTON_TOP, BUTTON_WIDTH, "Next")) {
         GoTo(PAGE_EXTRAS);
         return;
     }
