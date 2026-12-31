@@ -45,6 +45,7 @@ Still to do:
 - [x] Runs with the sanitizers of the compiler, which find mistakes that only show on other machines
 - [ ] Automatic builds for each system. Nothing in the build needs the game any more.
   - [x] Linux, without window and sound, with the check for portable code
+  - [x] The Windows program with all its libraries
   - [ ] Windows and Linux programs ready to download
 
 ## Order

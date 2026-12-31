@@ -32,3 +32,41 @@ jobs:
         run: |
           build/port/linux-x86-test/ccc --frames 1 2>&1 | tee log.txt || true
           grep -q "not installed yet" log.txt
+
+  windows:
+    runs-on: ubuntu-24.04
+    env:
+      SDL: 3.4.22
+      SDL_SHA256: ae41d22d9ce52214e9d691415caaa1205d9e3eedd0a903a87b0202dba73975c0
+      BASIS_COMMIT: 8925dfeb45d8da8ce9df65a390dde82a3055f58a
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install the compiler for Windows
+        run: sudo apt-get update && sudo apt-get install -y ninja-build g++-mingw-w64-i686
+      - uses: actions/cache@v4
+        id: libraries
+        with:
+          path: ~/libraries
+          key: windows-x86-${{ env.SDL }}-n7.1-${{ env.BASIS_COMMIT }}-${{ hashFiles('port/tools/build_*.sh') }}
+      - name: Get the libraries
+        if: steps.libraries.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/libraries ~/sources && cd ~/sources
+          curl -fsSL -o sdl.tar.gz https://github.com/libsdl-org/SDL/releases/download/release-$SDL/SDL3-devel-$SDL-mingw.tar.gz
+          echo "$SDL_SHA256  sdl.tar.gz" | sha256sum -c
+          tar xzf sdl.tar.gz && mv SDL3-$SDL ~/libraries/sdl
+          git clone -q --depth 1 -b n7.1 https://github.com/FFmpeg/FFmpeg.git ffmpeg
+          sh $GITHUB_WORKSPACE/port/tools/build_ffmpeg.sh ffmpeg windows-x86 ~/libraries/ffmpeg > ffmpeg.log || (tail ffmpeg.log && false)
+          git init -q basis && git -C basis fetch -q --depth 1 https://github.com/BinomialLLC/basis_universal.git $BASIS_COMMIT
+          git -C basis checkout -q FETCH_HEAD
+          sh $GITHUB_WORKSPACE/port/tools/build_basis.sh basis windows-x86 ~/libraries/basis
+          rm -rf ~/libraries/ffmpeg/work
+      - name: Build
+        working-directory: port
+        run: |
+          export SDL3_DIR=~/libraries/sdl/cmake
+          cmake --preset windows-x86 -DFFMPEG_DIR=$HOME/libraries/ffmpeg -DBASIS_DIR=$HOME/libraries/basis
+          cmake --build --preset windows-x86
+      - name: Compare the game's structures with the PSP's
+        working-directory: port
+        run: cmake --build --preset windows-x86 -t layout
