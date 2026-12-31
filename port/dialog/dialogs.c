@@ -7,6 +7,7 @@
 #include "../psp/kernel.h"
 #include "overlay.h"
 #include "save_file.h"
+#include "small_picture.h"
 
 #include <stdio.h>
 #include <string.h>
@@ -19,6 +20,8 @@
 #define ROW_HEIGHT 30
 #define LIST_TOP 34
 #define LIST_WIDTH 254
+#define PICTURE_WIDTH 192
+#define PICTURE_HEIGHT 108
 #define MESSAGE_TOP 96
 #define YES_LEFT 150
 #define NO_LEFT 250
@@ -143,6 +146,10 @@ static int s_SlotCount;
 static int s_Chosen;
 static int s_Top;
 static int s_ResultAfter;
+// The picture of the chosen save. Rows below the picture stay black, because the renderer reads a square.
+static uint16_t s_Picture[SMALL_WIDTH * SMALL_WIDTH];
+static int s_PictureOf;
+static int s_HasPicture;
 
 static const char *GetText(TextId id)
 {
@@ -273,6 +280,14 @@ static const char *GetName(const Slot *slot)
     return slot->isUsed ? slot->info.title : GetText(TEXT_NEW);
 }
 
+static void ReadPicture(void)
+{
+    if (s_PictureOf == s_Chosen)
+        return;
+    s_PictureOf = s_Chosen;
+    s_HasPicture = s_Slots[s_Chosen].isUsed && SaveFile_ReadPicture(s_Save->gameName, s_Slots[s_Chosen].name, s_Picture);
+}
+
 static void DrawList(void)
 {
     const TextId mode = s_Save->mode == SAVE_DATA_LIST_SAVE     ? TEXT_SAVE
@@ -306,7 +321,12 @@ static void DrawList(void)
         const int x = LIST_WIDTH + 20;
         const int width = SCREEN_WIDTH - LIST_WIDTH - 34;
         const int lines = Overlay_Text(x, LIST_TOP + 6, width, 60, 12, COLOR_TEXT, s_Slots[s_Chosen].info.title);
-        const int top = LIST_TOP + 14 + lines * 15;
+        int top = LIST_TOP + 14 + lines * 15;
+        ReadPicture();
+        if (s_HasPicture) {
+            Overlay_Picture(x, top, PICTURE_WIDTH, PICTURE_HEIGHT, s_Picture, SMALL_WIDTH, SMALL_HEIGHT);
+            top += PICTURE_HEIGHT + 6;
+        }
         Overlay_Text(x, top, width, LIST_TOP + ROWS * ROW_HEIGHT - top - 4, 12, COLOR_FAINT, s_Slots[s_Chosen].info.detail);
     }
 }
@@ -326,7 +346,8 @@ static void RunSave(void)
         memcpy(info.title, s_Save->saveTitle, sizeof(info.title));
         memcpy(info.detail, s_Save->detail, sizeof(info.detail));
         Platform_GetLocalDate(&info.date);
-        if (SaveFile_Write(s_Save->gameName, slot->name, &info, s_Save->dataBuf, s_Save->dataSize))
+        if (SaveFile_Write(s_Save->gameName, slot->name, &info, s_Save->dataBuf, s_Save->dataSize,
+                strcmp(slot->name, "SYSTEM") ? SmallPicture_Get() : 0))
             Tell(TEXT_SAVED, RESULT_DONE);
         else
             Tell(TEXT_SAVE_FAILED, RESULT_SAVE_FAILED);
@@ -427,6 +448,7 @@ static void FindSlots(void)
     int latest = -1;
     int i;
     s_SlotCount = s_Chosen = s_Top = 0;
+    s_PictureOf = -1;
     if (s_Save->mode != SAVE_DATA_LIST_SAVE && !strcmp(s_Save->gameName, SAVE_GAME)) {
         AddOwnSlot(SAVE_SLOT_AUTO);
         AddOwnSlot(SAVE_SLOT_QUICK);

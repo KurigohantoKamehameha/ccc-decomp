@@ -6,6 +6,7 @@
 #include "sound_device.h"
 #include "system_sdl.h"
 #include "window.h"
+#include "../../dialog/small_picture.h"
 #include "../../psp/hardware.h"
 #include "../../settings.h"
 
@@ -240,6 +241,16 @@ int Platform_ShowProgress(const char *text, int percent)
     SDL_SetRenderDrawColor(s_Renderer, 0, 0, 0, 255);
     SDL_RenderPresent(s_Renderer);
     return 1;
+}
+
+static void TakeSmallPicture(void)
+{
+    int width = PICTURE_WIDTH;
+    int height = PICTURE_HEIGHT;
+    uint32_t *shown = s_Graphics ? GraphicsSdl_ReadShown(&width, &height) : 0;
+    if (shown || !s_Graphics)
+        SmallPicture_Take(shown ? shown : s_Picture, width, height);
+    SDL_free(shown);
 }
 
 static void SavePicture(const char *path)
@@ -503,6 +514,8 @@ int Platform_PumpEvents(void)
     }
     Input_NoteGamepad(s_Gamepad);
     CatchMouse();
+    if (SmallPicture_IsWanted())
+        TakeSmallPicture();
     if (s_WantsPicture) {
         s_WantsPicture = 0;
         SaveNewPicture();

@@ -26,7 +26,10 @@ typedef struct SaveInfo {
 // The last three saves of each place are kept in the folder backup, and the newest good one stands in for a damaged save.
 int SaveFile_ReadInfo(const char *game, const char *slot, SaveInfo *info);
 int SaveFile_Read(const char *game, const char *slot, void *data, int size);
-int SaveFile_Write(const char *game, const char *slot, const SaveInfo *info, const void *data, int size);
+// The picture (see small_picture.h) may be 0.
+int SaveFile_Write(
+    const char *game, const char *slot, const SaveInfo *info, const void *data, int size, const uint16_t *picture);
+int SaveFile_ReadPicture(const char *game, const char *slot, uint16_t *picture);
 // A save folder copied from a PSP. The first game's is enough for the bonus this one gives for it.
 int SaveFile_IsPspFolder(const char *game, const char *slot);
 int SaveFile_Remove(const char *game, const char *slot);

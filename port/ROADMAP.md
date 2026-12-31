@@ -156,12 +156,15 @@ Options asked for:
 | Category | Options |
 |---|---|
 | Display | monitor; resolution; aspect ratio; windowed, borderless or full screen; VSync; brightness |
-| Graphics | renderer (Vulkan, OpenGL, ...); graphics card; 3D resolution; enlarging of 2D pictures; smooth edges (anti-aliasing); sharper textures at a distance; blur and glow on or off; reduce flashing and screen shake (off by default); colour-blind help for battle symbols (off by default) |
+| Graphics | renderer (Vulkan, OpenGL, ...); graphics card; 3D resolution; enlarging of 2D pictures; smooth edges (anti-aliasing); sharper textures at a distance; reduce flashing and screen shake (off by default); colour-blind help for battle symbols (off by default) |
 | Performance | 30, 60 or 120 frames per second; frame counter; presets Low, Medium, High and Ultra |
 | Audio | output device; separate volume for music, voices, effects and movies, where the game has none of its own; mute while the window is in the background |
 | Controls | button symbols: automatic, PlayStation, Xbox, keyboard and mouse; swap confirm and back; vibration; dead zone and sensitivity of the sticks; camera on the right stick or the mouse |
 | Buttons and keys | changing every button and key, those for fast-forward, quick save and quick load included |
 | System | language, changed without a restart; text size; text speed with an "instant" choice; auto mode; autosave when changing areas; pause when the window loses focus; open the folders of saves and screenshots; import and export PSP saves |
+
+Blur and glow need no switch: of the 197 settings for places only two have the glow on, and there it is fully transparent. The blur behind
+narration belongs to the text.
 
 Features these need, besides the ones under Input and Picture:
 
@@ -180,7 +183,7 @@ Features these need, besides the ones under Input and Picture:
 - [x] Hearing the voice of a line again from the backlog
 - [x] Hiding the interface (H), and a photo mode with the free camera (P, or a click on the right stick), within the same limits per area.
       Views the game fixes can be zoomed, and moved within what they show.
-- [ ] More places for saves, with a small picture of the location
+- [x] A small picture of the location in every save. The game has 100 places, so more are not needed.
 - [x] Backups of older saves, so that a damaged file never costs progress
 - [ ] A folder for mods: replacement pictures, music and texts. It uses the same loading as the enlarged pictures.
 - [ ] Import and export of PSP saves. On the PSP they are encrypted, and no keys may come into the repository.

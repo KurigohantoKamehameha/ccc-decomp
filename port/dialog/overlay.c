@@ -5,6 +5,7 @@
 #include "game/tex_ref.h"
 #include "game/tex_ref_funcs.h"
 
+#include "../psp/address.h"
 #include "../psp/ge.h"
 #include "../psp/texture.h"
 #include "overlay.h"
@@ -13,6 +14,7 @@
 
 #define FONT_IMAGES 0x200000
 #define CELL 16
+#define PICTURE_STRIDE 256
 #define MAX_BYTES 4
 #define SCREEN_WIDTH 480
 #define SCREEN_HEIGHT 272
@@ -59,7 +61,7 @@ void Overlay_End(void)
     g_Ge = s_Saved;
 }
 
-static void DrawBox(float x, float y, float width, float height, float u, float v, uint32_t color)
+static void DrawPart(float x, float y, float width, float height, float u, float v, float right, float bottom, uint32_t color)
 {
     GeVertex corners[2];
     int i;
@@ -71,12 +73,34 @@ static void DrawBox(float x, float y, float width, float height, float u, float 
     corners[1].x = x + width;
     corners[1].y = y + height;
     // Half a texel short of the next character, which filtering would mix in
-    corners[1].u = u + CELL - 0.5f;
-    corners[1].v = v + CELL - 0.5f;
+    corners[1].u = right - 0.5f;
+    corners[1].v = bottom - 0.5f;
     corners[0].q = corners[1].q = 1.0f;
     for (i = 0; i < 4; i++)
         corners[0].color[i] = corners[1].color[i] = color >> (i * 8) & 0xFF;
     g_Renderer->drawSprite(&corners[0], &corners[1]);
+}
+
+static void DrawBox(float x, float y, float width, float height, float u, float v, uint32_t color)
+{
+    DrawPart(x, y, width, height, u, v, u + CELL, v + CELL, color);
+}
+
+void Overlay_Picture(int x, int y, int width, int height, const uint16_t *pixels, int pixelWidth, int pixelHeight)
+{
+    const uint32_t address = Address_Of(pixels);
+    Set(GE_TEXTURE_ON, 1);
+    Set(GE_TEXTURE_ADDRESS, address & 0xFFFFFF);
+    Set(GE_TEXTURE_STRIDE, (address >> 24) << 16 | PICTURE_STRIDE);
+    // Powers of two: 256 by 256
+    Set(GE_TEXTURE_SIZE, 8 << 8 | 8);
+    Set(GE_TEXTURE_MODE, 0);
+    Set(GE_TEXTURE_FORMAT, GE_FORMAT_5650);
+    Set(GE_TEXTURE_FILTER, TEXTURE_LINEAR);
+    Set(GE_TEXTURE_FUNCTION, 0);
+    g_Renderer->begin();
+    DrawPart(x, y, width, height, 0, 0, pixelWidth, pixelHeight, 0xFFFFFFFF);
+    g_Renderer->end();
 }
 
 void Overlay_Fill(int x, int y, int width, int height, uint32_t color)

@@ -1,5 +1,6 @@
 // A platform without window, sound or input, for tests and as the template for a new one.
 // Its clock only moves when the game waits, so a run is the same every time and as fast as the machine allows.
+#include "../../dialog/small_picture.h"
 #include "../../settings.h"
 #include "../platform.h"
 #include "../graphics.h"
@@ -312,7 +313,7 @@ int Platform_WantsPicture(void)
 {
     if (!s_IsSkipping || (s_DrawFrom && s_Frame >= s_DrawFrom))
         return 1;
-    return s_PictureStep && (s_PictureCount + DRAWN_BEFORE) % s_PictureStep <= DRAWN_BEFORE;
+    return SmallPicture_IsWanted() || (s_PictureStep && (s_PictureCount + DRAWN_BEFORE) % s_PictureStep <= DRAWN_BEFORE);
 }
 
 int Platform_Ask(const char *text, const char *first, const char *second)
@@ -352,6 +353,8 @@ void Platform_Present(const uint32_t *pixels, int width, int height)
     FILE *file;
     int i;
     int number = s_PictureCount++;
+    if (SmallPicture_IsWanted())
+        SmallPicture_Take(pixels, width, height);
     if (!s_PictureStep || number % s_PictureStep || s_Frame < s_PicturesFrom)
         return;
     snprintf(name, sizeof(name), "picture-%05d.ppm", number);

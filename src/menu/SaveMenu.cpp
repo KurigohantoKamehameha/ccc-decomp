@@ -53,6 +53,9 @@
 #include "game/tex_bank_funcs.h"
 #include "game/types.h"
 #include "game/vec.h"
+#ifdef CCC_PORT
+#include "../dialog/small_picture.h"
+#endif
 
 extern "C" {
 extern StateOf<SaveMenuParams> *SaveMenuState_Ctor(StateOf<SaveMenuParams> *s);
@@ -71,6 +74,11 @@ extern const char s_interface_save_msg_bin[UNSIZED], s_stm_cgr_00_00[UNSIZED], s
 
 bool SaveMenu_Open(int kind, int resumeArea, int resumeEntry)
 {
+#ifdef CCC_PORT
+    // The main menu has asked for a picture before it covered the place.
+    if (kind)
+        SmallPicture_Request();
+#endif
     if (!g_SaveMenu) {
         SaveMenu *saveMenu = 0;
         SaveMenu *created = (SaveMenu *)Mem_New(0x2C0);

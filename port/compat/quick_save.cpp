@@ -18,6 +18,7 @@
 
 #include "../dialog/notice.h"
 #include "../dialog/save_file.h"
+#include "../dialog/small_picture.h"
 #include "../settings.h"
 
 #include <string.h>
@@ -40,6 +41,8 @@ static const char *const s_Failed[LANGUAGE_COUNT] = {"セーブできません�
 static const char *const s_NoSave[LANGUAGE_COUNT] = {"クイックセーブがありません", "There is no quick save"};
 
 static unsigned long long s_Buffer[(HEAD_SIZE + SAVE_SIZE) / 8];
+static SaveInfo s_Info;
+static const char *s_Pending;
 static int s_SavedArea = NO_AREA;
 static int s_NewArea = NO_AREA;
 static int s_FreeSteps;
@@ -56,13 +59,13 @@ static bool CanSaveHere(void)
     return SaveMenu_CanSaveHere(&menu) != 0;
 }
 
-static bool Write(const char *slot)
+// What is saved is this moment. The file is written as soon as the small picture is there.
+static void Prepare(const char *slot)
 {
-    SaveInfo info;
     const int flags = g_Save.startFlags;
     const float x = g_ResumePosX, y = g_PartnerResumeY, z = g_ResumePosZ;
     const int hasResumePoint = g_HasResumePoint;
-    memset(&info, 0, sizeof(info));
+    memset(&s_Info, 0, sizeof(s_Info));
     Save_SetResumePoint(RESUME_AT_POSITION, NO_AREA, 0);
     sceVfpuMemcpy((unsigned int *)s_Buffer + HEAD_SIZE / 4, (const unsigned int *)&g_Save, SAVE_SIZE);
     // The game goes on, so it must not find a place to resume at.
@@ -71,10 +74,19 @@ static bool Write(const char *slot)
     g_PartnerResumeY = y;
     g_ResumePosZ = z;
     g_HasResumePoint = hasResumePoint;
-    SaveData_FormatTitle(0, info.title, (char *)s_Buffer + HEAD_SIZE);
-    SaveData_FormatDetail(0, info.detail, (Save *)((char *)s_Buffer + HEAD_SIZE));
-    Platform_GetLocalDate(&info.date);
-    return SaveFile_Write(SAVE_GAME, slot, &info, s_Buffer, sizeof(s_Buffer)) != 0;
+    SaveData_FormatTitle(0, s_Info.title, (char *)s_Buffer + HEAD_SIZE);
+    SaveData_FormatDetail(0, s_Info.detail, (Save *)((char *)s_Buffer + HEAD_SIZE));
+    Platform_GetLocalDate(&s_Info.date);
+    s_Pending = slot;
+    SmallPicture_Request();
+}
+
+static void Write()
+{
+    const bool isDone = SaveFile_Write(SAVE_GAME, s_Pending, &s_Info, s_Buffer, sizeof(s_Buffer), SmallPicture_Get()) != 0;
+    const bool isAuto = strcmp(s_Pending, SAVE_SLOT_AUTO) == 0;
+    Notice_Show(!isDone ? s_Failed : isAuto ? s_Autosaved : s_Saved);
+    s_Pending = 0;
 }
 
 static void StartLoading(void)
@@ -119,7 +131,7 @@ static void UpdateAutosave(int area)
         return;
     s_SavedArea = area;
     if (Settings_Get(SETTING_AUTOSAVES) && CanSaveHere())
-        Notice_Show(Write(SAVE_SLOT_AUTO) ? s_Autosaved : s_Failed);
+        Prepare(SAVE_SLOT_AUTO);
 }
 
 void QuickSave_Update(int area, bool canOpenMenu)
@@ -130,12 +142,21 @@ void QuickSave_Update(int area, bool canOpenMenu)
         FinishLoading();
         return;
     }
+    if (s_Pending) {
+        if (!SmallPicture_IsWanted())
+            Write();
+        return;
+    }
     if (canOpenMenu)
         UpdateAutosave(area);
+    if (s_Pending)
+        return;
     if (wantsLoad && canOpenMenu)
         StartLoading();
+    else if (wantsSave && canOpenMenu && CanSaveHere())
+        Prepare(SAVE_SLOT_QUICK);
     else if (wantsSave)
-        Notice_Show(!canOpenMenu || !CanSaveHere() ? s_NotHere : Write(SAVE_SLOT_QUICK) ? s_Saved : s_Failed);
+        Notice_Show(s_NotHere);
 }
 
 void QuickSave_NoteLoaded(void)

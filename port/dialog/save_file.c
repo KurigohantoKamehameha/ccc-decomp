@@ -1,5 +1,7 @@
-// See save_file.h. Header, texts, then the data. Numbers have their lowest byte first on every machine.
+// See save_file.h. Header, texts, the data, and in newer saves a small picture. Numbers have their lowest byte first on every machine.
 #include "save_file.h"
+
+#include "small_picture.h"
 
 #include <stdio.h>
 #include <string.h>
@@ -8,6 +10,7 @@
 #define HEADER_NUMBERS 8
 #define TEXT_START (8 + HEADER_NUMBERS * 4)
 #define DATA_START (TEXT_START + SAVE_TITLE_SIZE + SAVE_DETAIL_SIZE)
+#define PICTURE_SIZE (SMALL_POINTS * 2)
 #define BACKUPS 3
 #define CHECK_START 2166136261u
 #define COPY_SIZE 4096
@@ -63,7 +66,8 @@ static int IsGood(PlatformFile *file, const uint8_t *header)
     uint32_t check = AddToCheck(CHECK_START, header + TEXT_START, SAVE_TITLE_SIZE + SAVE_DETAIL_SIZE);
     uint8_t part[COPY_SIZE];
     uint32_t done;
-    if (Platform_GetSize(file) != (int64_t)DATA_START + size)
+    const int64_t rest = Platform_GetSize(file) - DATA_START - size;
+    if (rest != 0 && rest != PICTURE_SIZE)
         return 0;
     for (done = 0; done < size; done += COPY_SIZE) {
         const int length = size - done < COPY_SIZE ? (int)(size - done) : COPY_SIZE;
@@ -170,7 +174,34 @@ int SaveFile_Read(const char *game, const char *slot, void *data, int size)
     return isGood;
 }
 
-int SaveFile_Write(const char *game, const char *slot, const SaveInfo *info, const void *data, int size)
+int SaveFile_ReadPicture(const char *game, const char *slot, uint16_t *picture)
+{
+    static uint8_t bytes[PICTURE_SIZE];
+    uint8_t header[DATA_START];
+    PlatformFile *file = OpenSave(game, slot, header);
+    int isThere, i;
+    if (!file)
+        return 0;
+    isThere = Platform_ReadAt(file, DATA_START + (int64_t)GetNumber(header + 8 + NUMBER_SIZE * 4), bytes, PICTURE_SIZE) == PICTURE_SIZE;
+    Platform_Close(file);
+    for (i = 0; isThere && i < SMALL_POINTS; i++)
+        picture[i] = bytes[i * 2] | bytes[i * 2 + 1] << 8;
+    return isThere;
+}
+
+static int WritePicture(PlatformFile *file, const uint16_t *picture)
+{
+    static uint8_t bytes[PICTURE_SIZE];
+    int i;
+    for (i = 0; i < SMALL_POINTS; i++) {
+        bytes[i * 2] = picture[i] & 0xFF;
+        bytes[i * 2 + 1] = picture[i] >> 8;
+    }
+    return Platform_Write(file, bytes, PICTURE_SIZE) == PICTURE_SIZE;
+}
+
+int SaveFile_Write(
+    const char *game, const char *slot, const SaveInfo *info, const void *data, int size, const uint16_t *picture)
 {
     const int date[6] = {
         info->date.year, info->date.month, info->date.day, info->date.hour, info->date.minute, info->date.second};
@@ -191,6 +222,7 @@ int SaveFile_Write(const char *game, const char *slot, const SaveInfo *info, con
     if (!file)
         return 0;
     isWritten = Platform_Write(file, header, sizeof(header)) == sizeof(header) && Platform_Write(file, data, size) == size;
+    isWritten = isWritten && (!picture || WritePicture(file, picture));
     isWritten &= Platform_Close(file);
     if (isWritten)
         KeepBackup(game, slot);

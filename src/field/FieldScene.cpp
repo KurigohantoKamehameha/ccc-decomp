@@ -79,6 +79,9 @@
 #ifdef CCC_PORT
 #include "quick_save.h"
 #endif
+#ifdef CCC_PORT
+#include "../dialog/small_picture.h"
+#endif
 
 extern "C" {
 extern void *__vec_new(void *, int, int, void *);
@@ -469,6 +472,9 @@ void FieldScene_Init(Task *task)
 
 FORCE_INLINE void OpenMainMenu()
 {
+#ifdef CCC_PORT
+    SmallPicture_Request();
+#endif
     if (!(g_GameState.flags & GAME_MAIN_MENU_LOCKED)) {
         Actor *actor = Actor_FindByKind(ACTOR_KIND_PLAYER);
         if (actor && !(actor->stateFlags & ACTOR_STATE_BUSY)) {
