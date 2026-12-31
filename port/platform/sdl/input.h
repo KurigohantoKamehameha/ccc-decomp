@@ -30,6 +30,8 @@ int Input_IsGamepadHeld(SDL_Gamepad *gamepad, InputAction action);
 // Remembers the actions of the port itself.
 void Input_NoteKey(SDL_Scancode key);
 void Input_NoteGamepad(SDL_Gamepad *gamepad);
+// Whether the mouse or the keyboard was used last
+void Input_NoteDevice(int isMouse);
 // Takes the event if the player is choosing a new key or button.
 int Input_Capture(const SDL_Event *event);
 // What was pressed for choosing does nothing else until it is released.

@@ -146,6 +146,17 @@ void Motion_SetEdges(Step *step, const Edges *edges)
     step->parts[step->partCount].shape.edges = *edges;
 }
 
+void Motion_RepeatPart(Step *step)
+{
+    Part *part;
+    Motion_BeginPart(step);
+    part = &step->parts[step->partCount];
+    *part = part[-1];
+    part->kind = ~part->kind;
+    part->place = ~part->place;
+    part->shape.isSharp = 0;
+}
+
 void Motion_EndPart(Step *step, int command, int firstVertex, int vertexCount)
 {
     Part *part = &step->parts[step->partCount++];

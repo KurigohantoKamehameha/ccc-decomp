@@ -477,6 +477,7 @@ static uint32_t GetMouseButton(int button)
 static void HandleKey(const SDL_KeyboardEvent *key)
 {
     s_Device = PLATFORM_DEVICE_KEYBOARD;
+    Input_NoteDevice(0);
     if (s_Typing && !s_IsComposing && !(key->mod & SDL_KMOD_ALT)) {
         if (key->scancode == SDL_SCANCODE_BACKSPACE)
             AddText("\b");
@@ -636,6 +637,7 @@ int Platform_PumpEvents(void)
             break;
         case SDL_EVENT_MOUSE_BUTTON_DOWN:
             s_Device = PLATFORM_DEVICE_KEYBOARD;
+            Input_NoteDevice(1);
             Tap(GetMouseButton(event.button.button));
             s_IsClicked |= event.button.button == SDL_BUTTON_LEFT;
             break;

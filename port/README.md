@@ -139,6 +139,9 @@ the installation, drop it on the program at any time, put it as `textures.zip`, 
 not part of this project, and the software renderer does not use them.
 In English the letters stay those of the English patch, only smoother; everything else comes from the pack.
 
+The pictures of the game show the buttons of the device that was used last; PC Settings can also keep one kind. They are found by checksum
+(`psp/symbol_places.h`, made by `tools/find_symbols.py`) and painted over by `psp/symbols.c`. Test builds choose them with `--labels N`.
+
 Mods replace files of the game without changing the installed data. Every folder in `mods` is one mod and holds files under the names the game
 uses, such as `mods/My music/sound/bgm/M01.at3`. A folder named like a pack replaces single files in that pack, such as
 `mods/My texts/pack/title.pak/interface/title/msg.bin`. If two mods have the same file, the later one in the alphabet counts.

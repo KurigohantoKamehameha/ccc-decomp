@@ -2,6 +2,7 @@
 #include "../platform/platform.h"
 #include "ge.h"
 #include "kernel.h"
+#include "symbols.h"
 #include "texture.h"
 
 #include <math.h>
@@ -186,6 +187,8 @@ static void SetUpTexture(void)
     s_Next.levelCount = Texture_Read(s_Next.levels, s_Palettes[s_Palette], &s_Next.fetch);
     if (!s_Next.levelCount)
         s_Next.hasTexture = 0;
+    else if (s_Next.levelCount == 1)
+        Symbols_Replace(&s_Next.levels[0], &s_Next.fetch, Flush);
     s_Next.isLinear = Ge_Bits(GE_TEXTURE_FILTER, 8, 1);
     s_Next.isLinearFar = Ge_Bits(GE_TEXTURE_FILTER, 0, 1);
     s_Next.clampU = Ge_Bits(GE_TEXTURE_WRAP, 0, 1);
@@ -1028,6 +1031,7 @@ static void Show(const void *frame, int stride, int format)
     static uint32_t picture[SCREEN_WIDTH * SCREEN_HEIGHT];
     int x, y;
     Flush();
+    Symbols_Update();
     for (y = 0; y < SCREEN_HEIGHT; y++) {
         for (x = 0; x < SCREEN_WIDTH; x++) {
             int at = y * stride + x;

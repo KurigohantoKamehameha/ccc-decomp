@@ -54,6 +54,14 @@ typedef enum PresetKind {
     PRESET_ULTRA
 } PresetKind;
 
+// Whose buttons the pictures of the game show
+typedef enum SymbolKind {
+    SYMBOLS_AUTOMATIC,
+    SYMBOLS_PLAYSTATION,
+    SYMBOLS_XBOX,
+    SYMBOLS_KEYBOARD
+} SymbolKind;
+
 typedef enum SettingId {
     SETTING_LANGUAGE,
     SETTING_WINDOW,
@@ -96,6 +104,7 @@ typedef enum SettingId {
     SETTING_CAMERA_UPSIDE_DOWN,
     SETTING_CALMS_SHAKES,
     SETTING_CALMS_FLASHES,
+    SETTING_SYMBOLS,
     // One for each InputAction: the number of the key on every keyboard for USB, and the platform's number of the button.
     // 0 is for none.
     SETTING_KEYS,

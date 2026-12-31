@@ -73,6 +73,10 @@ typedef struct ImageFill {
     uint32_t *pixels;
     // Instead of pixels: a picture of a texture pack that may still be in the works
     struct PackPicture *picture;
+    // The buttons in that picture, which are painted once it is there, with its size and the colours they need
+    const struct SymbolPlace *symbols;
+    int width, height, symbolScale;
+    uint32_t *palette;
     // Where the picture of a movie is redrawn with twice the points, or 0
     int enlarged;
 } ImageFill;
@@ -112,6 +116,8 @@ void Motion_BeginPart(Step *step);
 void Motion_Keep(Step *step, const VertexBatch *batch, const ClipVertex *vertices, const Shape *shape, const GraphicsDraw *draw);
 // For the part that was begun last
 void Motion_SetEdges(Step *step, const Edges *edges);
+// The same shape once more, for what lies on top of it in another texture
+void Motion_RepeatPart(Step *step);
 void Motion_EndPart(Step *step, int command, int firstVertex, int vertexCount);
 // Finds every part again in the step before. Returns 0 when there is nothing to draw in between, such as after a cut.
 int Motion_Match(Step *step, Step *before);

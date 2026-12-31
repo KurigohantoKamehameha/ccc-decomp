@@ -66,6 +66,7 @@ static const Setting s_Settings[SETTING_COUNT] = {
     [SETTING_CAMERA_UPSIDE_DOWN] = {"camera upside down", 0, 0, 1},
     [SETTING_CALMS_SHAKES] = {"calm shakes", 0, 0, 1},
     [SETTING_CALMS_FLASHES] = {"calm flashes", 0, 0, 1},
+    [SETTING_SYMBOLS] = {"button symbols", SYMBOLS_AUTOMATIC, SYMBOLS_AUTOMATIC, SYMBOLS_KEYBOARD},
     [SETTING_KEYS + INPUT_UP] = {"key up", 82, 0, MOST_KEY},
     [SETTING_KEYS + INPUT_DOWN] = {"key down", 81, 0, MOST_KEY},
     [SETTING_KEYS + INPUT_LEFT] = {"key left", 80, 0, MOST_KEY},

@@ -8,6 +8,7 @@
 #include "kernel.h"
 #include "motion.h"
 #include "pack.h"
+#include "symbols.h"
 #include "texture.h"
 #include "../settings.h"
 
@@ -98,6 +99,10 @@ typedef struct Texture {
     // For a movie: its picture redrawn with twice the points
     int enlarged;
     int checkedParts[4];
+    // The buttons in it, how they looked when they were painted, and a finer image that has nothing but them, or 0
+    const SymbolPlace *symbols;
+    int symbolLook;
+    int layer, layerScale;
 } Texture;
 
 static const GraphicsDevice *s_Device;
@@ -152,6 +157,8 @@ static int s_HasPage;
 static Level s_Level;
 static Fetch s_Fetch;
 static Texture *s_Texture;
+// Another number when buttons have to be painted again
+static int s_SymbolLook;
 
 static GraphicsDraw s_Next;
 static Shape s_Shape;
@@ -338,6 +345,7 @@ static ImageFill *FillImage(int image, uint32_t *pixels, PackPicture *picture)
     fill->pixels = pixels;
     fill->picture = picture;
     fill->enlarged = 0;
+    fill->symbols = 0;
     return fill;
 }
 
@@ -367,6 +375,55 @@ static void ForgetEnlarged(Texture *texture)
     texture->enlarged = 0;
 }
 
+static void ForgetLayer(Texture *texture)
+{
+    if (texture->layer)
+        ForgetImage(texture->layer);
+    texture->layer = 0;
+}
+
+static void FillLayer(Texture *texture, const Level *level)
+{
+    const int scale = s_Scale < SYMBOL_SCALE ? s_Scale : SYMBOL_SCALE;
+    const int width = level->width * scale;
+    const int height = level->height * scale;
+    uint32_t *pixels;
+    if (texture->layer && texture->layerScale != scale)
+        ForgetLayer(texture);
+    if (!texture->layer)
+        texture->layer = s_Device->newImage(GRAPHICS_IMAGE, width, height);
+    texture->layerScale = scale;
+    if (!texture->layer)
+        return;
+    pixels = NewPixels(width, height);
+    memset(pixels, 0, (size_t)width * height * 4);
+    Symbols_Paint(texture->symbols, pixels, width, height, scale, level->palette);
+    FillImage(texture->layer, pixels, 0);
+}
+
+// The sharp edges of an enlarged picture would make a small drawing coarse, so the buttons get a layer of their own. The pictures of
+// a pack are fine enough.
+static void PaintSymbols(Texture *texture, const Level *level, ImageFill *fill)
+{
+    if (fill->picture) {
+        ForgetLayer(texture);
+        fill->symbols = texture->symbols;
+        fill->width = texture->width;
+        fill->height = texture->height;
+        fill->symbolScale = texture->width / level->width;
+        fill->palette = NewPixels(256, 1);
+        memcpy(fill->palette, level->palette, 256 * 4);
+        return;
+    }
+    Symbols_Erase(texture->symbols, fill->pixels, level->width, level->height, 1);
+    if (s_Scale > 1)
+        FillLayer(texture, level);
+    else
+        ForgetLayer(texture);
+    if (!texture->layer)
+        Symbols_Paint(texture->symbols, fill->pixels, level->width, level->height, 1, level->palette);
+}
+
 static int IsMovie(const Texture *texture, const Level *level)
 {
     return s_Thing.place == LABEL_MOVIE && !texture->isReplaced && level->width >= SCREEN_WIDTH && level->height >= SCREEN_HEIGHT;
@@ -391,6 +448,7 @@ static int FillTexture(Texture *texture, const Level *level, Fetch fetch)
         ForgetImage(texture->image);
         texture->image = 0;
         ForgetEnlarged(texture);
+        ForgetLayer(texture);
     }
     if (!texture->image)
         texture->image = s_Device->newImage(GRAPHICS_IMAGE, width, height);
@@ -408,6 +466,12 @@ static int FillTexture(Texture *texture, const Level *level, Fetch fetch)
         EnlargeMovie(texture, fill);
     else
         ForgetEnlarged(texture);
+    texture->symbols = Symbols_Find(level);
+    texture->symbolLook = s_SymbolLook;
+    if (texture->symbols)
+        PaintSymbols(texture, level, fill);
+    else
+        ForgetLayer(texture);
     return 1;
 }
 
@@ -419,6 +483,7 @@ static void FreeTexture(Texture *texture)
     *link = texture->next;
     ForgetImage(texture->image);
     ForgetEnlarged(texture);
+    ForgetLayer(texture);
     memset(texture, 0, sizeof(*texture));
 }
 
@@ -480,7 +545,7 @@ static int GetTexture(const Level *level, Fetch fetch)
             return 0;
         texture->next = *bucket;
         *bucket = texture;
-    } else if (mark != texture->mark) {
+    } else if (mark != texture->mark || (texture->symbols && texture->symbolLook != s_SymbolLook)) {
         if (!FillTexture(texture, level, fetch))
             Platform_Fatal("no memory on the graphics card");
     }
@@ -1072,6 +1137,37 @@ static void StartThing(uint32_t label)
     s_IsThingNew = 1;
 }
 
+// The buttons on top of what was just drawn, in the same shape
+static void DrawLayer(void)
+{
+    const GraphicsDraw draw = s_Next;
+    int i;
+    for (i = 0; i < draw.vertexCount; i++) {
+        GraphicsVertex *to;
+        s_Out->list = Motion_Grow(s_Out->list, s_Out->count, &s_Out->room, sizeof(*s_Out->list));
+        to = &s_Out->list[s_Out->count++];
+        *to = s_Out->list[draw.firstVertex + i];
+        if (s_Shape.isSharp) {
+            to->fog = 0;
+            memset(to->specular, 0, sizeof(to->specular));
+        }
+    }
+    s_Next.firstVertex = draw.firstVertex + draw.vertexCount;
+    s_Next.texture = s_Texture->layer;
+    s_Next.isLinear = 1;
+    s_Next.clampsU = s_Next.clampsV = 1;
+    s_Next.shade.sharpens = 0;
+    s_Next.shade.usesAlpha = 1;
+    if (s_Next.blend == GRAPHICS_BLEND_OFF)
+        s_Next.shade.blend = s_Next.blend = GRAPHICS_BLEND_ALPHA;
+    AddCommand(GRAPHICS_DRAW)->as.draw = s_Next;
+    if (s_PicturesPerStep > 1) {
+        Motion_RepeatPart(s_Step);
+        Motion_EndPart(s_Step, s_Step->commandCount - 1, s_Next.firstVertex, s_Next.vertexCount);
+    }
+    s_Next = draw;
+}
+
 static void End(void)
 {
     GraphicsCommand *last = s_Step->commandCount ? &s_Step->commands[s_Step->commandCount - 1] : 0;
@@ -1094,6 +1190,8 @@ static void End(void)
     s_IsThingNew = 0;
     if (s_PicturesPerStep > 1)
         Motion_EndPart(s_Step, s_Step->commandCount - 1, s_Next.firstVertex, s_Next.vertexCount);
+    if (s_Next.shade.hasTexture && s_Texture && s_Texture->layer && s_Next.vertexCount)
+        DrawLayer();
     s_Next.firstVertex = s_Step->vertices.count;
 }
 
@@ -1300,6 +1398,11 @@ static void Prepare(Step *step)
         ImageFill *fill = &step->fills[i];
         if (fill->picture)
             fill->pixels = Pack_Finish(fill->picture);
+        if (fill->symbols) {
+            Symbols_Erase(fill->symbols, fill->pixels, fill->width, fill->height, fill->symbolScale);
+            Symbols_Paint(fill->symbols, fill->pixels, fill->width, fill->height, fill->symbolScale, fill->palette);
+            free(fill->palette);
+        }
         s_Device->fill(fill->image, fill->pixels);
         if (fill->enlarged)
             s_Device->enlarge(fill->image, fill->enlarged, SCREEN_WIDTH, SCREEN_HEIGHT);
@@ -1600,6 +1703,7 @@ static void Show(const void *frame, int stride, int format)
     s_Target = 0;
     s_Now++;
     UpdateScale();
+    s_SymbolLook = Symbols_Update() * 16 + s_Scale;
     if (s_Now % TEXTURE_LIFE == 0)
         FreeUnusedTextures(TEXTURE_LIFE);
     s_ShownPictures = 0;

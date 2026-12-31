@@ -215,18 +215,26 @@ static void GetKeyName(int code, char *name, int size)
     SDL_strlcpy(name, found, size);
 }
 
-static void GetButtonName(int code, char *name, int size)
+static SDL_GamepadType GetGamepadType(void)
+{
+    int count = 0;
+    SDL_JoystickID *gamepads = SDL_GetGamepads(&count);
+    const SDL_GamepadType type = count ? SDL_GetGamepadTypeForID(gamepads[0]) : SDL_GAMEPAD_TYPE_STANDARD;
+    SDL_free(gamepads);
+    return type;
+}
+
+static void GetButtonName(SDL_GamepadType type, int code, char *name, int size)
 {
     static const char *const labels[] = {0, "A", "B", "X", "Y", "×", "○", "□", "△"};
     static const char *const names[] = {"South", "East", "West", "North", "Back", "Guide", "Start", "L3", "R3", "L1", "R1", "Up", "Down",
         "Left", "Right", "Extra 1", "R4", "L4", "R5", "L5", "Touchpad"};
-    int count = 0;
-    SDL_JoystickID *gamepads = SDL_GetGamepads(&count);
-    const SDL_GamepadType type = count ? SDL_GetGamepadTypeForID(gamepads[0]) : SDL_GAMEPAD_TYPE_STANDARD;
     const SDL_GamepadButtonLabel label = SDL_GetGamepadButtonLabelForType(type, code - 1);
-    SDL_free(gamepads);
+    const int isXbox = type == SDL_GAMEPAD_TYPE_XBOX360 || type == SDL_GAMEPAD_TYPE_XBOXONE;
     if (code >= PLATFORM_FIRST_TRIGGER)
-        SDL_strlcpy(name, code == PLATFORM_FIRST_TRIGGER ? "L2" : "R2", size);
+        SDL_strlcpy(name, code == PLATFORM_FIRST_TRIGGER ? (isXbox ? "LT" : "L2") : isXbox ? "RT" : "R2", size);
+    else if (isXbox && (code - 1 == SDL_GAMEPAD_BUTTON_LEFT_SHOULDER || code - 1 == SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER))
+        SDL_strlcpy(name, code - 1 == SDL_GAMEPAD_BUTTON_LEFT_SHOULDER ? "LB" : "RB", size);
     else if (label > 0 && label < SDL_arraysize(labels))
         SDL_strlcpy(name, labels[label], size);
     else if (code <= (int)SDL_arraysize(names))
@@ -240,7 +248,71 @@ void Platform_GetInputName(PlatformDevice device, int code, char *name, int size
     if (!code)
         SDL_strlcpy(name, "-", size);
     else if (device == PLATFORM_DEVICE_GAMEPAD)
-        GetButtonName(code, name, size);
+        GetButtonName(GetGamepadType(), code, name, size);
     else
         GetKeyName(code, name, size);
+}
+
+// Names of buttons in the game
+
+static int s_LabelChange;
+static int s_IsMouseUsed = 1;
+
+void Input_NoteDevice(int isMouse)
+{
+    if (s_IsMouseUsed != isMouse)
+        s_LabelChange++;
+    s_IsMouseUsed = isMouse;
+}
+
+int Platform_GetLabelChange(void)
+{
+    return s_LabelChange + Settings_GetVersion() * 1024 + (int)Platform_GetDevice() * 512;
+}
+
+// The first one with that meaning, or 0
+static int FindCode(uint32_t button, SettingId first, int isSwapped)
+{
+    int i;
+    for (i = 0; i < INPUT_FAST; i++) {
+        if (Settings_Get(first + i) && PutConfirm(s_Bits[i], isSwapped) == button)
+            return Settings_Get(first + i);
+    }
+    return 0;
+}
+
+// The fixed keys are the ones most players know from other games, until they choose their own.
+static SDL_Scancode FindKey(uint32_t button)
+{
+    unsigned int i;
+    for (i = 0; i < SDL_arraysize(s_FixedKeys); i++) {
+        const int setting = SETTING_KEYS + s_FixedKeys[i].action;
+        if (s_Bits[s_FixedKeys[i].action] == button && !IsChosen(s_FixedKeys[i].key) && Settings_Get(setting) == Settings_GetDefault(setting))
+            return s_FixedKeys[i].key;
+    }
+    return FindCode(button, SETTING_KEYS, 0);
+}
+
+PlatformDevice Platform_GetButtonLabel(uint32_t button, char *name, int size)
+{
+    const int kind = Settings_Get(SETTING_SYMBOLS);
+    const int isGamepad = kind == SYMBOLS_AUTOMATIC ? Platform_GetDevice() == PLATFORM_DEVICE_GAMEPAD : kind != SYMBOLS_KEYBOARD;
+    const int isMouse = !isGamepad && s_IsMouseUsed;
+    SDL_GamepadType type = SDL_GAMEPAD_TYPE_XBOXONE;
+    if (isMouse && (button == PAD_CIRCLE || button == PAD_CROSS)) {
+        SDL_strlcpy(name, button == PAD_CIRCLE ? "Left Click" : "Right Click", size);
+    } else if (!isGamepad) {
+        Platform_GetInputName(PLATFORM_DEVICE_KEYBOARD, FindKey(button), name, size);
+    } else {
+        const int code = FindCode(button, SETTING_BUTTONS, Settings_Get(SETTING_SWAPS_CONFIRM));
+        if (kind == SYMBOLS_PLAYSTATION)
+            type = SDL_GAMEPAD_TYPE_PS4;
+        else if (kind == SYMBOLS_AUTOMATIC && Platform_GetDevice() == PLATFORM_DEVICE_GAMEPAD)
+            type = GetGamepadType();
+        if (code)
+            GetButtonName(type, code, name, size);
+        else
+            SDL_strlcpy(name, "-", size);
+    }
+    return isGamepad ? PLATFORM_DEVICE_GAMEPAD : PLATFORM_DEVICE_KEYBOARD;
 }

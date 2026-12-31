@@ -108,6 +108,11 @@ PlatformDevice Platform_GetDevice(void);
 void Platform_StartCapture(PlatformDevice device);
 int Platform_GetCaptured(void);
 void Platform_GetInputName(PlatformDevice device, int code, char *name, int size);
+// What the player presses for a button of the PSP: the name of a key, "Left Click", or what stands on the button of the gamepad.
+// Returns the device it belongs to.
+PlatformDevice Platform_GetButtonLabel(uint32_t button, char *name, int size);
+// Another number when those names may have changed. Asking for it costs nothing.
+int Platform_GetLabelChange(void);
 
 // Typing with the input methods of the system. While it is on, keys that write something are not buttons of the game.
 // For Japanese it starts with a Japanese input method if the system has one. What that shows appears at the given place,

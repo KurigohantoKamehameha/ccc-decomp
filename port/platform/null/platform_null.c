@@ -67,6 +67,9 @@ int Platform_Restart(void)
     exit(0);
 }
 
+// --labels N: whose buttons are shown, a SymbolKind or 4 for the mouse
+static int s_Labels = SYMBOLS_PLAYSTATION;
+
 int Platform_Init(int argc, char **argv)
 {
     int i;
@@ -105,6 +108,8 @@ int Platform_Init(int argc, char **argv)
             s_Type = strchr(argv[i + 1], ':') ? strchr(argv[i + 1], ':') + 1 : "";
         } else if (!strcmp(argv[i], "--pictures-from"))
             s_PicturesFrom = atoi(argv[i + 1]);
+        else if (!strcmp(argv[i], "--labels"))
+            s_Labels = atoi(argv[i + 1]);
         else if (!strcmp(argv[i], "--draw-from"))
             s_DrawFrom = atoi(argv[i + 1]);
         else if (!strcmp(argv[i], "--sound"))
@@ -216,6 +221,28 @@ int Platform_GetCaptured(void)
 void Platform_GetInputName(PlatformDevice device, int code, char *name, int size)
 {
     snprintf(name, size, "%s %d", device == PLATFORM_DEVICE_KEYBOARD ? "Key" : "Button", code);
+}
+
+PlatformDevice Platform_GetButtonLabel(uint32_t button, char *name, int size)
+{
+    static const uint32_t bits[8] = {BUTTON_CIRCLE, 0x4000, 0x8000, 0x1000, 0x0100, 0x0200, 0x0008, 0x0001};
+    static const char *const names[4][8] = {
+        {"○", "×", "□", "△", "L1", "R1", "Start", "Back"},
+        {"A", "B", "X", "Y", "LB", "RB", "Start", "Back"},
+        {"Space", "Escape", "J", "I", "Q", "E", "Return", "Tab"},
+        {"Left Click", "Right Click", "J", "I", "Q", "E", "Return", "Tab"},
+    };
+    int i;
+    for (i = 0; i < 8; i++) {
+        if (bits[i] == button)
+            snprintf(name, size, "%s", names[s_Labels - 1][i]);
+    }
+    return s_Labels < SYMBOLS_KEYBOARD ? PLATFORM_DEVICE_GAMEPAD : PLATFORM_DEVICE_KEYBOARD;
+}
+
+int Platform_GetLabelChange(void)
+{
+    return s_Labels;
 }
 
 // Made-up machines are as good as any for looking at the menu.

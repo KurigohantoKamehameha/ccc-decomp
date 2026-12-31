@@ -172,6 +172,12 @@ static const Option s_Cameras[] = {
     {CAMERA_CONTROL_STICK, {{"スティック", "Stick"}}},
     {CAMERA_CONTROL_STICK_AND_MOUSE, {{"スティックとマウス", "Stick and mouse"}}},
 };
+static const Option s_Symbols[] = {
+    {SYMBOLS_AUTOMATIC, {{"自動", "Automatic"}}},
+    {SYMBOLS_PLAYSTATION, {{"PlayStation", "PlayStation"}}},
+    {SYMBOLS_XBOX, {{"Xbox", "Xbox"}}},
+    {SYMBOLS_KEYBOARD, {{"キーボード", "Keyboard"}}},
+};
 static const Option s_Presets[] = {
     {PRESET_LOW, {{"低", "Low"}}},
     {PRESET_MEDIUM, {{"中", "Medium"}}},
@@ -232,6 +238,7 @@ static const Row s_CameraRows[] = {
 };
 static const Row s_ControlRows[] = {
     {KIND_CHOICE, SETTING_SWAPS_CONFIRM, {{"○×ボタンの入替", "Swap ○ and ×"}}, {{"決定と戻るを入れ替えます", "Of the controller."}}, s_OffOn, COUNT(s_OffOn)},
+    {KIND_CHOICE, SETTING_SYMBOLS, {{"ボタンの表示", "Button symbols"}}, {{"自動では使っている機器に合わせます", "Shown in the game."}}, s_Symbols, COUNT(s_Symbols)},
     {KIND_BAR, SETTING_VIBRATION, {{"振動の強さ", "Vibration"}}, {{"コントローラーの振動の強さです", "Of the controller."}}, 0, BAR_STEPS},
     {KIND_BAR, SETTING_DEAD_ZONE, {{"スティックの遊び", "Dead zone"}}, {{"勝手に動くときは大きくします", "Larger for worn sticks."}}, 0, 50},
     {KIND_CHOICE, SETTING_LIGHT, {{"ライトバー", "Light bar"}}, {{"サーヴァントの色で光ります", "The colour of the Servant."}}, s_OffOn, COUNT(s_OffOn)},
