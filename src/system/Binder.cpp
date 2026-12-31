@@ -6,6 +6,9 @@
 #include "game/install_funcs.h"
 #include "game/install_globals.h"
 #include "game/libc_funcs.h"
+#ifdef CCC_PORT
+#include "mod_files.h"
+#endif
 
 extern "C" {
 extern void func_0897A1B0(int (*)(int), char *);
@@ -98,6 +101,13 @@ int Binder_GetFileSize(int a, int b)
 {
     Binder *binder = Binder_Get();
     int result = 0;
+#ifdef CCC_PORT
+    const long long size = ModFiles_GetSize(binder->binder, (const char *)a);
+    if (size >= 0) {
+        *(long long *)b = size;
+        return 0;
+    }
+#endif
     if (func_08972DA0(binder->binder, a, b))
         result = 1;
     return result;
@@ -109,6 +119,11 @@ int Binder_LoadFile(void *x, int a, long long b, long long c, int d, long long e
     Binder *binder;
     binder = Binder_Get();
     result = 1;
+#ifdef CCC_PORT
+    char path[256];
+    if (ModFiles_GetPath((const char *)a, path, sizeof(path)))
+        return func_0897AF9C(x, 0, (int)path, b, c, d, e) != 0;
+#endif
     if (binder->bindState && !func_0897AF9C(x, binder->binder, a, b, c, d, e))
         result = 0;
     return result;
