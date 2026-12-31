@@ -33,6 +33,15 @@ typedef enum InputAction {
     INPUT_COUNT
 } InputAction;
 
+// Several options at once. The first one means that they were chosen one by one.
+typedef enum PresetKind {
+    PRESET_OWN,
+    PRESET_LOW,
+    PRESET_MEDIUM,
+    PRESET_HIGH,
+    PRESET_ULTRA
+} PresetKind;
+
 typedef enum SettingId {
     SETTING_WINDOW,
     SETTING_MONITOR,
@@ -52,6 +61,12 @@ typedef enum SettingId {
     SETTING_WAITS_BEHIND,
     SETTING_READS_ALONE,
     SETTING_AUTOSAVES,
+    SETTING_BRIGHTNESS,
+    SETTING_SMOOTHS_EDGES,
+    SETTING_SMOOTHS_DISTANCE,
+    SETTING_PRESET,
+    SETTING_MOVIE_VOLUME,
+    SETTING_SOUND_DEVICE,
     // One for each InputAction: the number of the key on every keyboard for USB, and the platform's number of the button.
     // 0 is for none.
     SETTING_KEYS,
@@ -86,6 +101,8 @@ void Settings_Set(SettingId id, int value);
 void Settings_Override(SettingId id, int value);
 // Another number after every change.
 int Settings_GetVersion(void);
+// The brightness as an exponent for colours from 0 to 1
+float Settings_GetGamma(void);
 
 #ifdef __cplusplus
 }

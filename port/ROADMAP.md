@@ -144,8 +144,8 @@ An entry "PC Settings" in the game's own Options menu, drawn by the game itself,
 - [ ] It works with controller, keyboard and mouse. Left click confirms, right click goes back, and the prompts on the screen match the
       device in use.
 
-Done so far: window, monitor, resolution, VSync; renderer, power-saving card, 3D resolution, texture pack; frame rate; volume, mute in the
-background; swapped confirm, vibration, dead zone, every key and button; pause in the background, both folders. The pages are tables in `compat/pc_settings.cpp`,
+Done so far: window, monitor, resolution, VSync, brightness; renderer, power-saving card, 3D resolution, smooth edges and distance, texture pack;
+presets, frame rate, frame counter; volume, volume of movies, output device, mute in the background; swapped confirm, vibration, dead zone, every key and button; auto mode, autosave, pause in the background, both folders. The pages are tables in `compat/pc_settings.cpp`,
 the values live in `settings.c`.
 
 Options asked for:

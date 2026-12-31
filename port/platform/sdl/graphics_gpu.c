@@ -11,7 +11,11 @@
 #define MAX_IMAGES 16384
 #define COLOR_FORMAT SDL_GPU_TEXTUREFORMAT_R8G8B8A8_UNORM
 #define DEPTH_FORMAT SDL_GPU_TEXTUREFORMAT_D16_UNORM
-#define SAMPLER_COUNT 8
+// Linear, clamped across, clamped down, and with the smaller pictures for the distance
+#define SAMPLER_COUNT 16
+#define SAMPLER_DISTANCE 8
+#define MOST_ANISOTROPY 8
+#define MOST_LEVEL 16
 #define COMPARE_COUNT 8
 // Blend, compare, and four options that are on or off
 #define PIPELINE_COUNT (GRAPHICS_BLEND_COUNT * COMPARE_COUNT * 16)
@@ -22,6 +26,7 @@ typedef struct Image {
     SDL_GPUTexture *texture;
     GraphicsKind kind;
     int width, height;
+    int levels;
 } Image;
 
 typedef struct Fill {
@@ -30,6 +35,7 @@ typedef struct Fill {
 } Fill;
 
 static SDL_GPUDevice *s_Device;
+static int s_HasAnisotropy;
 static SDL_Window *s_Window;
 static SDL_GPUShader *s_VertexShader;
 static SDL_GPUShader *s_PixelShader;
@@ -58,8 +64,19 @@ static void Check(int isFine, const char *what)
         SDL_Log("%s: %s", what, SDL_GetError());
 }
 
+static int CountLevels(GraphicsKind kind, int size)
+{
+    int levels = 1;
+    if (kind != GRAPHICS_IMAGE || !Settings_Get(SETTING_SMOOTHS_DISTANCE))
+        return 1;
+    while (size >>= 1)
+        levels++;
+    return levels;
+}
+
 static int NewImage(GraphicsKind kind, int width, int height)
 {
+    const int levels = CountLevels(kind, SDL_max(width, height));
     SDL_GPUTextureCreateInfo info = {0};
     Image *image;
     int i;
@@ -73,17 +90,19 @@ static int NewImage(GraphicsKind kind, int width, int height)
     info.type = SDL_GPU_TEXTURETYPE_2D;
     info.format = kind == GRAPHICS_DEPTH ? DEPTH_FORMAT : COLOR_FORMAT;
     info.usage = kind == GRAPHICS_DEPTH ? SDL_GPU_TEXTUREUSAGE_DEPTH_STENCIL_TARGET
-        : kind == GRAPHICS_TARGET       ? SDL_GPU_TEXTUREUSAGE_COLOR_TARGET | SDL_GPU_TEXTUREUSAGE_SAMPLER
+        : kind == GRAPHICS_TARGET || levels > 1 ? SDL_GPU_TEXTUREUSAGE_COLOR_TARGET | SDL_GPU_TEXTUREUSAGE_SAMPLER
                                         : SDL_GPU_TEXTUREUSAGE_SAMPLER;
     info.width = width;
     info.height = height;
     info.layer_count_or_depth = 1;
-    info.num_levels = 1;
+    info.num_levels = levels;
     image = &s_Images[s_LastImage];
     image->texture = SDL_CreateGPUTexture(s_Device, &info);
     image->kind = kind;
     image->width = width;
     image->height = height;
+    image->levels = levels;
+    if (!image->texture) SDL_Log("TMP kind %d %dx%d levels %d usage %x", kind, width, height, levels, info.usage);
     Check(image->texture != 0, "new image");
     return image->texture ? s_LastImage : 0;
 }
@@ -197,6 +216,11 @@ static void Upload(SDL_GPUCommandBuffer *commands, const GraphicsVertex *vertice
         SDL_UploadToGPUBuffer(pass, &from, &region, true);
     }
     SDL_EndGPUCopyPass(pass);
+    for (i = 0; i < s_FillCount; i++) {
+        const Image *image = &s_Images[s_Fills[i].image];
+        if (image->texture && image->levels > 1)
+            SDL_GenerateMipmapsForGPUTexture(commands, image->texture);
+    }
     s_FillCount = 0;
     s_WaitingUsed = 0;
 }
@@ -334,7 +358,8 @@ static void Draw(SDL_GPUCommandBuffer *commands, Pass *pass, const GraphicsDraw 
     SDL_SetGPUViewport(pass->pass, &viewport);
     SDL_SetGPUScissor(pass->pass, &cut);
     binding.texture = s_Images[draw->texture].texture;
-    binding.sampler = s_Samplers[(draw->isLinear != 0) | (draw->clampsU != 0) << 1 | (draw->clampsV != 0) << 2];
+    binding.sampler = s_Samplers[(draw->isLinear != 0) | (draw->clampsU != 0) << 1 | (draw->clampsV != 0) << 2 |
+        (draw->isLinear && s_Images[draw->texture].levels > 1 ? SAMPLER_DISTANCE : 0)];
     SDL_BindGPUFragmentSamplers(pass->pass, 0, &binding, 1);
     SDL_PushGPUFragmentUniformData(commands, 0, &draw->shade, sizeof(draw->shade));
     SDL_DrawGPUPrimitives(pass->pass, draw->vertexCount, 1, draw->firstVertex, 0);
@@ -515,6 +540,13 @@ static int MakeSamplers(void)
         info.min_filter = info.mag_filter = i & 1 ? SDL_GPU_FILTER_LINEAR : SDL_GPU_FILTER_NEAREST;
         info.address_mode_u = i & 2 ? SDL_GPU_SAMPLERADDRESSMODE_CLAMP_TO_EDGE : SDL_GPU_SAMPLERADDRESSMODE_REPEAT;
         info.address_mode_v = i & 4 ? SDL_GPU_SAMPLERADDRESSMODE_CLAMP_TO_EDGE : SDL_GPU_SAMPLERADDRESSMODE_REPEAT;
+        // Direct3D 12 loses the device when such a sampler does not read smoothly.
+        if (i & SAMPLER_DISTANCE && i & 1) {
+            info.mipmap_mode = SDL_GPU_SAMPLERMIPMAPMODE_LINEAR;
+            info.max_lod = MOST_LEVEL;
+            info.enable_anisotropy = s_HasAnisotropy;
+            info.max_anisotropy = MOST_ANISOTROPY;
+        }
         s_Samplers[i] = SDL_CreateGPUSampler(s_Device, &info);
         if (!s_Samplers[i])
             return 0;
@@ -524,17 +556,17 @@ static int MakeSamplers(void)
 
 // Asks for nothing the port does not use, so that older chips are accepted too. A software version of Vulkan would only be a
 // slower way to do what the port's own software renderer does.
-static SDL_GPUDevice *OpenDevice(const char *driver, int savesPower)
+static SDL_GPUDevice *OpenDevice(const char *driver, int savesPower, int hasAnisotropy)
 {
     static const char *const unused[] = {SDL_PROP_GPU_DEVICE_CREATE_FEATURE_CLIP_DISTANCE_BOOLEAN,
         SDL_PROP_GPU_DEVICE_CREATE_FEATURE_DEPTH_CLAMPING_BOOLEAN,
-        SDL_PROP_GPU_DEVICE_CREATE_FEATURE_INDIRECT_DRAW_FIRST_INSTANCE_BOOLEAN,
-        SDL_PROP_GPU_DEVICE_CREATE_FEATURE_ANISOTROPY_BOOLEAN};
+        SDL_PROP_GPU_DEVICE_CREATE_FEATURE_INDIRECT_DRAW_FIRST_INSTANCE_BOOLEAN};
     const SDL_PropertiesID wishes = SDL_CreateProperties();
     SDL_GPUDevice *device;
     unsigned int i;
     for (i = 0; i < SDL_arraysize(unused); i++)
         SDL_SetBooleanProperty(wishes, unused[i], false);
+    SDL_SetBooleanProperty(wishes, SDL_PROP_GPU_DEVICE_CREATE_FEATURE_ANISOTROPY_BOOLEAN, hasAnisotropy);
     SDL_SetBooleanProperty(wishes, SDL_PROP_GPU_DEVICE_CREATE_DEBUGMODE_BOOLEAN, false);
     SDL_SetBooleanProperty(wishes, SDL_PROP_GPU_DEVICE_CREATE_SHADERS_SPIRV_BOOLEAN, true);
     SDL_SetBooleanProperty(wishes, SDL_PROP_GPU_DEVICE_CREATE_SHADERS_DXIL_BOOLEAN, true);
@@ -550,12 +582,17 @@ static SDL_GPUDevice *OpenDevice(const char *driver, int savesPower)
 
 static void Close(void);
 
-static const GraphicsDevice *Open(SDL_Window **windowToUse, const char *driver, int savesPower, int *scale)
+static const GraphicsDevice *Open(SDL_Window **windowToUse, const char *driver, int savesPower, int *mostScale)
 {
-    static GraphicsDevice device = {0, NewImage, FreeImage, FillImage, Play, Show};
+    static GraphicsDevice device = {0, NewImage, FreeImage, FillImage, Play, Show, GraphicsSdl_GetScale};
     SDL_Window *window = windowToUse ? *windowToUse : 0;
-    (void)scale;
-    s_Device = OpenDevice(driver, savesPower);
+    (void)mostScale;
+    s_HasAnisotropy = 1;
+    s_Device = OpenDevice(driver, savesPower, 1);
+    if (!s_Device) {
+        s_HasAnisotropy = 0;
+        s_Device = OpenDevice(driver, savesPower, 0);
+    }
     if (s_Device && (!window || SDL_ClaimWindowForGPUDevice(s_Device, window))) {
         s_Window = window;
         s_VertexShader = MakeShader(SDL_GPU_SHADERSTAGE_VERTEX);

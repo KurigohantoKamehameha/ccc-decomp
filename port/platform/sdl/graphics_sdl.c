@@ -8,6 +8,7 @@
 #define SCREEN_HEIGHT 272
 // Without a wish the picture fills screens up to this many times the size of the PSP's.
 #define USUAL_MOST_SCALE 8
+#define MOST_SCALE 16
 
 static const GraphicsBackend *s_Backend;
 
@@ -46,14 +47,34 @@ void GraphicsSdl_ReadArguments(int argc, char **argv)
     }
 }
 
-static int GetScale(SDL_Window *window)
+static SDL_Window **s_Window;
+static int s_MostScale = MOST_SCALE;
+
+static int GetScale(void)
 {
+    SDL_Window *window = s_Window ? *s_Window : 0;
     const SDL_DisplayMode *mode = window ? SDL_GetDesktopDisplayMode(SDL_GetDisplayForWindow(window)) : 0;
-    if (Settings_Get(SETTING_SCALE))
-        return Settings_Get(SETTING_SCALE);
-    if (!mode)
-        return 1;
-    return SDL_clamp((mode->h + SCREEN_HEIGHT - 1) / SCREEN_HEIGHT, 1, USUAL_MOST_SCALE);
+    int scale = Settings_Get(SETTING_SCALE);
+    if (!scale)
+        scale = mode ? SDL_clamp((mode->h + SCREEN_HEIGHT - 1) / SCREEN_HEIGHT, 1, USUAL_MOST_SCALE) : 1;
+    // Twice the points in both directions, four of which become one on the screen
+    if (Settings_Get(SETTING_SMOOTHS_EDGES))
+        scale *= 2;
+    return SDL_min(scale, s_MostScale);
+}
+
+// Asking the system for the monitor every time would cost more than it is worth.
+int GraphicsSdl_GetScale(void)
+{
+    static int version = -1;
+    static SDL_DisplayID display;
+    static int scale;
+    const SDL_DisplayID now = s_Window && *s_Window ? SDL_GetDisplayForWindow(*s_Window) : 0;
+    if (version != Settings_GetVersion() || display != now)
+        scale = GetScale();
+    version = Settings_GetVersion();
+    display = now;
+    return scale;
 }
 
 static const GraphicsDevice *Try(const GraphicsBackend *backend, SDL_Window **window, const char *driver, int *scale)
@@ -61,6 +82,7 @@ static const GraphicsDevice *Try(const GraphicsBackend *backend, SDL_Window **wi
     const GraphicsDevice *device = backend->open(window, driver, Settings_Get(SETTING_SAVES_POWER), scale);
     if (device)
         s_Backend = backend;
+    s_MostScale = *scale < s_MostScale ? *scale : s_MostScale;
     return device;
 }
 
@@ -68,17 +90,19 @@ const GraphicsDevice *GraphicsSdl_Open(SDL_Window **window, GraphicsOptions *opt
 {
     const GraphicsDevice *device;
     const RendererKind kind = Settings_Get(SETTING_RENDERER);
-    int *scale = &options->scale;
-    *scale = GetScale(window ? *window : 0);
+    int scale = MOST_SCALE;
+    s_Window = window;
     options->isTest = !window;
     if (kind == RENDERER_SOFTWARE)
         return 0;
     if (kind == RENDERER_OPENGL)
-        return Try(&g_GlBackend, window, 0, scale);
-    if (kind != RENDERER_AUTOMATIC)
-        return Try(&g_GpuBackend, window, s_Names[kind], scale);
-    device = Try(&g_GpuBackend, window, 0, scale);
-    return device ? device : Try(&g_GlBackend, window, 0, scale);
+        device = Try(&g_GlBackend, window, 0, &scale);
+    else
+        device = Try(&g_GpuBackend, window, kind == RENDERER_AUTOMATIC ? 0 : s_Names[kind], &scale);
+    if (!device && kind == RENDERER_AUTOMATIC)
+        device = Try(&g_GlBackend, window, 0, &scale);
+    options->scale = GetScale();
+    return device;
 }
 
 void GraphicsSdl_Close(void)

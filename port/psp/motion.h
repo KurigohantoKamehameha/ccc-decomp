@@ -62,6 +62,7 @@ typedef struct Step {
     int *old;
     int oldCount, oldRoom;
     int shown, width, height;
+    int isMovie;
     int isPlayed;
     // It builds on its own last picture and must not be drawn more than once.
     int isOnce;

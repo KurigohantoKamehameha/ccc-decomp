@@ -1,5 +1,7 @@
 #include "window.h"
 
+#include "sound_device.h"
+
 #include "../../settings.h"
 #include "../platform.h"
 
@@ -165,6 +167,8 @@ int Platform_GetChoice(int setting, int index, int *value, char *name, int size)
         return GetSizeChoice(index, value, name, size);
     case SETTING_RENDERER:
         return GetRendererChoice(index, value, name, size);
+    case SETTING_SOUND_DEVICE:
+        return Sound_GetDeviceChoice(index, value, name, size);
     }
     return 0;
 }

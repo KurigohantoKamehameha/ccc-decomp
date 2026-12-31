@@ -124,6 +124,13 @@ static const Option s_Scales[] = {
     {6, {{"2880×1632", "2880×1632"}}},
     {8, {{"3840×2176", "3840×2176"}}},
 };
+static const Option s_Presets[] = {
+    {PRESET_LOW, {{"低", "Low"}}},
+    {PRESET_MEDIUM, {{"中", "Medium"}}},
+    {PRESET_HIGH, {{"高", "High"}}},
+    {PRESET_ULTRA, {{"最高", "Ultra"}}},
+};
+static const Option s_Devices[] = {{0, {{"自動", "Automatic"}}}};
 static const Option s_Rates[] = {{30, {{"30", "30"}}}, {60, {{"60", "60"}}}, {120, {{"120", "120"}}}};
 
 static const Row s_MainRows[] = {
@@ -140,19 +147,25 @@ static const Row s_DisplayRows[] = {
     {KIND_CHOICE, SETTING_MONITOR, {{"モニター", "Monitor"}}, {{"表示するモニターを変更します", "Where the game is shown."}}},
     {KIND_CHOICE, SETTING_SIZE, {{"解像度", "Resolution"}}, {{"画面の大きさを変更します", "The size of window or screen."}}, s_Sizes, COUNT(s_Sizes)},
     {KIND_CHOICE, SETTING_VSYNC, {{"垂直同期", "VSync"}}, {{"画面のちらつきを防ぎます", "Prevents tearing."}}, s_OffOn, COUNT(s_OffOn)},
+    {KIND_BAR, SETTING_BRIGHTNESS, {{"明るさ", "Brightness"}}, {{"画面の明るさを変更します", "Of the picture."}}, 0, BAR_STEPS},
 };
 static const Row s_GraphicsRows[] = {
     {KIND_CHOICE, SETTING_RENDERER, {{"レンダラー", "Renderer"}}, {{"次の起動から有効になります", "From the next start on."}}, s_Renderers, COUNT(s_Renderers)},
     {KIND_CHOICE, SETTING_SAVES_POWER, {{"グラフィックカード", "Graphics card"}}, {{"次の起動から有効になります", "From the next start on."}}, s_Cards, COUNT(s_Cards)},
-    {KIND_CHOICE, SETTING_SCALE, {{"３Ｄ解像度", "3D resolution"}}, {{"次の起動から有効になります", "From the next start on."}}, s_Scales, COUNT(s_Scales)},
+    {KIND_CHOICE, SETTING_SCALE, {{"３Ｄ解像度", "3D resolution"}}, {{"３Ｄの細かさを変更します", "How fine everything is drawn."}}, s_Scales, COUNT(s_Scales)},
+    {KIND_CHOICE, SETTING_SMOOTHS_EDGES, {{"輪郭を滑らかに", "Smooth edges"}}, {{"高い性能が必要になります", "Needs a fast graphics card."}}, s_OffOn, COUNT(s_OffOn)},
+    {KIND_CHOICE, SETTING_SMOOTHS_DISTANCE, {{"遠景を滑らかに", "Smooth distance"}}, {{"次の場所から有効になります", "From the next area on."}}, s_OffOn, COUNT(s_OffOn)},
     {KIND_CHOICE, SETTING_TEXTURE_PACK, {{"テクスチャパック", "Texture pack"}}, {{"次の起動から有効になります", "From the next start on."}}, s_OffOn, COUNT(s_OffOn)},
 };
 static const Row s_PerformanceRows[] = {
+    {KIND_CHOICE, SETTING_PRESET, {{"画質プリセット", "Preset"}}, {{"描画の設定をまとめて変更します", "Several options at once."}}, s_Presets, COUNT(s_Presets)},
     {KIND_CHOICE, SETTING_RATE, {{"フレームレート", "Frame rate"}}, {{"１秒間に表示する枚数です", "Pictures per second."}}, s_Rates, COUNT(s_Rates)},
     {KIND_CHOICE, SETTING_SHOWS_RATE, {{"レート表示", "Show frame rate"}}, {{"画面の右上に枚数を表示します", "In the corner."}}, s_OffOn, COUNT(s_OffOn)},
 };
 static const Row s_AudioRows[] = {
     {KIND_BAR, SETTING_VOLUME, {{"全体の音量", "Volume"}}, {{"すべての音の大きさを変更します", "The volume of everything."}}, 0, BAR_STEPS},
+    {KIND_BAR, SETTING_MOVIE_VOLUME, {{"ムービーの音量", "Movie volume"}}, {{"ムービーの音量を変更します", "The volume of movies."}}, 0, BAR_STEPS},
+    {KIND_CHOICE, SETTING_SOUND_DEVICE, {{"出力デバイス", "Output device"}}, {{"音を出す機器を変更します", "Where the sound comes from."}}, s_Devices, COUNT(s_Devices)},
     {KIND_CHOICE, SETTING_IS_QUIET_BEHIND, {{"背面でミュート", "Mute behind"}}, {{"背面では音を消します", "Silent behind other windows."}}, s_OffOn, COUNT(s_OffOn)},
 };
 static const Row s_ControlRows[] = {
@@ -266,6 +279,10 @@ static bool IsUsable(const Row &row)
         return Settings_Get(SETTING_WINDOW) != WINDOW_BORDERLESS;
     case SETTING_VSYNC:
     case SETTING_RATE:
+    case SETTING_PRESET:
+    case SETTING_SMOOTHS_EDGES:
+    case SETTING_SMOOTHS_DISTANCE:
+    case SETTING_SCALE:
         return Hardware_IsOn();
     }
     return true;
@@ -322,9 +339,11 @@ static int FindOption(const Row &row, char *name, int size, int *count)
         }
     }
     *count = i;
-    // Written into the file by hand, or a monitor that is not there today
-    if (found < 0 && name)
-        snprintf(name, size, "%d", now);
+    if (found < 0 && name) {
+        // Written into the file by hand, or a monitor or sound device that is not there today
+        static const Text other = {{"カスタム", "Custom"}};
+        snprintf(name, size, "%s", Get(other));
+    }
     return found;
 }
 
@@ -435,6 +454,54 @@ static void Move(OptionMenu *menu)
     PlaceCursor(menu);
 }
 
+struct Preset {
+    PresetKind kind;
+    int scale, rate, smoothsEdges, smoothsDistance;
+};
+
+static const Preset s_PresetValues[] = {
+    {PRESET_LOW, 2, 30, 0, 0},
+    {PRESET_MEDIUM, 3, 60, 0, 0},
+    {PRESET_HIGH, 0, 60, 0, 0},
+    {PRESET_ULTRA, 0, 120, 1, 1},
+};
+
+static void UsePreset(int kind)
+{
+    for (int i = 0; i < COUNT(s_PresetValues); i++) {
+        const Preset &preset = s_PresetValues[i];
+        if (preset.kind != kind)
+            continue;
+        Settings_Set(SETTING_SCALE, preset.scale);
+        Settings_Set(SETTING_RATE, preset.rate);
+        Settings_Set(SETTING_SMOOTHS_EDGES, preset.smoothsEdges);
+        Settings_Set(SETTING_SMOOTHS_DISTANCE, preset.smoothsDistance);
+    }
+}
+
+// The one whose options are all chosen now, however that came about
+static void FindPreset()
+{
+    int kind = PRESET_OWN;
+    for (int i = 0; i < COUNT(s_PresetValues); i++) {
+        const Preset &preset = s_PresetValues[i];
+        if (Settings_Get(SETTING_SCALE) == preset.scale && Settings_Get(SETTING_RATE) == preset.rate &&
+            Settings_Get(SETTING_SMOOTHS_EDGES) == preset.smoothsEdges &&
+            Settings_Get(SETTING_SMOOTHS_DISTANCE) == preset.smoothsDistance)
+            kind = preset.kind;
+    }
+    if (Settings_Get(SETTING_PRESET) != kind)
+        Settings_Set(SETTING_PRESET, kind);
+}
+
+static void NoteChange(const Row &row)
+{
+    if (row.target == SETTING_PRESET)
+        UsePreset(Settings_Get(SETTING_PRESET));
+    else
+        FindPreset();
+}
+
 static void ChangeChoice(OptionMenu *menu, const Row &row, int way)
 {
     char name[MAX_TEXT];
@@ -446,6 +513,7 @@ static void ChangeChoice(OptionMenu *menu, const Row &row, int way)
         return;
     }
     Settings_Set((SettingId)row.target, value);
+    NoteChange(row);
     Se_Play(SE_CURSOR);
 }
 
@@ -490,6 +558,7 @@ static void Reset()
         if (HasValue(row))
             Settings_Set((SettingId)row.target, Settings_GetDefault((SettingId)row.target));
     }
+    FindPreset();
     Se_Play(SE_CONFIRM);
 }
 

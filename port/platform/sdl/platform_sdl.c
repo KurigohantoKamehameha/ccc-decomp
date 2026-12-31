@@ -3,6 +3,7 @@
 #include "input.h"
 #include "input_method.h"
 #include "graphics_sdl.h"
+#include "sound_device.h"
 #include "system_sdl.h"
 #include "window.h"
 #include "../../settings.h"
@@ -53,6 +54,8 @@ static int s_IsClicked;
 static float s_Wheel;
 static int s_WheelFramesLeft;
 static SDL_AudioStream *s_Audio;
+static int s_SoundDevice;
+static float s_Volume = 1;
 static const uint8_t s_Silence[2048 * SOUND_FRAME];
 static uint32_t s_Picture[PICTURE_WIDTH * PICTURE_HEIGHT];
 static int s_IsPictureNew;
@@ -91,9 +94,21 @@ const GraphicsDevice *Platform_GetGraphics(GraphicsOptions *options)
     return s_Graphics;
 }
 
-int Platform_Init(int argc, char **argv)
+// Without a sound device the game runs on in silence.
+static void OpenSound(void)
 {
     const SDL_AudioSpec sound = {SDL_AUDIO_S16, 2, SAMPLE_RATE};
+    s_SoundDevice = Settings_Get(SETTING_SOUND_DEVICE);
+    s_Volume = 1;
+    if (s_Audio)
+        SDL_DestroyAudioStream(s_Audio);
+    s_Audio = SDL_OpenAudioDeviceStream(Sound_FindDevice(s_SoundDevice), &sound, 0, 0);
+    if (s_Audio)
+        SDL_ResumeAudioStreamDevice(s_Audio);
+}
+
+int Platform_Init(int argc, char **argv)
+{
     int i;
     for (i = 1; i + 1 < argc; i++) {
         if (!strcmp(argv[i], "--frames"))
@@ -112,10 +127,7 @@ int Platform_Init(int argc, char **argv)
         Platform_Log(SDL_GetError());
         return 0;
     }
-    // Without a sound device the game runs on in silence.
-    s_Audio = SDL_OpenAudioDeviceStream(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, &sound, 0, 0);
-    if (s_Audio)
-        SDL_ResumeAudioStreamDevice(s_Audio);
+    OpenSound();
     return 1;
 }
 
@@ -355,16 +367,17 @@ static void HandleKey(const SDL_KeyboardEvent *key)
         SaveNewPicture();
 }
 
-static void UpdateVolume(void)
+static void UpdateSound(void)
 {
-    static float now = 1;
     const float part = Settings_Get(SETTING_VOLUME) / 10.0f;
     const int isQuiet = Settings_Get(SETTING_IS_QUIET_BEHIND) && SDL_GetKeyboardFocus() != s_Window;
     // Ears hear steps of the square as even ones.
     const float wanted = isQuiet ? 0 : part * part;
-    if (s_Audio && wanted != now)
+    if (s_SoundDevice != Settings_Get(SETTING_SOUND_DEVICE))
+        OpenSound();
+    if (s_Audio && wanted != s_Volume)
         SDL_SetAudioStreamGain(s_Audio, wanted);
-    now = wanted;
+    s_Volume = wanted;
 }
 
 int Platform_WantsPause(void)
@@ -380,7 +393,7 @@ int Platform_PumpEvents(void)
     UpdateTyping();
     UpdateWheel();
     Window_Update(s_Window);
-    UpdateVolume();
+    UpdateSound();
     while (SDL_PollEvent(&event)) {
         if (Input_Capture(&event))
             continue;
@@ -466,9 +479,29 @@ int Platform_WantsPicture(void)
     return 1;
 }
 
+// The software renderer has no shader for the brightness.
+static void CopyPicture(const uint32_t *pixels, int count)
+{
+    static uint8_t table[256];
+    static int tableLevel;
+    const int level = Settings_Get(SETTING_BRIGHTNESS) - Settings_GetDefault(SETTING_BRIGHTNESS);
+    int i;
+    if (!level) {
+        memcpy(s_Picture, pixels, count * sizeof(*pixels));
+        return;
+    }
+    for (i = 0; tableLevel != level && i < 256; i++)
+        table[i] = (uint8_t)(SDL_powf(i / 255.0f, Settings_GetGamma()) * 255 + 0.5f);
+    tableLevel = level;
+    for (i = 0; i < count; i++) {
+        const uint32_t color = pixels[i];
+        s_Picture[i] = table[color & 255] | table[color >> 8 & 255] << 8 | table[color >> 16 & 255] << 16 | (color & 0xFF000000);
+    }
+}
+
 void Platform_Present(const uint32_t *pixels, int width, int height)
 {
-    memcpy(s_Picture, pixels, width * height * sizeof(*pixels));
+    CopyPicture(pixels, width * height);
     s_IsPictureNew = 1;
     if (s_PictureStep && s_PictureCount % s_PictureStep == 0) {
         char name[32];

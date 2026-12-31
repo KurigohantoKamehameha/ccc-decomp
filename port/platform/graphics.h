@@ -78,7 +78,9 @@ typedef struct GraphicsShade {
     float isAlphaDoubled;
     // The GraphicsBlend: the shader already multiplies with the alpha.
     float blend;
-    float unused[3];
+    // The exponent for the brightness of a finished picture, or 0
+    float gamma;
+    float unused[2];
     float fogColor[4];
     float environment[4];
 } GraphicsShade;
@@ -132,6 +134,8 @@ typedef struct GraphicsDevice {
     void (*play)(const GraphicsVertex *vertices, int vertexCount, const GraphicsCommand *commands, int commandCount);
     // Puts the upper left part of an image on the screen.
     void (*show)(int image, int width, int height);
+    // How many times the PSP's points the player wants now. May be missing.
+    int (*getScale)(void);
 } GraphicsDevice;
 
 typedef struct GraphicsOptions {

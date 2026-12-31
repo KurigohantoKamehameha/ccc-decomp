@@ -2,12 +2,14 @@
 
 #include "platform/platform.h"
 
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
 #define FILE_NAME "settings.ini"
 #define NEW_FILE_NAME "settings.new"
+#define GAMMA_STEP 0.15f
 #define MAX_FILE 8192
 #define MOST_KEY 511
 #define MOST_BUTTON 127
@@ -40,6 +42,13 @@ static const Setting s_Settings[SETTING_COUNT] = {
     [SETTING_WAITS_BEHIND] = {"waits in background", 0, 0, 1},
     [SETTING_READS_ALONE] = {"auto mode", 0, 0, 1},
     [SETTING_AUTOSAVES] = {"autosave", 1, 0, 1},
+    [SETTING_BRIGHTNESS] = {"brightness", 5, 0, 10},
+    [SETTING_SMOOTHS_EDGES] = {"smooth edges", 0, 0, 1},
+    [SETTING_SMOOTHS_DISTANCE] = {"smooth distance", 0, 0, 1},
+    [SETTING_PRESET] = {"preset", PRESET_HIGH, PRESET_OWN, PRESET_ULTRA},
+    [SETTING_MOVIE_VOLUME] = {"movie volume", 10, 0, 10},
+    // Made from the name of the device, or 0 for the one the system uses
+    [SETTING_SOUND_DEVICE] = {"sound device", 0, 0, 0x7FFFFFFF},
     [SETTING_KEYS + INPUT_UP] = {"key up", 82, 0, MOST_KEY},
     [SETTING_KEYS + INPUT_DOWN] = {"key down", 81, 0, MOST_KEY},
     [SETTING_KEYS + INPUT_LEFT] = {"key left", 80, 0, MOST_KEY},
@@ -99,10 +108,14 @@ static int Fit(SettingId id, int value)
 static void ReadLine(const char *line)
 {
     const char *sign = strchr(line, '=');
+    const char *end = sign;
     int i;
+    // Players who write into the file may put spaces around the sign.
+    while (end > line && end[-1] == ' ')
+        end--;
     for (i = 0; sign && i < SETTING_COUNT; i++) {
         const size_t length = strlen(s_Settings[i].name);
-        if (length == (size_t)(sign - line) && !memcmp(line, s_Settings[i].name, length))
+        if (length == (size_t)(end - line) && !memcmp(line, s_Settings[i].name, length))
             s_Values[i].chosen = Fit(i, atoi(sign + 1));
     }
 }
@@ -178,4 +191,9 @@ void Settings_Override(SettingId id, int value)
 int Settings_GetVersion(void)
 {
     return s_Version;
+}
+
+float Settings_GetGamma(void)
+{
+    return powf(2.0f, (Settings_GetDefault(SETTING_BRIGHTNESS) - Settings_Get(SETTING_BRIGHTNESS)) * GAMMA_STEP);
 }

@@ -20,7 +20,9 @@ cbuffer Shade : register(b0, space3)
     float g_IsStored;
     float g_IsAlphaDoubled;
     float g_Blend;
-    float3 g_Unused2;
+    // The exponent for the brightness of a finished picture, or 0
+    float g_Gamma;
+    float2 g_Unused2;
     float4 g_FogColor;
     float4 g_Environment;
 };
@@ -140,5 +142,7 @@ float4 MainPixel(Middle input) : SV_Target0
         discard;
     if (g_IsAlphaDoubled != 0)
         color.a = min(color.a * 2, 255);
+    if (g_Gamma != 0)
+        color.rgb = pow(color.rgb / 255, g_Gamma) * 255;
     return saturate(Finish(color));
 }

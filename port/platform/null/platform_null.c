@@ -215,6 +215,11 @@ int Platform_GetChoice(int setting, int index, int *value, char *name, int size)
         snprintf(name, size, "%d×%d", sizes[index] >> 16, sizes[index] & 0xFFFF);
         return 1;
     }
+    if (setting == SETTING_SOUND_DEVICE && index < 2) {
+        *value = index + 1;
+        snprintf(name, size, index ? "Test Headphones (High Definition Audio)" : "スピーカー (Test Audio)");
+        return 1;
+    }
     if (setting == SETTING_RENDERER && index < 2) {
         *value = index ? RENDERER_OPENGL : RENDERER_VULKAN;
         snprintf(name, size, index ? "OpenGL" : "Vulkan");

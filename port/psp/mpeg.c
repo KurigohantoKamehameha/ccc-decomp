@@ -2,6 +2,7 @@
 // The game does the rest: it reads the file, keeps picture and sound together and shows the pictures.
 #include "../codec/codec.h"
 #include "../platform/platform.h"
+#include "../settings.h"
 #include "kernel.h"
 
 #include <stdlib.h>
@@ -402,6 +403,9 @@ int sceMpegAtracDecode(void *mpeg, AccessUnit *unit, int16_t (*out)[2], int isFi
     static const int rates[8] = {32000, 44100, 48000};
     static int16_t samples[CODEC_MAX_SAMPLES][2];
     const uint8_t *header = s_Sound.unit;
+    // Ears hear steps of the square as even ones.
+    const int volume = Settings_Get(SETTING_MOVIE_VOLUME);
+    int i;
     (void)mpeg;
     (void)unit;
     memset(out, 0, SOUND_SAMPLES * 4);
@@ -412,8 +416,12 @@ int sceMpegAtracDecode(void *mpeg, AccessUnit *unit, int16_t (*out)[2], int isFi
         s_SoundCodec = Codec_Open(CODEC_ATRAC3PLUS, header[2] >> 2 & 7, rates[header[2] >> 5], s_Sound.unitSize - SOUND_HEADER,
             (const uint8_t *)"", 0);
     }
-    if (s_SoundCodec && Codec_Decode(s_SoundCodec, header + SOUND_HEADER, samples) == SOUND_SAMPLES)
-        memcpy(out, samples, SOUND_SAMPLES * 4);
+    if (s_SoundCodec && Codec_Decode(s_SoundCodec, header + SOUND_HEADER, samples) == SOUND_SAMPLES) {
+        for (i = 0; i < SOUND_SAMPLES; i++) {
+            out[i][0] = samples[i][0] * volume * volume / 100;
+            out[i][1] = samples[i][1] * volume * volume / 100;
+        }
+    }
     return 0;
 }
 

@@ -23,6 +23,7 @@
 // Textures nobody used for this many pictures make room for others.
 #define TEXTURE_LIFE 90
 #define STEPS_PER_SECOND 30
+#define TEXTURE_REPLACES 3
 
 // A picture in the game's memory whose pixels are on the graphics card. The mark is made from what the memory holds instead;
 // when it changes, the game has put something else there. Sizes are those of the PSP.
@@ -32,6 +33,7 @@ typedef struct Picture {
     int width, height;
     int rows;
     int image;
+    int scale;
     uint32_t mark;
     int markedAt;
     int usedAt;
@@ -170,12 +172,12 @@ static int GetScale(int width)
     return width == SCREEN_STRIDE ? s_Scale : 1;
 }
 
-static Picture *GetPicture(uint32_t address, int stride, int height, int rows)
+// Asked for by what draws into it. Pictures that are only read keep the scale they were made with.
+static Picture *GetPicture(uint32_t address, int stride, int height, int rows, int scale)
 {
     Picture *picture = FindPicture(address, stride);
-    const int scale = GetScale(stride);
     int i;
-    if (picture && picture->height != height) {
+    if (picture && (picture->height != height || picture->scale != scale)) {
         ForgetImage(picture->image);
         picture->image = 0;
         picture = 0;
@@ -192,6 +194,7 @@ static Picture *GetPicture(uint32_t address, int stride, int height, int rows)
         picture->address = address;
         picture->stride = picture->width = stride;
         picture->height = height;
+        picture->scale = scale;
         picture->image = s_Device->newImage(GRAPHICS_TARGET, stride * scale, height * scale);
         picture->isNew = 1;
         if (!picture->image)
@@ -228,9 +231,8 @@ static void CopyImage(int from, int to)
 // A picture that is drawn onto itself is read from a copy.
 static int CopyToScratch(const Picture *picture)
 {
-    const int scale = GetScale(picture->width);
-    const int width = picture->width * scale;
-    const int height = picture->height * scale;
+    const int width = picture->width * picture->scale;
+    const int height = picture->height * picture->scale;
     if (width != s_ScratchWidth || height != s_ScratchHeight) {
         if (s_Scratch)
             ForgetImage(s_Scratch);
@@ -388,7 +390,7 @@ static void SetUpTexture(void)
     if (!Texture_Read(levels, s_Palette, &fetch))
         return;
     if (Ge_Bits(GE_TEXTURE_FILTER, 2, 1) && Ge_Bits(GE_TEXTURE_MODE, 16, 3))
-        LogOnce(&isLevelLogged, "smaller textures for the distance are not used", 0);
+        LogOnce(&isLevelLogged, "the game's own smaller textures for the distance are not used", 0);
     if (Ge_Bits(GE_TEXTURE_FORMAT, 0, 4) == GE_FORMAT_5551)
         picture = FindPicture(Address_Of(levels[0].pixels), levels[0].stride / 2);
     if (picture && IsStillThere(picture)) {
@@ -496,7 +498,7 @@ static void Begin(void)
     s_Next.firstVertex = s_Step->vertices.count;
     s_Next.texture = s_White;
     picture = GetPicture(Address_Of(Ge_GetPointer(address)), stride, stride == SCREEN_STRIDE ? SCREEN_HEIGHT : stride,
-        stride == SCREEN_STRIDE ? SCREEN_HEIGHT : stride / 2);
+        stride == SCREEN_STRIDE ? SCREEN_HEIGHT : stride / 2, GetScale(stride));
     Mark(picture);
     // What builds on its own last picture would do so twice if it were drawn for a picture in between as well.
     if (picture->drawnAt != s_Now && (picture->readAt == s_Now || (!isClear && Ge_Bits(GE_BLEND_ON, 0, 1) && !picture->isNew)))
@@ -710,7 +712,7 @@ static void Copy(void)
     }
     source->usedAt = s_Now;
     source->readAt = s_Now;
-    target = GetPicture(to, stride, source->height, height);
+    target = GetPicture(to, stride, source->height, height, source->scale);
     CopyImage(source->image, target->image);
     target->isNew = 0;
     target->drawnAt = s_Now;
@@ -799,6 +801,59 @@ static void PlayBetween(float along)
     s_Device->play(vertices.list, vertices.count, commands, s_Done->commandCount);
 }
 
+// The picture itself stays as it is, because the game may still read it. Returns the image to show.
+static int Brighten(const Step *step)
+{
+    static const float corners[6][2] = {{0, 0}, {1, 0}, {0, 1}, {0, 1}, {1, 0}, {1, 1}};
+    static int image, imageWidth;
+    const int level = Settings_Get(SETTING_BRIGHTNESS) - Settings_GetDefault(SETTING_BRIGHTNESS);
+    GraphicsVertex vertices[6];
+    GraphicsCommand commands[2];
+    GraphicsDraw *draw = &commands[1].as.draw;
+    int i;
+    if (!level)
+        return step->shown;
+    if (image && imageWidth != step->width) {
+        s_Device->freeImage(image);
+        image = 0;
+    }
+    if (!image)
+        image = s_Device->newImage(GRAPHICS_TARGET, step->width, step->height);
+    if (!image)
+        return step->shown;
+    imageWidth = step->width;
+    memset(vertices, 0, sizeof(vertices));
+    memset(commands, 0, sizeof(commands));
+    commands[0].kind = GRAPHICS_SET_TARGET;
+    commands[0].as.target.color = image;
+    commands[0].as.target.width = SCREEN_WIDTH;
+    commands[0].as.target.height = SCREEN_HEIGHT;
+    commands[0].as.target.isNew = 1;
+    commands[1].kind = GRAPHICS_DRAW;
+    draw->vertexCount = 6;
+    draw->texture = step->shown;
+    draw->clampsU = draw->clampsV = 1;
+    draw->depthTest = GRAPHICS_ALWAYS;
+    draw->writesColor = draw->writesAlpha = 1;
+    draw->right = SCREEN_WIDTH;
+    draw->bottom = SCREEN_HEIGHT;
+    draw->maxDepth = 1;
+    draw->shade.texelU = 1.0f / (step->isMovie ? SCREEN_WIDTH : SCREEN_STRIDE);
+    draw->shade.texelV = 1.0f / SCREEN_HEIGHT;
+    draw->shade.hasTexture = 1;
+    draw->shade.function = TEXTURE_REPLACES;
+    draw->shade.alphaTest = GRAPHICS_ALWAYS;
+    draw->shade.gamma = Settings_GetGamma();
+    for (i = 0; i < 6; i++) {
+        vertices[i].x = vertices[i].u = corners[i][0] * SCREEN_WIDTH;
+        vertices[i].y = vertices[i].v = corners[i][1] * SCREEN_HEIGHT;
+        vertices[i].q = 1;
+        memset(vertices[i].color, 255, sizeof(vertices[i].color));
+    }
+    s_Device->play(vertices, 6, commands, 2);
+    return image;
+}
+
 static void ShowNext(void)
 {
     if (s_ShownPictures >= s_PicturesPerStep)
@@ -810,7 +865,7 @@ static void ShowNext(void)
         PlayBetween((float)s_ShownPictures / s_PicturesPerStep);
     Kernel_CountPicture();
     if (s_Done->shown)
-        s_Device->show(s_Done->shown, s_Done->width, s_Done->height);
+        s_Device->show(Brighten(s_Done), s_Done->width, s_Done->height);
 }
 
 // Pictures per second are 30 or a multiple of 60. The game always makes 30; the others lie between two of those.
@@ -825,6 +880,21 @@ static int ReadRate(void)
     return Kernel_GetSpeed() > 1 ? 1 : pictures;
 }
 
+// Pictures that are drawn again get the new size by themselves.
+static void UpdateScale(void)
+{
+    const int scale = s_Device->getScale && !s_IsTest ? s_Device->getScale() : s_Scale;
+    int depth;
+    if (scale == s_Scale)
+        return;
+    depth = s_Device->newImage(GRAPHICS_DEPTH, SCREEN_STRIDE * scale, SCREEN_HEIGHT * scale);
+    if (!depth)
+        return;
+    ForgetImage(s_Depth);
+    s_Depth = depth;
+    s_Scale = scale;
+}
+
 static void Show(const void *frame, int stride, int format)
 {
     Picture *picture = format == GE_FORMAT_5551 ? FindPicture(Address_Of(frame), stride) : 0;
@@ -834,8 +904,9 @@ static void Show(const void *frame, int stride, int format)
     if (!picture)
         ShowMemory(frame, stride, format);
     s_Step->shown = picture ? picture->image : s_Movie;
-    s_Step->width = SCREEN_WIDTH * (picture ? s_Scale : 1);
-    s_Step->height = SCREEN_HEIGHT * (picture ? s_Scale : 1);
+    s_Step->width = SCREEN_WIDTH * (picture ? picture->scale : 1);
+    s_Step->height = SCREEN_HEIGHT * (picture ? picture->scale : 1);
+    s_Step->isMovie = !picture;
     // The next step builds on the last one, even when there was no time to show it.
     PlayDone();
     s_Before = s_Done;
@@ -845,6 +916,7 @@ static void Show(const void *frame, int stride, int format)
     s_Out = &s_Step->vertices;
     s_Target = 0;
     s_Now++;
+    UpdateScale();
     if (s_Now % TEXTURE_LIFE == 0)
         FreeUnusedTextures(TEXTURE_LIFE);
     s_ShownPictures = 0;

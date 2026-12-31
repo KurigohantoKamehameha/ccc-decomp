@@ -16,6 +16,7 @@
 #define SHADE_VECTORS (sizeof(GraphicsShade) / (4 * sizeof(float)))
 // Values of the shader
 #define REPLACE_FUNCTION 3
+#define MOST_ANISOTROPY 8
 
 #define GL_FUNCTIONS(X) \
     X(void, ActiveTexture, (GLenum)) \
@@ -51,6 +52,7 @@
     X(void, GenFramebuffers, (GLsizei, GLuint *)) \
     X(void, GenRenderbuffers, (GLsizei, GLuint *)) \
     X(void, GenTextures, (GLsizei, GLuint *)) \
+    X(void, GenerateMipmap, (GLenum)) \
     X(void, GetIntegerv, (GLenum, GLint *)) \
     X(void, GetProgramInfoLog, (GLuint, GLsizei, GLsizei *, char *)) \
     X(void, GetProgramiv, (GLuint, GLenum, GLint *)) \
@@ -99,6 +101,8 @@ typedef struct Image {
     GLuint renderbuffer;
     GLuint framebuffer;
     int width, height;
+    // Has smaller pictures for the distance
+    int hasLevels;
     // How it is read at the moment: linear, clamped across, clamped down
     int reading;
 } Image;
@@ -118,6 +122,7 @@ static GLint s_ShadePlace;
 static int s_Shown;
 static int s_ShownWidth, s_ShownHeight;
 static int s_IsShownNew;
+static GLint s_MostAnisotropy;
 
 // Asking for work, on any thread
 
@@ -244,7 +249,10 @@ static void UseTexture(int number, int isLinear, int clampsU, int clampsV)
     if (image->reading == reading)
         return;
     image->reading = reading;
-    glTexParameteri_(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, isLinear ? GL_LINEAR : GL_NEAREST);
+    glTexParameteri_(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER,
+        !isLinear ? GL_NEAREST : image->hasLevels ? GL_LINEAR_MIPMAP_LINEAR : GL_LINEAR);
+    if (image->hasLevels && s_MostAnisotropy > 1)
+        glTexParameteri_(GL_TEXTURE_2D, GL_TEXTURE_MAX_ANISOTROPY_EXT, isLinear ? SDL_min(s_MostAnisotropy, MOST_ANISOTROPY) : 1);
     glTexParameteri_(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, isLinear ? GL_LINEAR : GL_NEAREST);
     glTexParameteri_(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, clampsU ? GL_CLAMP_TO_EDGE : GL_REPEAT);
     glTexParameteri_(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, clampsV ? GL_CLAMP_TO_EDGE : GL_REPEAT);
@@ -356,6 +364,15 @@ static void PlayCommands(const Job *job)
     }
 }
 
+static void MakeLevels(Image *image)
+{
+    if (!Settings_Get(SETTING_SMOOTHS_DISTANCE) && !image->hasLevels)
+        return;
+    glGenerateMipmap_(GL_TEXTURE_2D);
+    image->hasLevels = 1;
+    image->reading = -1;
+}
+
 static void DoJobs(void)
 {
     int i;
@@ -371,6 +388,7 @@ static void DoJobs(void)
         case JOB_FILL:
             glBindTexture_(GL_TEXTURE_2D, s_Images[job->image].texture);
             glTexSubImage2D_(GL_TEXTURE_2D, 0, 0, 0, job->width, job->height, GL_RGBA, GL_UNSIGNED_BYTE, job->data);
+            MakeLevels(&s_Images[job->image]);
             break;
         default:
             PlayCommands(job);
@@ -594,9 +612,9 @@ static SDL_Window *ReplaceWindow(SDL_Window *old)
     return window;
 }
 
-static const GraphicsDevice *Open(SDL_Window **window, const char *driver, int savesPower, int *scale)
+static const GraphicsDevice *Open(SDL_Window **window, const char *driver, int savesPower, int *mostScale)
 {
-    static const GraphicsDevice device = {"opengl", NewImage, FreeImage, FillImage, Play, Show};
+    static const GraphicsDevice device = {"opengl", NewImage, FreeImage, FillImage, Play, Show, GraphicsSdl_GetScale};
     GLint most = 0;
     (void)driver;
     (void)savesPower;
@@ -614,7 +632,9 @@ static const GraphicsDevice *Open(SDL_Window **window, const char *driver, int s
     }
     SDL_Log("graphics card: opengl %s, %s", glGetString_(GL_VERSION), glGetString_(GL_RENDERER));
     glGetIntegerv_(GL_MAX_TEXTURE_SIZE, &most);
-    *scale = SDL_clamp(*scale, 1, SDL_max(most / SCREEN_STRIDE, 1));
+    *mostScale = SDL_clamp(*mostScale, 1, SDL_max(most / SCREEN_STRIDE, 1));
+    if (SDL_GL_ExtensionSupported("GL_EXT_texture_filter_anisotropic"))
+        glGetIntegerv_(GL_MAX_TEXTURE_MAX_ANISOTROPY_EXT, &s_MostAnisotropy);
     SDL_GL_SetSwapInterval(1);
     if (s_IsTest)
         SDL_GL_MakeCurrent(s_Window, 0);
