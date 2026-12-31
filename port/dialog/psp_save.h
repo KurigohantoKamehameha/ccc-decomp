@@ -1,5 +1,5 @@
-// Saves in the form of the PSP, to go on playing in an emulator or to bring a game from there. A PSP encrypts them; this program has no
-// keys for that and reads and writes them as emulators do when their encryption is off.
+// Saves in the form of the PSP, to go on playing in an emulator or to bring a game from there. They may be
+// encrypted when they come in, and go out without encryption, which emulators read as well.
 #ifndef PORT_PSP_SAVE_H
 #define PORT_PSP_SAVE_H
 

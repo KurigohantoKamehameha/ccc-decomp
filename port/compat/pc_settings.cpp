@@ -229,7 +229,7 @@ static const Row s_SystemRows[] = {
     {KIND_FOLDER, PLATFORM_FOLDER_PICTURES, {{"画像フォルダー", "Folder of pictures"}}, {{"Ｆ１２で保存した画像を開きます", "Pictures saved with F12."}}},
 };
 static const Row s_PspSaveRows[] = {
-    {KIND_IMPORT, 0, {{"取り込む", "Import"}}, {{"暗号化されたものは使えません", "Only without encryption."}}},
+    {KIND_IMPORT, 0, {{"取り込む", "Import"}}, {{"psp/import のセーブを読み込みます", "From the folder psp/import."}}},
     {KIND_EXPORT, 0, {{"書き出す", "Export"}}, {{"ＰＰＳＳＰＰなどで使えます", "For PPSSPP and others."}}},
     {KIND_FOLDER, PLATFORM_FOLDER_SAVE, {{"フォルダーを開く", "Open the folder"}}, {{"セーブデータのフォルダーを開きます", "Both are in psp there."}}},
 };

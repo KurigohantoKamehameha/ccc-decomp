@@ -1,6 +1,7 @@
 #include "psp_save.h"
 
 #include "notice.h"
+#include "save_cipher.h"
 #include "save_file.h"
 #include "small_picture.h"
 
@@ -15,7 +16,7 @@
 #define PLACES 100
 #define SAVE_SIZE 0x67418
 // Encryption puts one block in front.
-#define ENCRYPTED_SIZE (SAVE_SIZE + 0x10)
+#define ENCRYPTED_SIZE (SAVE_SIZE + CIPHER_BLOCK)
 #define TITLE "Fate/EXTRA CCC"
 #define PARENTAL_LEVEL 8
 
@@ -31,11 +32,17 @@
 #define SFO_NUMBER 0x404
 #define FILE_LIST_SIZE 3168
 #define PARAMS_SIZE 128
+#define FILE_ENTRY 32
+#define FILE_NAME_SIZE 13
+#define DATA_FILE "SECURE.BIN"
 
 #define ICON_WIDTH 144
 #define ICON_HEIGHT 80
 #define ICON_ROW (ICON_WIDTH * 3 + 1)
 #define ICON_DATA (ICON_ROW * ICON_HEIGHT)
+
+// From the game
+extern unsigned char g_SaveKey[CIPHER_BLOCK];
 
 typedef struct SfoWriter {
     uint8_t bytes[SFO_MOST];
@@ -45,11 +52,12 @@ typedef struct SfoWriter {
 } SfoWriter;
 
 typedef struct Counts {
-    int done, encrypted, bad, known, full;
+    int done, bad, known, full;
 } Counts;
 
 typedef struct Buffers {
-    uint8_t found[SAVE_SIZE];
+    // With room for the encrypted form, rounded up to a block
+    uint8_t found[ENCRYPTED_SIZE + CIPHER_BLOCK];
     uint8_t other[SAVE_SIZE];
     uint16_t picture[SMALL_POINTS];
     Counts counts;
@@ -60,8 +68,7 @@ static const char *const s_ToldTexts[LANGUAGE_COUNT] = {s_Told[0], s_Told[1]};
 
 static const char s_Help[] =
     "Put folders of PSP saves (NPJH50505DATA00 and so on) here, then choose \"Import\" in the PC Settings.\r\n"
-    "Saves of a PSP and of PPSSPP are usually encrypted, and those cannot be read here. In PPSSPP you can change that:\r\n"
-    "close it, set \"EncryptSave = False\" in PSP/SYSTEM/ppsspp.ini, start it, load your game there and save it once more.\r\n"
+    "The saves of PPSSPP are in PSP/SAVEDATA, those of a PSP in the same folder of its memory stick.\r\n"
     "\r\n"
     "PSPのセーブフォルダー（NPJH50505DATA00など）をここに入れてください。\r\n";
 
@@ -186,27 +193,38 @@ static int ReadPlace(const char *name)
         : -1;
 }
 
+// The list of files has a checksum behind each name.
+static int Decrypt(const uint8_t *sfo, uint32_t size, uint8_t *data)
+{
+    uint32_t length, at;
+    const uint8_t *list = FindEntry(sfo, size, "SAVEDATA_FILE_LIST", &length);
+    for (at = 0; list && at + FILE_ENTRY <= length; at += FILE_ENTRY) {
+        if (!memcmp(list + at, DATA_FILE, sizeof(DATA_FILE)))
+            return SaveCipher_Open(data, ENCRYPTED_SIZE, g_SaveKey, list + at + FILE_NAME_SIZE);
+    }
+    return 0;
+}
+
+static int ReadData(const char *path, const uint8_t *sfo, uint32_t size, uint8_t *data)
+{
+    const int dataSize = ReadAll(path, data, SAVE_SIZE, ENCRYPTED_SIZE);
+    return dataSize == SAVE_SIZE || (dataSize == ENCRYPTED_SIZE && Decrypt(sfo, size, data));
+}
+
 static void ImportFolder(void *argument, const char *name, int isFolder)
 {
     Buffers *buffers = argument;
     Counts *counts = &buffers->counts;
     SaveInfo info;
     uint8_t sfo[SFO_MOST];
-    const uint8_t *params;
-    uint32_t length;
     char path[320], slot[16];
     int size, place;
     if (!isFolder || strncmp(name, PREFIX, PREFIX_LENGTH) || strlen(name) > 64)
         return;
     snprintf(path, sizeof(path), IMPORT "/%s/PARAM.SFO", name);
     size = ReadAll(path, sfo, SFO_HEADER, sizeof(sfo));
-    params = size ? FindEntry(sfo, size, "SAVEDATA_PARAMS", &length) : 0;
     snprintf(path, sizeof(path), IMPORT "/%s/SECURE.BIN", name);
-    if (GetFileSize(path) == ENCRYPTED_SIZE || (params && length && params[0])) {
-        counts->encrypted++;
-        return;
-    }
-    if (!size || !ReadAll(path, buffers->found, SAVE_SIZE, SAVE_SIZE)) {
+    if (!size || !ReadData(path, sfo, size, buffers->found)) {
         counts->bad++;
         return;
     }
@@ -258,7 +276,6 @@ void PspSave_Import(void)
     memset(s_Told, 0, sizeof(s_Told));
     AddTold("取り込み：%d", "Imported: %d", counts->done);
     AddTold("取り込み済み：%d", "Already here: %d", counts->known);
-    AddTold("暗号化：%d", "Encrypted: %d", counts->encrypted);
     AddTold("読めない：%d", "Not readable: %d", counts->bad);
     AddTold("空きなし：%d", "No free place: %d", counts->full);
     Notice_Show(s_Told[0][0] ? s_ToldTexts : nothing);

@@ -903,7 +903,7 @@ static void DrawGroups(const Setup *s, int y, int from, int to, const float *val
 {
     const uint16_t *depth = &s->depth[y * s->depthStride];
     const float scale = 16.0f / (1 << level);
-    const int back = isLinear ? 8 : 0;
+    const uint32_t back = isLinear ? 8 : 0;
     const int least = s->minDepth, most = s->maxDepth;
     const int passes = s->depthPasses, hasFog = s->hasFog;
     const Floats placeStep = {step[PLANE_Z], step[PLANE_U], step[PLANE_V], step[PLANE_Q]};
@@ -929,7 +929,8 @@ static void DrawGroups(const Setup *s, int y, int from, int to, const float *val
                 if (sampler) {
                     const Floats at = place * (1 / place[3]) * scale;
                     Ints whole = __builtin_convertvector(at, Ints);
-                    whole += (Ints)(at < __builtin_convertvector(whole, Floats)) - back;
+                    // Without a sign, because a place far outside can be the lowest number there is.
+                    whole = (Ints)((Words)whole + (Words)(at < __builtin_convertvector(whole, Floats)) - back);
                     g.places.u[count] = whole[1];
                     g.places.v[count] = whole[2];
                 }
