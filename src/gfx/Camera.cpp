@@ -354,7 +354,7 @@ void Camera_UpdateFrustum(Camera *camera)
 {
 #ifdef CCC_PORT
     float wideX, wideY;
-    Wide_GetView(&wideX, &wideY);
+    Wide_GetDrawnView(&wideX, &wideY);
     if (!(camera->dirty & 0x40) && !Wide_HasChanged())
         return;
 #else

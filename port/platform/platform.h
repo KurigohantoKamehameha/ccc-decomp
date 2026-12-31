@@ -68,6 +68,8 @@ typedef struct PlatformLook {
     float mouseX, mouseY;
 } PlatformLook;
 void Platform_ReadLook(PlatformLook *look);
+// The way of the mouse alone, which the next call of Platform_ReadLook still gets
+void Platform_PeekLook(PlatformLook *look);
 // Shakes the gamepad, if that is what the player uses. The strength goes from 0 to 1; a new call replaces the one before.
 void Platform_Vibrate(float strength, int milliseconds);
 // The mouse, in points of the PSP's screen. Its left button is a button of the pad as well.

@@ -1,5 +1,6 @@
 #include "wide.h"
 
+#include "free_camera.h"
 #include "photo_mode.h"
 
 #include "game/gfx_cmd.h"
@@ -24,6 +25,13 @@ void Wide_GetView(float *x, float *y)
     Hardware_GetMargins(&marginX, &marginY);
     *x = 1.0f + 2.0f * marginX / WIDTH;
     *y = 1.0f + 2.0f * marginY / HEIGHT;
+}
+
+void Wide_GetDrawnView(float *x, float *y)
+{
+    Wide_GetView(x, y);
+    *x *= FreeCamera_GetRoom();
+    *y *= FreeCamera_GetRoom();
 }
 
 bool Wide_HasChanged()

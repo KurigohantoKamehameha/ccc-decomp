@@ -6,10 +6,16 @@
 #include "game/actor_funcs.h"
 #include "game/event_funcs.h"
 #include "game/game_camera.h"
+#include "game/camera_globals.h"
 #include "game/game_flags.h"
 #include "game/save.h"
 
+extern "C" {
+#include "../psp/kernel.h"
+}
+
 #include <math.h>
+#include <string.h>
 
 static const float PI = 3.14159265f;
 static const float RADIANS = PI / 180.0f;
@@ -32,12 +38,20 @@ static const float SOFT_PART = 6.0f;
 static const int REST_STEPS = 60;
 static const float RETURN_PART = 0.06f;
 static const float SHAKE_LEFT = 0.15f;
+static const float STEP_MICROSECONDS = 1000000.0f / STEPS_PER_SECOND;
+static const float ROOM_WHILE_TURNING = 1.35f;
 
 // All in degrees. A positive tilt lifts the camera.
 static float s_Tilt;
 static float s_TurnSpeed, s_TiltSpeed;
 static int s_RestSteps;
 static bool s_IsMoving;
+// The sum of all turns, and what the last step added to the turn and the tilt other than by the mouse. That part spreads over the step.
+static float s_Turned;
+static float s_SlowTurn, s_SlowTilt;
+static uint64_t s_StepTime;
+static int s_Direction;
+static bool s_IsFree;
 
 static float Approach(float now, float wanted)
 {
@@ -118,9 +132,12 @@ void FreeCamera_Turn(GameCamera *camera, int direction)
         s_Tilt = 0;
         s_TurnSpeed = s_TiltSpeed = 0;
     }
-    if (!Settings_Get(SETTING_CAMERA))
+    s_IsFree = Settings_Get(SETTING_CAMERA) != 0;
+    if (!s_IsFree)
         return;
+    const float before = s_Tilt;
     FreeCamera_Read(&turn, &tilt);
+    const float mouseTilt = FreeCamera_LimitTilt(0, tilt - s_TiltSpeed / STEPS_PER_SECOND);
     turn *= -direction;
     tilt = FreeCamera_LimitTilt(0, tilt);
     if (s_IsMoving) {
@@ -134,6 +151,11 @@ void FreeCamera_Turn(GameCamera *camera, int direction)
     Return(camera);
     s_Tilt += tilt;
     s_Tilt = s_Tilt > MOST_UP ? MOST_UP : s_Tilt < -GetMostDown() ? -GetMostDown() : s_Tilt;
+    s_StepTime = Kernel_GetVblankTime();
+    s_Direction = direction;
+    s_Turned += turn;
+    s_SlowTurn = -direction * s_TurnSpeed / STEPS_PER_SECOND;
+    s_SlowTilt = s_Tilt - before - mouseTilt;
     camera->angles.y += turn * RADIANS;
     if (camera->angles.y >= 2 * PI)
         camera->angles.y -= 2 * PI;
@@ -149,6 +171,36 @@ void FreeCamera_Tilt(const GameCamera *camera, float *eye, const float *target)
         s_Tilt = 0;
     if (s_Tilt != 0.0f)
         FreeCamera_Rotate(eye, target, 0, s_Tilt);
+}
+
+void FreeCamera_GetView(CameraView *view)
+{
+    view->isFree = s_IsFree && g_Camera;
+    s_IsFree = false;
+    if (!view->isFree)
+        return;
+    memcpy(view->eye, &g_Camera->camera.eye, sizeof(view->eye));
+    memcpy(view->target, &g_Camera->camera.target, sizeof(view->target));
+    view->turn = s_Turned;
+    view->tilt = s_Tilt;
+}
+
+void FreeCamera_GetHand(float *turn, float *tilt)
+{
+    PlatformLook look;
+    // Goes below 0 when the next step is late. Then the movement goes on for a while.
+    const float left = 1.0f - (float)(int64_t)(Kernel_GetPictureTime() - s_StepTime) / STEP_MICROSECONDS;
+    const float rest = left < -1.0f ? -1.0f : left > 1.0f ? 1.0f : left;
+    Platform_PeekLook(&look);
+    if (Settings_Get(SETTING_CAMERA_UPSIDE_DOWN))
+        look.mouseY = -look.mouseY;
+    *turn = s_Turned - s_SlowTurn * rest - s_Direction * look.mouseX * MOUSE_TURN * Settings_Get(SETTING_CAMERA_TURN) / USUAL_SPEED;
+    *tilt = s_Tilt - s_SlowTilt * rest + FreeCamera_LimitTilt(0, look.mouseY * MOUSE_TURN * Settings_Get(SETTING_CAMERA_TILT) / USUAL_SPEED);
+}
+
+float FreeCamera_GetRoom()
+{
+    return s_IsMoving && Settings_Get(SETTING_RATE) > STEPS_PER_SECOND ? ROOM_WHILE_TURNING : 1.0f;
 }
 
 void FreeCamera_CalmShake(const GameCamera *camera, float *eye, float *target)

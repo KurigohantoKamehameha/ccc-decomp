@@ -7,19 +7,53 @@ struct PlatformFile {
     SDL_IOStream *stream;
 };
 
-// The folders lie next to the program, wherever it is started from.
+static int CanWriteTo(const char *folder)
+{
+    char path[1024];
+    SDL_IOStream *stream;
+    SDL_snprintf(path, sizeof(path), "%swrite-test", folder);
+    stream = SDL_IOFromFile(path, "wb");
+    if (!stream)
+        return 0;
+    SDL_CloseIO(stream);
+    SDL_RemovePath(path);
+    return 1;
+}
+
+// Next to the program, wherever it is started from. An installed program may not write there, so it uses the player's own folder.
+static const char *FindHome(void)
+{
+    const char *base = SDL_GetBasePath();
+    const char *own;
+    char path[1024];
+    if (!base)
+        return "";
+    SDL_snprintf(path, sizeof(path), "%ssave", base);
+    if (SDL_GetPathInfo(path, 0) || CanWriteTo(base))
+        return base;
+    own = SDL_GetPrefPath(0, "fate-extra-ccc");
+    return own ? own : base;
+}
+
+static const char *GetHome(void)
+{
+    static const char *home;
+    if (!home)
+        home = FindHome();
+    return home;
+}
+
 void System_GetPath(char *out, size_t size, PlatformFolder folder, const char *path)
 {
     static const char *const names[] = {"data", "save", "mods", "pictures"};
     static const char *const variables[] = {"CCC_DATA_FOLDER", "CCC_SAVE_FOLDER", "CCC_MODS_FOLDER", "CCC_PICTURES_FOLDER"};
     const char *root = folder == PLATFORM_FOLDER_NONE ? 0 : SDL_getenv(variables[folder]);
-    const char *base = SDL_GetBasePath();
     if (folder == PLATFORM_FOLDER_NONE)
         SDL_strlcpy(out, path, size);
     else if (root)
         SDL_snprintf(out, size, "%s/%s", root, path);
     else
-        SDL_snprintf(out, size, "%s%s/%s", base ? base : "", names[folder], path);
+        SDL_snprintf(out, size, "%s%s/%s", GetHome(), names[folder], path);
 }
 
 void System_MakeParentFolder(const char *path)
@@ -93,13 +127,29 @@ int Platform_Rename(PlatformFolder folder, const char *from, const char *to)
     return SDL_RenamePath(fullFrom, fullTo);
 }
 
+// In an address, everything but plain letters, digits and a few signs is written as numbers.
+static void WriteAddress(char *out, size_t size, const char *path)
+{
+    size_t length = SDL_strlcpy(out, *path == '/' ? "file://" : "file:///", size);
+    for (; *path && length + 4 < size; path++) {
+        const unsigned char sign = (unsigned char)*path;
+        if (SDL_isalnum(sign) || SDL_strchr("/:-_.~", sign))
+            out[length++] = (char)sign;
+        else if (sign == '\\')
+            out[length++] = '/';
+        else
+            length += SDL_snprintf(out + length, size - length, "%%%02X", sign);
+    }
+    out[length] = 0;
+}
+
 void Platform_ShowFolder(PlatformFolder folder)
 {
     char full[1024];
-    char address[1100];
+    char address[3100];
     System_GetPath(full, sizeof(full), folder, "");
     SDL_CreateDirectory(full);
-    SDL_snprintf(address, sizeof(address), "file:///%s", full[0] == '/' ? full + 1 : full);
+    WriteAddress(address, sizeof(address), full);
     if (!SDL_OpenURL(address))
         Platform_Log(SDL_GetError());
 }

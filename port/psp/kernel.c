@@ -75,6 +75,7 @@ static int s_Ended;
 static uint64_t s_NextVblank;
 static uint64_t s_NextPicture;
 static uint32_t s_PictureTime = VBLANK_MICROSECONDS;
+static uint64_t s_ShownPictureTime;
 static int s_VblankCount;
 static VblankHandler s_VblankHandlers[MAX_VBLANK_HANDLERS];
 static int s_ExitCallback;
@@ -149,6 +150,16 @@ static void MakeReady(Thread *thread)
     thread->state = THREAD_READY;
     thread->waitingFor = 0;
     thread->readySince = ++s_ReadyCounter;
+}
+
+uint64_t Kernel_GetVblankTime(void)
+{
+    return s_NextVblank - VBLANK_MICROSECONDS;
+}
+
+uint64_t Kernel_GetPictureTime(void)
+{
+    return s_ShownPictureTime;
 }
 
 static Thread *PickThread(void)
@@ -237,8 +248,10 @@ static void HandleEvents(void)
     s_InInterrupt++;
     if (s_Speed > 1 && now == s_NextVblank + VBLANK_MICROSECONDS)
         SetSpeed(s_Speed);
-    if (now >= s_NextPicture || now >= s_NextVblank)
+    if (now >= s_NextPicture || now >= s_NextVblank) {
+        s_ShownPictureTime = now >= s_NextVblank ? s_NextVblank : s_NextPicture;
         ShowPicture();
+    }
     if (now >= s_NextVblank) {
         HandleVblank();
         s_NextVblank += VBLANK_MICROSECONDS;

@@ -55,6 +55,9 @@ void Kernel_SetPictureRate(int rate);
 // Every system call that may switch threads begins with this. It lets time pass and interrupts happen.
 void Kernel_Enter(void);
 uint64_t Kernel_GetTime(void);
+// When the last vertical blank was, and when the picture is due that is being shown. Both are steadier than the clock.
+uint64_t Kernel_GetVblankTime(void);
+uint64_t Kernel_GetPictureTime(void);
 // How many times faster than usual the game runs.
 int Kernel_GetSpeed(void);
 int Kernel_GetThreadId(void);

@@ -39,8 +39,9 @@ Still to do:
 - [ ] Renderer behind a small interface, with a simple one for old graphics chips and today's software renderer always as a fallback.
       Shaders in one source for all.
 - [ ] Budgets for memory and processor time, measured now and then, for small machines; settings for texture size and effects to reach them
-- [ ] Folders where each system expects them, names in UTF-8 and in the exact case, and a portable mode with everything next to the program
-- [ ] Every action possible with a gamepad alone, with the keyboard alone, and later with touch
+- [x] Folders where each system expects them, names in UTF-8 and in the exact case, and a portable mode with everything next to the program
+- [x] Every action possible with a gamepad alone and with the keyboard alone
+- [ ] Every action possible with touch, once there is a system that needs it
 - [ ] Texts, buttons and margins that also fit small screens and televisions
 - [x] Runs with the sanitizers of the compiler, which find mistakes that only show on other machines
 - [ ] Automatic builds for each system. Nothing in the build needs the game any more.
@@ -187,7 +188,7 @@ Features these need, besides the ones under Input and Picture:
 - [x] A free camera on the right stick or the mouse, in dungeons and wherever else the game lets L and R turn it. Rooms with a fixed view,
       scenes and battles keep theirs. The mouse turns it directly, the stick has a curve and starts and stops softly. It turns all the way
       round like the game's own, and tilts within limits: above the horizon only in dungeons, never far enough to see what was not built.
-  - [ ] Turning in every picture and not only in every step of the game, so that the hand never feels a delay
+  - [x] Turning in every picture and not only in every step of the game, so that the hand feels no delay (above 30 pictures per second)
 - [x] Auto mode (T, or the left trigger of a gamepad), which turns the page when the voice line has ended
 - [x] Hearing the voice of a line again from the backlog
 - [x] Hiding the interface (H), and a photo mode with the free camera (P, or a click on the right stick), within the same limits per area.

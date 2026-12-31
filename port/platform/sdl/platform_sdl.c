@@ -634,6 +634,23 @@ void Platform_ReadPad(PlatformPad *pad)
     pad->stickY = ToStick(y);
 }
 
+void Platform_PeekLook(PlatformLook *look)
+{
+    static SDL_Event events[256];
+    int count, i;
+    memset(look, 0, sizeof(*look));
+    if (!s_IsMouseCaught || Input_IsSilent(s_Gamepad))
+        return;
+    look->mouseX = s_LookX;
+    look->mouseY = s_LookY;
+    SDL_PumpEvents();
+    count = SDL_PeepEvents(events, SDL_arraysize(events), SDL_PEEKEVENT, SDL_EVENT_MOUSE_MOTION, SDL_EVENT_MOUSE_MOTION);
+    for (i = 0; i < count; i++) {
+        look->mouseX += events[i].motion.xrel;
+        look->mouseY += events[i].motion.yrel;
+    }
+}
+
 void Platform_ReadLook(PlatformLook *look)
 {
     int x = 0, y = 0;

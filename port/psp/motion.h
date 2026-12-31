@@ -3,6 +3,7 @@
 #ifndef PORT_MOTION_H
 #define PORT_MOTION_H
 
+#include "../compat/free_camera.h"
 #include "../platform/graphics.h"
 #include "ge.h"
 
@@ -96,6 +97,10 @@ typedef struct Step {
     // How bright the picture is, from 0 to 255
     int light;
     int isPlayed;
+    // The camera of the scene, and how it brings places to the picture
+    CameraView view;
+    int hasView;
+    float camera[16];
     // It builds on its own last picture and must not be drawn more than once.
     int isOnce;
 } Step;
@@ -110,6 +115,8 @@ void Motion_SetEdges(Step *step, const Edges *edges);
 void Motion_EndPart(Step *step, int command, int firstVertex, int vertexCount);
 // Finds every part again in the step before. Returns 0 when there is nothing to draw in between, such as after a cut.
 int Motion_Match(Step *step, Step *before);
+// Turns the scene between the steps further, in degrees around what the camera looks at. It stays until the next call.
+void Motion_Turn(const Step *step, const Step *before, float along, float turn, float tilt);
 // Returns 0 when the part does not move or was not found again; then it is drawn as it is.
 int Motion_DrawBetween(const Step *step, const Step *before, const Part *part, float along);
 void Motion_AddVertices(VertexList *to, const GraphicsVertex *from, int count);

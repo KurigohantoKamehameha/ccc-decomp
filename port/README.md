@@ -82,6 +82,9 @@ the image if it is decrypted there, otherwise as a file of its own, which PPSSPP
 boot). The program does not decrypt anything itself. Dropping an image or that file on the program or `ccc --install FILE` installs it again. The
 environment variables `CCC_DATA_FOLDER` and `CCC_SAVE_FOLDER` choose other folders.
 
+All of it stays next to the program, so its folder can be moved as a whole. Only where the program may not write, such as in `Program Files` or in a
+Linux package, does it use the player's own folder: `%APPDATA%\fate-extra-ccc` or `~/.local/share/fate-extra-ccc`.
+
 The options of the game have a row for the settings of the PC version: window, renderer, frame rate, sound, controller and more. They are kept in
 `save/settings.ini`; without the file everything has its default. Start options such as `--renderer` count for one run only.
 
@@ -105,8 +108,8 @@ save folder from the PSP (`NPJH50247DATA00`) into `save/`.
 | F5, F9 | quick save, quick load; only where the player can walk around |
 | Enter, Backspace or Tab | Start, Select |
 | F11 or Alt+Enter, F12 | full screen, save a picture into `pictures/` |
-| H | hide or show the interface; in a scene any button brings it back |
-| P | photo mode: the game stands still, mouse or right stick look around, L and R or the wheel zoom, ○ takes a picture, × goes back |
+| H, or pressing the left stick of a gamepad | hide or show the interface; in a scene any button brings it back |
+| P, or pressing the right stick | photo mode: the game stands still, mouse or right stick look around, L and R or the wheel zoom, ○ takes a picture, × goes back |
 
 Keys and buttons can be changed in the PC Settings. Space, Escape, Tab and the mouse keep working next to the chosen ones.
 

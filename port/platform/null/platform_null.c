@@ -290,8 +290,11 @@ void Platform_GetDrawableSize(int *width, int *height)
     *height = 272;
 }
 
-// With --skip only the pictures to save are drawn, and a few before them, which some effects build on.
-// --draw-from N ends that at frame N.
+void Platform_PeekLook(PlatformLook *look)
+{
+    memset(look, 0, sizeof(*look));
+}
+
 void Platform_ReadLook(PlatformLook *look)
 {
     const char *next = s_Looks;
@@ -309,6 +312,8 @@ void Platform_ReadLook(PlatformLook *look)
     }
 }
 
+// With --skip only the pictures to save are drawn, and a few before them, which some effects build on.
+// --draw-from N ends that at frame N.
 int Platform_WantsPicture(void)
 {
     if (!s_IsSkipping || (s_DrawFrom && s_Frame >= s_DrawFrom))

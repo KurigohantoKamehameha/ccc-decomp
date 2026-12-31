@@ -6,6 +6,8 @@
 
 // How much more than the PSP's view is seen, as a factor for each direction
 void Wide_GetView(float *x, float *y);
+// The same for what the game has to draw, which is a little more while the camera turns
+void Wide_GetDrawnView(float *x, float *y);
 // Whether that has just changed
 bool Wide_HasChanged();
 // While one of these lives, the 2D things the game draws belong there.

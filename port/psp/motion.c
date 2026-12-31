@@ -25,6 +25,8 @@
 #define MOST_SLIDE_PART 0.125f
 // What is left of its area halfway. A turn by 60 degrees leaves three quarters.
 #define LEAST_AREA 0.7f
+// How far from the middle of the picture the target of the camera may be
+#define CENTER_ROOM 0.01f
 
 void *Motion_Grow(void *list, int count, int *room, int size)
 {
@@ -49,6 +51,8 @@ void Motion_ClearStep(Step *step)
     step->shown = 0;
     step->isPlayed = 0;
     step->isOnce = 0;
+    step->hasView = 0;
+    step->view.isFree = 0;
 }
 
 static uint32_t MixIn(uint32_t mark, uint32_t value)
@@ -95,6 +99,25 @@ void Motion_BeginPart(Step *step)
     part->still = NONE;
 }
 
+// The camera is that of the scene when what it looks at lies in the middle.
+static void FindView(Step *step, const VertexBatch *batch)
+{
+    const float *m = batch->camera;
+    const float *at = step->view.target;
+    float place[4];
+    int i;
+    if (!step->view.isFree)
+        FreeCamera_GetView(&step->view);
+    if (!step->view.isFree)
+        return;
+    for (i = 0; i < 4; i++)
+        place[i] = at[0] * m[i] + at[1] * m[4 + i] + at[2] * m[8 + i] + m[12 + i];
+    if (place[3] <= 0 || fabsf(place[0]) > place[3] * CENTER_ROOM || fabsf(place[1]) > place[3] * CENTER_ROOM)
+        return;
+    step->hasView = 1;
+    memcpy(step->camera, m, sizeof(step->camera));
+}
+
 void Motion_Keep(Step *step, const VertexBatch *batch, const ClipVertex *vertices, const Shape *shape, const GraphicsDraw *draw)
 {
     const uint32_t form = MixIn(batch->primitive | batch->isThrough << 4, batch->count);
@@ -103,6 +126,8 @@ void Motion_Keep(Step *step, const VertexBatch *batch, const ClipVertex *vertice
     if (!batch->count)
         return;
     part->isKept = 1;
+    if (!step->hasView && !batch->isThrough)
+        FindView(step, batch);
     part->batch = *batch;
     part->firstPoint = step->pointCount;
     step->points = Motion_Grow(step->points, step->pointCount + batch->count, &step->pointRoom, sizeof(*step->points));
@@ -519,28 +544,141 @@ static void MixCameras(const float m[16], const ClipVertex *to, int count, float
     }
 }
 
-int Motion_DrawBetween(const Step *step, const Step *before, const Part *part, float along)
+static float s_Turn[16];
+static int s_HasTurn;
+
+// Places as rows, from the world to the camera
+static void LookAt(const float *eye, const float *target, double out[4][4])
 {
-    static ClipVertex *points;
-    static int room;
+    double z[3], x[3], y[3];
+    double length;
+    int i;
+    for (i = 0; i < 3; i++)
+        z[i] = eye[i] - target[i];
+    length = sqrt(z[0] * z[0] + z[1] * z[1] + z[2] * z[2]);
+    for (i = 0; i < 3; i++)
+        z[i] /= length;
+    length = sqrt(z[0] * z[0] + z[2] * z[2]);
+    x[0] = z[2] / length;
+    x[1] = 0;
+    x[2] = -z[0] / length;
+    y[0] = z[1] * x[2];
+    y[1] = z[2] * x[0] - z[0] * x[2];
+    y[2] = -z[1] * x[0];
+    memset(out, 0, sizeof(double) * 16);
+    out[3][3] = 1;
+    for (i = 0; i < 3; i++) {
+        out[i][0] = x[i];
+        out[i][1] = y[i];
+        out[i][2] = z[i];
+        out[3][0] -= eye[i] * x[i];
+        out[3][1] -= eye[i] * y[i];
+        out[3][2] -= eye[i] * z[i];
+    }
+}
+
+static void Multiply(double out[4][4], double a[4][4], double b[4][4])
+{
+    double result[4][4];
+    int i, k;
+    for (i = 0; i < 4; i++) {
+        for (k = 0; k < 4; k++)
+            result[i][k] = a[i][0] * b[0][k] + a[i][1] * b[1][k] + a[i][2] * b[2][k] + a[i][3] * b[3][k];
+    }
+    memcpy(out, result, sizeof(result));
+}
+
+static int InvertDouble(double in[4][4], double out[4][4])
+{
+    float copy[16];
+    int i;
+    for (i = 0; i < 16; i++)
+        copy[i] = (float)in[i / 4][i % 4];
+    return Invert(copy, &out[0][0]);
+}
+
+void Motion_Turn(const Step *step, const Step *before, float along, float turn, float tilt)
+{
+    float eye[3], target[3];
+    double camera[4][4], view[4][4], back[4][4], move[4][4];
+    int i;
+    s_HasTurn = 0;
+    if ((turn == 0 && tilt == 0) || !step->hasView)
+        return;
+    if (!before->hasView)
+        before = step;
+    for (i = 0; i < 16; i++)
+        camera[i / 4][i % 4] = Blend(before->camera[i], step->camera[i], along);
+    for (i = 0; i < 3; i++) {
+        eye[i] = Blend(before->view.eye[i], step->view.eye[i], along);
+        target[i] = Blend(before->view.target[i], step->view.target[i], along);
+    }
+    if (eye[0] == target[0] && eye[2] == target[2])
+        return;
+    // From the picture back to the world, into the turned view, and with the old view's way to the picture forth again
+    LookAt(eye, target, view);
+    if (!InvertDouble(camera, move) || !InvertDouble(view, back))
+        return;
+    FreeCamera_Rotate(eye, target, turn, tilt);
+    LookAt(eye, target, view);
+    Multiply(move, move, view);
+    Multiply(move, move, back);
+    Multiply(move, move, camera);
+    for (i = 0; i < 16; i++)
+        s_Turn[i] = (float)move[i / 4][i % 4];
+    s_HasTurn = 1;
+}
+
+static void TurnVertices(ClipVertex *points, int count)
+{
+    const float *m = s_Turn;
+    int i;
+    for (i = 0; i < count; i++) {
+        const ClipVertex p = points[i];
+        points[i].x = p.x * m[0] + p.y * m[4] + p.z * m[8] + p.w * m[12];
+        points[i].y = p.x * m[1] + p.y * m[5] + p.z * m[9] + p.w * m[13];
+        points[i].z = p.x * m[2] + p.y * m[6] + p.z * m[10] + p.w * m[14];
+        points[i].w = p.x * m[3] + p.y * m[7] + p.z * m[11] + p.w * m[15];
+    }
+}
+
+// Returns 0 when it stays where it is.
+static int MoveBetween(const Step *step, const Step *before, const Part *part, float along, ClipVertex *points)
+{
     const int count = part->batch.count;
-    const ClipVertex *to;
+    const ClipVertex *to = &step->points[part->firstPoint];
     const ClipVertex *from = 0;
     float move[16];
-    if (!part->isKept)
-        return 0;
-    to = &step->points[part->firstPoint];
     if (part->partner != NONE)
         from = &before->points[before->parts[part->partner].firstPoint];
     if (from && !memcmp(from, to, count * sizeof(*to)))
         return 0;
-    points = Motion_Grow(points, count, &room, sizeof(*points));
     if (from && (IsSameContent(part, from, to) || IsStanding(step, part, before, &before->parts[part->partner])))
         MixVertices(part, from, to, along, points);
     else if (part->still != NONE && GetCameraMove(part->batch.camera, before->parts[part->still].batch.camera, move))
         MixCameras(move, to, count, along, points);
     else
         return 0;
+    return 1;
+}
+
+int Motion_DrawBetween(const Step *step, const Step *before, const Part *part, float along)
+{
+    static ClipVertex *points;
+    static int room;
+    const int count = part->batch.count;
+    int hasMoved, turns;
+    if (!part->isKept)
+        return 0;
+    points = Motion_Grow(points, count, &room, sizeof(*points));
+    turns = s_HasTurn && !part->batch.isThrough && !memcmp(part->batch.camera, step->camera, sizeof(step->camera));
+    hasMoved = MoveBetween(step, before, part, along, points);
+    if (!hasMoved && !turns)
+        return 0;
+    if (!hasMoved)
+        memcpy(points, &step->points[part->firstPoint], count * sizeof(*points));
+    if (turns)
+        TurnVertices(points, count);
     Vertex_Assemble(&part->batch, points);
     return 1;
 }

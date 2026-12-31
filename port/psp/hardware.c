@@ -10,6 +10,7 @@
 #include "texture.h"
 #include "../settings.h"
 
+#include <math.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -48,6 +49,11 @@
 #define NARROWEST 1.0f
 #define WIDEST 4.0f
 #define NARROWEST_SIDE 4
+// In degrees, how far the camera may be ahead of the last step, and what is too little to see. What lies further aside was not drawn.
+#define MOST_TURN 9.0f
+#define LEAST_TURN 0.01f
+// When the player may not turn it any more, this much of the rest stays from picture to picture.
+#define TURN_LEFT 0.7f
 
 // A picture in the game's memory whose pixels are on the graphics card. The mark is made from what the memory holds instead;
 // when it changes, the game has put something else there. Sizes are those of the PSP.
@@ -1477,15 +1483,51 @@ static void ShowPicture(const Step *step)
     s_Device->show(image, imageWidth, imageHeight);
 }
 
+static float LimitTurn(float turn)
+{
+    return turn > MOST_TURN ? MOST_TURN : turn < -MOST_TURN ? -MOST_TURN : turn;
+}
+
+// The hand is ahead of the last step, and the picture lies between the last two. Turning the scene by the rest makes the camera
+// follow the hand at once.
+static int FollowHand(float along)
+{
+    static float turn, tilt;
+    if (!s_IsMixed)
+        turn = tilt = 0;
+    else if (s_Done->view.isFree && s_Before->view.isFree) {
+        const CameraView *from = &s_Before->view, *to = &s_Done->view;
+        FreeCamera_GetHand(&turn, &tilt);
+        // Tests do not wait between the pictures. There the hand is always one step ahead.
+        if (s_IsTest) {
+            turn = to->turn + (to->turn - from->turn) * along;
+            tilt = to->tilt + (to->tilt - from->tilt) * along;
+        }
+        turn = LimitTurn(turn - from->turn - (to->turn - from->turn) * along);
+        tilt = LimitTurn(tilt - from->tilt - (to->tilt - from->tilt) * along);
+    } else {
+        turn *= TURN_LEFT;
+        tilt *= TURN_LEFT;
+    }
+    if (fabsf(turn) < LEAST_TURN && fabsf(tilt) < LEAST_TURN)
+        turn = tilt = 0;
+    Motion_Turn(s_Done, s_Before, along, turn, tilt);
+    return turn != 0 || tilt != 0;
+}
+
 static void ShowNext(void)
 {
+    float along;
+    int isTurned;
     if (s_ShownPictures >= s_PicturesPerStep)
         return;
     s_ShownPictures++;
-    if (s_ShownPictures == s_PicturesPerStep || !s_IsMixed)
-        PlayDone();
+    along = (float)s_ShownPictures / s_PicturesPerStep;
+    isTurned = s_PicturesPerStep > 1 && FollowHand(along);
+    if (s_IsMixed && (isTurned || s_ShownPictures < s_PicturesPerStep))
+        PlayBetween(along);
     else
-        PlayBetween((float)s_ShownPictures / s_PicturesPerStep);
+        PlayDone();
     Kernel_CountPicture();
     if (s_Done->shown)
         ShowPicture(s_Done);

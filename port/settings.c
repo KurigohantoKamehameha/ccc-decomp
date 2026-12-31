@@ -100,7 +100,7 @@ static const Setting s_Settings[SETTING_COUNT] = {
     // On no button, because a wrong press would cost the last quick save
     [SETTING_BUTTONS + INPUT_QUICK_SAVE] = {"button quick save", 0, 0, MOST_BUTTON},
     [SETTING_BUTTONS + INPUT_QUICK_LOAD] = {"button quick load", 0, 0, MOST_BUTTON},
-    [SETTING_BUTTONS + INPUT_HIDE] = {"button hide", 0, 0, MOST_BUTTON},
+    [SETTING_BUTTONS + INPUT_HIDE] = {"button hide", 8, 0, MOST_BUTTON},
     [SETTING_BUTTONS + INPUT_PHOTO] = {"button photo", 9, 0, MOST_BUTTON},
 };
 
