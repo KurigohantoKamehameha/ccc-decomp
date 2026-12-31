@@ -12,43 +12,10 @@ This project has two parts:
 
 ## The port
 
-**[Download version 0.1](https://github.com/KurigohantoKamehameha/ccc-decomp/releases)** for Windows and Linux. You need your own copy of the game as a disc image (`.iso`); nothing of the
-game is in the download.
-
-| System | File |
-|---|---|
-| Windows (most computers) | `fate-extra-ccc-windows-x64.zip` |
-| Windows, 32-bit | `fate-extra-ccc-windows-x86.zip` |
-| Linux | `fate-extra-ccc-linux-x64.tar.gz` |
-| Linux, 32-bit | `fate-extra-ccc-linux-x86.tar.gz` |
-
-Unpack the folder and start `ccc.exe`, on Linux `ccc`. It asks for the disc image once and copies what it needs, about 1 GB. Linux needs glibc 2.38
-or newer, such as Ubuntu 24.04. The port can also be [built from source](port/README.md).
-
-This is an early version: automatic tests ran every scene, dungeon and boss, but nobody has played it by hand from start to finish yet. Please keep
-more than one save, and [report what goes wrong](#found-a-bug).
-
-### Found a bug?
-
-Your reports are what makes the port better, and small things count too: a picture out of place, a line that does not fit, a sound that is
-missing. Please [open an issue](https://github.com/KurigohantoKamehameha/ccc-decomp/issues), in English or Japanese, with:
-
-- what you did, what happened, and what you expected
-- the version, from the first line of `READ ME.txt`, and your system and graphics card
-- a screenshot, if it can be seen
-- the file `log.txt` from the folder `save`; on Linux, what the terminal shows
-- the save from just before it, if it happens again from there
-
-AMD graphics cards, the Steam Deck, and the DualSense's vibration and triggers have not been tried on real hardware yet, so reports that they
-work are welcome too. Please never attach the game or parts of it.
+**[Download version 0.1](https://github.com/KurigohantoKamehameha/ccc-decomp/releases)** for Windows and Linux. You need your own disc image (`.iso`) of the game; the program asks for it at the first
+start. This is an early version, so please keep more than one save and [report bugs](#found-a-bug).
 
 ### Picture
-
-- **Any resolution**, 4K included. Everything in 3D is drawn at the resolution of the screen.
-- **60 frames per second**, or the original 30. The speed of the game stays the same; the pictures in between are worked out from its movements.
-- **Vulkan, Direct3D 12 and OpenGL**, and an exact software renderer. The graphics card can be chosen.
-- Optional: smoother edges, sharper textures at a distance, sharper text and 2D pictures, and movies redrawn with Anime4K.
-- **HD texture packs** made for PPSSPP work. They are not part of this project.
 
 The PSP's own resolution on the left, the port on the right:
 
@@ -57,6 +24,12 @@ The PSP's own resolution on the left, the port on the right:
 30 and 60 frames per second:
 
 ![The camera turning at 30 and at 60 frames per second](docs/pictures/smooth-60-fps.webp)
+
+- **Any resolution**, 4K included. Everything in 3D is drawn at the resolution of the screen.
+- **60 frames per second**, or the original 30. The speed of the game stays the same; the pictures in between are worked out from its movements.
+- **Vulkan, Direct3D 12 and OpenGL**, and an exact software renderer. The graphics card can be chosen.
+- Optional: smoother edges, sharper textures at a distance, sharper text and 2D pictures, and movies redrawn with Anime4K.
+- **HD texture packs** made for PPSSPP work. They are not part of this project.
 
 ### Any aspect ratio
 
@@ -216,6 +189,20 @@ The numbers behind both pictures are in [docs/PROGRESS.md](docs/PROGRESS.md).
 | [Platform](docs/PLATFORM.md) | What a native port has to replace |
 | [Port](port/README.md) | The port: how it is built, its layers, and how to add a platform |
 | [Notes](docs/NOTES.md) | Findings, session by session |
+
+## Found a bug?
+
+Your reports are what makes the port better, and small things count too: a picture out of place, a line that does not fit, a sound that is
+missing. Please [open an issue](https://github.com/KurigohantoKamehameha/ccc-decomp/issues), in English or Japanese, with:
+
+- what you did, what happened, and what you expected
+- the version, from the first line of `READ ME.txt`, and your system and graphics card
+- a screenshot, if it can be seen
+- the file `log.txt` from the folder `save`; on Linux, what the terminal shows
+- the save from just before it, if it happens again from there
+
+AMD graphics cards, the Steam Deck, and the DualSense's vibration and triggers have not been tried on real hardware yet, so reports that they
+work are welcome too. Please never attach the game or parts of it.
 
 ## License
 
