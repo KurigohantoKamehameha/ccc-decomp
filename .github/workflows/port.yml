@@ -33,6 +33,25 @@ jobs:
           build/port/linux-x86-test/ccc --frames 1 2>&1 | tee log.txt || true
           grep -q "not installed yet" log.txt
 
+  clang:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install the 32-bit compiler
+        run: sudo dpkg --add-architecture i386 && sudo apt-get update && sudo apt-get install -y ninja-build clang gcc-multilib g++-multilib
+      - name: Build
+        working-directory: port
+        run: cmake --preset linux-x86-clang && cmake --build --preset linux-x86-clang
+      - name: Compare the game's structures with the PSP's
+        working-directory: port
+        run: cmake --build --preset linux-x86-clang -t layout
+      - name: Look for private names that are used twice
+        run: python3 port/tests/names.py build/port/linux-x86-clang
+      - name: Start it without the game's data
+        run: |
+          build/port/linux-x86-clang/ccc --frames 1 2>&1 | tee log.txt || true
+          grep -q "not installed yet" log.txt
+
   windows:
     runs-on: ubuntu-24.04
     env:

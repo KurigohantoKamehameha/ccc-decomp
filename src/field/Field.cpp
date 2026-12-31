@@ -219,12 +219,12 @@ struct FieldPackInit : FieldPack {
     }
 };
 
-inline void *operator new(unsigned int size)
+GLOBAL_INLINE void *operator new(unsigned int size)
 {
     return Mem_New(size);
 }
 
-inline void *operator new[](unsigned int size)
+GLOBAL_INLINE void *operator new[](unsigned int size)
 {
     return Mem_NewArray(size);
 }
@@ -693,7 +693,7 @@ void Field_ReleaseResident(void)
 struct ResidentSoundBank : SoundBankRef {
     ResidentSoundBank() { id = -1; }
 
-    void Load(int);
+    inline void Load(int);
 };
 
 inline void ResidentSoundBank::Load(int bankId)

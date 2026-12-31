@@ -30,7 +30,7 @@ struct Unit;
 struct __attribute__((aligned(16))) Mtx {
     float m[3][4];
     Pos3W pos;
-    void Bn(Unit *u);
+    inline void Bn(Unit *u);
 
     void ReadBonePos(Pos3W *o) const
     {

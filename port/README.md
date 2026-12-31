@@ -42,12 +42,13 @@ Three rules keep it portable:
 
 ## Building
 
-You need CMake 3.20, Ninja, Python 3 and GCC. No file of the game is needed to build it.
+You need CMake 3.20, Ninja, Python 3 and GCC or Clang. No file of the game is needed to build it.
 
 ```
 cd port
 cmake --preset compile-only && cmake --build --preset compile-only    # no 32-bit system libraries needed
 cmake --preset linux-x86-test && cmake --build --preset linux-x86-test  # needs gcc-multilib g++-multilib
+cmake --preset linux-x86-clang && cmake --build --preset linux-x86-clang  # the same with Clang
 cmake --preset linux-x86 && cmake --build --preset linux-x86          # and the 32-bit SDL3
 cmake --preset windows-x86 && cmake --build --preset windows-x86      # needs MinGW-w64 (i686) and SDL3 for MinGW
 ```
@@ -161,9 +162,13 @@ build/port/linux-x86-test/ccc --press 1500:8,1700:2000        # Start at frame 1
 - `python3 port/tools/check_calls.py build/port/linux-x86-test` finds calls that only work with the PSP's argument registers. Run it after
   changing declarations. What it still lists is harmless.
 - `python3 port/tools/check_portable.py build/port/linux-x86-test` compiles the port's own code for 64 bit. It has to report 0 places.
+  With `--game` it counts the places in the game's own code instead, by folder.
+- `python3 port/tests/names.py build/port/linux-x86-clang` finds private classes with the same name but another body, which other compilers than GCC
+  mix up. It has to report 0.
 - `cmake --preset linux-x86-test -DCCC_SANITIZE=ON` builds the port's own code with the compiler's sanitizers, which report every wrong use of memory.
   Start it with `ASAN_OPTIONS=detect_leaks=0`. With `--check 60` it also plays the pictures of the graphics card renderer, at 60 per second, on a
-  stand-in that draws nothing and logs what no real card could do.
+  stand-in that draws nothing and logs what no real card could do. `-DCCC_SANITIZE_GAME=ON` checks the game's own code too: the original
+  sometimes relies on which variables are neighbours on the PSP's stack, and other compilers place them differently.
 - `python3 port/tools/check_returns.py` finds functions that are declared with a struct result in one file and without in another.
 - Neither the build folder nor the program contains data of the game: `generated/data.s` has only names and places.
 
@@ -185,8 +190,8 @@ new platform until something in `psp/` calls them.
 - **Vector unit.** `gen_vfpu.py` translates the instructions in `src/vfpu` to C at build time.
 - **Virtual functions and method pointers.** The game's tables have the layout of the original compiler.
   `include/game/dispatch.h` reads them by hand. New code must use its macros, never a bare `virtual` or `->*`.
-- **Private names.** Many files have their own class or inline helper with the same name. `-fno-weak` keeps them apart; without it the
-  linker keeps one of them and uses it everywhere.
+- **Private names.** Many files have their own class or inline helper with the same name. With GCC `-fno-weak` keeps them apart, with
+  Clang an attribute in `compat/compat.h`; otherwise the linker keeps one of them and uses it everywhere.
 - **Threads.** The PSP has one processor. `psp/kernel.c` lets one thread run at a time, by the PSP's priorities, and switches only
   inside system calls. The game relies on that, so do not call it from threads of the platform.
 - **Memory.** Graphics commands hold 28-bit addresses. The heaps and video memory lie at fixed places below 256 MB.
@@ -199,7 +204,7 @@ new platform until something in `psp/` calls them.
   phones and consoles) need those places changed first.
 - **Little-endian only**, like the game's files. In the port's own code two places still depend on it: `psp/vertex.c`, `raster.c` and
   `ge.c` read numbers straight from game memory, and the data in a save is the game's memory as it is.
-- **GCC only** for now, because of `-fno-weak` and `-fcheck-new`. Clang needs another way to keep private names apart.
+- **GCC or Clang.** Other compilers have no `-fcheck-new` and no way to keep private names apart.
 
 ## Next
 

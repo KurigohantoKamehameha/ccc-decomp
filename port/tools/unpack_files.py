@@ -133,8 +133,9 @@ def unpack_pak(data):
         return {}
     count &= 0x7FFFFFFF
     at, files = (count * 4 + 4 + 15) & ~15, {}
-    for size in struct.unpack_from('<%dI' % count, data, 4):
-        files[data[at:at + 64].split(b'\0')[0].decode('shift_jis', 'replace')] = data[at + 64:at + 64 + size]
+    for index, size in enumerate(struct.unpack_from('<%dI' % count, data, 4)):
+        name = data[at:at + 64].split(b'\0')[0].decode('shift_jis', 'replace')
+        files[name or 'without name %d' % index] = data[at + 64:at + 64 + size]
         at += 64 + size
     return files
 

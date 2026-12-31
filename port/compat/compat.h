@@ -11,6 +11,15 @@
 #define PORT_THREAD_LOCAL __thread
 #endif
 
+// Many files have inline helpers with the same name but another body. For GCC, -fno-weak keeps them apart.
+// A global `new` cannot be private there. It gets another name, so that libraries in C++ keep the usual one.
+#if defined(__clang__) && defined(__cplusplus) && !defined(PORT_OWN_CODE)
+#define GLOBAL_INLINE __inline__
+#define inline inline __attribute__((internal_linkage))
+void *operator new(__SIZE_TYPE__) __asm__("Game_New");
+void *operator new[](__SIZE_TYPE__) __asm__("Game_NewArray");
+#endif
+
 // The game's heaps have to lie where graphics commands can reach them (port/psp/memory.c).
 #define memalign Psp_Memalign
 
@@ -40,6 +49,14 @@ __asm__(".ifndef port_moves\n.set port_moves, 1\n"
         " decl %eax\n jmp 772f\n771: ds idivl \\by\n772:\n.endm\n"
         ".macro divl by:vararg\n cmpl $0, \\by\n jne 771f\n movl %eax, %edx\n movl $-1, %eax\n jmp 772f\n"
         "771: ds divl \\by\n772:\n.endm\n"
+        ".macro idivw by:vararg\n cmpw $0, \\by\n jne 771f\n movw %ax, %dx\n sarw $15, %ax\n andw $2, %ax\n"
+        " decw %ax\n jmp 772f\n771: ds idivw \\by\n772:\n.endm\n"
+        ".macro divw by:vararg\n cmpw $0, \\by\n jne 771f\n movw %ax, %dx\n movw $-1, %ax\n jmp 772f\n"
+        "771: ds divw \\by\n772:\n.endm\n"
+        ".macro divb by:vararg\n cmpb $0, \\by\n jne 771f\n movb %al, %ah\n movb $-1, %al\n jmp 772f\n"
+        "771: ds divb \\by\n772:\n.endm\n"
+        ".macro idivb by:vararg\n cmpb $0, \\by\n jne 771f\n movb %al, %ah\n sarb $7, %al\n andb $2, %al\n"
+        " decb %al\n jmp 772f\n771: ds idivb \\by\n772:\n.endm\n"
         ".endif\n");
 #endif
 

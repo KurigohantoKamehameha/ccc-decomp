@@ -942,7 +942,7 @@ struct DrawEntrySurface {
     };
 
     int layer, priority, image, f30, flags;
-    void Show();
+    inline void Show();
 
     void SetCol(LayoutColor k) { col = k.word; }
 

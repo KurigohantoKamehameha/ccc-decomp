@@ -76,15 +76,15 @@ struct MaterialAnim;
 
 struct Dir {
     int v[8];
-    Dir();
-    ~Dir();
+    inline Dir();
+    inline ~Dir();
 };
 
 struct Entry {
     int a;
     char name[0x7C];
-    Entry();
-    ~Entry();
+    inline Entry();
+    inline ~Entry();
 };
 
 inline Dir::Dir()

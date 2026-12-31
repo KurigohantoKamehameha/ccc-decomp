@@ -26,16 +26,16 @@ The 64-bit step stays late in the order, but nothing new may make it harder. For
 - **Processor:** no assembly and nothing that only x86 has. Faster versions for one processor are extra and optional, with the plain C one
   always there. Never rely on `char` being signed, on reading unaligned numbers, or on the size of `long`.
 - **Same results everywhere:** no `-ffast-math`, and the game's own random numbers and vector code.
-- **Compilers:** GCC today; Clang has to work for Macs, phones and newer consoles.
+- **Compilers:** GCC and Clang, which Macs, phones and newer consoles use. Both are tested with every change.
 - **Everything optional can be missing:** FFmpeg, online achievements, vibration, keyboard, mouse, a second monitor, a graphics card.
 
 Still to do:
 
-- [ ] Clang: another way than `-fno-weak` to keep private names with the same name apart, for example by giving each file its own names
+- [x] Clang: builds the whole game and draws the same pictures. An attribute keeps private helpers with the same name apart.
 - [x] A test that compares the sizes and places of the game's structures with the PSP's (`-t layout`). 32-bit PCs need `-malign-double` for
       them, and ARM processors need `-fsigned-char`. On a 64-bit system it names every structure that has to change: half of them.
 - [ ] Files of the game that hold 4-byte pointers: change them while loading, in one place
-- [ ] Pointers kept in `int` in `src/`, folder by folder, with a type of their own instead of many small exceptions
+- [ ] Pointers kept in `int` in `src/` (about 2,600 lines in 380 files; `check_portable.py --game` counts them), folder by folder, with a type of their own instead of many small exceptions
 - [ ] Renderer behind a small interface, with a simple one for old graphics chips and today's software renderer always as a fallback.
       Shaders in one source for all.
 - [ ] Budgets for memory and processor time, measured now and then, for small machines; settings for texture size and effects to reach them

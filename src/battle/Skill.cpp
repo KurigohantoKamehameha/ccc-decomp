@@ -122,7 +122,7 @@ struct Hit {
 
     void Set(SkillParams *r, int) { reduction = RF14(r) ? 2 : 0; }
 
-    void Fill(SkillParams *r);
+    inline void Fill(SkillParams *r);
 
     Hit()
     {

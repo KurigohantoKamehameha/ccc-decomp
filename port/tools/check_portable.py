@@ -1,8 +1,9 @@
 """Compiles the port's own code for a 64-bit machine, without linking, and lists what would not survive it.
 
-usage: python3 port/tools/check_portable.py BUILD_FOLDER [--bytes]
+usage: python3 port/tools/check_portable.py BUILD_FOLDER [--bytes] [--game]
 
 --bytes also lists the places that read numbers straight from memory, which depend on the byte order.
+--game counts the places in the game's own code instead, by folder.
 """
 
 import collections
@@ -11,6 +12,7 @@ import re
 import shlex
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 PORT = Path(__file__).resolve().parent.parent
@@ -19,12 +21,15 @@ WITH_VALUE = {"-o", "-MF", "-MT"}
 WITHOUT = {"-MD", "-m32", "-c"}
 
 
-def commands(build):
+GAME = PORT.parent / "src"
+
+
+def commands(build, folder=PORT):
     out = subprocess.run(["ninja", "-C", str(build), "-t", "compdb"], capture_output=True, text=True, check=True).stdout
     seen = set()
     for entry in json.loads(out):
         path = Path(entry["file"]).resolve()
-        if path.suffix in (".c", ".cpp") and PORT in path.parents and PORT / "tests" not in path.parents and " -c " in entry["command"] and path not in seen:
+        if path.suffix in (".c", ".cpp") and folder in path.parents and PORT / "tests" not in path.parents and " -c " in entry["command"] and path not in seen:
             seen.add(path)
             yield path, entry["directory"], shlex.split(entry["command"])
 
@@ -41,9 +46,28 @@ def check(path, folder, command, flags):
     return re.findall(r"^(\S+?):(\d+):\d+: (?:fatal )?(?:error|warning): (.*)$", run.stderr, re.M)
 
 
+def count_game(build):
+    jobs = list(commands(build, GAME))
+    places = set()
+    # The build hides all warnings of this code.
+    flags = FLAGS + ["-Wno-overflow"]
+    with ThreadPoolExecutor() as pool:
+        for job, result in zip(jobs, pool.map(lambda j: check(j[0], j[1], [w for w in j[2] if w != "-w"], flags), jobs)):
+            for file, line, text in result:
+                name = Path(job[1], file).resolve()
+                if GAME in name.parents and re.search("integer|precision", text):
+                    places.add((name, line))
+    folders = collections.Counter(name.relative_to(GAME).parts[0] for name, _ in places)
+    for folder, count in folders.most_common():
+        print(f"{count:5} {folder}")
+    print(f"{len(places)} lines in {len({name for name, _ in places})} of {len(jobs)} files keep pointers in 32-bit numbers")
+
+
 def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
+    if "--game" in sys.argv:
+        return count_game(Path(sys.argv[1]))
     flags = FLAGS + (["-Wcast-align=strict"] if "--bytes" in sys.argv else [])
     found = collections.OrderedDict()
     count = 0

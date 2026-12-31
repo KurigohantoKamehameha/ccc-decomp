@@ -202,7 +202,12 @@ float *Mat4_TransformDir(float *out, const float *in, const float *matrix)
 
 Mat4 *Mat4_FromAxisAngle(Mat4 *out, const void *unused, Vec4 *result, float angle)
 {
+#ifdef CCC_PORT
+    // Callers pass three numbers. A large one behind them would make the axis vanish.
+    struct Vec4 axis = {result->x, result->y, result->z, 0.0f};
+#else
     struct Vec4 axis = *result;
+#endif
     struct Vec4 unitAxis, quat;
     struct Mat4 matrix;
     Vfpu_Vec4Normalize(&unitAxis, &axis);

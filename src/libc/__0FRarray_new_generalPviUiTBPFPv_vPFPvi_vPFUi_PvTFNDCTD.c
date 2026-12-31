@@ -46,7 +46,11 @@ char *__0FRarray_new_generalPviUiTBPFPv_vPFPvi_vPFUi_PvTFNDCTD(char *array, int 
     if (array == 0 || placed) {
         int size = count * width;
         // Never set in the original either, which always runs as if it were 0.
+#ifdef CCC_PORT
+        int failed = 0;
+#else
         int failed;
+#endif
 
         if (array == 0) {
             char *block = reserve(prefix + size, create, prefix);

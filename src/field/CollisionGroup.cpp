@@ -25,7 +25,7 @@ void CollisionGroup_Clear(CollisionGroup *group)
     }
 }
 
-inline void *operator new(unsigned int size)
+GLOBAL_INLINE void *operator new(unsigned int size)
 {
     return Mem_New(size);
 }

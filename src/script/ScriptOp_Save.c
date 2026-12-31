@@ -144,7 +144,12 @@ FORCE_INLINE void TestVarUpTo(Script *script)
 int *ScriptOp_Save(Script *script)
 {
     int *a;
+#ifdef CCC_PORT
+    int none = 0;
+    int *b = &none;
+#else
     int *b;
+#endif
     switch ((script->pc[0] >> 8) & 0xFF) {
     case 0:
         Event_SetActive(1);

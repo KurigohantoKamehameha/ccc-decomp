@@ -87,7 +87,7 @@ struct Unit {
     char pad1148[0x108];
     int damageTotal;
     int hitFlags;
-    void Clear(int i, int j);
+    inline void Clear(int i, int j);
 
     void AddDamage(const int &v)
     {

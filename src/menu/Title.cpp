@@ -635,7 +635,7 @@ template <class T> struct R {
 
 struct P2 {
     int x;
-    static void operator delete(void *p);
+    static inline void operator delete(void *p);
 };
 
 inline void P2::operator delete(void *p)

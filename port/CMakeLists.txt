@@ -5,6 +5,7 @@ get_filename_component(CCC_ROOT ${CMAKE_CURRENT_SOURCE_DIR}/.. ABSOLUTE)
 set(CCC_PLATFORM null CACHE STRING "Folder in port/platform to build with")
 option(CCC_LINK "Link the program (off: only compile, which needs no 32-bit system libraries)" ON)
 option(CCC_SANITIZE "Build the port's own code with the address and undefined behaviour sanitizers" OFF)
+option(CCC_SANITIZE_GAME "With CCC_SANITIZE: look for memory errors in the game's code too" OFF)
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 
 if(NOT CMAKE_SIZEOF_VOID_P EQUAL 4)
@@ -59,19 +60,29 @@ add_library(ccc_game OBJECT ${GAME_SOURCES} ${GEN}/data.s ${GEN}/pointed_functio
     compat/name_typing.cpp compat/pc_settings.cpp compat/backlog_voice.cpp compat/free_camera.cpp compat/gamepad_light.cpp compat/photo_mode.cpp compat/quick_save.cpp compat/reading.cpp compat/subtitles.cpp compat/vector.cpp compat/vibration.cpp
     compat/wide.cpp)
 target_include_directories(ccc_game PRIVATE ${CCC_ROOT}/include compat)
+file(GLOB OWN_SOURCES compat/*.cpp)
+set_source_files_properties(${OWN_SOURCES} PROPERTIES COMPILE_DEFINITIONS PORT_OWN_CODE)
 set_target_properties(ccc_game PROPERTIES C_STANDARD 11 CXX_STANDARD 98 CXX_EXTENSIONS ON C_EXTENSIONS ON
     POSITION_INDEPENDENT_CODE OFF)
 target_compile_options(ccc_game PRIVATE
     $<$<COMPILE_LANGUAGE:C,CXX>:-include ${CMAKE_CURRENT_SOURCE_DIR}/compat/compat.h>
     # The original compilers accepted all of this. Overlapping views of one object and padding are part of the code.
     $<$<COMPILE_LANGUAGE:C,CXX>:-fpermissive -w -fno-strict-aliasing -fwrapv -fno-pic -ffp-contract=off>
-    $<$<COMPILE_LANGUAGE:C,CXX>:-fno-delete-null-pointer-checks -fno-aggressive-loop-optimizations -fno-builtin -fsigned-char -fno-stack-protector>
+    $<$<COMPILE_LANG_AND_ID:C,GNU>:-fno-aggressive-loop-optimizations>
+    $<$<COMPILE_LANG_AND_ID:CXX,GNU>:-fno-aggressive-loop-optimizations>
+    $<$<COMPILE_LANGUAGE:C,CXX>:-fno-delete-null-pointer-checks -fno-builtin -fsigned-char -fno-stack-protector>
+    # Calculating with four numbers at once needs aligned addresses, which the game does not always have (compat.h).
+    $<$<COMPILE_LANGUAGE:C,CXX>:-fno-tree-vectorize -fno-tree-slp-vectorize>
     # Variables a C file defines without a value share their storage with the game data.
     $<$<COMPILE_LANGUAGE:C>:-fcommon>
     # `new` may return null in this game, and the code after it expects that.
     $<$<COMPILE_LANGUAGE:CXX>:-fcheck-new>
     # Files have private classes and inline helpers with the same name. Without this the linker would keep only one of them.
-    $<$<COMPILE_LANGUAGE:CXX>:-fno-weak>
+    # Clang has no such option: compat.h makes helpers private, and tests/names.py looks for classes.
+    $<$<COMPILE_LANG_AND_ID:CXX,GNU>:-fno-weak>
+    # What Clang calls an error and the original compilers accepted. The Microsoft mode allows functions as `void *`.
+    $<$<COMPILE_LANG_AND_ID:C,Clang,AppleClang>:-Wno-int-conversion -Wno-implicit-function-declaration -Wno-return-mismatch -Wno-parentheses>
+    $<$<COMPILE_LANG_AND_ID:CXX,Clang,AppleClang>:-fms-compatibility -fgnuc-version=4.2.1 -Wno-address-of-temporary -Wno-parentheses>
     $<$<COMPILE_LANGUAGE:CXX>:-fno-exceptions -fno-rtti -fno-threadsafe-statics>)
 
 # Compares the sizes of the game's structures and the places of their members with the PSP's (cmake --build ... -t layout).
@@ -121,6 +132,10 @@ if(CCC_LINK)
         target_sources(ccc_psp PRIVATE codec/picture_basis.cpp)
         set_source_files_properties(codec/picture_basis.cpp PROPERTIES COMPILE_OPTIONS "-std=c++17;-w;-fno-exceptions;-fno-rtti"
             INCLUDE_DIRECTORIES ${BASIS_DIR}/include)
+        # Tables of the C++ library with these numbers do not fit together with -malign-double.
+        if(CMAKE_CXX_COMPILER_ID MATCHES Clang AND CMAKE_SIZEOF_VOID_P EQUAL 4)
+            set_property(SOURCE codec/picture_basis.cpp APPEND PROPERTY COMPILE_OPTIONS -mlong-double-64)
+        endif()
         list(APPEND CODEC_LIBRARIES ${BASIS_LIBRARY})
     else()
         message(STATUS "No decoder in BASIS_DIR: no texture packs")
@@ -130,6 +145,11 @@ if(CCC_LINK)
     if(CCC_SANITIZE)
         target_compile_options(ccc_psp PRIVATE -fsanitize=address,undefined -fsanitize-recover=address -fno-omit-frame-pointer -O1)
         add_link_options(-fsanitize=address,undefined)
+        if(CCC_SANITIZE_GAME)
+            target_compile_options(ccc_game PRIVATE $<$<COMPILE_LANGUAGE:C,CXX>:-fsanitize=address -fsanitize-recover=address -fno-omit-frame-pointer>)
+            # The checks make the program so large that it would reach the game's memory.
+            add_link_options(-Wl,-Ttext-segment=0x05000000)
+        endif()
     endif()
     add_library(ccc_platform OBJECT)
     add_subdirectory(platform/${CCC_PLATFORM})

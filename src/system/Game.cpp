@@ -268,7 +268,7 @@ struct S4 {
     S4() { GameCamera_Ctor((GameCamera *)this); }
 };
 
-inline void *operator new(unsigned int size)
+GLOBAL_INLINE void *operator new(unsigned int size)
 {
     return Mem_New(size);
 }

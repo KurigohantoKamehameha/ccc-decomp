@@ -797,7 +797,7 @@ void Shop_DrawItemConfirm(Shop *shop)
     ShopParams request = shop->params;
     ItemParam *entry = 0;
     int count = 0;
-    Item_FindOwned(request.itemCategory, request.itemId, &entry, &count);
+    Item_FindOwned(request.itemCategory, request.itemId, (const ItemParam **)&entry, &count);
     if (entry) {
         int total = 0;
         int balance = 0;
@@ -820,7 +820,7 @@ void Shop_DrawEquipConfirm(Shop *shop)
     ShopParams request = shop->params;
     EquipParam *entry = 0;
     int count = 0;
-    Equip_FindOwned(request.itemCategory, request.itemId, &entry, &count);
+    Equip_FindOwned(request.itemCategory, request.itemId, (const EquipParam **)&entry, &count);
     if (entry) {
         if (Equip_IsEquipped((EquipEntry *)entry) && request.selling == 1)
             --count;
@@ -877,7 +877,7 @@ void Shop_DrawOwnedCount(Shop *shop)
                 id = item->category;
                 kind = item->id;
             }
-            Item_FindOwned(id, kind, &item, &number);
+            Item_FindOwned(id, kind, (const ItemParam **)&item, &number);
         } else if (b) {
             ItemParam *item = (ItemParam *)Shop_GetEquipAt(shop, idx);
             int id = -1, kind = -1;
@@ -890,7 +890,7 @@ void Shop_DrawOwnedCount(Shop *shop)
     } else if (params->selling == 1) {
         if (isState) {
             ItemParam *item = 0;
-            Item_GetOwned(idx, &item, &number);
+            Item_GetOwned(idx, (const ItemParam **)&item, &number);
         } else if (b) {
             ItemParam *item = 0;
             Equip_GetOwned(idx, (const EquipParam **)&item, (int)&number);
@@ -1395,7 +1395,7 @@ static inline void MoveItemCursor(Shop *shop, ShopParams &params, int count, int
 
 static inline void ChooseItemToSell(Shop *shop, ShopParams &params, ItemParam *&item, int &count)
 {
-    if (Item_GetOwned(params.scroll + params.row, &item, &count)) {
+    if (Item_GetOwned(params.scroll + params.row, (const ItemParam **)&item, &count)) {
         if (Shop_CanSellItem(item) == 1) {
             params.itemCategory = item->category;
             params.itemId = item->id;
@@ -1462,7 +1462,7 @@ FORCE_INLINE void ConfirmItemSale(Shop *shop)
     ShopParams *shopParams = &shop->params;
     ItemParam *item = 0;
     int owned = 0;
-    Item_FindOwned(shopParams->itemCategory, shopParams->itemId, &item, &owned);
+    Item_FindOwned(shopParams->itemCategory, shopParams->itemId, (const ItemParam **)&item, &owned);
     bool done = false;
     bool cancel = false;
     if (MenuInput_IsCirclePressed(3)) {
@@ -1529,7 +1529,7 @@ void Shop_UpdateItemList(Shop *shop)
                 } else if (Shop_CanBuyItem(entry, params.quantity, 0) == 1) {
                     ItemParam *item = 0;
                     int count = 0;
-                    Item_FindOwned(entry->category, entry->id, &item, &count);
+                    Item_FindOwned(entry->category, entry->id, (const ItemParam **)&item, &count);
                     if (count < 99) {
                         params.itemCategory = entry->category;
                         params.itemId = entry->id;
@@ -1643,7 +1643,7 @@ void Shop_UpdateItemList(Shop *shop)
         ShopParams *shopParams = &shop->params;
         ItemParam *item = 0;
         int count = 0;
-        Item_FindOwned(shopParams->itemCategory, shopParams->itemId, &item, &count);
+        Item_FindOwned(shopParams->itemCategory, shopParams->itemId, (const ItemParam **)&item, &count);
         bool done = false;
         bool cancel = false;
         if (MenuInput_IsCirclePressed(-1)) {
@@ -1735,7 +1735,7 @@ FORCE_INLINE void HandleEquipSlotInput(Shop *shop)
         int sel = shopParams->equipSlot;
         EquipParam *item = 0;
         int n = 0;
-        Equip_FindOwned(shopParams->itemCategory, shopParams->itemId, &item, &n);
+        Equip_FindOwned(shopParams->itemCategory, shopParams->itemId, (const EquipParam **)&item, &n);
         int se = 0x18;
         if (item) {
             if (sel == 0) {
@@ -1830,7 +1830,7 @@ FORCE_INLINE void OpenEquipSlots(Shop *shop)
 
 static inline void ChooseEquipToSell(Shop *shop, ShopParams &params, EquipParam *&equip, int &count)
 {
-    if (Equip_GetOwned(params.scroll + params.row, &equip, (int)&count)) {
+    if (Equip_GetOwned(params.scroll + params.row, (const EquipParam **)&equip, (int)&count)) {
         if (Shop_CanSellEquip(equip)) {
             params.itemCategory = equip->category;
             params.itemId = equip->id;
@@ -1918,7 +1918,7 @@ void Shop_UpdateEquipList(Shop *shop)
                 if (Shop_CanBuyEquip(entry, params.quantity, 0) == 1) {
                     EquipParam *item = 0;
                     int count = 0;
-                    Equip_FindOwned(entry->category, entry->id, &item, &count);
+                    Equip_FindOwned(entry->category, entry->id, (const EquipParam **)&item, &count);
                     if (count < 99) {
                         params.itemCategory = entry->category;
                         params.itemId = entry->id;
@@ -2018,7 +2018,7 @@ void Shop_UpdateEquipList(Shop *shop)
         ShopParams params = shop->params;
         EquipParam *item = 0;
         int count = 0;
-        Equip_FindOwned(params.itemCategory, params.itemId, &item, &count);
+        Equip_FindOwned(params.itemCategory, params.itemId, (const EquipParam **)&item, &count);
         bool done = false;
         bool cancel = false;
         if (item) {
@@ -2061,7 +2061,7 @@ void Shop_UpdateEquipList(Shop *shop)
         EquipParam *item = 0;
         ShopParams *shopParams = &shop->params;
         int count = 0;
-        Equip_FindOwned(shopParams->itemCategory, shopParams->itemId, &item, &count);
+        Equip_FindOwned(shopParams->itemCategory, shopParams->itemId, (const EquipParam **)&item, &count);
         if (Equip_IsEquipped((EquipEntry *)item))
             count--;
         bool done = false;
@@ -2461,7 +2461,7 @@ void Shop_DrawItemList(Shop *shop)
             for (int i = 0; i < count; i++) {
                 ItemParam *item = 0;
                 int quantity = 0;
-                if (Item_GetOwned(shopParams->scroll + i, &item, &quantity)) {
+                if (Item_GetOwned(shopParams->scroll + i, (const ItemParam **)&item, &quantity)) {
                     Pos2W textPos;
                     Pos2W size;
                     Pos2W namePos(0.0f, 0.0f);
@@ -2624,7 +2624,7 @@ void Shop_DrawEquipList(Shop *shop)
             for (int i = 0; i < count; i++) {
                 EquipParam *equip = 0;
                 int quantity = 0;
-                if (Equip_GetOwned(shopParams->scroll + i, &equip, (int)&quantity)) {
+                if (Equip_GetOwned(shopParams->scroll + i, (const EquipParam **)&equip, (int)&quantity)) {
                     Pos2W textPos;
                     Pos2W size;
                     Pos2W namePos(0.0f, 0.0f);
@@ -2911,7 +2911,7 @@ static inline void DrawSelectedEquip(Shop *shop, ShopParams *sel)
 {
     EquipParam *equipParam = 0;
     int qty2 = 0;
-    if (Equip_FindOwned(sel->itemCategory, sel->itemId, &equipParam, &qty2)) {
+    if (Equip_FindOwned(sel->itemCategory, sel->itemId, (const EquipParam **)&equipParam, &qty2)) {
         VN u(-8.0f, 0.0f);
         Layout_DrawTextNamed(&shop->listLayout, g_ShopEquipSlotsFont00Part, &g_LayoutTextScale, equipParam->name,
             (const Vec2 *)&u, 0, 3, -1, 0);
@@ -2994,7 +2994,7 @@ void Shop_DrawEquipSlots(Shop *shop)
     LayoutColor newMpColor = Layout_GetPartColorNamed(&shop->listLayout, g_ShopSharNo0601Part);
     EquipParam *equipParam = 0;
     int quantity = 0;
-    Equip_FindOwned(params->itemCategory, params->itemId, &equipParam, &quantity);
+    Equip_FindOwned(params->itemCategory, params->itemId, (const EquipParam **)&equipParam, &quantity);
     if (equipParam) {
         int newMp;
         if (params->equipSlot == 0)
@@ -3108,7 +3108,7 @@ unsigned char Shop_CanSellEquip(EquipParam *equip)
     if (Equip_IsEquipped((EquipEntry *)equip) == 1) {
         const EquipParam *owned = 0;
         int count = 0;
-        Equip_FindOwned(equip->category, equip->id, &owned, &count);
+        Equip_FindOwned(equip->category, equip->id, (const EquipParam **)&owned, &count);
         return count > 1;
     }
     return equip->sellPrice > 0;

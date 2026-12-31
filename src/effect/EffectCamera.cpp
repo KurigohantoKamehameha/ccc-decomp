@@ -142,9 +142,21 @@ Vec3 *EffectCamera_ProjectPoint(Vec3 *out, Vec3 *in)
 {
     Mat4 proj;
     Mat4 cam;
+#ifdef CCC_PORT
+    // The position is the last row of the matrix. The original relies on the two being neighbours.
+    struct {
+        M3 view;
+        Vec4A viewPos;
+    } whole;
+
+    M3 &view = whole.view;
+    Vec4A &viewPos = whole.viewPos;
+    Vfpu_Mat4Identity((Mat4 *)&view);
+#else
     M3 view;
     Vfpu_Mat4Identity((Mat4 *)&view);
     Vec4A viewPos;
+#endif
     viewPos.x = in->x;
     viewPos.y = in->y;
     viewPos.z = in->z;

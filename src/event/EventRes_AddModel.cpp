@@ -2,7 +2,7 @@
 #include "game/event_model_funcs.h"
 #include "game/mem_funcs.h"
 
-inline void *operator new(unsigned int size)
+GLOBAL_INLINE void *operator new(unsigned int size)
 {
     return Mem_New(size);
 }

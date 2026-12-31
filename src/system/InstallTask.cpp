@@ -11,7 +11,7 @@ extern "C" {
 unsigned int *Install_Init(unsigned int *param_1, unsigned char *param_2, int param_3);
 }
 
-inline void *operator new(unsigned int size)
+GLOBAL_INLINE void *operator new(unsigned int size)
 {
     return Mem_New(size);
 }

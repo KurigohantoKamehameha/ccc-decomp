@@ -178,8 +178,14 @@ char *FieldModel_New(char *name, int instanceCount, short loadFlags, unsigned in
     fieldModel->flags = 0;
     fieldModel->modelCount = instanceCount;
     if (loadFlags) {
+#ifdef CCC_PORT
+        // The longest names need 34 characters. On the PSP the end lands where it does no harm.
+        char base[64];
+        char path[64];
+#else
         char base[32];
         char path[32];
+#endif
         Path_StripExt(name, base);
         if (loadFlags & FIELD_MODEL_LOAD_UV_ANIM) {
             sprintf(path, "%s.Imta", base);

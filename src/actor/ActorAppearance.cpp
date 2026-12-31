@@ -68,7 +68,7 @@ extern const char s_L_hand_pShape[UNSIZED], s_R_hand_pShape[UNSIZED], s_L_hand_g
     s_R_hand_bShape[UNSIZED], s_cheekShape[UNSIZED], s_glassShape[UNSIZED], s_eye[UNSIZED], s_ankle[UNSIZED];
 }
 
-inline void *operator new(unsigned int size)
+GLOBAL_INLINE void *operator new(unsigned int size)
 {
     return Mem_New(size);
 }
@@ -1243,7 +1243,11 @@ void Actor_DrawShadow(Actor *actor)
         ((self->model.color & 0xFF) + (self->model.color >> 8 & 0xFF) + (self->model.color >> 16 & 0xFF)) / 450.0f;
     if (v > 1.0f)
         v = 1.0f;
+#ifdef CCC_PORT
+    float alpha = 1.0f;
+#else
     float alpha;
+#endif
     int *light = (int *)BgField_GetLight();
     if (light)
         alpha = (unsigned int)(light[12] >> 24 & 0xFF) / 255.0f;

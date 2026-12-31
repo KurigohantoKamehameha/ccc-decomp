@@ -252,7 +252,7 @@ void BattleUnit_SetServant(BattleUnit *unit, int index)
         unit->servant = battle->unitArray.At(index);
 }
 
-inline void *operator new(unsigned int size)
+GLOBAL_INLINE void *operator new(unsigned int size)
 {
     return Mem_New(size);
 }
@@ -283,8 +283,8 @@ int BattleUnit_LoadPropPair(BattleUnit *unit, int modelFile, int motionFile)
 struct Data {
     char bytes[16];
 
-    Data();
-    static void *operator new(unsigned int size) throw();
+    inline Data();
+    static inline void *operator new(unsigned int size) throw();
 };
 
 inline void *Data::operator new(unsigned int size) throw()

@@ -787,7 +787,7 @@ void Event_AddHiddenActor(Event *event, Actor *actor)
     event->hiddenActorCount++;
 }
 
-inline void *operator new(unsigned int size)
+GLOBAL_INLINE void *operator new(unsigned int size)
 {
     return Mem_New(size);
 }

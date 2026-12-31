@@ -41,7 +41,7 @@ struct Osc {
         return o->v;
     }
 
-    int Val(int up, float lo, float hi) const;
+    inline int Val(int up, float lo, float hi) const;
 };
 
 struct S {

@@ -67,6 +67,10 @@ TexRef *TexBank_GetImage(int handle)
     entry = TexBank_Get(id);
     if (!entry)
         return 0;
+#ifdef CCC_PORT
+    if (!entry->textures)
+        return 0;
+#endif
     if (index >= entry->count && id != 0 && id != 1)
         return 0;
     if (id != 0 && id != 1 && ((int)((TexRef *)entry->textures)[index].texture) == 0)

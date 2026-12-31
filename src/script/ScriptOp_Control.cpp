@@ -20,7 +20,7 @@ struct ScriptTaskView : ScriptTask {
     ORIGINAL_CTOR(ScriptTaskView, (), (void *), (self), ScriptTask_Init);
 };
 
-inline void *operator new(unsigned int size)
+GLOBAL_INLINE void *operator new(unsigned int size)
 {
     return Mem_New(size);
 }
