@@ -173,6 +173,24 @@ int Platform_WantsPause(void)
     return 0;
 }
 
+static int s_CaptureFrame;
+
+void Platform_StartCapture(PlatformDevice device)
+{
+    (void)device;
+    s_CaptureFrame = s_Frame;
+}
+
+int Platform_GetCaptured(void)
+{
+    return s_Frame > s_CaptureFrame + 60 ? 8 : 0;
+}
+
+void Platform_GetInputName(PlatformDevice device, int code, char *name, int size)
+{
+    snprintf(name, size, "%s %d", device == PLATFORM_DEVICE_KEYBOARD ? "Key" : "Button", code);
+}
+
 // Made-up machines are as good as any for looking at the menu.
 int Platform_GetChoice(int setting, int index, int *value, char *name, int size)
 {

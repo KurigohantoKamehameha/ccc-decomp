@@ -9,6 +9,8 @@
 #define FILE_NAME "settings.ini"
 #define NEW_FILE_NAME "settings.new"
 #define MAX_FILE 8192
+#define MOST_KEY 511
+#define MOST_BUTTON 127
 
 typedef struct Setting {
     const char *name;
@@ -36,6 +38,37 @@ static const Setting s_Settings[SETTING_COUNT] = {
     [SETTING_DEAD_ZONE] = {"dead zone", 10, 0, 50},
     [SETTING_SWAPS_CONFIRM] = {"swaps confirm", 0, 0, 1},
     [SETTING_WAITS_BEHIND] = {"waits in background", 0, 0, 1},
+    [SETTING_KEYS + INPUT_UP] = {"key up", 82, 0, MOST_KEY},
+    [SETTING_KEYS + INPUT_DOWN] = {"key down", 81, 0, MOST_KEY},
+    [SETTING_KEYS + INPUT_LEFT] = {"key left", 80, 0, MOST_KEY},
+    [SETTING_KEYS + INPUT_RIGHT] = {"key right", 79, 0, MOST_KEY},
+    [SETTING_KEYS + INPUT_CIRCLE] = {"key circle", 15, 0, MOST_KEY},
+    [SETTING_KEYS + INPUT_CROSS] = {"key cross", 14, 0, MOST_KEY},
+    [SETTING_KEYS + INPUT_SQUARE] = {"key square", 13, 0, MOST_KEY},
+    [SETTING_KEYS + INPUT_TRIANGLE] = {"key triangle", 12, 0, MOST_KEY},
+    [SETTING_KEYS + INPUT_L] = {"key l", 20, 0, MOST_KEY},
+    [SETTING_KEYS + INPUT_R] = {"key r", 8, 0, MOST_KEY},
+    [SETTING_KEYS + INPUT_START] = {"key start", 40, 0, MOST_KEY},
+    [SETTING_KEYS + INPUT_SELECT] = {"key select", 42, 0, MOST_KEY},
+    [SETTING_KEYS + INPUT_FAST] = {"key fast", 224, 0, MOST_KEY},
+    [SETTING_KEYS + INPUT_STICK_UP] = {"key stick up", 26, 0, MOST_KEY},
+    [SETTING_KEYS + INPUT_STICK_DOWN] = {"key stick down", 22, 0, MOST_KEY},
+    [SETTING_KEYS + INPUT_STICK_LEFT] = {"key stick left", 4, 0, MOST_KEY},
+    [SETTING_KEYS + INPUT_STICK_RIGHT] = {"key stick right", 7, 0, MOST_KEY},
+    // One more than the numbers of SDL, whose list has the four buttons, then back, guide, start and so on
+    [SETTING_BUTTONS + INPUT_UP] = {"button up", 12, 0, MOST_BUTTON},
+    [SETTING_BUTTONS + INPUT_DOWN] = {"button down", 13, 0, MOST_BUTTON},
+    [SETTING_BUTTONS + INPUT_LEFT] = {"button left", 14, 0, MOST_BUTTON},
+    [SETTING_BUTTONS + INPUT_RIGHT] = {"button right", 15, 0, MOST_BUTTON},
+    [SETTING_BUTTONS + INPUT_CIRCLE] = {"button circle", 2, 0, MOST_BUTTON},
+    [SETTING_BUTTONS + INPUT_CROSS] = {"button cross", 1, 0, MOST_BUTTON},
+    [SETTING_BUTTONS + INPUT_SQUARE] = {"button square", 3, 0, MOST_BUTTON},
+    [SETTING_BUTTONS + INPUT_TRIANGLE] = {"button triangle", 4, 0, MOST_BUTTON},
+    [SETTING_BUTTONS + INPUT_L] = {"button l", 10, 0, MOST_BUTTON},
+    [SETTING_BUTTONS + INPUT_R] = {"button r", 11, 0, MOST_BUTTON},
+    [SETTING_BUTTONS + INPUT_START] = {"button start", 7, 0, MOST_BUTTON},
+    [SETTING_BUTTONS + INPUT_SELECT] = {"button select", 5, 0, MOST_BUTTON},
+    [SETTING_BUTTONS + INPUT_FAST] = {"button fast", 102, 0, MOST_BUTTON},
 };
 
 typedef struct Value {

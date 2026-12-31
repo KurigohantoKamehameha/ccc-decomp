@@ -7,6 +7,29 @@
 extern "C" {
 #endif
 
+// What a key or a button of the gamepad can do.
+typedef enum InputAction {
+    INPUT_UP,
+    INPUT_DOWN,
+    INPUT_LEFT,
+    INPUT_RIGHT,
+    INPUT_CIRCLE,
+    INPUT_CROSS,
+    INPUT_SQUARE,
+    INPUT_TRIANGLE,
+    INPUT_L,
+    INPUT_R,
+    INPUT_START,
+    INPUT_SELECT,
+    INPUT_FAST,
+    INPUT_BUTTON_COUNT,
+    INPUT_STICK_UP = INPUT_BUTTON_COUNT,
+    INPUT_STICK_DOWN,
+    INPUT_STICK_LEFT,
+    INPUT_STICK_RIGHT,
+    INPUT_COUNT
+} InputAction;
+
 typedef enum SettingId {
     SETTING_WINDOW,
     SETTING_MONITOR,
@@ -24,7 +47,11 @@ typedef enum SettingId {
     SETTING_DEAD_ZONE,
     SETTING_SWAPS_CONFIRM,
     SETTING_WAITS_BEHIND,
-    SETTING_COUNT
+    // One for each InputAction: the number of the key on every keyboard for USB, and the platform's number of the button.
+    // 0 is for none.
+    SETTING_KEYS,
+    SETTING_BUTTONS = SETTING_KEYS + INPUT_COUNT,
+    SETTING_COUNT = SETTING_BUTTONS + INPUT_BUTTON_COUNT
 } SettingId;
 
 typedef enum WindowKind {

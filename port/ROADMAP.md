@@ -137,15 +137,15 @@ from one frame to the next. The port must not guess: the game's own code says wh
 An entry "PC Settings" in the game's own Options menu, drawn by the game itself, so that it looks as if the original developers had made it.
 
 - [x] It opens a list of categories: Display, Graphics, Performance, Audio, Controls, Buttons and keys, System. Each opens its own page.
-      Buttons and keys is still missing. It stands in the row about copying data to the memory stick, which has no use here.
+      It stands in the row about copying data to the memory stick, which has no use here.
 - [x] It reuses the game's menu pages, fonts, cursor, animations, sounds and button prompts.
-- [ ] Kinds of entries: on/off, choices, sliders, section headers, greyed-out options, long scrolling lists, reset to default, and
+- [x] Kinds of entries: on/off, choices, sliders, section headers, greyed-out options, long scrolling lists, reset to default, and
       changing buttons and keys.
 - [ ] It works with controller, keyboard and mouse. Left click confirms, right click goes back, and the prompts on the screen match the
       device in use.
 
 Done so far: window, monitor, resolution, VSync; renderer, power-saving card, 3D resolution, texture pack; frame rate; volume, mute in the
-background; swapped confirm, vibration, dead zone; pause in the background, both folders. The pages are tables in `compat/pc_settings.cpp`,
+background; swapped confirm, vibration, dead zone, every key and button; pause in the background, both folders. The pages are tables in `compat/pc_settings.cpp`,
 the values live in `settings.c`.
 
 Options asked for:

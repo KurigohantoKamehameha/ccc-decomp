@@ -77,6 +77,12 @@ typedef enum PlatformDevice {
 } PlatformDevice;
 PlatformDevice Platform_GetDevice(void);
 
+// Waits for the next key or button instead of giving it to the game, so that the player can choose a new one. The answer is
+// 0 while nothing was pressed, and -1 when the player does not want to. Codes are those of SETTING_KEYS and SETTING_BUTTONS.
+void Platform_StartCapture(PlatformDevice device);
+int Platform_GetCaptured(void);
+void Platform_GetInputName(PlatformDevice device, int code, char *name, int size);
+
 // Typing with the input methods of the system. While it is on, keys that write something are not buttons of the game.
 // For Japanese it starts with a Japanese input method if the system has one. What that shows appears at the given place,
 // in points of the PSP's screen.
