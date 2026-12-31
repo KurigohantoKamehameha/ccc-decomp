@@ -41,6 +41,8 @@ typedef struct PlatformPad {
     uint8_t stickY;
 } PlatformPad;
 void Platform_ReadPad(PlatformPad *pad);
+// Whether the player holds the button for fast-forward.
+int Platform_WantsFast(void);
 
 // What the player used last.
 typedef enum PlatformDevice {

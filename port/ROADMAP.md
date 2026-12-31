@@ -157,7 +157,7 @@ Options asked for:
 
 Features these need, besides the ones under Input and Picture:
 
-- [ ] Fast-forward of scenes and battles while a button is held
+- [x] Fast-forward while a button is held: up to four times as fast, or as fast as the computer can. It is silent and turns no pages.
 - [ ] Quick save and quick load
 - [ ] Autosave when changing areas, in a place of its own so that it never replaces a save of the player
 - [ ] Vibration

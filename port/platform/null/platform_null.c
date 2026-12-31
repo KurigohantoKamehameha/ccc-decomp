@@ -43,6 +43,8 @@ static int s_TypeFrom;
 static const char *s_Type = "";
 static int s_IsTyping;
 static int s_CheckedRate;
+// --fast FROM:TO holds the button for fast-forward.
+static int s_FastFrom, s_FastTo;
 
 int main(int argc, char **argv)
 {
@@ -65,6 +67,8 @@ int Platform_Init(int argc, char **argv)
             s_PictureStep = atoi(argv[i + 1]);
         else if (!strcmp(argv[i], "--stick"))
             sscanf(argv[i + 1], "%d:%d:%d", &s_StickFrom, &s_StickX, &s_StickY);
+        else if (!strcmp(argv[i], "--fast"))
+            sscanf(argv[i + 1], "%d:%d", &s_FastFrom, &s_FastTo);
         else if (!strcmp(argv[i], "--check"))
             s_CheckedRate = atoi(argv[i + 1]);
         else if (!strcmp(argv[i], "--type")) {
@@ -131,6 +135,11 @@ int Platform_PumpEvents(void)
     if (s_FramesLeft > 0)
         s_FramesLeft--;
     return s_FramesLeft != 0;
+}
+
+int Platform_WantsFast(void)
+{
+    return s_Frame >= s_FastFrom && s_Frame < s_FastTo;
 }
 
 void Platform_UpdatePicture(void)

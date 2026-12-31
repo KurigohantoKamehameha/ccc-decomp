@@ -21,6 +21,7 @@
 #define TYPING_WIDTH 72
 #define TYPING_HEIGHT 18
 #define STICK_MOVED 16000
+#define TRIGGER_PULLED 16000
 #define SAMPLE_RATE 44100
 #define SOUND_FRAME 4
 // Sound that waits is sound that comes late, but the next piece only arrives with the next frame. In sample pairs.
@@ -540,6 +541,13 @@ void Platform_ReadPad(PlatformPad *pad)
     }
     pad->stickX = ToStick(x);
     pad->stickY = ToStick(y);
+}
+
+int Platform_WantsFast(void)
+{
+    // Input methods have uses of their own for Ctrl.
+    return (!s_Typing && SDL_GetKeyboardFocus() == s_Window && SDL_GetModState() & SDL_KMOD_CTRL) ||
+        (s_Gamepad && SDL_GetGamepadAxis(s_Gamepad, SDL_GAMEPAD_AXIS_RIGHT_TRIGGER) > TRIGGER_PULLED);
 }
 
 void Platform_WriteAudio(const int16_t *samples, int frames)

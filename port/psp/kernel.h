@@ -51,6 +51,8 @@ void Kernel_SetPictureRate(int rate);
 // Every system call that may switch threads begins with this. It lets time pass and interrupts happen.
 void Kernel_Enter(void);
 uint64_t Kernel_GetTime(void);
+// How many times faster than usual the game runs.
+int Kernel_GetSpeed(void);
 int Kernel_GetThreadId(void);
 // Waits until something wakes the object or the time is over. Can wake for nothing, so callers test their condition in a loop.
 // Returns 0 once the deadline has passed.

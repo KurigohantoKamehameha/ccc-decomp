@@ -90,6 +90,7 @@ save folder from the PSP (`NPJH50247DATA00`) into `save/`.
 | Escape or right mouse button | Cross: back |
 | Mouse wheel | up, down |
 | Q, E | L, R |
+| hold Ctrl, or the right trigger of a gamepad | runs the game up to four times faster, without sound |
 | Enter, Backspace or Tab | Start, Select |
 | F11 or Alt+Enter, F12 | full screen, save a picture |
 

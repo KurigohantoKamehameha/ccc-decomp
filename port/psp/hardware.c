@@ -75,6 +75,7 @@ static Step *s_Done = &s_Steps[1];
 static Step *s_Before = &s_Steps[2];
 // Pictures of the screen for each step of the game, and how many of the last step's have been shown
 static int s_PicturesPerStep = 1;
+static int s_WantedPictures;
 static int s_ShownPictures;
 static int s_IsMixed;
 static int s_IsTest;
@@ -839,6 +840,7 @@ static void Show(const void *frame, int stride, int format)
             ShowNext();
         while (s_ShownPictures < s_PicturesPerStep);
     }
+    s_PicturesPerStep = Kernel_GetSpeed() > 1 ? 1 : s_WantedPictures;
 }
 
 static const Renderer s_Renderer = {Begin, End, Keep, Flush, DrawTriangle, DrawSprite, DrawLine, DrawPoint, Copy, Show, ShowNext};
@@ -850,7 +852,8 @@ int Hardware_Start(const GraphicsDevice *device, const GraphicsOptions *options)
         return 0;
     s_Device = device;
     s_Scale = options->scale < 1 ? 1 : options->scale;
-    s_PicturesPerStep = options->rate <= STEPS_PER_SECOND ? 1 : options->rate / STEPS_PER_SECOND;
+    s_WantedPictures = options->rate <= STEPS_PER_SECOND ? 1 : options->rate / STEPS_PER_SECOND;
+    s_PicturesPerStep = s_WantedPictures;
     s_IsTest = options->isTest;
     s_White = device->newImage(GRAPHICS_IMAGE, 1, 1);
     s_Depth = device->newImage(GRAPHICS_DEPTH, SCREEN_STRIDE * s_Scale, SCREEN_HEIGHT * s_Scale);

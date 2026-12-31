@@ -14,6 +14,9 @@
 
 #define MAX_VBLANK_HANDLERS 16
 #define VBLANK_INTERRUPT 30
+#define FAST_SPEED 4
+// While the game runs faster, nobody needs more pictures than it usually makes.
+#define FAST_PICTURE_TIME 33333
 // Compilers for other machines use more stack than the PSP's.
 #define EXTRA_STACK 0x40000
 #define CLOSE_TIMEOUT 3000000
@@ -73,6 +76,10 @@ static int s_VblankCount;
 static VblankHandler s_VblankHandlers[MAX_VBLANK_HANDLERS];
 static int s_ExitCallback;
 static uint64_t s_CloseTime;
+// The game's clock: it showed s_GameMark when the platform's showed s_RealMark.
+static uint64_t s_GameMark;
+static uint64_t s_RealMark;
+static int s_Speed = 1;
 
 void Kernel_Log(const char *format, ...)
 {
@@ -116,7 +123,22 @@ void Kernel_DeleteObject(void *object)
 
 uint64_t Kernel_GetTime(void)
 {
-    return Platform_GetMicroseconds();
+    const uint64_t time = s_GameMark + (Platform_GetMicroseconds() - s_RealMark) * s_Speed;
+    // A computer that is too slow for the full speed gets a lower one, instead of a game that lags behind its own clock.
+    const uint64_t latest = s_NextVblank + VBLANK_MICROSECONDS;
+    return s_Speed > 1 && time > latest ? latest : time;
+}
+
+static void SetSpeed(int speed)
+{
+    s_GameMark = Kernel_GetTime();
+    s_RealMark = Platform_GetMicroseconds();
+    s_Speed = speed;
+}
+
+int Kernel_GetSpeed(void)
+{
+    return s_Speed;
 }
 
 static void MakeReady(Thread *thread)
@@ -163,8 +185,12 @@ static void HandleVblank(void)
     }
     Kernel_Wake(&s_VblankCount);
     Audio_Play();
-    if (Platform_PumpEvents())
+    if (Platform_PumpEvents()) {
+        const int speed = Platform_WantsFast() ? FAST_SPEED : 1;
+        if (speed != s_Speed)
+            SetSpeed(speed);
         return;
+    }
     if (!s_CloseTime) {
         s_CloseTime = Kernel_GetTime();
         Kernel_Notify(s_ExitCallback, 0);
@@ -177,6 +203,13 @@ static void ShowPicture(void)
 {
     if (g_Renderer->showNext)
         g_Renderer->showNext();
+    if (s_Speed > 1) {
+        static uint64_t last;
+        const uint64_t now = Platform_GetMicroseconds();
+        if (now - last < FAST_PICTURE_TIME)
+            return;
+        last = now;
+    }
     Platform_UpdatePicture();
 }
 
@@ -185,6 +218,8 @@ static void HandleEvents(void)
     KernelObject *object;
     uint64_t now = Kernel_GetTime();
     s_InInterrupt++;
+    if (s_Speed > 1 && now == s_NextVblank + VBLANK_MICROSECONDS)
+        SetSpeed(s_Speed);
     if (now >= s_NextPicture || now >= s_NextVblank)
         ShowPicture();
     if (now >= s_NextVblank) {
@@ -238,7 +273,7 @@ void Kernel_Run(int (*entry)(int, void *), int priority, int stackSize)
             uint64_t event = GetNextEvent();
             uint64_t now = Kernel_GetTime();
             if (event > now)
-                Platform_Sleep((uint32_t)(event - now));
+                Platform_Sleep((uint32_t)(event - now + s_Speed - 1) / s_Speed);
         }
     }
 }

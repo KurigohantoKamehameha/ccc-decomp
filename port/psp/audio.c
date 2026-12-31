@@ -11,6 +11,8 @@
 // Buffers may come this late and still sound without a gap.
 #define DELAY 1024
 #define FORMAT_MONO 0x10
+// Changes of the volume are this many samples long, so that nothing clicks.
+#define FADE 512
 #define ERROR_NO_CHANNEL ((int)0x80260005)
 
 // Positions count samples since the start of the game.
@@ -44,15 +46,20 @@ static int16_t Limit(int value)
 void Audio_Play(void)
 {
     static int16_t samples[TIMELINE][2];
+    static int volume = FADE;
+    const int speed = Kernel_GetSpeed();
     int64_t end = GetNow() - DELAY;
     int count = 0;
     while (s_Played < end && count < TIMELINE) {
         int *mix = s_Mix[s_Played++ & (TIMELINE - 1)];
-        samples[count][0] = Limit(mix[0]);
-        samples[count][1] = Limit(mix[1]);
+        volume = speed > 1 ? (volume ? volume - 1 : 0) : volume < FADE ? volume + 1 : FADE;
+        samples[count][0] = Limit(mix[0]) * volume / FADE;
+        samples[count][1] = Limit(mix[1]) * volume / FADE;
         mix[0] = mix[1] = 0;
         count++;
     }
+    // Fast-forward is silent, and there is only time for a part of the silence.
+    count /= speed;
     if (count)
         Platform_WriteAudio(samples[0], count);
 }
