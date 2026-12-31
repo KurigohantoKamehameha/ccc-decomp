@@ -30,6 +30,7 @@
 #define SOUND_FRAME 4
 // Sound that waits is sound that comes late, but the next piece only arrives with the next frame. In sample pairs.
 #define WANTED_QUEUE (SAMPLE_RATE / 25)
+#define LOOK_LENGTH 150
 #define LEAST_QUEUE (SAMPLE_RATE / 200)
 #define LONGEST_QUEUE (SAMPLE_RATE / 10)
 #define DEVICE_PIECE "512"
@@ -43,6 +44,10 @@ static const GraphicsDevice *s_Graphics;
 static int s_IsWindowOld;
 static SDL_Gamepad *s_Gamepad;
 static PlatformDevice s_Device;
+// The way of the mouse for the camera, and when the game asked for it last
+static float s_LookX, s_LookY;
+static Uint64 s_LookTime;
+static int s_IsMouseCaught;
 static PlatformTyping s_Typing;
 static int s_TypingX, s_TypingY;
 // What the input method has not finished yet, and what waits to be read
@@ -385,6 +390,18 @@ int Platform_WantsPause(void)
     return Settings_Get(SETTING_WAITS_BEHIND) && SDL_GetKeyboardFocus() != s_Window;
 }
 
+// Only the thread of the window may do this. A menu or a scene stops asking, and the pointer comes back where it was.
+static void CatchMouse(void)
+{
+    const int wants = s_LookTime && SDL_GetTicks() - s_LookTime < LOOK_LENGTH && SDL_GetKeyboardFocus() == s_Window &&
+        s_Device == PLATFORM_DEVICE_KEYBOARD && Settings_Get(SETTING_CAMERA) == CAMERA_CONTROL_STICK_AND_MOUSE;
+    if (wants == s_IsMouseCaught)
+        return;
+    SDL_SetWindowRelativeMouseMode(s_Window, wants);
+    s_IsMouseCaught = wants;
+    s_LookX = s_LookY = 0;
+}
+
 int Platform_PumpEvents(void)
 {
     SDL_Event event;
@@ -431,6 +448,8 @@ int Platform_PumpEvents(void)
             break;
         case SDL_EVENT_MOUSE_MOTION:
             s_Device = PLATFORM_DEVICE_KEYBOARD;
+            s_LookX += event.motion.xrel;
+            s_LookY += event.motion.yrel;
             break;
         case SDL_EVENT_MOUSE_BUTTON_DOWN:
             s_Device = PLATFORM_DEVICE_KEYBOARD;
@@ -454,6 +473,7 @@ int Platform_PumpEvents(void)
         }
     }
     Input_NoteGamepad(s_Gamepad);
+    CatchMouse();
     if (s_FramesLeft > 0)
         s_FramesLeft--;
     return s_FramesLeft != 0;
@@ -566,6 +586,25 @@ void Platform_ReadPad(PlatformPad *pad)
     pad->stickY = ToStick(y);
 }
 
+void Platform_ReadLook(PlatformLook *look)
+{
+    int x = 0, y = 0;
+    memset(look, 0, sizeof(*look));
+    s_LookTime = SDL_GetTicks();
+    if (s_IsMouseCaught && !Input_IsSilent(s_Gamepad)) {
+        look->mouseX = s_LookX;
+        look->mouseY = s_LookY;
+    }
+    s_LookX = s_LookY = 0;
+    if (!s_Gamepad || Input_IsSilent(s_Gamepad))
+        return;
+    x = SDL_GetGamepadAxis(s_Gamepad, SDL_GAMEPAD_AXIS_RIGHTX);
+    y = SDL_GetGamepadAxis(s_Gamepad, SDL_GAMEPAD_AXIS_RIGHTY);
+    CutDeadZone(&x, &y);
+    look->stickX = (float)x / STICK_WAY;
+    look->stickY = (float)y / STICK_WAY;
+}
+
 void Platform_Vibrate(float strength, int milliseconds)
 {
     strength *= Settings_Get(SETTING_VIBRATION) / 10.0f;
@@ -582,7 +621,7 @@ void Platform_GetPointer(PlatformPointer *pointer)
     scale = GetWindowScale(width, height);
     pointer->x = (x - (width - PICTURE_WIDTH * scale) / 2) / scale;
     pointer->y = (y - (height - PICTURE_HEIGHT * scale) / 2) / scale;
-    pointer->isThere = s_Device == PLATFORM_DEVICE_KEYBOARD && SDL_GetMouseFocus() == s_Window;
+    pointer->isThere = !s_IsMouseCaught && s_Device == PLATFORM_DEVICE_KEYBOARD && SDL_GetMouseFocus() == s_Window;
     pointer->isPressed = s_IsClicked || buttons & SDL_BUTTON_LMASK;
 }
 

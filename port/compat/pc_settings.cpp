@@ -96,6 +96,7 @@ enum PageId {
     PAGE_PERFORMANCE,
     PAGE_AUDIO,
     PAGE_CONTROLS,
+    PAGE_CAMERA,
     PAGE_INPUTS,
     PAGE_KEYS,
     PAGE_BUTTONS,
@@ -124,6 +125,11 @@ static const Option s_Scales[] = {
     {6, {{"2880×1632", "2880×1632"}}},
     {8, {{"3840×2176", "3840×2176"}}},
 };
+static const Option s_Cameras[] = {
+    {CAMERA_CONTROL_BUTTONS, {{"OFF", "Off"}}},
+    {CAMERA_CONTROL_STICK, {{"スティック", "Stick"}}},
+    {CAMERA_CONTROL_STICK_AND_MOUSE, {{"スティックとマウス", "Stick and mouse"}}},
+};
 static const Option s_Presets[] = {
     {PRESET_LOW, {{"低", "Low"}}},
     {PRESET_MEDIUM, {{"中", "Medium"}}},
@@ -139,6 +145,7 @@ static const Row s_MainRows[] = {
     {KIND_PAGE, PAGE_PERFORMANCE, {{"パフォーマンス", "Performance"}}, {{"フレームレートを変更します", "Pictures per second."}}},
     {KIND_PAGE, PAGE_AUDIO, {{"オーディオ", "Audio"}}, {{"全体の音量などを変更します", "The volume of everything."}}},
     {KIND_PAGE, PAGE_CONTROLS, {{"コントローラー", "Controller"}}, {{"ボタンや振動を変更します", "Buttons and vibration."}}},
+    {KIND_PAGE, PAGE_CAMERA, {{"カメラ", "Camera"}}, {{"カメラの操作を変更します", "How it is turned."}}},
     {KIND_PAGE, PAGE_INPUTS, {{"ボタンとキー", "Buttons and keys"}}, {{"キーやボタンの割り当てを変更します", "What each of them does."}}},
     {KIND_PAGE, PAGE_SYSTEM, {{"システム", "System"}}, {{"そのほかの設定を変更します", "Everything else."}}},
 };
@@ -167,6 +174,14 @@ static const Row s_AudioRows[] = {
     {KIND_BAR, SETTING_MOVIE_VOLUME, {{"ムービーの音量", "Movie volume"}}, {{"ムービーの音量を変更します", "The volume of movies."}}, 0, BAR_STEPS},
     {KIND_CHOICE, SETTING_SOUND_DEVICE, {{"出力デバイス", "Output device"}}, {{"音を出す機器を変更します", "Where the sound comes from."}}, s_Devices, COUNT(s_Devices)},
     {KIND_CHOICE, SETTING_IS_QUIET_BEHIND, {{"背面でミュート", "Mute behind"}}, {{"背面では音を消します", "Silent behind other windows."}}, s_OffOn, COUNT(s_OffOn)},
+};
+static const Row s_CameraRows[] = {
+    {KIND_CHOICE, SETTING_CAMERA, {{"フリーカメラ", "Free camera"}}, {{"カメラを動かす方法を選びます", "What turns it."}}, s_Cameras, COUNT(s_Cameras)},
+    {KIND_BAR, SETTING_CAMERA_TURN, {{"左右の速さ", "Turning speed"}}, {{"カメラを左右に動かす速さです", "To the sides."}}, 0, BAR_STEPS},
+    {KIND_BAR, SETTING_CAMERA_TILT, {{"上下の速さ", "Tilting speed"}}, {{"カメラを上下に動かす速さです", "Up and down."}}, 0, BAR_STEPS},
+    {KIND_CHOICE, SETTING_CAMERA_UPSIDE_DOWN, {{"上下反転", "Invert up and down"}}, {{"カメラの上下を反対にします", "For tilting."}}, s_OffOn, COUNT(s_OffOn)},
+    {KIND_CHOICE, SETTING_CALMS_SHAKES, {{"画面の揺れを軽減", "Less shaking"}}, {{"画面の揺れを小さくします", "Of the screen."}}, s_OffOn, COUNT(s_OffOn)},
+    {KIND_CHOICE, SETTING_CALMS_FLASHES, {{"画面の点滅を軽減", "Less flashing"}}, {{"強い光を暗くします", "Darker bright lights."}}, s_OffOn, COUNT(s_OffOn)},
 };
 static const Row s_ControlRows[] = {
     {KIND_CHOICE, SETTING_SWAPS_CONFIRM, {{"○×ボタンの入替", "Swap ○ and ×"}}, {{"決定と戻るを入れ替えます", "Of the controller."}}, s_OffOn, COUNT(s_OffOn)},
@@ -235,6 +250,7 @@ static const Page s_Pages[PAGE_COUNT] = {
     PAGE("パフォーマンス", "Performance", s_PerformanceRows),
     PAGE("オーディオ", "Audio", s_AudioRows),
     PAGE("コントローラー", "Controller", s_ControlRows),
+    PAGE("カメラ", "Camera", s_CameraRows),
     PAGE("ボタンとキー", "Buttons and keys", s_InputRows),
     PAGE("キーボード", "Keyboard", s_KeyRows),
     PAGE("コントローラー", "Controller", s_ButtonRows),

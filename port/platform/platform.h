@@ -56,6 +56,13 @@ typedef struct PlatformPad {
     uint8_t stickY;
 } PlatformPad;
 void Platform_ReadPad(PlatformPad *pad);
+// The right stick from -1 to 1, and the way of the mouse since the last call. Down and right are positive. The mouse only
+// counts while the game keeps asking, because the platform then hides its pointer.
+typedef struct PlatformLook {
+    float stickX, stickY;
+    float mouseX, mouseY;
+} PlatformLook;
+void Platform_ReadLook(PlatformLook *look);
 // Shakes the gamepad, if that is what the player uses. The strength goes from 0 to 1; a new call replaces the one before.
 void Platform_Vibrate(float strength, int milliseconds);
 // The mouse, in points of the PSP's screen. Its left button is a button of the pad as well.

@@ -49,6 +49,12 @@ static const Setting s_Settings[SETTING_COUNT] = {
     [SETTING_MOVIE_VOLUME] = {"movie volume", 10, 0, 10},
     // Made from the name of the device, or 0 for the one the system uses
     [SETTING_SOUND_DEVICE] = {"sound device", 0, 0, 0x7FFFFFFF},
+    [SETTING_CAMERA] = {"camera", CAMERA_CONTROL_STICK_AND_MOUSE, CAMERA_CONTROL_BUTTONS, CAMERA_CONTROL_STICK_AND_MOUSE},
+    [SETTING_CAMERA_TURN] = {"camera turn", 5, 1, 10},
+    [SETTING_CAMERA_TILT] = {"camera tilt", 5, 1, 10},
+    [SETTING_CAMERA_UPSIDE_DOWN] = {"camera upside down", 0, 0, 1},
+    [SETTING_CALMS_SHAKES] = {"calm shakes", 0, 0, 1},
+    [SETTING_CALMS_FLASHES] = {"calm flashes", 0, 0, 1},
     [SETTING_KEYS + INPUT_UP] = {"key up", 82, 0, MOST_KEY},
     [SETTING_KEYS + INPUT_DOWN] = {"key down", 81, 0, MOST_KEY},
     [SETTING_KEYS + INPUT_LEFT] = {"key left", 80, 0, MOST_KEY},

@@ -42,6 +42,7 @@
 #include "game/collision.h"
 #include "game/actor_kinds.h"
 #ifdef CCC_PORT
+#include "free_camera.h"
 #include "vibration.h"
 #endif
 
@@ -2020,6 +2021,9 @@ void GameCamera_UpdateShake(GameCamera *camera)
     if (!camera->shakeForever) {
         EndShake(camera, eye, target);
     }
+#ifdef CCC_PORT
+    FreeCamera_CalmShake(camera, &eye.x, &target.x);
+#endif
     (*(Vec3A *)&camera->eye) = eye;
     (*(Vec3A *)&camera->target) = target;
 #ifdef CCC_PORT
@@ -2202,6 +2206,9 @@ void GameCamera_UpdateFollow(GameCamera *cam)
             if (g_Save.config.cameraReversed)
                 dir = -1;
             TurnByPad(cam, yaw, dir);
+#ifdef CCC_PORT
+            FreeCamera_Turn(cam, dir);
+#endif
         }
         SnapBehind(cam, yaw);
         if (cam->flags & CAMERA_EASING_DISTANCE) {
@@ -2251,6 +2258,9 @@ void GameCamera_UpdateFollow(GameCamera *cam)
         pos = n;
         Add(n, at, MulP(Normalized(pos), cam->smoothDistance));
         eye = n;
+#ifdef CCC_PORT
+        FreeCamera_Tilt(cam, &eye.x, &at.x);
+#endif
         if (BgField_GetCollision() && ((*(int *)&g_GameState.flags) & GAME_DUNGEON)) {
             Pos3W o2, o1;
             if (CollisionGroup_RayCast((CollisionGroup *)BgField_GetCollisionList(), (Vec3WA *)&at, (Vec3WA *)&eye,

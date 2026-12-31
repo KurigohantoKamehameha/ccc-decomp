@@ -33,6 +33,12 @@ typedef enum InputAction {
     INPUT_COUNT
 } InputAction;
 
+typedef enum CameraControl {
+    CAMERA_CONTROL_BUTTONS,
+    CAMERA_CONTROL_STICK,
+    CAMERA_CONTROL_STICK_AND_MOUSE
+} CameraControl;
+
 // Several options at once. The first one means that they were chosen one by one.
 typedef enum PresetKind {
     PRESET_OWN,
@@ -67,6 +73,12 @@ typedef enum SettingId {
     SETTING_PRESET,
     SETTING_MOVIE_VOLUME,
     SETTING_SOUND_DEVICE,
+    SETTING_CAMERA,
+    SETTING_CAMERA_TURN,
+    SETTING_CAMERA_TILT,
+    SETTING_CAMERA_UPSIDE_DOWN,
+    SETTING_CALMS_SHAKES,
+    SETTING_CALMS_FLASHES,
     // One for each InputAction: the number of the key on every keyboard for USB, and the platform's number of the button.
     // 0 is for none.
     SETTING_KEYS,

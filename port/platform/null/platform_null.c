@@ -48,6 +48,8 @@ static int s_CheckedRate;
 static int s_FastFrom, s_FastTo;
 // --do FRAME:ACTION,FRAME:ACTION presses the buttons of the port itself, by their InputAction.
 static const char *s_Actions = "";
+// --look FROM:TO:X:Y,... holds the right stick, in hundredths.
+static const char *s_Looks = "";
 static int s_LastAction;
 // --point FRAME:X:Y,FRAME:X:Y:1 moves the mouse there; with 1 it also clicks.
 static const char *s_Points = "";
@@ -86,6 +88,8 @@ int Platform_Init(int argc, char **argv)
             sscanf(argv[i + 1], "%d:%d", &s_FastFrom, &s_FastTo);
         else if (!strcmp(argv[i], "--do"))
             s_Actions = argv[i + 1];
+        else if (!strcmp(argv[i], "--look"))
+            s_Looks = argv[i + 1];
         else if (!strcmp(argv[i], "--check"))
             s_CheckedRate = atoi(argv[i + 1]);
         else if (!strcmp(argv[i], "--type")) {
@@ -282,6 +286,23 @@ void Platform_GetDrawableSize(int *width, int *height)
 
 // With --skip only the pictures to save are drawn, and a few before them, which some effects build on.
 // --draw-from N ends that at frame N.
+void Platform_ReadLook(PlatformLook *look)
+{
+    const char *next = s_Looks;
+    int from, to, x, y;
+    memset(look, 0, sizeof(*look));
+    while (sscanf(next, "%d:%d:%d:%d", &from, &to, &x, &y) == 4) {
+        if (s_Frame >= from && s_Frame < to) {
+            look->stickX = x / 100.0f;
+            look->stickY = y / 100.0f;
+        }
+        next = strchr(next, ',');
+        if (!next)
+            break;
+        next++;
+    }
+}
+
 int Platform_WantsPicture(void)
 {
     if (!s_IsSkipping || (s_DrawFrom && s_Frame >= s_DrawFrom))

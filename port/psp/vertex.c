@@ -1,5 +1,6 @@
 // Reads the game's vertices, moves them through the matrices, lights them and cuts what lies behind the camera.
 #include "../platform/platform.h"
+#include "../settings.h"
 #include "ge.h"
 #include "kernel.h"
 
@@ -7,6 +8,10 @@
 #include <string.h>
 
 #define MAX_VERTICES 65536
+#define MOST_COVER_CORNERS 6
+// Shapes that end this close to the edge still cover the screen.
+#define COVER_EDGE 4
+#define MOST_FLASH 90
 #define MAX_COORDINATE 4096.0f
 // Closer to the camera than this, positions on the screen become useless.
 #define MIN_W 0.00001f
@@ -539,6 +544,35 @@ static void ReadBatch(int primitive, int count)
     s_Batch.offset[1] = Ge_Bits(GE_SCREEN_OFFSET + 1, 0, 16) / 16.0f;
 }
 
+// A bright colour over the whole screen becomes a darker one. It still covers what the game wants to hide.
+static void CalmFlash(int count)
+{
+    float left = SCREEN_WIDTH, top = SCREEN_HEIGHT, right = 0, bottom = 0;
+    int brightest = 0;
+    int i, k;
+    if (Ge_Bits(GE_TEXTURE_ON, 0, 1))
+        return;
+    for (i = 0; i < count; i++) {
+        GeVertex corner;
+        const int *color = s_Vertices[i].out.color;
+        const int light = (color[0] * 3 + color[1] * 6 + color[2]) / 10;
+        if (!Project(&s_Batch, &s_Vertices[i], &corner))
+            return;
+        left = corner.x < left ? corner.x : left;
+        right = corner.x > right ? corner.x : right;
+        top = corner.y < top ? corner.y : top;
+        bottom = corner.y > bottom ? corner.y : bottom;
+        brightest = light > brightest ? light : brightest;
+    }
+    if (left > COVER_EDGE || top > COVER_EDGE || right < SCREEN_WIDTH - COVER_EDGE || bottom < SCREEN_HEIGHT - COVER_EDGE ||
+        brightest <= MOST_FLASH)
+        return;
+    for (i = 0; i < count; i++) {
+        for (k = 0; k < 3; k++)
+            s_Vertices[i].out.color[k] = s_Vertices[i].out.color[k] * MOST_FLASH / brightest;
+    }
+}
+
 void Vertex_Draw(int primitive, int count)
 {
     static const int indexSizes[4] = {0, 1, 2, 4};
@@ -559,6 +593,8 @@ void Vertex_Draw(int primitive, int count)
         g_Ge.vertices += count * s_Format.size * s_Format.morphCount;
     if (!isWanted)
         return;
+    if (count <= MOST_COVER_CORNERS && Settings_Get(SETTING_CALMS_FLASHES))
+        CalmFlash(count);
     g_Renderer->begin();
     if (g_Renderer->keep)
         g_Renderer->keep(&s_Batch, s_Vertices);

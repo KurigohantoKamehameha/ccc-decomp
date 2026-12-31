@@ -57,7 +57,7 @@ add_custom_command(OUTPUT ${GEN}/data.s
             ${NAMING_SOURCES} VERBATIM)
 
 add_library(ccc_game OBJECT ${GAME_SOURCES} ${GEN}/data.s compat/game_text.cpp compat/gu_matrix.c compat/libc.c compat/menu_pointer.cpp
-    compat/name_typing.cpp compat/pc_settings.cpp compat/backlog_voice.cpp compat/quick_save.cpp compat/reading.cpp compat/vector.cpp compat/vibration.cpp)
+    compat/name_typing.cpp compat/pc_settings.cpp compat/backlog_voice.cpp compat/free_camera.cpp compat/quick_save.cpp compat/reading.cpp compat/vector.cpp compat/vibration.cpp)
 target_include_directories(ccc_game PRIVATE ${CCC_ROOT}/include compat)
 set_target_properties(ccc_game PROPERTIES C_STANDARD 11 CXX_STANDARD 98 CXX_EXTENSIONS ON C_EXTENSIONS ON
     POSITION_INDEPENDENT_CODE OFF)

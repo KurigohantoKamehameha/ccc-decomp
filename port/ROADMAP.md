@@ -145,7 +145,7 @@ An entry "PC Settings" in the game's own Options menu, drawn by the game itself,
       device in use.
 
 Done so far: window, monitor, resolution, VSync, brightness; renderer, power-saving card, 3D resolution, smooth edges and distance, texture pack;
-presets, frame rate, frame counter; volume, volume of movies, output device, mute in the background; swapped confirm, vibration, dead zone, every key and button; auto mode, autosave, pause in the background, both folders. The pages are tables in `compat/pc_settings.cpp`,
+presets, frame rate, frame counter; free camera with speeds, less shaking, less flashing; volume, volume of movies, output device, mute in the background; swapped confirm, vibration, dead zone, every key and button; auto mode, autosave, pause in the background, both folders. The pages are tables in `compat/pc_settings.cpp`,
 the values live in `settings.c`.
 
 Options asked for:
@@ -169,17 +169,10 @@ Features these need, besides the ones under Input and Picture:
 - [ ] DualSense: adaptive triggers and light bar, the touchpad as a mouse, motion for the free camera, and real haptic feedback instead of
       plain vibration. The haptic feedback is played like sound and only works over a cable; without one it becomes ordinary vibration.
       The game has no data for any of this, so the effects are the port's own. Each part can be switched off.
-- [ ] A free camera on the right stick or the mouse, where the game's own camera allows it. It has to feel natural:
-  - It is the port's own code and runs on real time for every picture drawn, without the delay of interpolation.
-  - The mouse turns it directly, without smoothing or acceleration. The stick has a curve, slow near the middle and fast at the edge, and
-    speeds up and stops softly.
-  - Same speed at every frame rate. Sensitivity for each direction and inverted directions can be set.
-  - It stays out of walls and the floor, moves in quickly when something is in the way and back out slowly.
-  - The player's hand comes first: the game's camera takes over again only after a moment without input, in a soft movement.
-  - Walking follows the direction of the view and does not turn when the game's camera changes while the stick is held.
-  - Scenes, battles and fixed views keep the camera the game gives them.
-  - It never shows what was not built: missing walls, empty space, the back of the scenery. Each area gets limits for turning, tilting and
-    distance, and the camera slows down softly before it reaches them. An area where that leaves too little keeps the original camera.
+- [x] A free camera on the right stick or the mouse, in dungeons and wherever else the game lets L and R turn it. Rooms with a fixed view,
+      scenes and battles keep theirs. The mouse turns it directly, the stick has a curve and starts and stops softly. It turns all the way
+      round like the game's own, and tilts within limits: above the horizon only in dungeons, never far enough to see what was not built.
+  - [ ] Turning in every picture and not only in every step of the game, so that the hand never feels a delay
 - [x] Auto mode (T, or the left trigger of a gamepad), which turns the page when the voice line has ended
 - [x] Hearing the voice of a line again from the backlog
 - [ ] Hiding the interface, and a photo mode with the free camera, within the same limits per area

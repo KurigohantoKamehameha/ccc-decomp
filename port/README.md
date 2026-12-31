@@ -103,6 +103,8 @@ save folder from the PSP (`NPJH50247DATA00`) into `save/`.
 
 Keys and buttons can be changed in the PC Settings. Space, Escape, Tab and the mouse keep working next to the chosen ones.
 
+In dungeons the right stick or the mouse turns the camera. The pointer comes back as soon as a menu opens.
+
 A gamepad vibrates whenever the camera of the game shakes, such as with every heavy hit.
 
 Names are typed. The game's table of characters only appears for a gamepad. In Japanese the port turns on the Japanese input method of Windows, if
