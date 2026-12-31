@@ -12,7 +12,7 @@
 
 ## 移植版
 
-WindowsとLinux用の**[バージョン0.1をダウンロード](https://github.com/KurigohantoKamehameha/ccc-decomp/releases)**できます。ご自身のゲームのディスクイメージ（`.iso`）が必要で、最初の起動時に選びます。
+WindowsとLinux用の**[バージョン0.1.1をダウンロード](https://github.com/KurigohantoKamehameha/ccc-decomp/releases)**できます。ご自身のゲームのディスクイメージ（`.iso`）が必要で、最初の起動時に選びます。
 まだ初期のバージョンなので、セーブデータは複数残し、不具合があれば[お知らせください](#不具合の報告)。
 
 ### 映像
