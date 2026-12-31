@@ -85,6 +85,8 @@ static const char *s_Battles = "";
 #define LATE_PROGRESS 5000
 
 static int s_Scenes[MAX_SCENES];
+static int s_ScenePlaces[MAX_SCENES];
+static int s_SceneCommands[MAX_SCENES];
 static int s_SceneCount;
 static int s_SceneStart;
 static int s_MovieStart, s_Movie, s_ShopStart;
@@ -94,6 +96,7 @@ static int s_ServantLevel = 1;
 static int s_Enemy = -1;
 static int s_Progress = -1;
 static int s_Scene;
+static unsigned int s_EventPlace;
 static int s_IdleFrames;
 static int s_Answer = -1;
 static int s_Money;
@@ -188,6 +191,8 @@ void Jump_ReadArguments(int argc, char **argv)
             s_StoryStart = atoi(argv[i + 1]);
         else if (!strcmp(argv[i], "--scene"))
             sscanf(argv[i + 1], "%d:%d", &s_SceneStart, &s_Scene);
+        else if (!strcmp(argv[i], "--event"))
+            sscanf(argv[i + 1], "%d:%x", &s_SceneStart, &s_EventPlace);
         else if (!strcmp(argv[i], "--select"))
             s_SelectStart = atoi(argv[i + 1]);
         else if (!strcmp(argv[i], "--shop"))
@@ -240,7 +245,6 @@ static void FindScenes(FieldScene *field)
     int size = 0;
     snprintf(path, sizeof(path), "field_new/%03d/0000.dat", field->areaId);
     const int *words = (const int *)File_Load(path, 0, &size, -1, 0, 0);
-    int places[MAX_SCENES];
     for (int i = 0; words && i + 2 < size / 4 && s_SceneCount < MAX_SCENES; i++) {
         int place = words[i + 1];
         bool isKnown = false;
@@ -249,10 +253,11 @@ static void FindScenes(FieldScene *field)
         if (place <= 0 || place >= size || place % 4 || words[i + 2] != words[i] + 0x100)
             continue;
         for (int k = 0; k < s_SceneCount; k++)
-            isKnown |= places[k] == place;
+            isKnown |= s_ScenePlaces[k] == place;
         if (isKnown)
             continue;
-        places[s_SceneCount] = place;
+        s_ScenePlaces[s_SceneCount] = place;
+        s_SceneCommands[s_SceneCount] = i;
         s_Scenes[s_SceneCount++] = FindStart(words, i) * 4;
     }
     File_Free((void *)words);
@@ -300,6 +305,19 @@ static void ShowCast(void)
     }
 }
 
+// Opens the scene to which a place belongs, but lets it begin at that place.
+static void BeginAtPlace(FieldScene *field, int place)
+{
+    s_Scene = 0;
+    for (int i = 1; i < s_SceneCount; i++) {
+        const bool isBetter = s_ScenePlaces[i] <= place && s_ScenePlaces[i] > s_ScenePlaces[s_Scene];
+        if (isBetter || s_ScenePlaces[s_Scene] > place)
+            s_Scene = i;
+    }
+    if (s_SceneCount)
+        ((int *)(char *)field->script.base)[s_SceneCommands[s_Scene] + 1] = place;
+}
+
 static int PlayScene(int frame)
 {
     char text[80];
@@ -307,6 +325,8 @@ static int PlayScene(int frame)
     if (frame == s_SceneStart) {
         if (field)
             FindScenes(field);
+        if (field && s_EventPlace)
+            BeginAtPlace(field, s_EventPlace);
         snprintf(text, sizeof(text), "test: scene %d of %d", s_Scene, s_SceneCount);
         Platform_Log(text);
         if (s_Scene >= s_SceneCount)
@@ -479,7 +499,8 @@ static void PrepareSave(int progress)
 {
     if (progress >= 0)
         SetProgress(progress);
-    Var_Set(VAR_SHINJI_COSTUME, 0);
+    // He wears the school uniform until the first chapter, as in a new game.
+    Var_Set(VAR_SHINJI_COSTUME, progress >= 0 && progress < 1000 ? 1 : 0);
     if (progress >= LATE_PROGRESS)
         Var_Set(VAR_RIN_COSTUME, 0);
     if (s_Servant) {

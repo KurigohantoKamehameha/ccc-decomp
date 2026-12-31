@@ -4,6 +4,7 @@
 //   --area FRAME:AREA:ENTRY   goes to an area
 //   --battle FRAME            fights an enemy of the area
 //   --scene FRAME:NUMBER      plays one of the story scenes of the area and stops after it
+//   --event FRAME:PLACE       plays the scene that has this place of the script, in hexadecimal, from there on
 //   --movie FRAME:NUMBER      plays one of the movies
 //   --shop FRAME              opens the shop
 //   --story FILE              plays the scenes listed in a file (area, scene, progress) in one go, from frame --story-from
