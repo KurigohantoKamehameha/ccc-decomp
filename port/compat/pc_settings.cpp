@@ -918,6 +918,20 @@ static void Write(OptionMenu *menu, float x, float y, int size, unsigned int col
     }
 }
 
+// The game's own options have capitals in English. The x of a resolution stays small.
+static void WriteName(OptionMenu *menu, float x, float y, int size, unsigned int color, const char *text, bool isCentred,
+    float widest = VALUE_WIDTH, int priority = TEXT_PRIORITY)
+{
+    char name[MAX_TEXT];
+    snprintf(name, sizeof(name), "%s", text);
+    for (char *at = name; *at && Language_Get() == LANGUAGE_ENGLISH; at++) {
+        const bool isTimes = *at == 'x' && at > name && at[-1] >= '0' && at[-1] <= '9';
+        if (*at >= 'a' && *at <= 'z' && !isTimes)
+            *at += 'A' - 'a';
+    }
+    Write(menu, x, y, size, color, name, isCentred, widest, priority);
+}
+
 static void DrawBar(OptionMenu *menu, float y, unsigned int color, int filled)
 {
     for (int i = 0; i < filled; i++) {
@@ -939,7 +953,7 @@ static void DrawValue(OptionMenu *menu, const Row &row, float y, unsigned int co
         const int value = Settings_Get((SettingId)row.target);
         DrawBar(menu, y, color, value * BAR_STEPS / row.optionCount);
         snprintf(text, sizeof(text), "%d", value * BAR_STEPS / row.optionCount);
-        Write(menu, NUMBER_MIDDLE, y + TEXT_BELOW_ROW, TEXT_SIZE, color, text, true);
+        WriteName(menu, NUMBER_MIDDLE, y + TEXT_BELOW_ROW, TEXT_SIZE, color, text, true);
         return;
     }
     if (!IsInput(row))
@@ -948,7 +962,7 @@ static void DrawValue(OptionMenu *menu, const Row &row, float y, unsigned int co
         snprintf(text, sizeof(text), "%s", s_WaitedSteps / BLINK_STEPS % 2 ? "" : Get(s_WaitText));
     else
         Platform_GetInputName(GetDevice(row), Settings_Get((SettingId)row.target), text, sizeof(text));
-    Write(menu, VALUE_MIDDLE, y + TEXT_BELOW_ROW, TEXT_SIZE, color, text, true);
+    WriteName(menu, VALUE_MIDDLE, y + TEXT_BELOW_ROW, TEXT_SIZE, color, text, true);
 }
 
 static void DrawHelp(OptionMenu *menu, const char *help, const LayoutColor &like)
@@ -985,7 +999,7 @@ void PcSettings_DrawRow(OptionMenu *menu)
     if (s_Page != PAGE_NONE)
         return;
     GetRowPlace(menu, PC_SETTINGS_ROW, &place, &like);
-    Write(menu, place.x + BY_LANGUAGE(LABEL_LEFT, ENGLISH_LABEL_LEFT), place.y + TEXT_BELOW_ROW, TEXT_SIZE,
+    WriteName(menu, place.x + BY_LANGUAGE(LABEL_LEFT, ENGLISH_LABEL_LEFT), place.y + TEXT_BELOW_ROW, TEXT_SIZE,
         GetColor(isChosen ? COLOR_CHOSEN : COLOR_WHITE, like),
         Get(s_Pages[PAGE_MAIN].name), false);
 }
@@ -1022,7 +1036,7 @@ static void DrawRows(OptionMenu *menu)
         GetRowPlace(menu, i, &place, &like);
         color = GetColor(isChosen ? COLOR_CHOSEN : isUsable ? COLOR_WHITE : COLOR_OFF, like);
         valueColor = GetColor(isChosen ? COLOR_CHOSEN : isUsable ? COLOR_VALUE : COLOR_OFF, like);
-        Write(menu, place.x + LABEL_LEFT, place.y + TEXT_BELOW_ROW, TEXT_SIZE, color, Get(row.name), false);
+        WriteName(menu, place.x + LABEL_LEFT, place.y + TEXT_BELOW_ROW, TEXT_SIZE, color, Get(row.name), false);
         // Texts are drawn in front of everything, so those behind the open list have to go.
         if (IsBehindList(place.y))
             continue;
@@ -1064,7 +1078,7 @@ static void DrawList(OptionMenu *menu, const Row &row)
         int value;
         if (!GetOption(row, index, &value, name, sizeof(name)))
             break;
-        Write(menu, (LIST_LEFT + LIST_RIGHT) / 2, y, TEXT_SIZE, color | 0xFF000000, name, true, LIST_TEXT, textPriority);
+        WriteName(menu, (LIST_LEFT + LIST_RIGHT) / 2, y, TEXT_SIZE, color | 0xFF000000, name, true, LIST_TEXT, textPriority);
         if ((i == 0 && s_ListTop > 0) || (i == GetListRows() - 1 && index < s_ListCount - 1))
             DrawArrow(menu, LIST_ARROW, y, i ? HALF_ARROW : -HALF_ARROW, color | 0xFF000000, LIST_TEXT_PRIORITY);
     }
@@ -1096,9 +1110,9 @@ bool PcSettings_Draw(OptionMenu *menu)
     Layout_Draw(&menu->layoutB0);
     MenuIndicator_Draw(&menu->indicator);
     DrawRows(menu);
-    Write(menu, place.x + LABEL_LEFT, place.y + TEXT_BELOW_ROW, TEXT_SIZE,
+    WriteName(menu, place.x + LABEL_LEFT, place.y + TEXT_BELOW_ROW, TEXT_SIZE,
         GetColor(menu->cursor == BACK_ROW ? COLOR_CHOSEN : COLOR_WHITE, like), Get(s_BackText), false);
-    Write(menu, TITLE_LEFT, TITLE_TOP, TITLE_SIZE, GetColor(COLOR_WHITE, like), Get(GetPage().name), false);
+    WriteName(menu, TITLE_LEFT, TITLE_TOP, TITLE_SIZE, GetColor(COLOR_WHITE, like), Get(GetPage().name), false);
     if (menu->cursor != BACK_ROW)
         DrawHelp(menu, Get(GetPage().rows[s_Index].help), like);
     if (s_IsListOpen)

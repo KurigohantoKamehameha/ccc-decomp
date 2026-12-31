@@ -66,7 +66,6 @@ cmake --preset windows-x86 -DFFMPEG_DIR=/path/to/ffmpeg-windows
 
 The pictures of texture packs are decoded with Basis Universal (Apache License 2.0) and the Zstandard decoder it contains (BSD license). It is
 optional as well; without it only packs with PNG pictures work.
-In English the letters stay those of the English patch, only smoother; everything else comes from the pack.
 
 ```
 git clone --depth 1 https://github.com/BinomialLLC/basis_universal.git basis
@@ -138,6 +137,7 @@ The graphics card draws the game, at about the resolution of the screen. Until t
 Texture packs made for PPSSPP work when their pictures are KTX2 or PNG files. The pack stays as it was downloaded: choose the ZIP file after
 the installation, drop it on the program at any time, put it as `textures.zip`, or its unpacked contents as the folder `textures`, into a folder `mods` next to the program, or name its place with `--textures PATH`. Packs are
 not part of this project, and the software renderer does not use them.
+In English the letters stay those of the English patch, only smoother; everything else comes from the pack.
 
 Mods replace files of the game without changing the installed data. Every folder in `mods` is one mod and holds files under the names the game
 uses, such as `mods/My music/sound/bgm/M01.at3`. A folder named like a pack replaces single files in that pack, such as
