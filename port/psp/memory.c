@@ -7,6 +7,8 @@
 
 #define VIDEO_ADDRESS 0x04000000
 #define VIDEO_SIZE 0x00200000
+// The texture of a movie starts in the last megabyte and has more rows than the movie, so it reaches beyond the end.
+#define VIDEO_SIZE_WITH_REST 0x00300000
 #define MAIN_ADDRESS 0x0B000000
 #define MAIN_SIZE 0x04000000
 #define VOLATILE_SIZE 0x00400000
@@ -32,7 +34,7 @@ extern char g_PortBss[];
 
 void Kernel_InitMemory(void)
 {
-    if (!Platform_ReserveMemory(VIDEO_ADDRESS, VIDEO_SIZE) || !Platform_ReserveMemory(MAIN_ADDRESS, MAIN_SIZE))
+    if (!Platform_ReserveMemory(VIDEO_ADDRESS, VIDEO_SIZE_WITH_REST) || !Platform_ReserveMemory(MAIN_ADDRESS, MAIN_SIZE))
         Platform_Fatal("the memory the game needs is taken");
     if ((uintptr_t)g_PortBss >= GRAPHICS_LIMIT)
         Platform_Fatal("the program was loaded above 256 MB, where graphics commands cannot reach its data");

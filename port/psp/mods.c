@@ -129,7 +129,8 @@ void Mods_Start(void)
         Platform_ListFolder(PLATFORM_FOLDER_MODS, search.path, TakeEntry, &search);
         Kernel_Log("mod %s: %d files", s_ModNames[i], s_FileCount - before);
     }
-    qsort(s_Files, s_FileCount, sizeof(s_Files[0]), CompareFiles);
+    if (s_FileCount)
+        qsort(s_Files, s_FileCount, sizeof(s_Files[0]), CompareFiles);
 }
 
 // Finding
