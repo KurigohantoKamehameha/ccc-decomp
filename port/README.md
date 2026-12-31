@@ -100,6 +100,8 @@ save folder from the PSP (`NPJH50247DATA00`) into `save/`.
 | F5, F9 | quick save, quick load; only where the player can walk around |
 | Enter, Backspace or Tab | Start, Select |
 | F11 or Alt+Enter, F12 | full screen, save a picture into `pictures/` |
+| H | hide or show the interface; in a scene any button brings it back |
+| P | photo mode: the game stands still, mouse or right stick look around, L and R or the wheel zoom, ○ takes a picture, × goes back |
 
 Keys and buttons can be changed in the PC Settings. Space, Escape, Tab and the mouse keep working next to the chosen ones.
 

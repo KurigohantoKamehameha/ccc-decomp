@@ -28,6 +28,9 @@
 #include "game/vram.h"
 #include "game/movie_sync.h"
 #include "game/movie_stream_pair.h"
+#ifdef CCC_PORT
+#include "label.h"
+#endif
 
 extern "C" {
 long long func_0897EF9C(void *, long long, void *, long long);
@@ -714,12 +717,18 @@ int Movie_ConvertFrame(MovieVideo *movieVideo, void *src)
         sceGuBlendFunc(GU_ADD, GU_FIXED, GU_FIXED, -1, 0);
         sceGuEnable(GU_BLEND);
         sceGuColor(-1);
+#ifdef CCC_PORT
+        Label_Place(LABEL_MOVIE);
+#endif
         int i = 0;
         do {
             sceGuSpriteMode(0x80, 0x110, (int)(scale * 128.0f), (int)h);
             sceGuDrawSprite((int)(originX + (i * 0x200 / 4) * scale), originY, 0, i * 0x200 / 4, 0, 0, 0);
             i++;
         } while (i < 4);
+#ifdef CCC_PORT
+        Label_Place(LABEL_MIDDLE);
+#endif
         sceGuSetStatus(GU_FRAGMENT_2X, 1);
         sceGuFinish();
         sceGuSync(0, 0);

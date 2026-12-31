@@ -44,6 +44,10 @@ int Platform_GetChoice(int setting, int index, int *value, char *name, int size)
 // Shows the player's own files of a folder in the file manager.
 void Platform_ShowFolder(PlatformFolder folder);
 
+// Before the game runs: a question with two answers. Returns 0 for the first, 1 for the second and -1 when nobody is there to answer.
+int Platform_Ask(const char *text, const char *first, const char *second);
+// The size of the monitor the game is on, or 0 when it is not known
+int Platform_GetMonitorSize(int *width, int *height);
 // Before the game runs, for installing its data. AskForFile shows the text, lets the player choose a file and returns 0 when
 // they do not want to. ShowProgress returns 0 when they cancel.
 int Platform_AskForFile(const char *text, char *path, int size);
@@ -120,6 +124,9 @@ int Platform_Rename(PlatformFolder folder, const char *from, const char *to);
 int Platform_Remove(PlatformFolder folder, const char *path);
 
 // Time. Sleep may return early.
+// Puts the picture that is shown into the folder of the player's pictures.
+void Platform_TakePicture(void);
+
 uint64_t Platform_GetMicroseconds(void);
 void Platform_Sleep(uint32_t microseconds);
 typedef struct PlatformDate {

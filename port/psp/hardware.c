@@ -2,6 +2,7 @@
 // The card never writes into the game's memory, so pictures the game made there are found again by their address.
 #include "hardware.h"
 
+#include "../compat/label.h"
 #include "../platform/platform.h"
 #include "kernel.h"
 #include "motion.h"
@@ -24,6 +25,26 @@
 #define TEXTURE_LIFE 90
 #define STEPS_PER_SECOND 30
 #define TEXTURE_REPLACES 3
+// Shapes that end this close to the edge of the picture still cover it.
+#define COVER_EDGE 1.5f
+#define COPY_EDGE 0.75f
+#define MOST_COVER_VERTICES 6
+#define LEAST_OPAQUE 250
+// A thing at the edge of the screen that is this wide spans it. Others belong to the side where they begin.
+#define SPREAD_WIDTH 400
+#define RIGHT_HALF 200
+// The frame, in points of the PSP's screen
+#define FRAME_CELL 17.0f
+#define FRAME_LINE 0.5f
+#define FRAME_SHADOW 14.0f
+#define FRAME_DARKEST 0.15f
+#define FRAME_FADE 0.75f
+// A movie whose brightest spot is darker than this darkens the frame with it. The frame needs this many steps to follow.
+#define FULL_LIGHT 96
+#define LIGHT_STEPS 15
+#define LIGHT_STRIDE 8
+#define NARROWEST 1.0f
+#define WIDEST 4.0f
 
 // A picture in the game's memory whose pixels are on the graphics card. The mark is made from what the memory holds instead;
 // when it changes, the game has put something else there. Sizes are those of the PSP.
@@ -34,6 +55,10 @@ typedef struct Picture {
     int rows;
     int image;
     int scale;
+    int marginX, marginY;
+    // What the PSP uses of it, and whether it was made from a picture of the screen
+    int usedWidth, usedHeight;
+    int isCopy;
     uint32_t mark;
     int markedAt;
     int usedAt;
@@ -54,10 +79,15 @@ typedef struct Texture {
     int width, height;
     uint32_t mark;
     int usedAt;
+    // Whether a part of it lets nothing through, and whether that has only one colour
+    int isChecked, isOpaque, isPlain;
+    int checkedParts[4];
 } Texture;
 
 static const GraphicsDevice *s_Device;
 static int s_Scale = 1;
+static int s_MarginX, s_MarginY;
+static int s_MarginsSince;
 static int s_IsOn;
 static int s_Now = 1;
 static Picture s_Pictures[MAX_PICTURES];
@@ -69,6 +99,8 @@ static int s_Depth;
 static int s_Scratch;
 static int s_ScratchWidth, s_ScratchHeight;
 static int s_Movie;
+// How bright the frame around a movie is
+static int s_MovieLight;
 static uint32_t s_Palette[256];
 static uint32_t s_PaletteMark;
 
@@ -84,6 +116,25 @@ static int s_IsMixed;
 static int s_IsTest;
 // Where new vertices go: into the step, or into a picture between two
 static VertexList *s_Out = &s_Steps[0].vertices;
+
+// One 2D thing of the game, from Label_Place. What happens to it is clear once all of it is there.
+typedef struct Thing {
+    uint32_t label;
+    LabelPlace place;
+    int firstVertex, firstPart, firstCommand;
+    // Whether all of it was opaque, and the lowest strength of its colours
+    int isOpaque;
+    int alpha, light;
+} Thing;
+
+static Thing s_Thing;
+static int s_IsThingNew;
+// The step has a page whose sides are taken by a frame.
+static int s_HasPage;
+// What the texture of the current shape is read from
+static Level s_Level;
+static Fetch s_Fetch;
+static Texture *s_Texture;
 
 static GraphicsDraw s_Next;
 static Shape s_Shape;
@@ -172,12 +223,21 @@ static int GetScale(int width)
     return width == SCREEN_STRIDE ? s_Scale : 1;
 }
 
-// Asked for by what draws into it. Pictures that are only read keep the scale they were made with.
+// Small ones get the same part of their width.
+static int GetMargin(int margin, int stride)
+{
+    return (margin * stride + SCREEN_STRIDE / 2) / SCREEN_STRIDE;
+}
+
+// Asked for by what draws into it. Pictures that are only read keep the size they were made with.
 static Picture *GetPicture(uint32_t address, int stride, int height, int rows, int scale)
 {
     Picture *picture = FindPicture(address, stride);
+    const int marginX = GetMargin(s_MarginX, stride);
+    const int marginY = GetMargin(s_MarginY, stride);
     int i;
-    if (picture && (picture->height != height || picture->scale != scale)) {
+    if (picture &&
+        (picture->height != height || picture->scale != scale || picture->marginX != marginX || picture->marginY != marginY)) {
         ForgetImage(picture->image);
         picture->image = 0;
         picture = 0;
@@ -195,7 +255,11 @@ static Picture *GetPicture(uint32_t address, int stride, int height, int rows, i
         picture->stride = picture->width = stride;
         picture->height = height;
         picture->scale = scale;
-        picture->image = s_Device->newImage(GRAPHICS_TARGET, stride * scale, height * scale);
+        picture->marginX = marginX;
+        picture->marginY = marginY;
+        picture->usedWidth = stride == SCREEN_STRIDE ? SCREEN_WIDTH : stride;
+        picture->usedHeight = height;
+        picture->image = s_Device->newImage(GRAPHICS_TARGET, (stride + 2 * marginX) * scale, (height + 2 * marginY) * scale);
         picture->isNew = 1;
         if (!picture->image)
             Platform_Fatal("no memory on the graphics card");
@@ -214,8 +278,8 @@ static void SetTarget(Picture *picture)
     command = AddCommand(GRAPHICS_SET_TARGET);
     command->as.target.color = picture->image;
     command->as.target.depth = picture->width == SCREEN_STRIDE ? s_Depth : 0;
-    command->as.target.width = picture->width;
-    command->as.target.height = picture->height;
+    command->as.target.width = picture->width + 2 * picture->marginX;
+    command->as.target.height = picture->height + 2 * picture->marginY;
     command->as.target.isNew = picture->isNew;
     picture->isNew = 0;
 }
@@ -231,8 +295,8 @@ static void CopyImage(int from, int to)
 // A picture that is drawn onto itself is read from a copy.
 static int CopyToScratch(const Picture *picture)
 {
-    const int width = picture->width * picture->scale;
-    const int height = picture->height * picture->scale;
+    const int width = (picture->width + 2 * picture->marginX) * picture->scale;
+    const int height = (picture->height + 2 * picture->marginY) * picture->scale;
     if (width != s_ScratchWidth || height != s_ScratchHeight) {
         if (s_Scratch)
             ForgetImage(s_Scratch);
@@ -350,8 +414,10 @@ static int GetTexture(const Level *level, Fetch fetch)
     while (texture && (texture->address != address || texture->format != format || texture->size != size ||
                           texture->palette != palette || texture->stride != level->stride))
         texture = texture->next;
-    if (texture && texture->usedAt == s_Now)
+    if (texture && texture->usedAt == s_Now) {
+        s_Texture = texture;
         return texture->image;
+    }
     if (!IsReadable(address, bytes))
         return 0;
     mark = MakeMark(level->pixels, bytes);
@@ -370,9 +436,23 @@ static int GetTexture(const Level *level, Fetch fetch)
         if (!FillTexture(texture, level, fetch))
             Platform_Fatal("no memory on the graphics card");
     }
+    if (mark != texture->mark)
+        texture->isChecked = 0;
     texture->mark = mark;
     texture->usedAt = s_Now;
+    s_Texture = texture;
     return texture->image;
+}
+
+static void UsePictureEdges(const Picture *picture)
+{
+    Edges *edges = &s_Shape.edges;
+    edges->textureX = picture->marginX;
+    edges->textureY = picture->marginY;
+    edges->textureWidth = picture->usedWidth;
+    edges->textureHeight = picture->usedHeight;
+    if (picture->isCopy || picture->width == SCREEN_STRIDE)
+        edges->kind = EDGE_BY_TEXTURE;
 }
 
 static void SetUpTexture(void)
@@ -398,12 +478,15 @@ static void SetUpTexture(void)
         picture->usedAt = s_Now;
         picture->readAt = s_Now;
         isCopied = !Ge_Bits(GE_TEXTURE_FILTER, 8, 1);
-        s_Next.shade.texelU = 1.0f / picture->width;
-        s_Next.shade.texelV = 1.0f / picture->height;
+        s_Next.shade.texelU = 1.0f / (picture->width + 2 * picture->marginX);
+        s_Next.shade.texelV = 1.0f / (picture->height + 2 * picture->marginY);
+        UsePictureEdges(picture);
         // The picture ends where the texture may go on.
         s_Next.clampsU = s_Next.clampsV = 1;
     } else {
         image = GetTexture(&levels[0], fetch);
+        s_Level = levels[0];
+        s_Fetch = fetch;
         s_Next.shade.texelU = 1.0f / levels[0].width;
         s_Next.shade.texelV = 1.0f / levels[0].height;
         s_Next.clampsU = Ge_Bits(GE_TEXTURE_WRAP, 0, 1);
@@ -482,6 +565,29 @@ static void CheckOptions(void)
         LogOnce(&isMaskLogged, "colour masks are not written for graphics cards", 0);
 }
 
+// Limits at the edges of the PSP's picture include the margin.
+static void SetLimits(const Picture *picture)
+{
+    const int isScreen = picture->width == SCREEN_STRIDE;
+    const int left = Ge_Bits(GE_SCISSOR_START, 0, 10);
+    const int top = Ge_Bits(GE_SCISSOR_START, 10, 10);
+    const int right = Ge_Bits(GE_SCISSOR_END, 0, 10) + 1;
+    const int bottom = Ge_Bits(GE_SCISSOR_END, 10, 10) + 1;
+    const int isInPage = isScreen && s_HasPage && s_Shape.edges.kind == EDGE_NONE;
+    s_Next.left = left ? left + picture->marginX : 0;
+    s_Next.top = top ? top + picture->marginY : 0;
+    s_Next.right = right + (isScreen && right < SCREEN_WIDTH ? 1 : 2) * picture->marginX;
+    s_Next.bottom = bottom + (isScreen && bottom < SCREEN_HEIGHT ? 1 : 2) * picture->marginY;
+    if (isInPage && g_Ge.regs[GE_PLACE] % 256 <= LABEL_MOVIE) {
+        s_Next.left = left + picture->marginX;
+        s_Next.top = top + picture->marginY;
+        s_Next.right = right + picture->marginX;
+        s_Next.bottom = bottom + picture->marginY;
+    }
+}
+
+static void StartThing(uint32_t label);
+
 static void Begin(void)
 {
     const uint32_t address = VRAM_BASE | (g_Ge.regs[GE_FRAME_ADDRESS] & 0x1FFFF0);
@@ -494,7 +600,10 @@ static void Begin(void)
     s_IsSkipped = !stride;
     if (s_IsSkipped)
         return;
+    if (s_Thing.label != g_Ge.regs[GE_PLACE])
+        StartThing(g_Ge.regs[GE_PLACE]);
     memset(&s_Next, 0, sizeof(s_Next));
+    s_Texture = 0;
     s_Next.firstVertex = s_Step->vertices.count;
     s_Next.texture = s_White;
     picture = GetPicture(Address_Of(Ge_GetPointer(address)), stride, stride == SCREEN_STRIDE ? SCREEN_HEIGHT : stride,
@@ -505,16 +614,24 @@ static void Begin(void)
         s_Step->isOnce = 1;
     picture->drawnAt = s_Now;
     SetTarget(picture);
+    memset(&s_Shape, 0, sizeof(s_Shape));
+    s_Shape.edges.x = picture->marginX;
+    s_Shape.edges.y = picture->marginY;
+    s_Shape.edges.width = picture->usedWidth;
+    s_Shape.edges.height = picture->usedHeight;
+    if (isClear) {
+        s_Shape.edges.kind = EDGE_BY_PLACE;
+        s_Shape.edges.reachX = picture->marginX;
+        s_Shape.edges.reachY = picture->marginY;
+        picture->isCopy = 0;
+    }
     s_Next.shade.isStored = !isClear;
     if (!isClear && Ge_Bits(GE_TEXTURE_ON, 0, 1)) {
         SetUpTexture();
         // Copying it for this has ended the drawing.
         SetTarget(picture);
     }
-    s_Next.left = Ge_Bits(GE_SCISSOR_START, 0, 10);
-    s_Next.top = Ge_Bits(GE_SCISSOR_START, 10, 10);
-    s_Next.right = Ge_Bits(GE_SCISSOR_END, 0, 10) + 1;
-    s_Next.bottom = Ge_Bits(GE_SCISSOR_END, 10, 10) + 1;
+    SetLimits(picture);
     s_Shape.isSmooth = Ge_Bits(GE_SMOOTH, 0, 1);
     s_Shape.isBlack = !isClear && Ge_Bits(GE_LOGIC_ON, 0, 1) && Ge_Bits(GE_LOGIC, 0, 4) == LOGIC_BLACK;
     s_Shape.hidesFace = !isClear && Ge_Bits(GE_CULL_ON, 0, 1);
@@ -573,16 +690,319 @@ static void Keep(const VertexBatch *batch, const ClipVertex *vertices)
         Motion_Keep(s_Step, batch, vertices, &s_Shape, &s_Next);
 }
 
+// The sides of a page: the grid of the battles, dark and calm, darker outwards and with a shadow next to the page.
+typedef struct FrameBrush {
+    int light, alpha;
+} FrameBrush;
+
+static void AddBox(float left, float top, float right, float bottom, const uint8_t colors[4][4])
+{
+    static const int order[6] = {0, 1, 2, 2, 1, 3};
+    int i;
+    for (i = 0; i < 6; i++) {
+        GraphicsVertex *to;
+        s_Out->list = Motion_Grow(s_Out->list, s_Out->count, &s_Out->room, sizeof(*s_Out->list));
+        to = &s_Out->list[s_Out->count++];
+        memset(to, 0, sizeof(*to));
+        to->x = order[i] & 1 ? right : left;
+        to->y = order[i] >> 1 ? bottom : top;
+        to->q = 1;
+        memcpy(to->color, colors[order[i]], 4);
+    }
+}
+
+// The nearer to the page a point of the frame lies, the brighter it is, except in the shadow.
+static void GetFrameColor(const FrameBrush *brush, const uint8_t color[3], float distance, float size, uint8_t out[4])
+{
+    const float shadow = distance < FRAME_SHADOW ? distance / FRAME_SHADOW : 1;
+    const float part = brush->light / 255.0f * (1 - FRAME_FADE * distance / size) * (FRAME_DARKEST + (1 - FRAME_DARKEST) * shadow);
+    int i;
+    for (i = 0; i < 3; i++)
+        out[i] = (uint8_t)(color[i] * part);
+    out[3] = (uint8_t)brush->alpha;
+}
+
+// One side. Along is the way out from the page, which is across for the sides and down for above and below.
+static void AddFrameBox(const FrameBrush *brush, const uint8_t color[3], int side, float from, float to, float start, float end)
+{
+    const int isAcross = s_MarginX > 0;
+    const float size = isAcross ? s_MarginX : s_MarginY;
+    const float page = isAcross ? SCREEN_WIDTH : SCREEN_HEIGHT;
+    uint8_t near[4], far[4], colors[4][4];
+    const float a = side < 0 ? size - from : size + page + from;
+    const float b = side < 0 ? size - to : size + page + to;
+    const float middle = (from + to) / 2;
+    const int isThin = to - from < 1;
+    int i;
+    GetFrameColor(brush, color, isThin ? middle : from, size, near);
+    GetFrameColor(brush, color, isThin ? middle : to, size, far);
+    for (i = 0; i < 4; i++)
+        memcpy(colors[i], (isAcross ? i & 1 : i >> 1) == (side > 0) ? far : near, 4);
+    if (isAcross)
+        AddBox(a < b ? a : b, start, a < b ? b : a, end, colors);
+    else
+        AddBox(start, a < b ? a : b, end, a < b ? b : a, colors);
+}
+
+static void DrawFrame(int light, int alpha)
+{
+    static const uint8_t ground[3] = {10, 24, 38};
+    static const uint8_t line[3] = {26, 78, 96};
+    static const uint8_t black[3] = {0, 0, 0};
+    const FrameBrush brush = {light, alpha};
+    const float size = s_MarginX ? s_MarginX : s_MarginY;
+    const float length = s_MarginX ? SCREEN_HEIGHT : SCREEN_WIDTH;
+    GraphicsDraw draw;
+    int side;
+    float at;
+    memset(&draw, 0, sizeof(draw));
+    draw.firstVertex = s_Step->vertices.count;
+    draw.texture = s_White;
+    draw.right = SCREEN_WIDTH + 2 * s_MarginX;
+    draw.bottom = SCREEN_HEIGHT + 2 * s_MarginY;
+    draw.writesColor = 1;
+    draw.maxDepth = 1;
+    draw.depthTest = GRAPHICS_ALWAYS;
+    draw.blend = draw.shade.blend = alpha < 255 ? GRAPHICS_BLEND_ALPHA : GRAPHICS_BLEND_OFF;
+    draw.shade.alphaTest = GRAPHICS_ALWAYS;
+    if (s_PicturesPerStep > 1)
+        Motion_BeginPart(s_Step);
+    for (side = -1; side <= 1 && !Settings_Get(SETTING_PLAIN_FRAME); side += 2) {
+        const float shadow = size < FRAME_SHADOW ? size : FRAME_SHADOW;
+        AddFrameBox(&brush, ground, side, 0, shadow, 0, length);
+        AddFrameBox(&brush, ground, side, shadow, size, 0, length);
+        for (at = FRAME_CELL / 2; at < size; at += FRAME_CELL)
+            AddFrameBox(&brush, line, side, at, at + FRAME_LINE, 0, length);
+        for (at = FRAME_CELL / 2; at < length; at += FRAME_CELL) {
+            AddFrameBox(&brush, line, side, 0, shadow, at, at + FRAME_LINE);
+            AddFrameBox(&brush, line, side, shadow, size, at, at + FRAME_LINE);
+        }
+    }
+    for (side = -1; side <= 1 && Settings_Get(SETTING_PLAIN_FRAME); side += 2)
+        AddFrameBox(&brush, black, side, 0, size, 0, length);
+    draw.vertexCount = s_Step->vertices.count - draw.firstVertex;
+    AddCommand(GRAPHICS_DRAW)->as.draw = draw;
+    if (s_PicturesPerStep > 1)
+        Motion_EndPart(s_Step, s_Step->commandCount - 1, draw.firstVertex, draw.vertexCount);
+}
+
+static const Texture *CheckTexture(const GraphicsVertex *list, int count);
+
+static int IsPlain(const GraphicsVertex *list, int count)
+{
+    return !s_Next.shade.hasTexture || (s_Texture && CheckTexture(list, count)->isPlain);
+}
+
+// A colour from one edge of the picture to the other also covers the margin there.
+static void CoverMargin(GraphicsVertex *list, int count, Edges *edges)
+{
+    const float left = edges->x + COVER_EDGE;
+    const float top = edges->y + COVER_EDGE;
+    const float right = edges->x + edges->width - COVER_EDGE;
+    const float bottom = edges->y + edges->height - COVER_EDGE;
+    int sides = 0;
+    int i;
+    if (!edges->x && !edges->y)
+        return;
+    for (i = 0; i < count; i++)
+        sides |= (list[i].x <= left) | (list[i].x >= right) << 1 | (list[i].y <= top) << 2 | (list[i].y >= bottom) << 3;
+    if (edges->kind != EDGE_BY_PLACE && (((sides & 3) != 3 && (sides & 12) != 12) || !IsPlain(list, count)))
+        return;
+    if (edges->kind != EDGE_BY_PLACE) {
+        edges->kind = EDGE_BY_PLACE;
+        edges->reachX = (sides & 3) == 3 ? edges->x : 0;
+        edges->reachY = (sides & 12) == 12 ? edges->y : 0;
+    }
+    for (i = 0; i < count; i++) {
+        GraphicsVertex *vertex = &list[i];
+        vertex->x += vertex->x <= left ? -edges->reachX : vertex->x >= right ? edges->reachX : 0;
+        vertex->y += vertex->y <= top ? -edges->reachY : vertex->y >= bottom ? edges->reachY : 0;
+    }
+}
+
+// Looks at the part of the texture that is used. That is only done again when it changes.
+static const Texture *CheckTexture(const GraphicsVertex *list, int count)
+{
+    const int limits[2] = {s_Level.width, s_Level.height};
+    float parts[4] = {s_Level.width, s_Level.height, 0, 0};
+    uint32_t first;
+    int box[4];
+    int i, x, y;
+    for (i = 0; i < count; i++) {
+        parts[0] = list[i].u < parts[0] ? list[i].u : parts[0];
+        parts[1] = list[i].v < parts[1] ? list[i].v : parts[1];
+        parts[2] = list[i].u > parts[2] ? list[i].u : parts[2];
+        parts[3] = list[i].v > parts[3] ? list[i].v : parts[3];
+    }
+    for (i = 0; i < 4; i++) {
+        const int limit = limits[i & 1];
+        box[i] = parts[i] < 0 ? 0 : parts[i] > limit ? limit : (int)parts[i];
+    }
+    if (s_Texture->isChecked && !memcmp(box, s_Texture->checkedParts, sizeof(box)))
+        return s_Texture;
+    s_Texture->isChecked = s_Texture->isOpaque = s_Texture->isPlain = 1;
+    memcpy(s_Texture->checkedParts, box, sizeof(box));
+    first = s_Fetch(&s_Level, box[0] < limits[0] ? box[0] : 0, box[1] < limits[1] ? box[1] : 0);
+    for (y = box[1]; y < box[3] && (s_Texture->isOpaque || s_Texture->isPlain); y++) {
+        for (x = box[0]; x < box[2]; x++) {
+            const uint32_t color = s_Fetch(&s_Level, x, y);
+            s_Texture->isOpaque &= color >> 24 >= LEAST_OPAQUE;
+            s_Texture->isPlain &= color == first;
+        }
+    }
+    return s_Texture;
+}
+
+static int IsOpaque(const GraphicsVertex *list, int count)
+{
+    if (s_Next.blend > GRAPHICS_BLEND_ALPHA || !s_Next.shade.hasTexture || !s_Texture)
+        return 0;
+    return !s_Next.shade.usesAlpha || CheckTexture(list, count)->isOpaque;
+}
+
+// The frame gets dark together with the movie, but does not flicker with it.
+static int FollowMovie(void)
+{
+    const int most = 255 / LIGHT_STEPS;
+    int brightest = 0;
+    int light, change, x, y;
+    for (y = 0; y < SCREEN_HEIGHT; y += LIGHT_STRIDE) {
+        for (x = 0; x < SCREEN_WIDTH; x += LIGHT_STRIDE) {
+            const int green = s_Fetch(&s_Level, x, y) >> 8 & 0xFF;
+            brightest = green > brightest ? green : brightest;
+        }
+    }
+    light = brightest >= FULL_LIGHT ? 255 : brightest * 255 / FULL_LIGHT;
+    change = light - s_MovieLight;
+    s_MovieLight += change > most ? most : change < -most ? -most : change;
+    return s_MovieLight;
+}
+
+static void NotePicture(void)
+{
+    const GraphicsVertex *list = &s_Step->vertices.list[s_Next.firstVertex];
+    int i;
+    if (!s_Next.vertexCount || !s_Thing.isOpaque)
+        return;
+    // A movie is drawn in a few stripes of the same texture.
+    if (s_Thing.place == LABEL_MOVIE) {
+        if (!s_Thing.light && s_Texture)
+            s_Thing.light = FollowMovie() + 1;
+        return;
+    }
+    s_Thing.isOpaque = s_Shape.edges.kind == EDGE_NONE && IsOpaque(list, s_Next.vertexCount);
+    for (i = 0; i < s_Next.vertexCount; i++) {
+        const uint8_t *color = list[i].color;
+        const int light = color[0] > color[1] ? (color[0] > color[2] ? color[0] : color[2]) : color[1] > color[2] ? color[1] : color[2];
+        s_Thing.alpha = color[3] < s_Thing.alpha ? color[3] : s_Thing.alpha;
+        s_Thing.light = light > s_Thing.light ? light : s_Thing.light;
+    }
+}
+
+static void MoveVertices(GraphicsVertex *list, int count, const Edges *edges)
+{
+    int i;
+    if (!edges->moveX && !edges->moveY)
+        return;
+    for (i = 0; i < count; i++) {
+        list[i].x += edges->isSpreadX && list[i].x < edges->x + SCREEN_WIDTH / 2 ? -edges->moveX : edges->moveX;
+        list[i].y += edges->isSpreadY && list[i].y < edges->y + SCREEN_HEIGHT / 2 ? -edges->moveY : edges->moveY;
+    }
+}
+
+// Limits move along, unless they are those of the whole picture.
+static void MoveLimits(GraphicsDraw *draw, const Edges *edges)
+{
+    if (!edges->isSpreadX && (draw->left > 0 || draw->right < SCREEN_WIDTH + 2 * edges->x)) {
+        draw->left += edges->moveX;
+        draw->right += edges->moveX;
+    }
+    if (!edges->isSpreadY && (draw->top > 0 || draw->bottom < SCREEN_HEIGHT + 2 * edges->y)) {
+        draw->top += edges->moveY;
+        draw->bottom += edges->moveY;
+    }
+}
+
+static void MoveThing(float left, float top, float right, float bottom)
+{
+    Edges move = {0};
+    int i;
+    move.x = s_MarginX;
+    move.y = s_MarginY;
+    move.isSpreadY = s_Thing.place == LABEL_AROUND;
+    move.isSpreadX = move.isSpreadY || right - left >= SPREAD_WIDTH;
+    move.moveX = s_Thing.place == LABEL_BOTTOM ? 0 : move.isSpreadX || left >= RIGHT_HALF ? s_MarginX : -s_MarginX;
+    move.moveY = move.isSpreadY || s_Thing.place == LABEL_BOTTOM || top + bottom >= SCREEN_HEIGHT ? s_MarginY : -s_MarginY;
+    MoveVertices(&s_Step->vertices.list[s_Thing.firstVertex], s_Step->vertices.count - s_Thing.firstVertex, &move);
+    for (i = s_Thing.firstCommand; i < s_Step->commandCount; i++) {
+        if (s_Step->commands[i].kind == GRAPHICS_DRAW)
+            MoveLimits(&s_Step->commands[i].as.draw, &move);
+    }
+    for (i = s_Thing.firstPart; i < s_Step->partCount; i++) {
+        s_Step->parts[i].shape.edges.moveX = move.moveX;
+        s_Step->parts[i].shape.edges.moveY = move.moveY;
+        s_Step->parts[i].shape.edges.isSpreadX = move.isSpreadX;
+        s_Step->parts[i].shape.edges.isSpreadY = move.isSpreadY;
+    }
+}
+
+static void FinishThing(void)
+{
+    float left = SCREEN_WIDTH, top = SCREEN_HEIGHT, right = 0, bottom = 0;
+    int i;
+    if (s_Thing.place == LABEL_MIDDLE || !s_Target || s_Target->width != SCREEN_STRIDE || (!s_MarginX && !s_MarginY) ||
+        s_Thing.firstVertex >= s_Step->vertices.count)
+        return;
+    for (i = s_Thing.firstVertex; i < s_Step->vertices.count; i++) {
+        const float x = s_Step->vertices.list[i].x - s_MarginX;
+        const float y = s_Step->vertices.list[i].y - s_MarginY;
+        left = x < left ? x : left;
+        right = x > right ? x : right;
+        top = y < top ? y : top;
+        bottom = y > bottom ? y : bottom;
+    }
+    if (s_Thing.place > LABEL_MOVIE)
+        MoveThing(left, top, right, bottom);
+    else if (s_Thing.isOpaque && left <= COVER_EDGE && top <= COVER_EDGE && right >= SCREEN_WIDTH - COVER_EDGE &&
+        bottom >= SCREEN_HEIGHT - COVER_EDGE) {
+        DrawFrame(s_Thing.light < 255 ? s_Thing.light : 255, s_Thing.alpha);
+        s_HasPage = 1;
+    }
+}
+
+static void StartThing(uint32_t label)
+{
+    FinishThing();
+    s_Thing.label = label;
+    s_Thing.place = label & 255;
+    s_Thing.firstVertex = s_Step->vertices.count;
+    s_Thing.firstPart = s_Step->partCount;
+    s_Thing.firstCommand = s_Step->commandCount;
+    s_Thing.isOpaque = 1;
+    s_Thing.alpha = 255;
+    s_Thing.light = 0;
+    s_IsThingNew = 1;
+}
+
 static void End(void)
 {
     GraphicsCommand *last = s_Step->commandCount ? &s_Step->commands[s_Step->commandCount - 1] : 0;
     s_Next.vertexCount = s_Step->vertices.count - s_Next.firstVertex;
+    if (!s_IsSkipped && s_Next.vertexCount && s_Shape.edges.kind != EDGE_BY_TEXTURE &&
+        (s_Shape.edges.kind == EDGE_BY_PLACE || s_Next.vertexCount <= MOST_COVER_VERTICES)) {
+        CoverMargin(&s_Step->vertices.list[s_Next.firstVertex], s_Next.vertexCount, &s_Shape.edges);
+        if (s_PicturesPerStep > 1)
+            Motion_SetEdges(s_Step, &s_Shape.edges);
+    }
     if (s_IsSkipped || (!s_Next.vertexCount && s_PicturesPerStep == 1))
         return;
-    if (last && last->kind == GRAPHICS_DRAW && IsSameDraw(&last->as.draw, &s_Next))
+    if (s_Thing.place == LABEL_PICTURE || s_Thing.place == LABEL_MOVIE)
+        NotePicture();
+    if (!s_IsThingNew && last && last->kind == GRAPHICS_DRAW && IsSameDraw(&last->as.draw, &s_Next))
         last->as.draw.vertexCount += s_Next.vertexCount;
     else
         AddCommand(GRAPHICS_DRAW)->as.draw = s_Next;
+    s_IsThingNew = 0;
     if (s_PicturesPerStep > 1)
         Motion_EndPart(s_Step, s_Step->commandCount - 1, s_Next.firstVertex, s_Next.vertexCount);
     s_Next.firstVertex = s_Step->vertices.count;
@@ -592,18 +1012,41 @@ static void Flush(void)
 {
 }
 
+// The corners of a copy that lie on the edge of the picture they come from take its margin along to that of the target.
+static void ReachMargin(GraphicsVertex *to, const GeVertex *place)
+{
+    const Edges *edges = &s_Shape.edges;
+    const float u = place->u / place->q;
+    const float v = place->v / place->q;
+    const int sideX = u <= COPY_EDGE ? -1 : u >= edges->textureWidth - COPY_EDGE;
+    const int sideY = v <= COPY_EDGE ? -1 : v >= edges->textureHeight - COPY_EDGE;
+    to->x += sideX * edges->x;
+    to->y += sideY * edges->y;
+    to->u += sideX * edges->textureX * place->q;
+    to->v += sideY * edges->textureY * place->q;
+    if (s_Target && s_Target->width != SCREEN_STRIDE) {
+        s_Target->isCopy = 1;
+        if (sideX > 0)
+            s_Target->usedWidth = (int)(place->x + 0.5f);
+        if (sideY > 0)
+            s_Target->usedHeight = (int)(place->y + 0.5f);
+    }
+}
+
 static GraphicsVertex *AddVertex(const GeVertex *place, const GeVertex *color)
 {
     GraphicsVertex *to;
     int i;
     s_Out->list = Motion_Grow(s_Out->list, s_Out->count, &s_Out->room, sizeof(*s_Out->list));
     to = &s_Out->list[s_Out->count++];
-    to->x = place->x;
-    to->y = place->y;
+    to->x = place->x + s_Shape.edges.x;
+    to->y = place->y + s_Shape.edges.y;
     to->z = (place->z - s_Shape.depthStart) * s_Shape.depthScale;
-    to->u = place->u;
-    to->v = place->v;
+    to->u = place->u + s_Shape.edges.textureX * place->q;
+    to->v = place->v + s_Shape.edges.textureY * place->q;
     to->q = place->q;
+    if (s_Shape.edges.kind == EDGE_BY_TEXTURE)
+        ReachMargin(to, place);
     to->fog = place->fog;
     for (i = 0; i < 4; i++)
         to->color[i] = s_Shape.isBlack && i < 3 ? 0 : color->color[i];
@@ -715,6 +1158,9 @@ static void Copy(void)
     target = GetPicture(to, stride, source->height, height, source->scale);
     CopyImage(source->image, target->image);
     target->isNew = 0;
+    target->isCopy = source->isCopy || source->width == SCREEN_STRIDE;
+    target->usedWidth = source->usedWidth;
+    target->usedHeight = source->usedHeight;
     target->drawnAt = s_Now;
     target->markedAt = 0;
     Mark(target);
@@ -770,6 +1216,7 @@ static void PlayBetween(float along)
     static VertexList vertices;
     static GraphicsCommand *commands;
     static int room;
+    Picture *const target = s_Target;
     int i;
     Prepare(s_Done);
     if (room < s_Done->commandCount) {
@@ -785,6 +1232,7 @@ static void PlayBetween(float along)
     }
     vertices.count = 0;
     s_IsSkipped = 0;
+    s_Target = 0;
     s_Out = &vertices;
     for (i = 0; i < s_Done->partCount; i++) {
         const Part *part = &s_Done->parts[i];
@@ -793,11 +1241,17 @@ static void PlayBetween(float along)
         s_Shape = part->shape;
         if (!Motion_DrawBetween(s_Done, s_Before, part, along))
             Motion_AddVertices(&vertices, &s_Done->vertices.list[part->firstVertex], part->vertexCount);
+        else {
+            if (part->shape.edges.kind == EDGE_BY_PLACE)
+                CoverMargin(&vertices.list[first], vertices.count - first, &s_Shape.edges);
+            MoveVertices(&vertices.list[first], vertices.count - first, &s_Shape.edges);
+        }
         if (!draw->vertexCount)
             draw->firstVertex = first;
         draw->vertexCount += vertices.count - first;
     }
     s_Out = &s_Step->vertices;
+    s_Target = target;
     s_Device->play(vertices.list, vertices.count, commands, s_Done->commandCount);
 }
 
@@ -805,15 +1259,17 @@ static void PlayBetween(float along)
 static int Brighten(const Step *step)
 {
     static const float corners[6][2] = {{0, 0}, {1, 0}, {0, 1}, {0, 1}, {1, 0}, {1, 1}};
-    static int image, imageWidth;
+    static int image, imageWidth, imageHeight;
     const int level = Settings_Get(SETTING_BRIGHTNESS) - Settings_GetDefault(SETTING_BRIGHTNESS);
+    const int width = step->width / step->scale;
+    const int height = step->height / step->scale;
     GraphicsVertex vertices[6];
     GraphicsCommand commands[2];
     GraphicsDraw *draw = &commands[1].as.draw;
     int i;
     if (!level)
         return step->shown;
-    if (image && imageWidth != step->width) {
+    if (image && (imageWidth != step->width || imageHeight != step->height)) {
         s_Device->freeImage(image);
         image = 0;
     }
@@ -822,12 +1278,13 @@ static int Brighten(const Step *step)
     if (!image)
         return step->shown;
     imageWidth = step->width;
+    imageHeight = step->height;
     memset(vertices, 0, sizeof(vertices));
     memset(commands, 0, sizeof(commands));
     commands[0].kind = GRAPHICS_SET_TARGET;
     commands[0].as.target.color = image;
-    commands[0].as.target.width = SCREEN_WIDTH;
-    commands[0].as.target.height = SCREEN_HEIGHT;
+    commands[0].as.target.width = width;
+    commands[0].as.target.height = height;
     commands[0].as.target.isNew = 1;
     commands[1].kind = GRAPHICS_DRAW;
     draw->vertexCount = 6;
@@ -835,18 +1292,18 @@ static int Brighten(const Step *step)
     draw->clampsU = draw->clampsV = 1;
     draw->depthTest = GRAPHICS_ALWAYS;
     draw->writesColor = draw->writesAlpha = 1;
-    draw->right = SCREEN_WIDTH;
-    draw->bottom = SCREEN_HEIGHT;
+    draw->right = width;
+    draw->bottom = height;
     draw->maxDepth = 1;
-    draw->shade.texelU = 1.0f / (step->isMovie ? SCREEN_WIDTH : SCREEN_STRIDE);
-    draw->shade.texelV = 1.0f / SCREEN_HEIGHT;
+    draw->shade.texelU = 1.0f / (width + (step->isMovie ? 0 : SCREEN_STRIDE - SCREEN_WIDTH));
+    draw->shade.texelV = 1.0f / height;
     draw->shade.hasTexture = 1;
     draw->shade.function = TEXTURE_REPLACES;
     draw->shade.alphaTest = GRAPHICS_ALWAYS;
     draw->shade.gamma = Settings_GetGamma();
     for (i = 0; i < 6; i++) {
-        vertices[i].x = vertices[i].u = corners[i][0] * SCREEN_WIDTH;
-        vertices[i].y = vertices[i].v = corners[i][1] * SCREEN_HEIGHT;
+        vertices[i].x = vertices[i].u = corners[i][0] * width;
+        vertices[i].y = vertices[i].v = corners[i][1] * height;
         vertices[i].q = 1;
         memset(vertices[i].color, 255, sizeof(vertices[i].color));
     }
@@ -880,16 +1337,42 @@ static int ReadRate(void)
     return Kernel_GetSpeed() > 1 ? 1 : pictures;
 }
 
+// The shorter way stays as long as it is, so that nothing of the PSP's picture is lost.
+static void ReadMargins(int *x, int *y)
+{
+    float shape = Settings_Get(SETTING_SHAPE) / 1000.0f;
+    *x = *y = 0;
+    if (Settings_Get(SETTING_SHAPE) == SHAPE_AUTOMATIC) {
+        int width, height;
+        Platform_GetDrawableSize(&width, &height);
+        shape = height > 0 ? (float)width / height : 0;
+    }
+    if (shape < NARROWEST || shape > WIDEST)
+        return;
+    if (shape > (float)SCREEN_WIDTH / SCREEN_HEIGHT)
+        *x = (int)((SCREEN_HEIGHT * shape - SCREEN_WIDTH) / 2 + 0.5f);
+    else
+        *y = (int)((SCREEN_WIDTH / shape - SCREEN_HEIGHT) / 2 + 0.5f);
+}
+
 // Pictures that are drawn again get the new size by themselves.
 static void UpdateScale(void)
 {
-    const int scale = s_Device->getScale && !s_IsTest ? s_Device->getScale() : s_Scale;
+    int scale = s_Scale;
+    int marginX, marginY;
     int depth;
-    if (scale == s_Scale)
+    ReadMargins(&marginX, &marginY);
+    if (s_Device->getScale && !s_IsTest)
+        scale = s_Device->getScale(SCREEN_STRIDE + 2 * marginX, SCREEN_HEIGHT + 2 * marginY);
+    if (scale == s_Scale && marginX == s_MarginX && marginY == s_MarginY)
         return;
-    depth = s_Device->newImage(GRAPHICS_DEPTH, SCREEN_STRIDE * scale, SCREEN_HEIGHT * scale);
+    depth = s_Device->newImage(
+        GRAPHICS_DEPTH, (SCREEN_STRIDE + 2 * marginX) * scale, (SCREEN_HEIGHT + 2 * marginY) * scale);
     if (!depth)
         return;
+    s_MarginX = marginX;
+    s_MarginY = marginY;
+    s_MarginsSince = s_Now;
     ForgetImage(s_Depth);
     s_Depth = depth;
     s_Scale = scale;
@@ -899,13 +1382,16 @@ static void Show(const void *frame, int stride, int format)
 {
     Picture *picture = format == GE_FORMAT_5551 ? FindPicture(Address_Of(frame), stride) : 0;
     Step *oldest = s_Before;
+    StartThing(0);
+    s_HasPage = 0;
     if (picture && !IsStillThere(picture))
         picture = 0;
     if (!picture)
         ShowMemory(frame, stride, format);
     s_Step->shown = picture ? picture->image : s_Movie;
-    s_Step->width = SCREEN_WIDTH * (picture ? picture->scale : 1);
-    s_Step->height = SCREEN_HEIGHT * (picture ? picture->scale : 1);
+    s_Step->scale = picture ? picture->scale : 1;
+    s_Step->width = (SCREEN_WIDTH + (picture ? 2 * picture->marginX : 0)) * s_Step->scale;
+    s_Step->height = (SCREEN_HEIGHT + (picture ? 2 * picture->marginY : 0)) * s_Step->scale;
     s_Step->isMovie = !picture;
     // The next step builds on the last one, even when there was no time to show it.
     PlayDone();
@@ -934,6 +1420,17 @@ static const Renderer s_Renderer = {Begin, End, Keep, Flush, DrawTriangle, DrawS
 int Hardware_IsOn(void)
 {
     return s_IsOn;
+}
+
+void Hardware_GetMargins(int *x, int *y)
+{
+    *x = s_MarginX;
+    *y = s_MarginY;
+}
+
+int Hardware_HasNewMargins(void)
+{
+    return s_MarginsSince && s_Now - s_MarginsSince <= 2;
 }
 
 int Hardware_Start(const GraphicsDevice *device, const GraphicsOptions *options)

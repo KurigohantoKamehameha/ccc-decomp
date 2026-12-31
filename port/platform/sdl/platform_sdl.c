@@ -6,6 +6,7 @@
 #include "sound_device.h"
 #include "system_sdl.h"
 #include "window.h"
+#include "../../psp/hardware.h"
 #include "../../settings.h"
 
 #include <SDL3/SDL.h>
@@ -174,6 +175,24 @@ static void SDLCALL TakeFile(void *data, const char *const *files, int filter)
     SDL_SetAtomicInt(&choice->done, 1);
 }
 
+int Platform_Ask(const char *text, const char *first, const char *second)
+{
+    const SDL_MessageBoxButtonData buttons[] = {{SDL_MESSAGEBOX_BUTTON_RETURNKEY_DEFAULT, 0, first}, {0, 1, second}};
+    const SDL_MessageBoxData box = {SDL_MESSAGEBOX_INFORMATION, s_Window, "Fate/Extra CCC", text, 2, buttons, 0};
+    int button = -1;
+    if (s_FramesLeft >= 0 || !SDL_ShowMessageBox(&box, &button))
+        return -1;
+    return button;
+}
+
+int Platform_GetMonitorSize(int *width, int *height)
+{
+    const SDL_DisplayMode *mode = SDL_GetDesktopDisplayMode(s_Window ? SDL_GetDisplayForWindow(s_Window) : SDL_GetPrimaryDisplay());
+    *width = mode ? mode->w : 0;
+    *height = mode ? mode->h : 0;
+    return mode != 0;
+}
+
 int Platform_AskForFile(const char *text, char *path, int size)
 {
     static const SDL_DialogFileFilter filters[] = {{"Disc image (*.iso)", "iso"}, {"All files", "*"}};
@@ -252,6 +271,14 @@ static void SaveNewPicture(void)
     SavePicture(path);
 }
 
+// Asked for on the thread of the game. Only the thread of the window may read the picture.
+static int s_WantsPicture;
+
+void Platform_TakePicture(void)
+{
+    s_WantsPicture = 1;
+}
+
 static void Tap(uint32_t button)
 {
     s_Tapped |= button;
@@ -277,7 +304,9 @@ void Platform_SetTyping(PlatformTyping typing, int x, int y)
 
 static float GetWindowScale(int width, int height)
 {
-    return SDL_min((float)width / PICTURE_WIDTH, (float)height / PICTURE_HEIGHT);
+    int marginX, marginY;
+    Hardware_GetMargins(&marginX, &marginY);
+    return SDL_min((float)width / (PICTURE_WIDTH + 2 * marginX), (float)height / (PICTURE_HEIGHT + 2 * marginY));
 }
 
 // Only the thread of the window may do this.
@@ -474,6 +503,10 @@ int Platform_PumpEvents(void)
     }
     Input_NoteGamepad(s_Gamepad);
     CatchMouse();
+    if (s_WantsPicture) {
+        s_WantsPicture = 0;
+        SaveNewPicture();
+    }
     if (s_FramesLeft > 0)
         s_FramesLeft--;
     return s_FramesLeft != 0;

@@ -37,6 +37,7 @@ static const float SHAKE_LEFT = 0.15f;
 static float s_Tilt;
 static float s_TurnSpeed, s_TiltSpeed;
 static int s_RestSteps;
+static bool s_IsMoving;
 
 static float Approach(float now, float wanted)
 {
@@ -58,9 +59,9 @@ static float GetMostDown()
     return g_GameState.flags & GAME_DUNGEON ? MOST_DOWN : 0.0f;
 }
 
-static float Soften(float change)
+float FreeCamera_LimitTilt(float tilt, float change)
 {
-    const float left = change > 0 ? MOST_UP - s_Tilt : s_Tilt + GetMostDown();
+    const float left = change > 0 ? MOST_UP - s_Tilt - tilt : s_Tilt + tilt + GetMostDown();
     if (left <= 0)
         return 0;
     if (left < SOFT_PART)
@@ -68,7 +69,7 @@ static float Soften(float change)
     return change;
 }
 
-static void Rotate(float *eye, const float *target, float turn, float tilt)
+void FreeCamera_Rotate(float *eye, const float *target, float turn, float tilt)
 {
     const float x = eye[0] - target[0];
     const float y = eye[1] - target[1];
@@ -92,15 +93,9 @@ static void Return(GameCamera *camera)
     s_Tilt -= s_Tilt * RETURN_PART;
 }
 
-void FreeCamera_Turn(GameCamera *camera, int direction)
+void FreeCamera_Read(float *turn, float *tilt)
 {
     PlatformLook look;
-    if (camera->flags & (CAMERA_JUMP | CAMERA_SNAP_BEHIND_ACTOR)) {
-        s_Tilt = 0;
-        s_TurnSpeed = s_TiltSpeed = 0;
-    }
-    if (!Settings_Get(SETTING_CAMERA))
-        return;
     Platform_ReadLook(&look);
     Curve(&look.stickX, &look.stickY);
     if (Settings_Get(SETTING_CAMERA_UPSIDE_DOWN)) {
@@ -111,9 +106,24 @@ void FreeCamera_Turn(GameCamera *camera, int direction)
     const float tiltPart = Settings_Get(SETTING_CAMERA_TILT) / USUAL_SPEED;
     s_TurnSpeed = Approach(s_TurnSpeed, look.stickX * STICK_TURN * turnPart);
     s_TiltSpeed = Approach(s_TiltSpeed, look.stickY * STICK_TILT * tiltPart);
-    const float turn = -direction * (s_TurnSpeed / STEPS_PER_SECOND + look.mouseX * MOUSE_TURN * turnPart);
-    const float tilt = Soften(s_TiltSpeed / STEPS_PER_SECOND + look.mouseY * MOUSE_TURN * tiltPart);
-    if (look.stickX || look.stickY || look.mouseX || look.mouseY) {
+    s_IsMoving = look.stickX || look.stickY || look.mouseX || look.mouseY;
+    *turn = s_TurnSpeed / STEPS_PER_SECOND + look.mouseX * MOUSE_TURN * turnPart;
+    *tilt = s_TiltSpeed / STEPS_PER_SECOND + look.mouseY * MOUSE_TURN * tiltPart;
+}
+
+void FreeCamera_Turn(GameCamera *camera, int direction)
+{
+    float turn, tilt;
+    if (camera->flags & (CAMERA_JUMP | CAMERA_SNAP_BEHIND_ACTOR)) {
+        s_Tilt = 0;
+        s_TurnSpeed = s_TiltSpeed = 0;
+    }
+    if (!Settings_Get(SETTING_CAMERA))
+        return;
+    FreeCamera_Read(&turn, &tilt);
+    turn *= -direction;
+    tilt = FreeCamera_LimitTilt(0, tilt);
+    if (s_IsMoving) {
         s_RestSteps = 0;
         camera->flags &= ~CAMERA_TURNING_BEHIND_ACTOR;
         camera->flags |= CAMERA_TURNED_BY_PLAYER;
@@ -130,7 +140,7 @@ void FreeCamera_Turn(GameCamera *camera, int direction)
     else if (camera->angles.y <= -2 * PI)
         camera->angles.y += 2 * PI;
     // The camera follows the player with a delay. The hand should not feel that, so what is there turns at once.
-    Rotate(&camera->camera.eye.x, &camera->camera.target.x, turn, tilt);
+    FreeCamera_Rotate(&camera->camera.eye.x, &camera->camera.target.x, turn, tilt);
 }
 
 void FreeCamera_Tilt(const GameCamera *camera, float *eye, const float *target)
@@ -138,7 +148,7 @@ void FreeCamera_Tilt(const GameCamera *camera, float *eye, const float *target)
     if (camera->mode == CAMERA_MODE_FOLLOW_NO_TURNING || Event_IsActive() || !Settings_Get(SETTING_CAMERA))
         s_Tilt = 0;
     if (s_Tilt != 0.0f)
-        Rotate(eye, target, 0, s_Tilt);
+        FreeCamera_Rotate(eye, target, 0, s_Tilt);
 }
 
 void FreeCamera_CalmShake(const GameCamera *camera, float *eye, float *target)

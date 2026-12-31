@@ -134,8 +134,8 @@ typedef struct GraphicsDevice {
     void (*play)(const GraphicsVertex *vertices, int vertexCount, const GraphicsCommand *commands, int commandCount);
     // Puts the upper left part of an image on the screen.
     void (*show)(int image, int width, int height);
-    // How many times the PSP's points the player wants now. May be missing.
-    int (*getScale)(void);
+    // How many times the PSP's points the player wants now, for a picture of so many points. May be missing.
+    int (*getScale)(int width, int height);
 } GraphicsDevice;
 
 typedef struct GraphicsOptions {

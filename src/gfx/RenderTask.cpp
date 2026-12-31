@@ -31,6 +31,9 @@
 #include "game/vfpu_funcs.h"
 #include "game/force_inline.h"
 #include "game/gfx_cmd.h"
+#ifdef CCC_PORT
+#include "wide.h"
+#endif
 
 extern "C" {
 extern int g_NameIconReady;
@@ -872,6 +875,9 @@ int RenderTask_DrawScreenFrame(MobLayout *mobLayout, MobPart *mobPart)
     if (mobPart->color.rgba[3] == 0) {
         return 1;
     }
+#ifdef CCC_PORT
+    WidePlace around(LABEL_AROUND);
+#endif
     int layer = 0;
     unsigned int bgB, bgG, bgR;
     unsigned int brdB, brdG, brdR;
@@ -962,6 +968,9 @@ int RenderTask_DrawScreenFrame(MobLayout *mobLayout, MobPart *mobPart)
 
 void RenderTask_Draw(MobLayout *mobLayout, RenderTask *element)
 {
+#ifdef CCC_PORT
+    WidePlace place(Wide_FindPlace(mobLayout, element));
+#endif
     int r = 0;
     if (element->type != -1)
         r = g_RenderTaskDrawers[element->type & 0xFFFF](mobLayout, element);

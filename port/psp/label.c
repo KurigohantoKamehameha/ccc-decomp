@@ -1,6 +1,7 @@
 #include "../compat/label.h"
 
 #include "address.h"
+#include "hardware.h"
 
 // The start of the graphics library's own state, up to the list it is writing.
 typedef struct GuContext {
@@ -28,4 +29,18 @@ void Label_Shapes(const void *thing, int isNew)
 void Label_CutShapes(void)
 {
     Write(LABEL_CUT);
+}
+
+void Label_Place(LabelPlace place)
+{
+    static uint32_t things;
+    static LabelPlace last;
+    int marginX, marginY;
+    Hardware_GetMargins(&marginX, &marginY);
+    if (!marginX && !marginY)
+        place = LABEL_MIDDLE;
+    if (place == LABEL_MIDDLE && last == LABEL_MIDDLE)
+        return;
+    last = place;
+    Write((uint32_t)GE_PLACE << 24 | (++things & 0xFFFF) << 8 | place);
 }

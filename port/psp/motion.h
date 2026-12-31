@@ -12,12 +12,37 @@ typedef struct VertexList {
     int room;
 } VertexList;
 
+// A picture of another shape than the PSP's has a margin around it. What reaches the edges of the PSP's picture goes on there.
+typedef enum EdgeKind {
+    // Stays where it is
+    EDGE_NONE,
+    // Clears the picture or covers all of it
+    EDGE_BY_PLACE,
+    // Copies a picture of the screen, whose margin goes to the margin
+    EDGE_BY_TEXTURE
+} EdgeKind;
+
+typedef struct Edges {
+    EdgeKind kind;
+    // The margins of the target and of the picture it is drawn with, and what of either the PSP uses
+    int x, y;
+    // How much of the margin a shape takes that reaches both edges
+    int reachX, reachY;
+    int textureX, textureY;
+    int width, height;
+    int textureWidth, textureHeight;
+    // How far a thing goes to its edge of the screen. One that spans the screen is pulled apart from its middle instead.
+    int moveX, moveY;
+    int isSpreadX, isSpreadY;
+} Edges;
+
 // How the renderer turns shapes into vertices of the graphics card.
 typedef struct Shape {
     float depthStart, depthScale;
     int isSmooth;
     int isBlack;
     int hidesFace, shownFace;
+    Edges edges;
 } Shape;
 
 // One draw command of the game. The batch is that before cutting, if it was kept.
@@ -62,6 +87,7 @@ typedef struct Step {
     int *old;
     int oldCount, oldRoom;
     int shown, width, height;
+    int scale;
     int isMovie;
     int isPlayed;
     // It builds on its own last picture and must not be drawn more than once.
@@ -73,6 +99,8 @@ void Motion_ClearStep(Step *step);
 // Every draw command is a part. Motion_Keep is left out for what the port itself draws.
 void Motion_BeginPart(Step *step);
 void Motion_Keep(Step *step, const VertexBatch *batch, const ClipVertex *vertices, const Shape *shape, const GraphicsDraw *draw);
+// For the part that was begun last
+void Motion_SetEdges(Step *step, const Edges *edges);
 void Motion_EndPart(Step *step, int command, int firstVertex, int vertexCount);
 // Finds every part again in the step before. Returns 0 when there is nothing to draw in between, such as after a cut.
 int Motion_Match(Step *step, Step *before);

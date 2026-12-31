@@ -18,6 +18,9 @@
 #include "game/vfpu_funcs.h"
 #include "game/force_inline.h"
 #include "game/gu.h"
+#ifdef CCC_PORT
+#include "wide.h"
+#endif
 
 extern "C" {
 extern void (*g_GfxCmdHandlers[])(GfxCmd *);
@@ -30,6 +33,9 @@ int GfxCmd_Init(int bufferSize, int layerCount, int priorityCount)
     if (g_GfxCmdBuffer != 0) {
         return 0;
     }
+#ifdef CCC_PORT
+    bufferSize += bufferSize / 4;
+#endif
     g_GfxCmdBuffer = (char *)Mem_NewArray(bufferSize);
     memset(g_GfxCmdBuffer, 0, bufferSize);
     g_GfxCmdBufferSize = bufferSize;
@@ -69,11 +75,17 @@ int GfxCmd_Init(int bufferSize, int layerCount, int priorityCount)
 void *GfxCmd_New(int size)
 {
     char *ptr;
+#ifdef CCC_PORT
+    size += WIDE_MARK_SIZE;
+#endif
     size = (size + 3) & ~3;
     if (g_GfxCmdBufferUsed + size >= g_GfxCmdBufferSize)
         return 0;
     ptr = g_GfxCmdBuffer + g_GfxCmdBufferUsed;
     g_GfxCmdBufferUsed += size;
+#ifdef CCC_PORT
+    return Wide_Mark(ptr);
+#endif
     return ptr;
 }
 
@@ -100,9 +112,15 @@ void GfxCmd_RunLayer(int layer, int back)
     bank = back ? g_GfxBackLists : g_GfxLists;
     for (i = 0; i < g_GfxPriorityCount; i++) {
         for (node = bank[layer].heads[i].next; node; node = node->next) {
-            g_GfxCmdHandlers[node->type](node);
+#ifdef CCC_PORT
+            if (Wide_Place(node))
+#endif
+                g_GfxCmdHandlers[node->type](node);
         }
     }
+#ifdef CCC_PORT
+    Wide_EndPlaces();
+#endif
 }
 
 int GfxCmd_PushSprite(float centerX, float centerY, float scaleX, float scaleY, float rotation, int color, int blend,

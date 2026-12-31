@@ -125,6 +125,19 @@ static const Option s_Scales[] = {
     {6, {{"2880×1632", "2880×1632"}}},
     {8, {{"3840×2176", "3840×2176"}}},
 };
+static const Option s_Shapes[] = {
+    {SHAPE_ORIGINAL, {{"16:9", "16:9"}}},
+    {SHAPE_AUTOMATIC, {{"自動", "Automatic"}}},
+    {1600, {{"16:10", "16:10"}}},
+    {1500, {{"3:2", "3:2"}}},
+    {1333, {{"4:3", "4:3"}}},
+    {2370, {{"21:9", "21:9"}}},
+    {3556, {{"32:9", "32:9"}}},
+};
+static const Option s_Frames[] = {
+    {0, {{"格子", "Grid"}}},
+    {1, {{"黒", "Black"}}},
+};
 static const Option s_Cameras[] = {
     {CAMERA_CONTROL_BUTTONS, {{"OFF", "Off"}}},
     {CAMERA_CONTROL_STICK, {{"スティック", "Stick"}}},
@@ -153,6 +166,8 @@ static const Row s_DisplayRows[] = {
     {KIND_CHOICE, SETTING_WINDOW, {{"表示モード", "Window"}}, {{"画面の表示方法を変更します", "Window or full screen."}}, s_Windows, COUNT(s_Windows)},
     {KIND_CHOICE, SETTING_MONITOR, {{"モニター", "Monitor"}}, {{"表示するモニターを変更します", "Where the game is shown."}}},
     {KIND_CHOICE, SETTING_SIZE, {{"解像度", "Resolution"}}, {{"画面の大きさを変更します", "The size of window or screen."}}, s_Sizes, COUNT(s_Sizes)},
+    {KIND_CHOICE, SETTING_SHAPE, {{"画面比率", "Aspect ratio"}}, {{"１６：９がこのゲーム本来の比率です", "16:9 is the original."}}, s_Shapes, COUNT(s_Shapes)},
+    {KIND_CHOICE, SETTING_PLAIN_FRAME, {{"余白", "Frame"}}, {{"ムービーやメニューの周りの表示です", "Around movies and menus."}}, s_Frames, COUNT(s_Frames)},
     {KIND_CHOICE, SETTING_VSYNC, {{"垂直同期", "VSync"}}, {{"画面のちらつきを防ぎます", "Prevents tearing."}}, s_OffOn, COUNT(s_OffOn)},
     {KIND_BAR, SETTING_BRIGHTNESS, {{"明るさ", "Brightness"}}, {{"画面の明るさを変更します", "Of the picture."}}, 0, BAR_STEPS},
 };
@@ -211,6 +226,8 @@ static const Row s_KeyRows[] = {
     {KIND_KEY, SETTING_KEYS + INPUT_AUTO, {{"オートモード", "Auto mode"}}, KEY_HELP},
     {KIND_KEY, SETTING_KEYS + INPUT_QUICK_SAVE, {{"クイックセーブ", "Quick save"}}, KEY_HELP},
     {KIND_KEY, SETTING_KEYS + INPUT_QUICK_LOAD, {{"クイックロード", "Quick load"}}, KEY_HELP},
+    {KIND_KEY, SETTING_KEYS + INPUT_HIDE, {{"画面表示を消す", "Hide interface"}}, KEY_HELP},
+    {KIND_KEY, SETTING_KEYS + INPUT_PHOTO, {{"フォトモード", "Photo mode"}}, KEY_HELP},
     {KIND_KEY, SETTING_KEYS + INPUT_STICK_UP, {{"移動：上", "Walk up"}}, KEY_HELP},
     {KIND_KEY, SETTING_KEYS + INPUT_STICK_DOWN, {{"移動：下", "Walk down"}}, KEY_HELP},
     {KIND_KEY, SETTING_KEYS + INPUT_STICK_LEFT, {{"移動：左", "Walk left"}}, KEY_HELP},
@@ -233,6 +250,8 @@ static const Row s_ButtonRows[] = {
     {KIND_BUTTON, SETTING_BUTTONS + INPUT_AUTO, {{"オートモード", "Auto mode"}}, BUTTON_HELP},
     {KIND_BUTTON, SETTING_BUTTONS + INPUT_QUICK_SAVE, {{"クイックセーブ", "Quick save"}}, BUTTON_HELP},
     {KIND_BUTTON, SETTING_BUTTONS + INPUT_QUICK_LOAD, {{"クイックロード", "Quick load"}}, BUTTON_HELP},
+    {KIND_BUTTON, SETTING_BUTTONS + INPUT_HIDE, {{"画面表示を消す", "Hide interface"}}, BUTTON_HELP},
+    {KIND_BUTTON, SETTING_BUTTONS + INPUT_PHOTO, {{"フォトモード", "Photo mode"}}, BUTTON_HELP},
 };
 static const Row s_SystemRows[] = {
     {KIND_CHOICE, SETTING_READS_ALONE, {{"オートモード", "Auto mode"}}, {{"会話を自動で進めます", "Dialogues go on by themselves."}}, s_OffOn, COUNT(s_OffOn)},

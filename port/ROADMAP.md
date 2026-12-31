@@ -83,12 +83,12 @@ Parts of 3 to 6 can be done side by side. PC Settings gets each option when the 
   - [ ] They can be chosen in the installer.
   - [ ] Packs with PNG pictures.
 - [ ] A sharp font for text, and Anime4K for movies.
-- [ ] Any resolution. It follows the monitor by itself and can be changed.
-- [ ] Any aspect ratio: 16:9, 16:10, 4:3, 3:2, ultrawide and others. 16:9 is the original, comes first in the list, is the recommended one
-      and the default; "Automatic" follows the monitor. Black bars fill the rest where picture and monitor differ. When the monitor is not
-      16:9, the first start asks once: keep 16:9 (recommended) or fill the screen.
+- [x] Any resolution. It follows the monitor by itself and can be changed.
+- [x] Any aspect ratio: 16:9, 16:10, 4:3, 3:2, ultrawide and others. 16:9 is the original, comes first in the list, is the recommended one
+      and the default; "Automatic" follows the window. Black bars fill the rest where picture and monitor differ. When the monitor is not
+      16:9, the first start asks once: keep 16:9 (recommended) or fill the screen. Only for graphics cards, not in the software renderer.
 - [x] 60 and 120 frames per second (`--rate`, 60 by default). The software renderer stays at 30.
-- [ ] Choice of renderer: Vulkan, OpenGL and others.
+- [x] Choice of renderer: Vulkan, Direct3D 12, OpenGL and software.
 - [ ] Choice of graphics card in PC Settings, for computers with more than one, such as laptops: Automatic (default), and each one by its
       name. Until then the start option `--low-power` takes the power-saving one.
 
@@ -122,12 +122,15 @@ Nothing is ever stretched. The picture is laid out for the chosen shape before i
 
 - **Movies and full-screen drawings (CGs)** keep their shape and are never cropped or stretched. The rest of the screen shows the grid of the
   battles as a frame instead of black bars:
-  - drawn by the game's own means from the player's own data, at the full resolution, so that no picture of it is needed
+  - drawn from plain lines at the full resolution, so that no picture of it is needed
   - dark and calm, darker towards the outer edge, with a soft shadow where it meets the picture; it moves very slowly or not at all
   - fades in and out together with the movie or drawing, and is black while the picture itself is black
-  - the same frame can fill the sides when 16:9 is kept on another monitor
+  - [ ] the same frame can fill the sides when 16:9 is kept on another monitor
   - an option in PC Settings under Display: grid (default) or black
-- Scenes that show something unbuilt in a wide picture get a limit of their own, as with the free camera.
+- [ ] Scenes that show something unbuilt in a wide picture get a limit of their own, as with the free camera.
+
+The places come from marks in the game's code: `WidePlace` around whatever draws (`compat/wide.h`), which the renderer reads as `LabelPlace`
+(`compat/label.h`). What has no mark stays in the middle.
 
 An earlier 4:3 change of the PSP version had to guess the kind of every drawing from its size and position, and flickered when a guess changed
 from one frame to the next. The port must not guess: the game's own code says what it draws.
@@ -144,7 +147,7 @@ An entry "PC Settings" in the game's own Options menu, drawn by the game itself,
 - [ ] It works with controller, keyboard and mouse. Left click confirms, right click goes back, and the prompts on the screen match the
       device in use.
 
-Done so far: window, monitor, resolution, VSync, brightness; renderer, power-saving card, 3D resolution, smooth edges and distance, texture pack;
+Done so far: window, monitor, resolution, aspect ratio, frame, VSync, brightness; renderer, power-saving card, 3D resolution, smooth edges and distance, texture pack;
 presets, frame rate, frame counter; free camera with speeds, less shaking, less flashing; volume, volume of movies, output device, mute in the background; swapped confirm, vibration, dead zone, every key and button; auto mode, autosave, pause in the background, both folders. The pages are tables in `compat/pc_settings.cpp`,
 the values live in `settings.c`.
 
@@ -175,7 +178,8 @@ Features these need, besides the ones under Input and Picture:
   - [ ] Turning in every picture and not only in every step of the game, so that the hand never feels a delay
 - [x] Auto mode (T, or the left trigger of a gamepad), which turns the page when the voice line has ended
 - [x] Hearing the voice of a line again from the backlog
-- [ ] Hiding the interface, and a photo mode with the free camera, within the same limits per area
+- [x] Hiding the interface (H), and a photo mode with the free camera (P, or a click on the right stick), within the same limits per area.
+      Views the game fixes can be zoomed, and moved within what they show.
 - [ ] More places for saves, with a small picture of the location
 - [x] Backups of older saves, so that a damaged file never costs progress
 - [ ] A folder for mods: replacement pictures, music and texts. It uses the same loading as the enlarged pictures.

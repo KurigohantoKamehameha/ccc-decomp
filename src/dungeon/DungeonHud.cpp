@@ -46,6 +46,9 @@
 #include "game/tex_bank_funcs.h"
 #include "game/vec.h"
 #include "game/vec_copy.h"
+#ifdef CCC_PORT
+#include "wide.h"
+#endif
 
 extern "C" {
 extern const char *g_DungeonHudFloorDigitPart;
@@ -518,6 +521,9 @@ void DungeonHud_ClearMessages(DungeonHud *dungeonHud)
 
 void DungeonHud_DrawMessage(DungeonHud *dungeonHud)
 {
+#ifdef CCC_PORT
+    WidePlace middle(LABEL_MIDDLE);
+#endif
     if ((g_GameState.flags & GAME_FIELD_ACTIVE) && dungeonHud->state && !Event_IsActive())
         PopupDialog_Draw((PopupDialog *)dungeonHud->messagePopup);
 }
@@ -529,6 +535,9 @@ void DungeonHud_SetMinimapEnemyFlag(DungeonHud *dungeonHud, int flagId, unsigned
 
 void DungeonHud_DrawOverlay(DungeonHud *dungeonHud)
 {
+#ifdef CCC_PORT
+    WidePlace middle(LABEL_MIDDLE);
+#endif
     Actor *actor = Actor_FindByKind(ACTOR_KIND_PLAYER);
     if (actor) {
         TexColorVertex verts[4];
@@ -711,6 +720,9 @@ void DungeonHud_Draw(DungeonHud *dungeonHud)
         return;
     if (dungeonHud->flags & DUNGEON_HUD_SUSPENDED)
         return;
+#ifdef CCC_PORT
+    WidePlace edges(LABEL_EDGE);
+#endif
     if (!(dungeonHud->flags & DUNGEON_HUD_NO_STATUS)) {
         int idx = LayoutMob_FindPart(dungeonHud->statusMob, "sg_bg");
         AssetSelection sel;

@@ -62,6 +62,9 @@
 #include "game/field_scene.h"
 #include "game/sound.h"
 #include "game/heap_funcs.h"
+#ifdef CCC_PORT
+#include "photo_mode.h"
+#endif
 
 extern "C" {
 extern char D_08A29678[UNSIZED];
@@ -309,6 +312,10 @@ void Game_InitSystem(void)
 void Game_Frame(void)
 {
     Frame_Begin();
+#ifdef CCC_PORT
+    if (PhotoMode_DrawFrame())
+        return;
+#endif
     GameFlow_UpdateCurrent();
     if (Gfx_GetLostFrames() < 2) {
         Pad_Update(&g_Pad);

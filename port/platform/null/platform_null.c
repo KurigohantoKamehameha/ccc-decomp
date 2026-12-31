@@ -258,6 +258,11 @@ void Platform_UpdatePicture(void)
 {
 }
 
+void Platform_TakePicture(void)
+{
+    Platform_Log("test: picture taken");
+}
+
 uint64_t Platform_GetMicroseconds(void)
 {
     return ++s_Time;
@@ -308,6 +313,20 @@ int Platform_WantsPicture(void)
     if (!s_IsSkipping || (s_DrawFrom && s_Frame >= s_DrawFrom))
         return 1;
     return s_PictureStep && (s_PictureCount + DRAWN_BEFORE) % s_PictureStep <= DRAWN_BEFORE;
+}
+
+int Platform_Ask(const char *text, const char *first, const char *second)
+{
+    (void)text;
+    (void)first;
+    (void)second;
+    return -1;
+}
+
+int Platform_GetMonitorSize(int *width, int *height)
+{
+    *width = *height = 0;
+    return 0;
 }
 
 int Platform_AskForFile(const char *text, char *path, int size)

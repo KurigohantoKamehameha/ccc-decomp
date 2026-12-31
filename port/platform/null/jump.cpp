@@ -2,6 +2,7 @@
 
 #include "../platform.h"
 
+#include "game/game_flow_funcs.h"
 #include "game/actor.h"
 #include "game/chara_ids.h"
 #include "game/battle.h"
@@ -81,6 +82,7 @@ static const char *s_Battles = "";
 static int s_Scenes[MAX_SCENES];
 static int s_SceneCount;
 static int s_SceneStart;
+static int s_MovieStart, s_Movie;
 static int s_Servant;
 static int s_ServantLevel = 1;
 static int s_Enemy = -1;
@@ -180,6 +182,8 @@ void Jump_ReadArguments(int argc, char **argv)
             s_StoryStart = atoi(argv[i + 1]);
         else if (!strcmp(argv[i], "--scene"))
             sscanf(argv[i + 1], "%d:%d", &s_SceneStart, &s_Scene);
+        else if (!strcmp(argv[i], "--movie"))
+            sscanf(argv[i + 1], "%d:%d", &s_MovieStart, &s_Movie);
     }
 }
 
@@ -642,6 +646,11 @@ int Jump_Update(int frame)
             g_Save.money = s_Money;
         PrepareSave(s_Progress);
         GoTo(area, entry);
+    }
+    if (s_MovieStart && frame == s_MovieStart) {
+        g_GameState.nextState = 2;
+        g_GameState.demoId = s_Movie;
+        GameFlow_RequestNext((GameFlow *)GameFlow_Get());
     }
     for (at = s_Battles; at && *at; at = Next(at)) {
         if (atoi(at) != frame)

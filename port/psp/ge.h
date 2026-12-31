@@ -127,7 +127,9 @@ enum {
     GE_COPY_START = 0xEA,
     GE_COPY_SOURCE_POSITION = 0xEB,
     GE_COPY_TARGET_POSITION = 0xEC,
-    GE_COPY_SIZE = 0xEE
+    GE_COPY_SIZE = 0xEE,
+    // Not used by the PSP: a number for each 2D thing and its LabelPlace
+    GE_PLACE = 0xF1
 };
 
 enum {

@@ -8,6 +8,12 @@ struct GameCamera;
 void FreeCamera_Turn(GameCamera *camera, int direction);
 // Moves the wanted place of the camera up or down around what it looks at.
 void FreeCamera_Tilt(const GameCamera *camera, float *eye, const float *target);
+// What the hand asks for in this step, in degrees
+void FreeCamera_Read(float *turn, float *tilt);
+// Turns a place around another, in degrees.
+void FreeCamera_Rotate(float *place, const float *middle, float turn, float tilt);
+// How much of a change is left when the view is already tilted by so much on top of what the player chose
+float FreeCamera_LimitTilt(float tilt, float change);
 // Takes most of a shake back when the player wants less of them. The places are those the shake has just made.
 void FreeCamera_CalmShake(const GameCamera *camera, float *eye, float *target);
 

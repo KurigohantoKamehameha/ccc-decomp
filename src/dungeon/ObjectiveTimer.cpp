@@ -16,6 +16,9 @@
 #include "game/story_flags.h"
 #include "game/vec.h"
 #include "game/vfpu_funcs.h"
+#ifdef CCC_PORT
+#include "wide.h"
+#endif
 
 extern "C" {
 extern const char s_next_03[UNSIZED], s_font_01[UNSIZED];
@@ -29,6 +32,9 @@ inline Pos2W Scaled(const Pos2W &pos, float factor)
 void NextObjective_Draw(char *objective)
 {
     Layout *layout = (Layout *)(objective + 0x50);
+#ifdef CCC_PORT
+    WidePlace edges(LABEL_EDGE);
+#endif
     if (!Layout_HasFlags(layout, g_LayoutHidden)) {
         int id = g_Save.objective;
         char *text = (char *)Chunk_Find(objective + 0xB8, id);

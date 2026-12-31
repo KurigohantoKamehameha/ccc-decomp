@@ -5,6 +5,7 @@
 
 #include <string.h>
 
+#define SCREEN_STRIDE 512
 #define SCREEN_HEIGHT 272
 // Without a wish the picture fills screens up to this many times the size of the PSP's.
 #define USUAL_MOST_SCALE 8
@@ -50,28 +51,30 @@ void GraphicsSdl_ReadArguments(int argc, char **argv)
 static SDL_Window **s_Window;
 static int s_MostScale = MOST_SCALE;
 
-static int GetScale(void)
+static int GetScale(int width, int height)
 {
     SDL_Window *window = s_Window ? *s_Window : 0;
     const SDL_DisplayMode *mode = window ? SDL_GetDesktopDisplayMode(SDL_GetDisplayForWindow(window)) : 0;
     int scale = Settings_Get(SETTING_SCALE);
     if (!scale)
-        scale = mode ? SDL_clamp((mode->h + SCREEN_HEIGHT - 1) / SCREEN_HEIGHT, 1, USUAL_MOST_SCALE) : 1;
+        scale = mode ? SDL_clamp((mode->h + height - 1) / height, 1, USUAL_MOST_SCALE) : 1;
     // Twice the points in both directions, four of which become one on the screen
     if (Settings_Get(SETTING_SMOOTHS_EDGES))
         scale *= 2;
-    return SDL_min(scale, s_MostScale);
+    return SDL_max(SDL_min(scale, s_MostScale * SCREEN_STRIDE / width), 1);
 }
 
 // Asking the system for the monitor every time would cost more than it is worth.
-int GraphicsSdl_GetScale(void)
+int GraphicsSdl_GetScale(int width, int height)
 {
     static int version = -1;
     static SDL_DisplayID display;
-    static int scale;
+    static int scale, lastWidth, lastHeight;
     const SDL_DisplayID now = s_Window && *s_Window ? SDL_GetDisplayForWindow(*s_Window) : 0;
-    if (version != Settings_GetVersion() || display != now)
-        scale = GetScale();
+    if (version != Settings_GetVersion() || display != now || width != lastWidth || height != lastHeight)
+        scale = GetScale(width, height);
+    lastWidth = width;
+    lastHeight = height;
     version = Settings_GetVersion();
     display = now;
     return scale;
@@ -101,7 +104,7 @@ const GraphicsDevice *GraphicsSdl_Open(SDL_Window **window, GraphicsOptions *opt
         device = Try(&g_GpuBackend, window, kind == RENDERER_AUTOMATIC ? 0 : s_Names[kind], &scale);
     if (!device && kind == RENDERER_AUTOMATIC)
         device = Try(&g_GlBackend, window, 0, &scale);
-    options->scale = GetScale();
+    options->scale = GetScale(SCREEN_STRIDE, SCREEN_HEIGHT);
     return device;
 }
 

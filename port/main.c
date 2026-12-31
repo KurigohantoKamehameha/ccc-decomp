@@ -38,6 +38,27 @@ static int Install(const char *image)
     return 1;
 }
 
+// The original shape is the best one, but whoever has another monitor should know that there is a choice.
+static void AskForShape(void)
+{
+    int width, height, answer;
+    if (Settings_Get(SETTING_WAS_ASKED) || !Platform_GetMonitorSize(&width, &height))
+        return;
+    // Some monitors that are sold as 16:9 miss it by a few points.
+    if (width * 9 > height * 16 - height / 4 && width * 9 < height * 16 + height / 4)
+        return;
+    answer = Platform_Ask("お使いのモニターは１６：９ではありません。画面全体に表示しますか？\n１６：９がおすすめです。後から「PC SETTINGS」で変更できます。\n\n"
+                          "Your monitor is not 16:9, the shape this game was made for. Do you want to fill the whole screen?\n"
+                          "16:9 is recommended. You can change this later in the PC Settings.",
+        "16:9", "全画面 / Fill");
+    if (answer < 0)
+        return;
+    if (answer)
+        Settings_Set(SETTING_SHAPE, SHAPE_AUTOMATIC);
+    Settings_Set(SETTING_WAS_ASKED, 1);
+    Settings_Save();
+}
+
 int Port_Main(int argc, char **argv)
 {
     const GraphicsDevice *graphics;
@@ -63,6 +84,7 @@ int Port_Main(int argc, char **argv)
         Platform_Shutdown();
         return 1;
     }
+    AskForShape();
     graphics = Platform_GetGraphics(&options);
     if (Hardware_Start(graphics, &options) && (pack || Settings_Get(SETTING_TEXTURE_PACK)) && !Pack_Open(pack) && pack)
         Platform_Log("the texture pack cannot be used");

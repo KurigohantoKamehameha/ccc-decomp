@@ -77,6 +77,9 @@
 #include "game/vfpu_funcs.h"
 #ifdef CCC_PORT
 #include "menu_pointer.h"
+#ifdef CCC_PORT
+#include "wide.h"
+#endif
 #endif
 
 extern "C" {
@@ -1548,6 +1551,9 @@ struct Rect {
 
 void BattleHud_Draw(BattleHud *hud)
 {
+#ifdef CCC_PORT
+    WidePlace display(LABEL_DISPLAY);
+#endif
     Battle *battle = Battle_Get();
     if (battle && !battle->active)
         return;

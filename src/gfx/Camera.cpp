@@ -10,6 +10,9 @@
 #include "game/vec.h"
 #include "game/vfpu_funcs.h"
 #include "game/gu.h"
+#ifdef CCC_PORT
+#include "wide.h"
+#endif
 
 Camera *Camera_Ctor(Camera *camera)
 {
@@ -349,8 +352,15 @@ static inline void ProjectCorner(Vec3WA &out, Mat4 *matrix, const Vec3WA &input)
 
 void Camera_UpdateFrustum(Camera *camera)
 {
+#ifdef CCC_PORT
+    float wideX, wideY;
+    Wide_GetView(&wideX, &wideY);
+    if (!(camera->dirty & 0x40) && !Wide_HasChanged())
+        return;
+#else
     if (!(camera->dirty & 0x40))
         return;
+#endif
     Mat4 m;
     Vec3WA t;
     Vec3WA *pt = &t;
@@ -374,6 +384,12 @@ void Camera_UpdateFrustum(Camera *camera)
     *(Vec3WA *)&camera->frustumCorners[6] = t;
     SetCorner(t, 1.0f, 1.0f, 1.0f);
     *(Vec3WA *)&camera->frustumCorners[7] = t;
+#ifdef CCC_PORT
+    for (int i = 0; i < 8; i++) {
+        camera->frustumCorners[i].x *= wideX;
+        camera->frustumCorners[i].y *= wideY;
+    }
+#endif
     for (int i = 0; i < 8; i++)
         ProjectCorner(*(Vec3WA *)&camera->frustumCorners[i], &m, *(Vec3WA *)&camera->frustumCorners[i]);
     Plane_FromPoints((Plane *)&camera->frustumPlanes[0], (const Vec3Copy *)&camera->frustumCorners[1],

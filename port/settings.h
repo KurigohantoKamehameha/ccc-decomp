@@ -25,6 +25,8 @@ typedef enum InputAction {
     INPUT_AUTO,
     INPUT_QUICK_SAVE,
     INPUT_QUICK_LOAD,
+    INPUT_HIDE,
+    INPUT_PHOTO,
     INPUT_BUTTON_COUNT,
     INPUT_STICK_UP = INPUT_BUTTON_COUNT,
     INPUT_STICK_DOWN,
@@ -32,6 +34,10 @@ typedef enum InputAction {
     INPUT_STICK_RIGHT,
     INPUT_COUNT
 } InputAction;
+
+// The shape of the picture; other values are its width in thousandths of the height.
+#define SHAPE_ORIGINAL 0
+#define SHAPE_AUTOMATIC 1
 
 typedef enum CameraControl {
     CAMERA_CONTROL_BUTTONS,
@@ -73,6 +79,10 @@ typedef enum SettingId {
     SETTING_PRESET,
     SETTING_MOVIE_VOLUME,
     SETTING_SOUND_DEVICE,
+    SETTING_SHAPE,
+    SETTING_PLAIN_FRAME,
+    // Not a row of the PC Settings. The question about the aspect ratio only comes once.
+    SETTING_WAS_ASKED,
     SETTING_CAMERA,
     SETTING_CAMERA_TURN,
     SETTING_CAMERA_TILT,

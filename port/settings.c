@@ -49,6 +49,9 @@ static const Setting s_Settings[SETTING_COUNT] = {
     [SETTING_MOVIE_VOLUME] = {"movie volume", 10, 0, 10},
     // Made from the name of the device, or 0 for the one the system uses
     [SETTING_SOUND_DEVICE] = {"sound device", 0, 0, 0x7FFFFFFF},
+    [SETTING_SHAPE] = {"aspect ratio", SHAPE_ORIGINAL, SHAPE_ORIGINAL, 4000},
+    [SETTING_PLAIN_FRAME] = {"plain frame", 0, 0, 1},
+    [SETTING_WAS_ASKED] = {"asked about aspect ratio", 0, 0, 1},
     [SETTING_CAMERA] = {"camera", CAMERA_CONTROL_STICK_AND_MOUSE, CAMERA_CONTROL_BUTTONS, CAMERA_CONTROL_STICK_AND_MOUSE},
     [SETTING_CAMERA_TURN] = {"camera turn", 5, 1, 10},
     [SETTING_CAMERA_TILT] = {"camera tilt", 5, 1, 10},
@@ -71,6 +74,8 @@ static const Setting s_Settings[SETTING_COUNT] = {
     [SETTING_KEYS + INPUT_AUTO] = {"key auto", 23, 0, MOST_KEY},
     [SETTING_KEYS + INPUT_QUICK_SAVE] = {"key quick save", 62, 0, MOST_KEY},
     [SETTING_KEYS + INPUT_QUICK_LOAD] = {"key quick load", 66, 0, MOST_KEY},
+    [SETTING_KEYS + INPUT_HIDE] = {"key hide", 11, 0, MOST_KEY},
+    [SETTING_KEYS + INPUT_PHOTO] = {"key photo", 19, 0, MOST_KEY},
     [SETTING_KEYS + INPUT_STICK_UP] = {"key stick up", 26, 0, MOST_KEY},
     [SETTING_KEYS + INPUT_STICK_DOWN] = {"key stick down", 22, 0, MOST_KEY},
     [SETTING_KEYS + INPUT_STICK_LEFT] = {"key stick left", 4, 0, MOST_KEY},
@@ -93,6 +98,8 @@ static const Setting s_Settings[SETTING_COUNT] = {
     // On no button, because a wrong press would cost the last quick save
     [SETTING_BUTTONS + INPUT_QUICK_SAVE] = {"button quick save", 0, 0, MOST_BUTTON},
     [SETTING_BUTTONS + INPUT_QUICK_LOAD] = {"button quick load", 0, 0, MOST_BUTTON},
+    [SETTING_BUTTONS + INPUT_HIDE] = {"button hide", 0, 0, MOST_BUTTON},
+    [SETTING_BUTTONS + INPUT_PHOTO] = {"button photo", 9, 0, MOST_BUTTON},
 };
 
 typedef struct Value {

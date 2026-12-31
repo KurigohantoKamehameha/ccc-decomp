@@ -10,6 +10,9 @@
 #include "game/task_funcs.h"
 #include "game/task_globals.h"
 #include "game/tex_bank_funcs.h"
+#ifdef CCC_PORT
+#include "wide.h"
+#endif
 
 struct T;
 
@@ -67,6 +70,9 @@ void AreaTitle_Update(AreaTitle *areaTitle)
 
 void AreaTitle_Draw(AreaTitle *areaTitle)
 {
+#ifdef CCC_PORT
+    WidePlace edges(LABEL_EDGE);
+#endif
     Layout_Draw(&areaTitle->layout);
 }
 

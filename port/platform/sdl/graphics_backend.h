@@ -16,7 +16,7 @@ typedef struct GraphicsBackend {
 } GraphicsBackend;
 
 // For their devices
-int GraphicsSdl_GetScale(void);
+int GraphicsSdl_GetScale(int width, int height);
 
 extern const GraphicsBackend g_GpuBackend;
 extern const GraphicsBackend g_GlBackend;

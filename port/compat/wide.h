@@ -1,0 +1,32 @@
+// Pictures wider or higher than the PSP's show more of the world.
+#ifndef PORT_WIDE_H
+#define PORT_WIDE_H
+
+#include "label.h"
+
+// How much more than the PSP's view is seen, as a factor for each direction
+void Wide_GetView(float *x, float *y);
+// Whether that has just changed
+bool Wide_HasChanged();
+// While one of these lives, the 2D things the game draws belong there.
+class WidePlace {
+public:
+    explicit WidePlace(LabelPlace place);
+    ~WidePlace();
+
+private:
+    LabelPlace before;
+};
+struct GfxCmd;
+struct MobLayout;
+struct RenderTask;
+// Where a task of a script belongs: the dialogue with its portraits, the name of the place, or wherever the things around it go
+LabelPlace Wide_FindPlace(const MobLayout *layout, const RenderTask *task);
+// The game's 2D commands wait in a list. Each has room in front of it for its place.
+const int WIDE_MARK_SIZE = 8;
+void *Wide_Mark(void *room);
+// Tells the renderer when the turn of a command has come. Returns false when it is hidden.
+bool Wide_Place(const GfxCmd *command);
+void Wide_EndPlaces();
+
+#endif

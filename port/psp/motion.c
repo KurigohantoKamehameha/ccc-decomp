@@ -116,6 +116,11 @@ void Motion_Keep(Step *step, const VertexBatch *batch, const ClipVertex *vertice
     FindMiddle(part, vertices);
 }
 
+void Motion_SetEdges(Step *step, const Edges *edges)
+{
+    step->parts[step->partCount].shape.edges = *edges;
+}
+
 void Motion_EndPart(Step *step, int command, int firstVertex, int vertexCount)
 {
     Part *part = &step->parts[step->partCount++];
