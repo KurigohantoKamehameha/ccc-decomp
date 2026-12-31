@@ -1,3 +1,4 @@
+#include "game/new_size.h"
 #include "game/shadow.h"
 #include "game/bg_field.h"
 #include "game/bg_field_funcs.h"
@@ -63,7 +64,7 @@ unsigned int *Shadow_WriteAddress(
 struct ShadowObj : Shadow {
     ShadowObj() { Camera_Ctor(&camera); }
 
-    static void *operator new(unsigned int size) { return Mem_New(size); }
+    static void *operator new(NewSize size) { return Mem_New(size); }
 };
 
 void *Shadow_Create(Model *owner)

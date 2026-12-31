@@ -4,6 +4,7 @@
 #include "game/install_task_funcs.h"
 #include "game/install_task_globals.h"
 #include "game/mem_funcs.h"
+#include "game/new_size.h"
 #include "game/task_funcs.h"
 #include "game/task_globals.h"
 
@@ -11,7 +12,7 @@ extern "C" {
 unsigned int *Install_Init(unsigned int *param_1, unsigned char *param_2, int param_3);
 }
 
-GLOBAL_INLINE void *operator new(unsigned int size)
+GLOBAL_INLINE void *operator new(NewSize size)
 {
     return Mem_New(size);
 }

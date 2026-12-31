@@ -1,6 +1,7 @@
 #ifdef CCC_PORT
 #include "subtitles.h"
 #endif
+#include "game/new_size.h"
 #include "game/unsized.h"
 #include "game/battle_effect_paths.h"
 #include "game/dispatch.h"
@@ -569,7 +570,7 @@ struct EnterB {
     int startVoice;
 };
 
-GLOBAL_INLINE void *operator new(unsigned int size)
+GLOBAL_INLINE void *operator new(NewSize size)
 {
     return Mem_New(size);
 }
@@ -1594,7 +1595,7 @@ inline bool HasUnit(const Battle *self, int m)
 struct Un : BattleUnit {
     Un(int i) { BattleUnit_Ctor(this, i); }
 
-    void *operator new(unsigned n) { return Mem_New(n); }
+    void *operator new(NewSize n) { return Mem_New(n); }
 };
 
 inline int ClampChargeLevel(int level)

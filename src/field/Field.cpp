@@ -28,6 +28,7 @@
 #include "game/libc_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/named_id.h"
+#include "game/new_size.h"
 #include "game/objective_timer_funcs.h"
 #include "game/objective_timer_globals.h"
 #include "game/pak_funcs.h"
@@ -219,12 +220,12 @@ struct FieldPackInit : FieldPack {
     }
 };
 
-GLOBAL_INLINE void *operator new(unsigned int size)
+GLOBAL_INLINE void *operator new(NewSize size)
 {
     return Mem_New(size);
 }
 
-GLOBAL_INLINE void *operator new[](unsigned int size)
+GLOBAL_INLINE void *operator new[](NewSize size)
 {
     return Mem_NewArray(size);
 }

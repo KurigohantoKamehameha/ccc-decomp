@@ -5,6 +5,7 @@
 #include "game/game_flags.h"
 #include "game/game_over_state_funcs.h"
 #include "game/heap_funcs.h"
+#include "game/new_size.h"
 #include "game/save.h"
 #include "game/title_state_funcs.h"
 
@@ -78,7 +79,7 @@ int FieldState_UpdateClose(int a, int b, int c, int d)
     return 0;
 }
 
-inline void *operator new(unsigned int, void *p)
+inline void *operator new(NewSize, void *p)
 {
     return p;
 }

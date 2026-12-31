@@ -7,6 +7,7 @@
 #include "game/dlist.h"
 #include "game/libc_funcs.h"
 #include "game/mem_funcs.h"
+#include "game/new_size.h"
 #include "game/vec.h"
 #include "game/vfpu_funcs.h"
 
@@ -25,7 +26,7 @@ void CollisionGroup_Clear(CollisionGroup *group)
     }
 }
 
-GLOBAL_INLINE void *operator new(unsigned int size)
+GLOBAL_INLINE void *operator new(NewSize size)
 {
     return Mem_New(size);
 }

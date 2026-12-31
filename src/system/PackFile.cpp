@@ -1,6 +1,7 @@
 #include "game/file_funcs.h"
 #include "game/heap3_funcs.h"
 #include "game/mem_funcs.h"
+#include "game/new_size.h"
 #include "game/pack_file_funcs.h"
 
 struct H {
@@ -8,9 +9,9 @@ struct H {
 
     H() : p(0) {}
 
-    static void *operator new(unsigned n) { return Mem_New(n); }
+    static void *operator new(NewSize n) { return Mem_New(n); }
 
-    static void *operator new(unsigned n, int k) { return Heap3_NewTagged(n, k); }
+    static void *operator new(NewSize n, int k) { return Heap3_NewTagged(n, k); }
 };
 
 void *PackFile_Load(const char *path, int flags, void *outSize, int heap, void *create, int release, unsigned char tmp)

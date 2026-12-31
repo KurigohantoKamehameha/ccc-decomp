@@ -1,3 +1,4 @@
+#include "game/new_size.h"
 #include "game/uv_anim_pak.h"
 #include "game/chara_model_pak_funcs.h"
 #include "game/chara_model_pak_globals.h"
@@ -20,9 +21,9 @@ void func_08988788(void *, int, int, void *, void *, int);
 }
 
 struct UvAnimPakNew : UvAnimPak {
-    static void *operator new(unsigned n) { return Mem_New(n); }
+    static void *operator new(NewSize n) { return Mem_New(n); }
 
-    static void *operator new(unsigned n, int k) { return Heap3_NewTagged(n, k); }
+    static void *operator new(NewSize n, int k) { return Heap3_NewTagged(n, k); }
 };
 
 inline void *New(unsigned size)

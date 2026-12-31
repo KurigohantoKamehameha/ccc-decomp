@@ -26,7 +26,7 @@ static SeVoices *g_SeVoices;
 #endif
 void func_0899B564(void *);
 void func_08999F68(int, int, int, void *);
-void sceKernelExitThread(int);
+int sceKernelExitThread(int);
 }
 
 inline void *New(unsigned size, int align)

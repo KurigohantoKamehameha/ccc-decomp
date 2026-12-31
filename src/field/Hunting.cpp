@@ -8,13 +8,14 @@
 #include "game/mem_funcs.h"
 #include "game/mob.h"
 #include "game/mob_funcs.h"
+#include "game/new_size.h"
 #include "game/pak_funcs.h"
 #include "game/res_table_funcs.h"
 #include "game/save.h"
 #include "game/tex_bank_funcs.h"
 #include "game/vec.h"
 
-GLOBAL_INLINE void *operator new(unsigned int size)
+GLOBAL_INLINE void *operator new(NewSize size)
 {
     return Mem_New(size);
 }

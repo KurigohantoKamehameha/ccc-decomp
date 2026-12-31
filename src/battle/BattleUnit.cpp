@@ -1,3 +1,4 @@
+#include "game/new_size.h"
 #include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/force_inline.h"
@@ -252,7 +253,7 @@ void BattleUnit_SetServant(BattleUnit *unit, int index)
         unit->servant = battle->unitArray.At(index);
 }
 
-GLOBAL_INLINE void *operator new(unsigned int size)
+GLOBAL_INLINE void *operator new(NewSize size)
 {
     return Mem_New(size);
 }
@@ -284,10 +285,10 @@ struct Data {
     char bytes[16];
 
     inline Data();
-    static inline void *operator new(unsigned int size) throw();
+    static inline void *operator new(NewSize size) throw();
 };
 
-inline void *Data::operator new(unsigned int size) throw()
+inline void *Data::operator new(NewSize size) throw()
 {
     return Mem_New(size);
 }
@@ -2496,7 +2497,7 @@ struct Hd {
 struct Sc : Script {
     Sc() { Script_Init(this); }
 
-    void *operator new(unsigned int n) { return Mem_New(n); }
+    void *operator new(NewSize n) { return Mem_New(n); }
 };
 
 struct Bg {

@@ -61,7 +61,7 @@ void func_08988230(void)
 }
 
 // Written once and never read, so the original linker dropped it.
-float g_NearPlane;
+float g_NearPlane = 0;
 
 void _pure_error_(void)
 {

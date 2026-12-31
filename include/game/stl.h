@@ -3,8 +3,9 @@
 
 #include "game/bool.h"
 #include "game/mem_funcs.h"
+#include "game/new_size.h"
 
-inline void *operator new(unsigned int, void *p) { return p; }
+inline void *operator new(NewSize, void *p) { return p; }
 
 struct input_iterator_tag {};
 struct forward_iterator_tag : input_iterator_tag {};

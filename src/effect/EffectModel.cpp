@@ -9,6 +9,7 @@
 #include "game/model_funcs.h"
 #include "game/motion.h"
 #include "game/motion_funcs.h"
+#include "game/new_size.h"
 #include "game/psp_funcs.h"
 #include "game/uv_anim_data.h"
 #include "game/uv_anim_data_funcs.h"
@@ -37,7 +38,7 @@ struct EffectModelObj : ModelBase {
     EffectModelObj() : v230(), m240(), v280() { flags |= MODEL_NO_PACK_MATERIALS; }
 };
 
-inline void *operator new(unsigned int, void *p)
+inline void *operator new(NewSize, void *p)
 {
     return p;
 }

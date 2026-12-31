@@ -3,6 +3,7 @@
 #include "game/field_state_funcs.h"
 #include "game/flow_state_globals.h"
 #include "game/heap_funcs.h"
+#include "game/new_size.h"
 #include "game/save.h"
 
 extern "C" {
@@ -75,7 +76,7 @@ int DemoState_UpdateClose(void)
     return 0x1;
 }
 
-inline void *operator new(unsigned int, void *p)
+inline void *operator new(NewSize, void *p)
 {
     return p;
 }

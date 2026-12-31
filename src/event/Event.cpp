@@ -14,9 +14,11 @@
 #include "game/chara_pack_entry.h"
 #include "game/chara_pack_funcs.h"
 #include "game/chara_param_funcs.h"
+#include "game/event_actor_restore_funcs.h"
 #include "game/event_file.h"
 #include "game/event_funcs.h"
 #include "game/event_globals.h"
+#include "game/event_hidden_actor_funcs.h"
 #include "game/event_model_funcs.h"
 #include "game/event_res.h"
 #include "game/event_res_funcs.h"
@@ -33,6 +35,7 @@
 #include "game/mem_funcs.h"
 #include "game/mob_funcs.h"
 #include "game/move_select_funcs.h"
+#include "game/new_size.h"
 #include "game/pak_funcs.h"
 #include "game/path_funcs.h"
 #include "game/render_task_funcs.h"
@@ -50,8 +53,6 @@
 #include "game/vec.h"
 
 extern "C" {
-extern char EventActorRestore_Ctor[];
-extern char EventHiddenActor_Ctor[];
 }
 
 void Event_SetActive(int active)
@@ -787,7 +788,7 @@ void Event_AddHiddenActor(Event *event, Actor *actor)
     event->hiddenActorCount++;
 }
 
-GLOBAL_INLINE void *operator new(unsigned int size)
+GLOBAL_INLINE void *operator new(NewSize size)
 {
     return Mem_New(size);
 }

@@ -1,3 +1,3 @@
-char D_08A25A60[];
-int D_08AF2A70;
+extern char D_08A25A60[];
+extern int D_08AF2A70;
 void* func_089874E0(void){ D_08AF2A70 = (&D_08A25A60); return (&D_08A25A60); }

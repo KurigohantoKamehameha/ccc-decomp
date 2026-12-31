@@ -9,6 +9,7 @@
 #include "game/mem_funcs.h"
 #include "game/model_funcs.h"
 #include "game/motion_funcs.h"
+#include "game/new_size.h"
 #include "game/palette_anim_funcs.h"
 #include "game/path_funcs.h"
 #include "game/uv_anim_data_funcs.h"
@@ -62,7 +63,7 @@ Model *FieldModel_AcquireInstance(FieldModel *fieldModel)
     return 0;
 }
 
-inline void *operator new(unsigned int, void *p)
+inline void *operator new(NewSize, void *p)
 {
     return p;
 }
@@ -152,7 +153,7 @@ struct FieldModelInit {
     PaletteAnimInit paletteAnim;
     int category, modelCount, flags, pad49C;
 
-    static void *operator new(unsigned n) { return Mem_New(n); }
+    static void *operator new(NewSize n) { return Mem_New(n); }
 };
 
 char *FieldModel_New(char *name, int instanceCount, short loadFlags, unsigned int modelFlags, float scale)

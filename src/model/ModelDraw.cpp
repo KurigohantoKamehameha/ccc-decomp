@@ -10,6 +10,7 @@
 #include "game/model_data.h"
 #include "game/model_funcs.h"
 #include "game/model_parts.h"
+#include "game/new_size.h"
 #include "game/palette.h"
 #include "game/palette_funcs.h"
 #include "game/psp_funcs.h"
@@ -956,9 +957,9 @@ void Model_FreeMaterialTweens(Model *model)
 struct BoneTweensNew : BoneTweens {
     BoneTweensNew() {}
 
-    static void *operator new(unsigned int n) { return Mem_New(n); }
+    static void *operator new(NewSize n) { return Mem_New(n); }
 
-    static void *operator new(unsigned int n, int a) { return Heap3_NewTagged(n, a); }
+    static void *operator new(NewSize n, int a) { return Heap3_NewTagged(n, a); }
 };
 
 BoneTweens *Model_GetBoneTween(Model *model, const char *name)
@@ -1819,9 +1820,9 @@ int Model_EnableClip(Model *model)
 struct MaterialTweenNew : MaterialTween {
     MaterialTweenNew() {}
 
-    static void *operator new(unsigned int n) { return Mem_New(n); }
+    static void *operator new(NewSize n) { return Mem_New(n); }
 
-    static void *operator new(unsigned int n, int a) { return Heap3_NewTagged(n, a); }
+    static void *operator new(NewSize n, int a) { return Heap3_NewTagged(n, a); }
 };
 
 MaterialTween *Model_GetMaterialTween(Model *model, const char *name)

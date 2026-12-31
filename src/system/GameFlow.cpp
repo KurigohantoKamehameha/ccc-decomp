@@ -1,3 +1,5 @@
+#include "game/load_wait_state_funcs.h"
+#include "game/new_size.h"
 #include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/game_flow.h"
@@ -9,7 +11,6 @@
 #include "game/title_state_funcs.h"
 
 extern "C" {
-extern char LoadWaitState_New[];
 extern char D_08A2B520[UNSIZED];
 extern void __record_needed_destruction(void *);
 }
@@ -190,7 +191,7 @@ void GameFlow_InitGlobal(void)
     __record_needed_destruction(D_08A2B520);
 }
 
-inline void *operator new(unsigned int, void *p)
+inline void *operator new(NewSize, void *p)
 {
     return p;
 }

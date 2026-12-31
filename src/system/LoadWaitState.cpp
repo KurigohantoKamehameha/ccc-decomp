@@ -1,3 +1,4 @@
+#include "game/new_size.h"
 #include "game/unsized.h"
 #include "game/flow_state_globals.h"
 #include "game/heap_funcs.h"
@@ -9,7 +10,7 @@ extern "C" {
 extern char s_p_Game2_Fate_Fate_IePSPlib_System_IePSPMemory_h[UNSIZED];
 }
 
-inline void *operator new(unsigned int, void *p)
+inline void *operator new(NewSize, void *p)
 {
     return p;
 }

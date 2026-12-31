@@ -84,7 +84,7 @@ int sceMpegAvcQueryYCbCrSize(void *, int, int, int, int *);
 int sceMpegAvcInitYCbCr(void *, int, int, int, void *);
 int sceMpegRingbufferPut(void *, int, int);
 void sceKernelDelayThread(int);
-void sceKernelExitThread(int);
+int sceKernelExitThread(int);
 }
 
 int Movie_ReadSectors(void *buf, int sectors, void *arg2)

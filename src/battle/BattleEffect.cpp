@@ -9,6 +9,7 @@
 #include "game/effect_system_funcs.h"
 #include "game/field_map_funcs.h"
 #include "game/mem_funcs.h"
+#include "game/new_size.h"
 #include "game/obj_file_funcs.h"
 #include "game/pak_funcs.h"
 
@@ -190,7 +191,7 @@ void BattleEffect_SetBaseFieldSlot(int slot)
     BattleEffectLoader_SetBaseFieldSlot(g_BattleEffectLoader, slot, slot);
 }
 
-GLOBAL_INLINE void *operator new(unsigned int size)
+GLOBAL_INLINE void *operator new(NewSize size)
 {
     return Mem_New(size);
 }

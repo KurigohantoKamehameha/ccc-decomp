@@ -1,8 +1,9 @@
 #include "game/dispatch.h"
 #include "game/event_model_funcs.h"
 #include "game/mem_funcs.h"
+#include "game/new_size.h"
 
-GLOBAL_INLINE void *operator new(unsigned int size)
+GLOBAL_INLINE void *operator new(NewSize size)
 {
     return Mem_New(size);
 }

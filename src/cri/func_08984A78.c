@@ -1,5 +1,5 @@
-char D_08AF27B0[1];
-char D_08A25458[1];
+extern char D_08AF27B0[1];
+extern char D_08A25458[1];
 int func_08984B14(int);
 int func_089844F0(int, int, int);
 int func_08984554(int, int, void*);

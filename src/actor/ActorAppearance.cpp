@@ -1,3 +1,4 @@
+#include "game/new_size.h"
 #include "game/unsized.h"
 #include "game/model.h"
 #include "game/mob.h"
@@ -68,7 +69,7 @@ extern const char s_L_hand_pShape[UNSIZED], s_R_hand_pShape[UNSIZED], s_L_hand_g
     s_R_hand_bShape[UNSIZED], s_cheekShape[UNSIZED], s_glassShape[UNSIZED], s_eye[UNSIZED], s_ankle[UNSIZED];
 }
 
-GLOBAL_INLINE void *operator new(unsigned int size)
+GLOBAL_INLINE void *operator new(NewSize size)
 {
     return Mem_New(size);
 }

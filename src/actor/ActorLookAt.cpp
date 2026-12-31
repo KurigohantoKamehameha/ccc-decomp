@@ -1,4 +1,5 @@
 #include "game/dispatch.h"
+#include "game/new_size.h"
 #include "game/vfpu_funcs.h"
 #include "game/actor_funcs.h"
 #include "game/chara_id_funcs.h"
@@ -156,12 +157,12 @@ struct NewLookPose : LookPose {
     ORIGINAL_CTOR(NewLookPose, (), (void *), (self), LookPose_Ctor);
 };
 
-GLOBAL_INLINE void *operator new(unsigned int size)
+GLOBAL_INLINE void *operator new(NewSize size)
 {
     return Mem_New(size);
 }
 
-inline void *operator new(unsigned int, void *p)
+inline void *operator new(NewSize, void *p)
 {
     return p;
 }

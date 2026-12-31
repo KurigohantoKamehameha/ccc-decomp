@@ -2,8 +2,9 @@
 #include "game/bg_field_funcs.h"
 #include "game/mem_funcs.h"
 #include "game/model_funcs.h"
+#include "game/new_size.h"
 
-inline void *operator new(unsigned int, void *place)
+inline void *operator new(NewSize, void *place)
 {
     return place;
 }
@@ -32,8 +33,8 @@ struct AnimPart {
     Model animModel;
 
     AnimPart(const AnimPart &o)
-        : model(o.model), index(o.index), flags(o.flags), alpha(o.alpha), rotationY(o.rotationY), x(o.x), y(o.y), z(o.z),
-          animModel(o.animModel)
+        : model(o.model), index(o.index), flags(o.flags), alpha(o.alpha), rotationY(o.rotationY), x(o.x), y(o.y),
+          z(o.z), animModel(o.animModel)
     {
     }
 
@@ -99,7 +100,8 @@ typedef PartVector<AnimPart> BgAnimPartList;
 
 extern "C" {
 void BgPartList_InsertGrow(BgPartList *list, Part *pos, const Part &value, const Tag &, unsigned int n, bool atEnd);
-void BgAnimPartList_InsertGrow(BgAnimPartList *list, AnimPart *pos, const AnimPart &value, const Tag &, unsigned int n, bool atEnd);
+void BgAnimPartList_InsertGrow(
+    BgAnimPartList *list, AnimPart *pos, const AnimPart &value, const Tag &, unsigned int n, bool atEnd);
 }
 
 inline void InsertGrow(BgPartList *list, Part *pos, const Part &value)
@@ -186,7 +188,8 @@ void BgPartList_InsertGrow(BgPartList *list, Part *pos, const Part &value, const
     list->Set(items, newFinish, items + newLimit);
 }
 
-void BgAnimPartList_InsertGrow(BgAnimPartList *list, AnimPart *pos, const AnimPart &value, const Tag &, unsigned int n, bool atEnd)
+void BgAnimPartList_InsertGrow(
+    BgAnimPartList *list, AnimPart *pos, const AnimPart &value, const Tag &, unsigned int n, bool atEnd)
 {
     const unsigned int old = list->size();
     const unsigned int newLimit = old + Max(old, n);

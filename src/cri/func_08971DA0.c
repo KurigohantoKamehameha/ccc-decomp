@@ -1,5 +1,5 @@
-int D_08AF0D58;
-int D_08AF0D54;
+extern int D_08AF0D58;
+extern int D_08AF0D54;
 int criCs_Enter(int);
 int func_0896F35C(int);
 int func_0896F2B0(int);

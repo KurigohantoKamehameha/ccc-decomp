@@ -1,3 +1,4 @@
+#include "game/new_size.h"
 #include "game/unsized.h"
 #include "game/chara_data_flags.h"
 #include "game/asset_selection.h"
@@ -258,12 +259,12 @@ struct Eq {
     float speed;
 };
 
-GLOBAL_INLINE void *operator new(unsigned int size)
+GLOBAL_INLINE void *operator new(NewSize size)
 {
     return Mem_New(size);
 }
 
-inline void *operator new(unsigned int size, int tag)
+inline void *operator new(NewSize size, int tag)
 {
     return Heap3_NewTagged(size, tag);
 }

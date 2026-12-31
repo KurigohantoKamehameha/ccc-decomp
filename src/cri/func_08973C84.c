@@ -1,4 +1,4 @@
-int D_08AF0D60;
+extern int D_08AF0D60;
 int criCs_Enter(int);
 int func_08985340(int, int);
 int criCs_Leave(int);

@@ -1,3 +1,4 @@
+#include "game/effect_follow_funcs.h"
 #include "game/poem.h"
 #include "game/asset_buffer.h"
 #include "game/effect.h"
@@ -33,8 +34,6 @@ extern char g_PoemMobPath[];
 extern char g_PoemTxbPath[];
 int __record_needed_destruction(int *, int *);
 extern int g_PoemGlobalDtorNode;
-extern char EffectFollow_Init[];
-extern char EffectFollow_Update[];
 extern ScreenStateFunc PoemTask_NoState_method;
 }
 

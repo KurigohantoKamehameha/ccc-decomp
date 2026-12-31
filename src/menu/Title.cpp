@@ -1,4 +1,5 @@
 #define State Title
+#include "game/new_size.h"
 #include "game/unsized.h"
 #include "game/effect.h"
 #include "game/save_dialog_task.h"
@@ -697,7 +698,7 @@ int TitleState_UpdateClose(void)
     return 0x1;
 }
 
-inline void *operator new(unsigned int, void *p)
+inline void *operator new(NewSize, void *p)
 {
     return p;
 }

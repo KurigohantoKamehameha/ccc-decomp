@@ -1,3 +1,4 @@
+#include "game/new_size.h"
 #include "game/unsized.h"
 #include "game/area_shape_funcs.h"
 #include "game/battle_bgm_funcs.h"
@@ -268,7 +269,7 @@ struct S4 {
     S4() { GameCamera_Ctor((GameCamera *)this); }
 };
 
-GLOBAL_INLINE void *operator new(unsigned int size)
+GLOBAL_INLINE void *operator new(NewSize size)
 {
     return Mem_New(size);
 }

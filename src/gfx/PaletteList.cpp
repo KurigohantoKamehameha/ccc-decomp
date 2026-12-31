@@ -1,3 +1,4 @@
+#include "game/new_size.h"
 #include "game/palette_list.h"
 #include "game/heap3_funcs.h"
 #include "game/mem_funcs.h"
@@ -65,9 +66,9 @@ void PaletteList_Dtor(void *paletteList, int flag)
 }
 
 struct Base {
-    static void *operator new(unsigned n) { return Mem_New(n); }
+    static void *operator new(NewSize n) { return Mem_New(n); }
 
-    static void *operator new(unsigned n, int k) { return Heap3_NewTagged(n, k); }
+    static void *operator new(NewSize n, int k) { return Heap3_NewTagged(n, k); }
 };
 
 struct P0 : Base {

@@ -1,5 +1,6 @@
 #include "game/dispatch.h"
 #include "game/mem_funcs.h"
+#include "game/new_size.h"
 #include "game/script_funcs.h"
 #include "game/script_strings.h"
 #include "game/script_task.h"
@@ -20,7 +21,7 @@ struct ScriptTaskView : ScriptTask {
     ORIGINAL_CTOR(ScriptTaskView, (), (void *), (self), ScriptTask_Init);
 };
 
-GLOBAL_INLINE void *operator new(unsigned int size)
+GLOBAL_INLINE void *operator new(NewSize size)
 {
     return Mem_New(size);
 }

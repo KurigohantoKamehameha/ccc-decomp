@@ -1,3 +1,4 @@
+#include "game/new_size.h"
 #include "game/unsized.h"
 #include "game/field_scene.h"
 #include "game/actor_actions.h"
@@ -807,7 +808,7 @@ struct T {
 
     T(int a, int b, int c) { ScriptTask_Ctor((ScriptTask *)this, a, b, c); }
 
-    static void *operator new(unsigned int n) { return Mem_New(n); }
+    static void *operator new(NewSize n) { return Mem_New(n); }
 };
 
 void FieldScene_Open(FieldScene *fieldScene)

@@ -3,6 +3,7 @@
 #include "game/game_over_funcs.h"
 #include "game/game_over_state_funcs.h"
 #include "game/heap_funcs.h"
+#include "game/new_size.h"
 #include "game/title_state_funcs.h"
 
 extern "C" {
@@ -85,7 +86,7 @@ int GameOverState_UpdateClose(void)
     return 0x1;
 }
 
-inline void *operator new(unsigned int, void *p)
+inline void *operator new(NewSize, void *p)
 {
     return p;
 }

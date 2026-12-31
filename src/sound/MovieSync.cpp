@@ -4,6 +4,7 @@
 #include "game/movie_flags_funcs.h"
 #include "game/movie_sync_funcs.h"
 #include "game/mutex_funcs.h"
+#include "game/new_size.h"
 
 extern "C" {
 int sceKernelCreateEventFlag(const char *, int, int, int);
@@ -14,12 +15,12 @@ extern int sceKernelSetEventFlag(int, int);
 extern int sceDisplayWaitVblankStart();
 }
 
-inline void *operator new(unsigned int n, int h)
+inline void *operator new(NewSize n, int h)
 {
     return Heap_NewOrFail(Heap_Get(h), n, 2, 0x10, HEAP_FILE, 0x9D);
 }
 
-inline void *operator new(unsigned int n, void *h, int l)
+inline void *operator new(NewSize n, void *h, int l)
 {
     return Heap_NewOrFail(h, n, 2, 0x10, HEAP_FILE, l);
 }

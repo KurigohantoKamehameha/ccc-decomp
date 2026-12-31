@@ -34,6 +34,7 @@
 #include "game/my_room_task_funcs.h"
 #include "game/my_room_task_globals.h"
 #include "game/named_id.h"
+#include "game/new_size.h"
 #include "game/npc_pack_funcs.h"
 #include "game/pak_funcs.h"
 #include "game/player_funcs.h"
@@ -1169,7 +1170,7 @@ struct Obj {
 
     Obj() { CharaViewer_Ctor((CharaViewer *)this); }
 
-    static void *operator new(unsigned n) { return Mem_New(n); }
+    static void *operator new(NewSize n) { return Mem_New(n); }
 };
 
 extern "C" {

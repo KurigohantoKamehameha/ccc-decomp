@@ -8,10 +8,10 @@
 #include "game/tex_bank_funcs.h"
 #include "game/tex_bank_globals.h"
 #include "game/tex_ref.h"
+#include "game/tex_ref_funcs.h"
 #include "game/texture.h"
 
 extern "C" {
-extern char TexRef_Ctor[];
 extern int __vec_new(int, int, int, void *);
 int TexPack_Load(...);
 extern int __vec_delete(void *, int, int, void *, int, int);
@@ -85,7 +85,7 @@ void *TexBank_New(int id, int count)
     if (entry == 0) {
         return 0;
     }
-    int textures = __vec_new(0, count, 0x18, &TexRef_Ctor);
+    int textures = __vec_new(0, count, 0x18, (void *)TexRef_Ctor);
     entry->textures = (void *)textures;
     entry->id = id;
     entry->count = count;
