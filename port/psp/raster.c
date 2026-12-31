@@ -81,6 +81,9 @@ typedef struct Setup {
     float levelBias;
     int hasSpecular;
     int hidesFace, shownFace;
+    // Whether its pixels can be drawn in groups, and which results of a comparison pass: less, equal, greater
+    int isCommon;
+    int depthPasses, alphaPasses;
 } Setup;
 
 // The shapes of one draw command.
@@ -101,6 +104,8 @@ static int s_ShapeCount;
 static float s_PixelEstimate;
 static int s_WorkerCount;
 static int s_ActiveWorkers;
+// A picture drawn onto itself has to go on pixel by pixel.
+static int s_IsReadingFrame;
 static PlatformSignal *s_Start[MAX_WORKERS];
 static PlatformSignal *s_Done;
 static uint32_t s_Palettes[MAX_PALETTES][256];
@@ -140,20 +145,6 @@ static inline int Floor(float value)
     return (int)(whole - (value < (float)(int)whole));
 }
 
-static int Wrap(int value, int size, int isClamped)
-{
-    if (isClamped)
-        return value < 0 ? 0 : value >= size ? size - 1 : value;
-    return value & (size - 1);
-}
-
-static uint32_t Mix4(uint32_t a, uint32_t b, int share)
-{
-    uint32_t low = ((a & 0xFF00FF) * (16 - share) + (b & 0xFF00FF) * share) >> 4 & 0xFF00FF;
-    uint32_t high = ((a >> 8 & 0xFF00FF) * (16 - share) + (b >> 8 & 0xFF00FF) * share) << 4 & 0xFF00FF00;
-    return low | high;
-}
-
 static uint32_t Sample(const Setup *s, float u, float v, int level, int isLinear)
 {
     const Level *t = &s->levels[level];
@@ -164,16 +155,16 @@ static uint32_t Sample(const Setup *s, float u, float v, int level, int isLinear
         v *= share;
     }
     if (!isLinear)
-        return s->fetch(t, Wrap(Floor(u), t->width, s->clampU), Wrap(Floor(v), t->height, s->clampV));
+        return s->fetch(t, Texture_Wrap(Floor(u), t->width, s->clampU), Texture_Wrap(Floor(v), t->height, s->clampV));
     x = (int)((uint32_t)Floor(u * 16) - 8);
     y = (int)((uint32_t)Floor(v * 16) - 8);
     shareX = x & 15;
     shareY = y & 15;
-    nextX = Wrap((x >> 4) + 1, t->width, s->clampU);
-    nextY = Wrap((y >> 4) + 1, t->height, s->clampV);
-    x = Wrap(x >> 4, t->width, s->clampU);
-    y = Wrap(y >> 4, t->height, s->clampV);
-    return Mix4(Mix4(s->fetch(t, x, y), s->fetch(t, nextX, y), shareX), Mix4(s->fetch(t, x, nextY), s->fetch(t, nextX, nextY), shareX), shareY);
+    nextX = Texture_Wrap((x >> 4) + 1, t->width, s->clampU);
+    nextY = Texture_Wrap((y >> 4) + 1, t->height, s->clampV);
+    x = Texture_Wrap(x >> 4, t->width, s->clampU);
+    y = Texture_Wrap(y >> 4, t->height, s->clampV);
+    return Texture_Mix(Texture_Mix(s->fetch(t, x, y), s->fetch(t, nextX, y), shareX), Texture_Mix(s->fetch(t, x, nextY), s->fetch(t, nextX, nextY), shareX), shareY);
 }
 
 static void SetUpTexture(void)
@@ -225,6 +216,21 @@ static int ReadsFrame(void)
 static int IsSameForAll(int factor)
 {
     return factor >= 2 && factor < 10;
+}
+
+// Bits for a value below, equal to and above the reference
+static int GetPasses(int function)
+{
+    static const uint8_t passes[8] = {0, 7, 2, 5, 1, 3, 4, 6};
+    return passes[function];
+}
+
+static int IsCommon(void)
+{
+    const Setup *s = &s_Next;
+    if (s->isClear || s->hasStencil || s->hasLogic || s->hasSpecular || s->colorTest != FUNCTION_ALWAYS || (s->hasTexture && s->function))
+        return 0;
+    return !s->hasBlend || (IsSameForAll(s->sourceFactor) && s->targetFactor >= 2 && (s->equation < 3 || s->equation > 5));
 }
 
 static void Begin(void)
@@ -286,6 +292,9 @@ static void Begin(void)
     s_Next.hasSpecular = Ge_Bits(GE_SEPARATE_SPECULAR, 0, 1) && Ge_Bits(GE_LIGHTING_ON, 0, 1);
     s_Next.hidesFace = !s_Next.isClear && Ge_Bits(GE_CULL_ON, 0, 1);
     s_Next.shownFace = Ge_Bits(GE_CULL_FACE, 0, 1);
+    s_Next.depthPasses = GetPasses(s_Next.depthTest);
+    s_Next.alphaPasses = GetPasses(s_Next.alphaTest);
+    s_Next.isCommon = IsCommon();
     // What waits must be drawn first when the picture goes elsewhere or is read as a texture.
     if (s_BatchCount && (s_Next.frame != s_Batches[0].setup.frame || s_Next.depth != s_Batches[0].setup.depth ||
                             s_Next.frameStride != s_Batches[0].setup.frameStride || s_Next.format != s_Batches[0].setup.format || ReadsFrame()))
@@ -618,6 +627,346 @@ static int PickLevel(const Setup *s, const float *value, const float *stepX, con
     return level < s->levelCount ? level : s->levelCount - 1;
 }
 
+// Eight pixels at a time. Compilers for every processor know these types: four numbers, or two pixels of four 16-bit parts.
+typedef float Floats __attribute__((vector_size(16)));
+typedef int32_t Ints __attribute__((vector_size(16)));
+typedef uint32_t Words __attribute__((vector_size(16)));
+typedef uint16_t Parts __attribute__((vector_size(16)));
+typedef int16_t SignedParts __attribute__((vector_size(16)));
+typedef uint8_t Bytes __attribute__((vector_size(16)));
+
+#define PAIRS (GROUP / 2)
+#define ALL_PARTS(VALUE) ((Parts){VALUE, VALUE, VALUE, VALUE, VALUE, VALUE, VALUE, VALUE})
+
+static const Parts s_AlphaOnly = {0, 0, 0, 0xFFFF, 0, 0, 0, 0xFFFF};
+
+typedef struct Group {
+    int count;
+    uint16_t x[GROUP], z[GROUP];
+    Ints color[GROUP];
+    int fog[GROUP];
+    Places places;
+} Group;
+
+static inline Parts Widen(Words pixels, int isSecond)
+{
+    const Bytes none = {0};
+#if __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
+    if (isSecond)
+        return (Parts)__builtin_shufflevector((Bytes)pixels, none, 16, 11, 16, 10, 16, 9, 16, 8, 16, 15, 16, 14, 16, 13, 16, 12);
+    return (Parts)__builtin_shufflevector((Bytes)pixels, none, 16, 3, 16, 2, 16, 1, 16, 0, 16, 7, 16, 6, 16, 5, 16, 4);
+#else
+    if (isSecond)
+        return (Parts)__builtin_shufflevector((Bytes)pixels, none, 8, 24, 9, 25, 10, 26, 11, 27, 12, 28, 13, 29, 14, 30, 15, 31);
+    return (Parts)__builtin_shufflevector((Bytes)pixels, none, 0, 16, 1, 17, 2, 18, 3, 19, 4, 20, 5, 21, 6, 22, 7, 23);
+#endif
+}
+
+static inline Words Narrow(Parts first, Parts second)
+{
+#if __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
+    return (Words)__builtin_shufflevector((Bytes)first, (Bytes)second, 7, 5, 3, 1, 15, 13, 11, 9, 23, 21, 19, 17, 31, 29, 27, 25);
+#else
+    return (Words)__builtin_shufflevector((Bytes)first, (Bytes)second, 0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30);
+#endif
+}
+
+static inline Parts Choose(Parts mask, Parts yes, Parts no)
+{
+    return (yes & mask) | (no & ~mask);
+}
+
+// To 0 to 255, from numbers that fit 16 bits with a sign
+static inline Parts LimitParts(SignedParts value)
+{
+    const SignedParts most = (SignedParts)ALL_PARTS(255);
+    value &= ~(value < 0);
+    return Choose((Parts)(value > most), (Parts)most, (Parts)value);
+}
+
+static inline Parts SpreadAlpha(Parts color)
+{
+    return __builtin_shufflevector(color, color, 3, 3, 3, 3, 7, 7, 7, 7);
+}
+
+static inline Parts RepeatPart(int first, int second)
+{
+    return (Parts){first, first, first, first, second, second, second, second};
+}
+
+static inline Parts RepeatColor(const int color[3])
+{
+    return (Parts){color[0], color[1], color[2], 0, color[0], color[1], color[2], 0};
+}
+
+static inline Words UnpackFour(Words p, int format)
+{
+    switch (format) {
+    case GE_FORMAT_5650:
+        return (p << 3 & 0xF8) | (p >> 2 & 7) | (p << 5 & 0xFC00) | (p >> 1 & 0x300) | (p << 8 & 0xF80000) | (p << 3 & 0x70000) | 0xFF000000;
+    case GE_FORMAT_5551:
+        return (p << 3 & 0xF8) | (p >> 2 & 7) | (p << 6 & 0xF800) | (p << 1 & 0x700) | (p << 9 & 0xF80000) | (p << 4 & 0x70000) |
+            ((Words)((p & 0x8000) != 0) & 0xFF000000);
+    case GE_FORMAT_4444:
+        p = (p & 15) | (p << 4 & 0xF00) | (p << 8 & 0xF0000) | (p << 12 & 0xF000000);
+        return p | p << 4;
+    default:
+        return p;
+    }
+}
+
+static inline Words PackFour(Words c, int format)
+{
+    switch (format) {
+    case GE_FORMAT_5650:
+        return (c >> 3 & 31) | (c >> 5 & 0x7E0) | (c >> 8 & 0xF800);
+    case GE_FORMAT_5551:
+        return (c >> 3 & 31) | (c >> 6 & 0x3E0) | (c >> 9 & 0x7C00) | (c >> 16 & 0x8000);
+    case GE_FORMAT_4444:
+        return (c >> 4 & 15) | (c >> 8 & 0xF0) | (c >> 12 & 0xF00) | (c >> 16 & 0xF000);
+    default:
+        return c;
+    }
+}
+
+static inline Words LoadWords(const uint32_t *from)
+{
+    Words words;
+    memcpy(&words, from, sizeof(words));
+    return words;
+}
+
+static inline Parts MixParts(Parts a, Parts b, Parts share)
+{
+    return (a * (16 - share) + b * share) >> 4;
+}
+
+static void TextureGroup(const Setup *s, const Group *g, const Level *level, int isLinear, Sampler sampler, Parts color[PAIRS])
+{
+    const Parts kept = s->usesAlpha ? (Parts){0} : s_AlphaOnly;
+    uint32_t texels[4][GROUP];
+    int i;
+    sampler(level, &g->places, g->count, texels);
+    for (i = 0; i * 2 < g->count; i++) {
+        const int at = i / 2 * 4;
+        Parts texel = Widen(LoadWords(&texels[0][at]), i & 1);
+        Parts mixed;
+        if (isLinear) {
+            const int *u = &g->places.u[i * 2], *v = &g->places.v[i * 2];
+            const Parts shareU = RepeatPart(u[0] & 15, u[1] & 15);
+            const Parts top = MixParts(texel, Widen(LoadWords(&texels[1][at]), i & 1), shareU);
+            const Parts bottom = MixParts(Widen(LoadWords(&texels[2][at]), i & 1), Widen(LoadWords(&texels[3][at]), i & 1), shareU);
+            texel = MixParts(top, bottom, RepeatPart(v[0] & 15, v[1] & 15));
+        }
+        mixed = (color[i] + 1) * texel >> 8;
+        if (s->isDoubled)
+            mixed = Choose(s_AlphaOnly, mixed, LimitParts((SignedParts)(mixed * 2)));
+        color[i] = Choose(kept, color[i], mixed);
+    }
+}
+
+static inline Parts GetFactors(int factor, Parts source, Parts target)
+{
+    Parts alpha = SpreadAlpha(factor == 2 || factor == 3 || factor == 6 || factor == 7 ? source : target);
+    if (factor >= 6)
+        alpha = LimitParts((SignedParts)(alpha * 2));
+    return factor & 1 ? 255 - alpha : alpha;
+}
+
+// The chip calculates (color * 2 + 1) * (from * 2 + 1) for both sides, adds them and divides by 1024. This gives the same in 16 bits.
+static inline Parts BlendPair(const Setup *s, Parts color, Parts old, Parts fixed)
+{
+    const Parts from = GetFactors(s->sourceFactor, color, old);
+    const Parts to = s->targetFactor >= 10 ? fixed : GetFactors(s->targetFactor, color, old);
+    Parts a = color * from, b = old * to;
+    Parts sumA = color + from, sumB = old + to;
+    if (s->equation == 1 || s->equation == 2) {
+        const Parts flip = ALL_PARTS(s->equation == 2 ? 0xFFFF : 0);
+        const SignedParts whole = (SignedParts)((a >> 8) - (b >> 8));
+        const SignedParts rest = (SignedParts)(((a & 255) - (b & 255)) * 2 + sumA - sumB);
+        // Turned around by its sign: -x is ~x + 1.
+        const SignedParts turned = (SignedParts)(((Parts)rest ^ flip) - flip);
+        return LimitParts((SignedParts)(((Parts)whole ^ flip) - flip) + (turned >> 9));
+    }
+    return LimitParts((SignedParts)((a >> 8) + (b >> 8) + ((((a & 255) + (b & 255)) * 2 + sumA + sumB + 1) >> 9)));
+}
+
+static void ReadGroup(const Setup *s, const Group *g, int y, uint32_t out[GROUP])
+{
+    int i;
+    if (s->format == GE_FORMAT_8888) {
+        const uint32_t *frame = (const uint32_t *)s->frame + y * s->frameStride;
+        for (i = 0; i < g->count; i++)
+            out[i] = frame[g->x[i]];
+    } else {
+        const uint16_t *frame = (const uint16_t *)s->frame + y * s->frameStride;
+        for (i = 0; i < g->count; i++)
+            out[i] = frame[g->x[i]];
+    }
+}
+
+static void WriteGroup(const Setup *s, const Group *g, int y, const uint32_t pixels[GROUP], int shown)
+{
+    const uint32_t keep = Pack(s->keep | 0xFF000000, s->format);
+    uint16_t *depth = &s->depth[y * s->depthStride];
+    int i;
+    for (i = 0; i < g->count; i++) {
+        const int at = g->x[i];
+        if (!(shown >> i & 1))
+            continue;
+        if (s->format == GE_FORMAT_8888) {
+            uint32_t *to = (uint32_t *)s->frame + y * s->frameStride + at;
+            *to = (pixels[i] & ~keep) | (*to & keep);
+        } else {
+            uint16_t *to = (uint16_t *)s->frame + y * s->frameStride + at;
+            *to = (pixels[i] & ~keep) | (*to & keep);
+        }
+        if (s->writesDepth)
+            depth[at] = g->z[i];
+    }
+}
+
+// Which pixels pass, one bit for each
+static int TestAlpha(const Setup *s, const Parts color[PAIRS], int count)
+{
+    const int passes = s->alphaPasses, value = s->alphaValue, mask = s->alphaMask;
+    int shown = 0;
+    int i;
+    for (i = 0; i < count; i++) {
+        const int alpha = (i & 1 ? color[i / 2][7] : color[i / 2][3]) & mask;
+        shown |= (passes >> ((alpha > value) - (alpha < value) + 1) & 1) << i;
+    }
+    return shown;
+}
+
+static void DrawGroup(const Setup *s, const Group *g, int y, const Level *level, int isLinear, Sampler sampler)
+{
+    const Parts fogColor = RepeatColor(s->fogColor), fixed = RepeatColor(s->fixedTarget);
+    const uint32_t dither = s->dither[y & 3];
+    int shown = (1 << g->count) - 1;
+    uint32_t pixels[GROUP] = {0};
+    Parts color[PAIRS];
+    int i;
+    for (i = 0; i < PAIRS; i++) {
+        const Ints a = g->color[i * 2], b = g->color[i * 2 + 1];
+#if __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
+        color[i] = __builtin_shufflevector((Parts)a, (Parts)b, 1, 3, 5, 7, 9, 11, 13, 15);
+#else
+        color[i] = __builtin_shufflevector((Parts)a, (Parts)b, 0, 2, 4, 6, 8, 10, 12, 14);
+#endif
+    }
+    if (sampler)
+        TextureGroup(s, g, level, isLinear, sampler, color);
+    if (s->alphaTest != FUNCTION_ALWAYS) {
+        shown = TestAlpha(s, color, g->count);
+        if (!shown)
+            return;
+    }
+    if (s->hasBlend)
+        ReadGroup(s, g, y, pixels);
+    for (i = 0; i * 2 < g->count; i++) {
+        if (s->hasFog) {
+            const Parts fog = RepeatPart(g->fog[i * 2], g->fog[i * 2 + 1]);
+            const Parts sum = color[i] * fog + fogColor * (255 - fog);
+            // The same as a division by 255
+            color[i] = Choose(s_AlphaOnly, color[i], (sum + 1 + (sum >> 8)) >> 8);
+        }
+        if (s->hasBlend)
+            color[i] = BlendPair(s, color[i], Widen(UnpackFour(LoadWords(&pixels[i / 2 * 4]), s->format), i & 1), fixed);
+        if (s->hasDither) {
+            const int first = dither >> (g->x[i * 2] & 3) * 4 & 15, second = dither >> (g->x[i * 2 + 1] & 3) * 4 & 15;
+            color[i] = LimitParts((SignedParts)(color[i] + RepeatPart(first - (first >> 3) * 16, second - (second >> 3) * 16)));
+        }
+    }
+    for (i = 0; i < PAIRS; i += 2) {
+        const Words packed = PackFour(Narrow(color[i], color[i + 1]), s->format);
+        memcpy(&pixels[i * 2], &packed, sizeof(packed));
+    }
+    WriteGroup(s, g, y, pixels, shown);
+}
+
+static int IsFlat(const float *step)
+{
+    return step[PLANE_COLOR] == 0 && step[PLANE_COLOR + 1] == 0 && step[PLANE_COLOR + 2] == 0 && step[PLANE_COLOR + 3] == 0;
+}
+
+static inline Ints ToColor(Floats value)
+{
+    Ints color = __builtin_convertvector(value + 0.5f, Ints);
+    const Ints isMore = color > 255;
+    color &= ~(color < 0);
+    return (color & ~isMore) | (isMore & 255);
+}
+
+// Does the same as DrawSpan for the settings nearly everything is drawn with.
+static void DrawGroups(const Setup *s, int y, int from, int to, const float *value, const float *step, int level, int isLinear, Sampler sampler)
+{
+    const uint16_t *depth = &s->depth[y * s->depthStride];
+    const float scale = 16.0f / (1 << level);
+    const int back = isLinear ? 8 : 0;
+    const int least = s->minDepth, most = s->maxDepth;
+    const int passes = s->depthPasses, hasFog = s->hasFog;
+    const Floats placeStep = {step[PLANE_Z], step[PLANE_U], step[PLANE_V], step[PLANE_Q]};
+    const Floats colorStep = {step[PLANE_COLOR], step[PLANE_COLOR + 1], step[PLANE_COLOR + 2], step[PLANE_COLOR + 3]};
+    Floats place = {value[PLANE_Z], value[PLANE_U], value[PLANE_V], value[PLANE_Q]};
+    Floats color = {value[PLANE_COLOR], value[PLANE_COLOR + 1], value[PLANE_COLOR + 2], value[PLANE_COLOR + 3]};
+    float fog = value[PLANE_FOG];
+    Group g;
+    int x = from;
+    memset(&g, 0, sizeof(g));
+    g.places.clampU = s->clampU;
+    g.places.clampV = s->clampV;
+    while (x < to) {
+        int count = 0;
+        for (; x < to && count < GROUP; x++) {
+            const int z = (int)place[0];
+            if (z >= least && z <= most && passes >> ((z > depth[x]) - (z < depth[x]) + 1) & 1) {
+                g.x[count] = x;
+                g.z[count] = z;
+                g.color[count] = ToColor(color);
+                if (hasFog)
+                    g.fog[count] = Clamp((int)fog);
+                if (sampler) {
+                    const Floats at = place * (1 / place[3]) * scale;
+                    Ints whole = __builtin_convertvector(at, Ints);
+                    whole += (Ints)(at < __builtin_convertvector(whole, Floats)) - back;
+                    g.places.u[count] = whole[1];
+                    g.places.v[count] = whole[2];
+                }
+                count++;
+            }
+            place += placeStep;
+            color += colorStep;
+            fog += step[PLANE_FOG];
+        }
+        g.count = count;
+        if (count)
+            DrawGroup(s, &g, y, &s->levels[level], isLinear, sampler);
+    }
+}
+
+// Clearing with one colour
+static void FillSpan(const Setup *s, int y, int from, int to, const float *value)
+{
+    int color[4];
+    int i, x;
+    for (i = 0; i < 4; i++)
+        color[i] = Clamp((int)(value[PLANE_COLOR + i] + 0.5f));
+    if (s->format == GE_FORMAT_8888 || !s->clearsColor || !s->clearsAlpha) {
+        for (x = from; x < to; x++)
+            ClearPixel(s, x, y, (int)value[PLANE_Z], color);
+    } else {
+        uint16_t *frame = (uint16_t *)s->frame + y * s->frameStride;
+        uint16_t *depth = s->depth + y * s->depthStride;
+        const uint16_t pixel = Pack(color[0] | color[1] << 8 | color[2] << 16 | (uint32_t)color[3] << 24, s->format);
+        const uint16_t z = (int)value[PLANE_Z];
+        for (x = from; x < to; x++)
+            frame[x] = pixel;
+        for (x = from; s->clearsDepth && x < to; x++)
+            depth[x] = z;
+    }
+}
+
 static void DrawSpan(const Setup *s, int y, int from, int to, float *value, const float *step, int level, int isLinear)
 {
     int hasSpecular = s->hasSpecular;
@@ -625,6 +974,17 @@ static void DrawSpan(const Setup *s, int y, int from, int to, float *value, cons
     const uint16_t *depth = &s->depth[y * s->depthStride];
     int x;
     int i;
+    if (s->isCommon && !s_IsReadingFrame) {
+        const Sampler sampler = s->hasTexture ? Texture_FindSampler(s->fetch, isLinear) : 0;
+        if (sampler || !s->hasTexture) {
+            DrawGroups(s, y, from, to, value, step, level, isLinear, sampler);
+            return;
+        }
+    }
+    if (s->isClear && !s_IsReadingFrame && !step[PLANE_Z] && IsFlat(step)) {
+        FillSpan(s, y, from, to, value);
+        return;
+    }
     for (x = from; x < to; x++) {
         int color[4];
         int specular[3];
@@ -651,16 +1011,6 @@ static void DrawSpan(const Setup *s, int y, int from, int to, float *value, cons
     }
 }
 
-static int64_t DivideUp(int64_t a, int64_t b)
-{
-    return a >= 0 ? (a + b - 1) / b : -(-a / b);
-}
-
-static int64_t DivideDown(int64_t a, int64_t b)
-{
-    return a >= 0 ? a / b : -((-a + b - 1) / b);
-}
-
 static int ToFixed(float value)
 {
     return Floor(value * 16 + 0.5f);
@@ -685,12 +1035,50 @@ static int HasRows(int top, int bottom, int worker)
     return 0;
 }
 
+// An edge of a triangle. A point is inside when dx * (its y - y) - dy * (its x - x) is at least the bias. All of it is exact in a double.
+typedef struct Edge {
+    double first, perRow, perColumn;
+} Edge;
+
+static Edge GetEdge(int x, int y, int nextX, int nextY)
+{
+    const double dx = (double)nextX - x, dy = (double)nextY - y;
+    const int bias = dy < 0 || (dy == 0 && dx > 0) ? 0 : 1;
+    // For the middle of the first pixel, which is at 8 sixteenths
+    const Edge edge = {dx * (8.0 - y) - dy * (8.0 - x) - bias, dx * 16, dy * 16};
+    return edge;
+}
+
+static void LimitSpan(const Edge *edge, int row, int *from, int *to)
+{
+    const double rest = edge->first + edge->perRow * row;
+    double limit;
+    if (edge->perColumn == 0) {
+        if (rest < 0)
+            *to = *from;
+        return;
+    }
+    limit = rest / edge->perColumn;
+    if (edge->perColumn > 0) {
+        if (limit < *from)
+            *to = *from;
+        else if (limit < *to)
+            *to = (int)limit + 1;
+    } else if (limit >= *to) {
+        *from = *to;
+    } else if (limit > *from) {
+        *from = (int)limit;
+        *from += *from < limit;
+    }
+}
+
 static void DrawTriangle(const Setup *s, const GeVertex *a, const GeVertex *b, const GeVertex *c, int worker)
 {
     float values[3][PLANE_COUNT];
     float stepX[PLANE_COUNT];
     float stepY[PLANE_COUNT];
     float middle[PLANE_COUNT];
+    Edge edges[3];
     int x[3] = {ToFixed(a->x), ToFixed(b->x), ToFixed(c->x)};
     int y[3] = {ToFixed(a->y), ToFixed(b->y), ToFixed(c->y)};
     int64_t area = (int64_t)(x[1] - x[0]) * (y[2] - y[0]) - (int64_t)(x[2] - x[0]) * (y[1] - y[0]);
@@ -736,32 +1124,16 @@ static void DrawTriangle(const Setup *s, const GeVertex *a, const GeVertex *b, c
         y[2] = swap;
     }
     // A pixel belongs to the triangle when its centre does; a centre on an edge counts for the left and the upper edge only.
+    for (i = 0; i < 3; i++)
+        edges[i] = GetEdge(x[i], y[i], x[(i + 1) % 3], y[(i + 1) % 3]);
     for (row = top; row <= bottom; row++) {
         int from = s->left;
         int to = s->right + 1;
         float value[PLANE_COUNT];
         if (!OwnsRow(row, worker))
             continue;
-        for (i = 0; i < 3 && from < to; i++) {
-            int next = (i + 1) % 3;
-            int64_t dx = x[next] - x[i];
-            int64_t dy = y[next] - y[i];
-            // Inside means dx * (py - y) - dy * (px - x) >= bias, with px = 16 * column + 8.
-            int64_t bias = dy < 0 || (!dy && dx > 0) ? 0 : 1;
-            int64_t rest = dx * (row * 16 + 8 - y[i]) - dy * (8 - x[i]) - bias;
-            if (!dy) {
-                if (rest < 0)
-                    to = from;
-            } else if (dy > 0) {
-                int64_t limit = DivideDown(rest, dy * 16) + 1;
-                if (limit < to)
-                    to = (int)limit;
-            } else {
-                int64_t limit = DivideUp(-rest, -dy * 16);
-                if (limit > from)
-                    from = limit > to ? to : (int)limit;
-            }
-        }
+        for (i = 0; i < 3 && from < to; i++)
+            LimitSpan(&edges[i], row, &from, &to);
         if (from >= to)
             continue;
         for (i = 0; i < PLANE_COUNT; i++)
@@ -926,6 +1298,13 @@ static void DrawWaiting(int workers)
     s_PixelEstimate = 0;
 }
 
+static void DrawOntoItself(void)
+{
+    s_IsReadingFrame = 1;
+    DrawWaiting(1);
+    s_IsReadingFrame = 0;
+}
+
 static void Flush(void)
 {
     if (!s_BatchCount)
@@ -952,7 +1331,7 @@ static void End(void)
 {
     AddBatch();
     if (s_BatchCount && ReadsFrame())
-        DrawWaiting(1);
+        DrawOntoItself();
     else if (s_BatchCount == MAX_BATCHES)
         Flush();
 }
@@ -972,7 +1351,7 @@ static void AddShape(ShapeKind kind, const GeVertex *a, const GeVertex *b, const
     if (s_ShapeCount == MAX_SHAPES) {
         AddBatch();
         if (ReadsFrame())
-            DrawWaiting(1);
+            DrawOntoItself();
         else
             Flush();
     }
