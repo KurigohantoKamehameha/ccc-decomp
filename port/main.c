@@ -17,12 +17,28 @@ int Game_Main(int argc, void *argv);
 #define MAIN_PRIORITY 0x20
 #define MAIN_STACK 0x40000
 
+// Only after the first installation. Later a pack can be dropped on the program.
+static void AskForPack(void)
+{
+    char chosen[1024];
+    const char *problem;
+    if (Platform_Ask("Do you have an HD texture pack for this game, made for PPSSPP (.zip)? It is optional, and you can also add one later by "
+                     "dropping it on the program.",
+            "No", "Choose file...") != 1 ||
+        !Platform_AskForFile(0, PLATFORM_FILE_PACK, chosen, sizeof(chosen)))
+        return;
+    problem = Install_Run(chosen);
+    if (problem)
+        Platform_Tell(problem);
+}
+
 // Asks until the data is there. A file given at the start is always installed, so that a disc image can be replaced by another.
 static int Install(const char *path)
 {
     char chosen[1024];
     char text[768];
     const char *problem = 0;
+    const int isFirst = Install_GetState() != INSTALL_COMPLETE;
     InstallState state;
     while ((state = Install_GetState()) != INSTALL_COMPLETE || path) {
         if (!path) {
@@ -46,6 +62,8 @@ static int Install(const char *path)
             Platform_Tell(problem);
         path = 0;
     }
+    if (isFirst)
+        AskForPack();
     return 1;
 }
 

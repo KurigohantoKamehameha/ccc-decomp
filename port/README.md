@@ -133,8 +133,8 @@ The graphics card draws the game, at about the resolution of the screen. Until t
 `--renderer automatic`, `vulkan`, `direct3d12`, `opengl` (2.1, for old cards) or `software` (the slow and exact one, also used when there is no suitable card), and
 `--scale N` for N times the points of the PSP's screen. `--low-power` takes the power-saving chip of computers with two.
 
-Texture packs made for PPSSPP work when their pictures are KTX2 or PNG files. The pack stays as it was downloaded: put the ZIP file as `textures.zip`,
-or its unpacked contents as the folder `textures`, into a folder `mods` next to the program, or name its place with `--textures PATH`. Packs are
+Texture packs made for PPSSPP work when their pictures are KTX2 or PNG files. The pack stays as it was downloaded: choose the ZIP file after
+the installation, drop it on the program at any time, put it as `textures.zip`, or its unpacked contents as the folder `textures`, into a folder `mods` next to the program, or name its place with `--textures PATH`. Packs are
 not part of this project, and the software renderer does not use them.
 
 Mods replace files of the game without changing the installed data. Every folder in `mods` is one mod and holds files under the names the game

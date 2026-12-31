@@ -7,6 +7,7 @@
 #include "hash.h"
 #include "kernel.h"
 
+#include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -407,13 +408,20 @@ uint32_t *Pack_Finish(PackPicture *picture)
     return pixels;
 }
 
+static int IsZip(const char *path)
+{
+    const char *end = path + strlen(path);
+    return end - path >= 4 && end[-4] == '.' && tolower((unsigned char)end[-3]) == 'z' && tolower((unsigned char)end[-2]) == 'i' &&
+           tolower((unsigned char)end[-1]) == 'p';
+}
+
 static int OpenPlace(PlatformFolder root, const char *path)
 {
     const size_t length = strlen(path);
     s_Root = root;
     if (length + 1 >= sizeof(s_Folder))
         return 0;
-    if (length < 4 || strcmp(path + length - 4, ".zip")) {
+    if (!IsZip(path)) {
         snprintf(s_Folder, sizeof(s_Folder), "%s/", path);
         return 1;
     }
@@ -421,12 +429,25 @@ static int OpenPlace(PlatformFolder root, const char *path)
     return s_Zip && ReadContents();
 }
 
+int Pack_Check(const char *path)
+{
+    const int isGood = IsZip(path) && OpenPlace(PLATFORM_FOLDER_NONE, path);
+    if (s_Zip)
+        Platform_Close(s_Zip);
+    free(s_Entries);
+    s_Zip = 0;
+    s_Entries = 0;
+    s_EntryCount = s_HasList = 0;
+    s_Folder[0] = 0;
+    return isGood;
+}
+
 int Pack_Open(const char *path)
 {
     int64_t at, size;
     int packedSize;
     char text[128];
-    if (path ? !OpenPlace(PLATFORM_FOLDER_NONE, path) : !OpenPlace(PLATFORM_FOLDER_MODS, "textures.zip")) {
+    if (path ? !OpenPlace(PLATFORM_FOLDER_NONE, path) : !OpenPlace(PLATFORM_FOLDER_MODS, PACK_FILE)) {
         if (path || s_Zip) {
             Platform_Log("texture pack: the ZIP file cannot be read or has no " LIST_NAME);
             return 0;

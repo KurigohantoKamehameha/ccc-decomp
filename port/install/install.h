@@ -11,7 +11,7 @@ typedef enum InstallState {
 } InstallState;
 
 InstallState Install_GetState(void);
-// Takes a disc image or the decrypted executable. Returns 0 when it worked, otherwise what to tell the player. An installation that is
+// Takes a disc image, the decrypted executable or a texture pack. Returns 0 when it worked, otherwise what to tell the player. An installation that is
 // already there stays usable then.
 const char *Install_Run(const char *path);
 

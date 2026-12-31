@@ -86,7 +86,7 @@ Parts of 3 to 6 can be done side by side. PC Settings gets each option when the 
       file or unpacked. They are optional, come from the player and are never part of the port. A picture is found by the same fingerprint as in
       PPSSPP.
   - All pieces of a large drawing are replaced together or not at all, and the pieces keep an edge so that no lines show between them.
-  - [ ] They can be chosen in the installer.
+  - [x] They can be chosen in the installer, or dropped on the program later.
   - [x] Packs with PNG pictures, also in compressed ZIP files.
 - [x] Anime4K for movies ("Redrawn movies", off by default): one of its networks cleans the picture and another one doubles its points.
 - [ ] A font drawn larger if the filter is not enough for the letters.

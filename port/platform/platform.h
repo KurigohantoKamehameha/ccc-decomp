@@ -52,9 +52,9 @@ void Platform_ShowFolder(PlatformFolder folder);
 int Platform_Ask(const char *text, const char *first, const char *second);
 // The size of the monitor the game is on, or 0 when it is not known
 int Platform_GetMonitorSize(int *width, int *height);
-// Before the game runs, for installing its data. AskForFile shows the text, lets the player choose a file and returns 0 when
-// they do not want to. ShowProgress returns 0 when they cancel.
-typedef enum PlatformFileKind { PLATFORM_FILE_IMAGE, PLATFORM_FILE_EXECUTABLE } PlatformFileKind;
+// Before the game runs, for installing its data. AskForFile shows the text, if there is one, lets the player choose a file and returns
+// 0 when they do not want to. ShowProgress returns 0 when they cancel.
+typedef enum PlatformFileKind { PLATFORM_FILE_IMAGE, PLATFORM_FILE_EXECUTABLE, PLATFORM_FILE_PACK } PlatformFileKind;
 int Platform_AskForFile(const char *text, PlatformFileKind kind, char *path, int size);
 int Platform_ShowProgress(const char *text, int percent);
 void Platform_Tell(const char *text);

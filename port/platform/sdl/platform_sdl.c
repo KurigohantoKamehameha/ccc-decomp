@@ -25,6 +25,8 @@
 #define WHEEL_FRAMES 5
 #define MOST_WHEEL 6
 #define MAX_TEXT 256
+#define MOST_MESSAGE 1024
+#define LINE_COLUMNS 78
 // About the size of a name on the PSP's screen
 #define TYPING_WIDTH 72
 #define TYPING_HEIGHT 18
@@ -196,11 +198,38 @@ void Platform_Log(const char *text)
     SDL_Log("%s", text);
 }
 
+// Not every system breaks long lines in its message boxes.
+static const char *BreakLines(const char *text)
+{
+    static char broken[MOST_MESSAGE];
+    int column = 0;
+    int space = -1;
+    int i;
+    SDL_strlcpy(broken, text, sizeof(broken));
+    for (i = 0; broken[i]; i++) {
+        const unsigned char letter = broken[i];
+        // Japanese letters are two columns wide and three bytes long.
+        column += letter < 0x80 ? 1 : letter >= 0xC0 ? 2 : 0;
+        if (letter == '\n') {
+            column = 0;
+            space = -1;
+        } else if (letter == ' ') {
+            space = i;
+        }
+        if (column > LINE_COLUMNS && space >= 0) {
+            broken[space] = '\n';
+            column = i - space;
+            space = -1;
+        }
+    }
+    return broken;
+}
+
 void Platform_Fatal(const char *text)
 {
     Platform_Log(text);
     if (s_FramesLeft < 0)
-        SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Fate/Extra CCC", text, 0);
+        SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Fate/Extra CCC", BreakLines(text), 0);
     exit(1);
 }
 
@@ -225,13 +254,13 @@ static void SDLCALL TakeFile(void *data, const char *const *files, int filter)
 void Platform_Tell(const char *text)
 {
     if (s_FramesLeft < 0)
-        SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_INFORMATION, "Fate/Extra CCC", text, s_Window);
+        SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_INFORMATION, "Fate/Extra CCC", BreakLines(text), s_Window);
 }
 
 int Platform_Ask(const char *text, const char *first, const char *second)
 {
     const SDL_MessageBoxButtonData buttons[] = {{SDL_MESSAGEBOX_BUTTON_RETURNKEY_DEFAULT, 0, first}, {0, 1, second}};
-    const SDL_MessageBoxData box = {SDL_MESSAGEBOX_INFORMATION, s_Window, "Fate/Extra CCC", text, 2, buttons, 0};
+    const SDL_MessageBoxData box = {SDL_MESSAGEBOX_INFORMATION, s_Window, "Fate/Extra CCC", BreakLines(text), 2, buttons, 0};
     int button = -1;
     if (s_FramesLeft >= 0 || !SDL_ShowMessageBox(&box, &button))
         return -1;
@@ -249,7 +278,7 @@ int Platform_GetMonitorSize(int *width, int *height)
 int Platform_AskForFile(const char *text, PlatformFileKind kind, char *path, int size)
 {
     static const SDL_DialogFileFilter all[][2] = {{{"Disc image (*.iso)", "iso"}, {"All files", "*"}},
-        {{"Executable (*.BIN, *.elf, *.prx)", "bin;elf;prx"}, {"All files", "*"}}};
+        {{"Executable (*.BIN, *.elf, *.prx)", "bin;elf;prx"}, {"All files", "*"}}, {{"Texture pack (*.zip)", "zip"}, {"All files", "*"}}};
     const SDL_DialogFileFilter *filters = all[kind];
     static const SDL_MessageBoxButtonData buttons[] = {{SDL_MESSAGEBOX_BUTTON_ESCAPEKEY_DEFAULT, 0, "Quit"},
         {SDL_MESSAGEBOX_BUTTON_RETURNKEY_DEFAULT, 1, "Choose file..."}};
@@ -259,12 +288,12 @@ int Platform_AskForFile(const char *text, PlatformFileKind kind, char *path, int
     *path = 0;
     // Nobody is there to answer in an automatic run.
     if (s_FramesLeft >= 0) {
-        Platform_Log(text);
+        Platform_Log(text ? text : "a file is asked for");
         return 0;
     }
     box.window = s_Window;
-    box.message = text;
-    if (!SDL_ShowMessageBox(&box, &button) || button != 1)
+    box.message = text ? BreakLines(text) : 0;
+    if (text && (!SDL_ShowMessageBox(&box, &button) || button != 1))
         return 0;
     SDL_ShowOpenFileDialog(TakeFile, &choice, s_Window, filters, 2, 0, 0);
     while (!SDL_GetAtomicInt(&choice.done)) {

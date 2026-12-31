@@ -2,6 +2,7 @@
 
 #include "../platform/platform.h"
 #include "../psp/game_data.h"
+#include "../psp/pack.h"
 #include "disc.h"
 #include "translation.h"
 
@@ -145,7 +146,7 @@ static GameDataKind GetInstalledKind(void)
 
 static const char *InstallExecutable(const char *path)
 {
-    const char *problem = "This file is neither a disc image (.iso) nor the decrypted executable of the game (EBOOT.BIN).";
+    const char *problem = "This file is no disc image (.iso), no decrypted executable of the game (EBOOT.BIN) and no texture pack (.zip).";
     int size;
     uint8_t *data = LoadExecutable(PLATFORM_FOLDER_NONE, path, &size);
     const GameDataKind kind = data ? GameData_Check(data, size) : GAME_DATA_UNKNOWN;
@@ -283,12 +284,46 @@ static const char *InstallDisc(int keepsEnglish)
     return problem;
 }
 
+static const char *InstallPack(const char *path)
+{
+    static char chunk[CHUNK];
+    static const char part[] = PACK_FILE ".part";
+    const char *problem = 0;
+    int64_t at = 0;
+    PlatformFile *from = Platform_Open(PLATFORM_FOLDER_NONE, path, 0);
+    PlatformFile *to = Platform_Open(PLATFORM_FOLDER_MODS, part, 1);
+    const int64_t whole = from ? Platform_GetSize(from) : 0;
+    if (!to)
+        problem = "The mods folder next to the program cannot be written to.";
+    while (at < whole && !problem) {
+        const int size = whole - at < CHUNK ? (int)(whole - at) : CHUNK;
+        if (Platform_ReadAt(from, at, chunk, size) != size)
+            problem = "The texture pack cannot be read to its end.";
+        else if (Platform_Write(to, chunk, size) != size)
+            problem = "The texture pack could not be written. Is the drive full?";
+        at += size;
+        if (!problem && !Platform_ShowProgress("Copying the texture pack", (int)(at * 100 / whole)))
+            problem = "The installation was cancelled.";
+    }
+    if (from)
+        Platform_Close(from);
+    if (to && !Platform_Close(to) && !problem)
+        problem = "The texture pack could not be written. Is the drive full?";
+    if (!problem && !Platform_Rename(PLATFORM_FOLDER_MODS, part, PACK_FILE))
+        problem = "The mods folder next to the program cannot be written to.";
+    if (problem)
+        Platform_Remove(PLATFORM_FOLDER_MODS, part);
+    return problem;
+}
+
 const char *Install_Run(const char *path)
 {
     const char *problem;
     uint8_t *executable;
     GameDataKind kind;
     int size;
+    if (Pack_Check(path))
+        return InstallPack(path);
     if (!Disc_Open(path))
         return InstallExecutable(path);
     problem = CheckDisc();
