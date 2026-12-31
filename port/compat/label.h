@@ -29,6 +29,8 @@ typedef enum LabelPlace {
     LABEL_EDGE,
     // It is pulled apart from its middle, so that it surrounds the screen.
     LABEL_AROUND,
+    // The display of a battle: the health at the top, the commands at the bottom, and each at its own side
+    LABEL_SIDES,
     // A page of the menu: its background and its bars reach the edges, and the rest goes to the left or to the right one.
     LABEL_MENU,
     // One with a list, whose tabs and last column are at the right end of the rows

@@ -1598,6 +1598,9 @@ void BattleHud_Draw(BattleHud *hud)
     else {
         if (Battle_ShowsTurnLimit() && hud->cmdPanelFlags == 0)
             Layout_Draw(&hud->turnLimitLayout);
+#ifdef CCC_PORT
+        WidePlace sides(LABEL_SIDES);
+#endif
         BattleHud_DrawCmdPanel(hud);
         BattleHud_DrawLog(hud);
     }
@@ -1616,10 +1619,15 @@ void BattleHud_Draw(BattleHud *hud)
             BattleHud_HideLogParts(hud);
             Layout_SetFlags(&hud->helpLayout, g_LayoutHidden);
         }
-        if (visible)
-            BattleHud_DrawUnitPanels(hud);
-        if (hud->cmdPanelVisible)
-            Layout_Draw(&hud->cmdLayout);
+        {
+#ifdef CCC_PORT
+            WidePlace sides(LABEL_SIDES);
+#endif
+            if (visible)
+                BattleHud_DrawUnitPanels(hud);
+            if (hud->cmdPanelVisible)
+                Layout_Draw(&hud->cmdLayout);
+        }
         BattleHud_DrawDamage(hud);
         BattleHud_DrawRecovery(hud);
         BattleHud_DrawEven(hud);

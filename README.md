@@ -46,9 +46,21 @@ whole width. Drawings and movies keep their shape, with the grid of the game's b
 
 ![The school in 32:9](docs/pictures/field-32-9.webp)
 
-A battle and a dialogue in 21:9:
+In battles the health and the commands go to the edges of the picture:
 
-![A battle in 21:9](docs/pictures/battle-21-9.webp)
+| 4:3 | 16:10 |
+|---|---|
+| ![A battle in 4:3](docs/pictures/battle-4-3.webp) | ![A battle in 16:10](docs/pictures/battle-16-10.webp) |
+
+| 16:9 | 21:9 |
+|---|---|
+| ![A battle in 16:9](docs/pictures/battle-16-9.webp) | ![A battle in 21:9](docs/pictures/battle-21-9.webp) |
+
+32:9:
+
+![A battle in 32:9](docs/pictures/battle-32-9.webp)
+
+A dialogue in 21:9:
 
 ![A dialogue in 21:9](docs/pictures/dialogue-21-9.webp)
 

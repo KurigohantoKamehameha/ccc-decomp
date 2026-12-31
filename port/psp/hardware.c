@@ -39,6 +39,11 @@
 // A thing at the edge of the screen that is this wide spans it. Others belong to the side where they begin.
 #define SPREAD_WIDTH 400
 #define RIGHT_HALF 200
+// Between these is the center of the turn counter of a battle.
+#define SIDES_LEFT_END 195
+#define SIDES_RIGHT_START 285
+// Below the health and the names
+#define SIDES_TOP_END 56
 #define MENU_HEADING_END 40
 #define MENU_HINT_LEFT 170
 #define MENU_CORNER_TOP 238
@@ -1266,13 +1271,34 @@ static void ApplyMove(const Edges *move)
     }
 }
 
-static void MoveThingBy(int x)
+static void MoveThingBy(int x, int y)
 {
     Edges move = {0};
     move.x = s_MarginX;
     move.y = s_MarginY;
     move.moveX = x;
+    move.moveY = y;
     ApplyMove(&move);
+}
+
+// The turn counter stays in the middle. Its pictures have empty borders, so only their centers count.
+static int GetSideMove(float x, float y)
+{
+    if (y < SIDES_TOP_END && x > SIDES_LEFT_END && x < SIDES_RIGHT_START)
+        return 0;
+    return x < SCREEN_WIDTH / 2 ? -s_MarginX : s_MarginX;
+}
+
+static void PlaceInBattle(float left, float top, float right, float bottom)
+{
+    const float x = (left + right) / 2, y = (top + bottom) / 2;
+    const int isAcross = left <= COVER_EDGE && right >= SCREEN_WIDTH - COVER_EDGE;
+    if (isAcross && top <= COVER_EDGE && bottom >= SCREEN_HEIGHT - COVER_EDGE)
+        StretchThing(s_MarginX, s_MarginY);
+    else if (isAcross && s_MarginX)
+        StretchThing(s_MarginX, 0);
+    else
+        MoveThingBy(isAcross ? 0 : GetSideMove(x, y), y < SIDES_TOP_END ? -s_MarginY : s_MarginY);
 }
 
 static void MoveThing(float left, float top, float right, float bottom)
@@ -1410,7 +1436,7 @@ static void PlaceInMenu(float left, float top, float right, float bottom)
         const float part = 2 * s_MarginX / (right > SCREEN_WIDTH ? (right - left) / 4 : right - left);
         StretchThingBy((int)(part * SCREEN_WIDTH / 2), 0, (int)(-s_MarginX + (SCREEN_WIDTH / 2 - left) * part));
     } else {
-        MoveThingBy(GetMenuMove(left, top, right, bottom));
+        MoveThingBy(GetMenuMove(left, top, right, bottom), 0);
     }
 }
 
@@ -1438,6 +1464,8 @@ static void FinishThing(void)
     }
     if (IsMenu())
         PlaceInMenu(left, top, right, bottom);
+    else if (s_Thing.place == LABEL_SIDES)
+        PlaceInBattle(left, top, right, bottom);
     else if (s_Thing.place > LABEL_MOVIE)
         MoveThing(left, top, right, bottom);
     else if (IsMenuTitle(left, top, right, bottom))
