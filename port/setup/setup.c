@@ -277,8 +277,9 @@ static int BelongsHere(InstallFile kind)
 {
     switch (kind) {
     case INSTALL_FILE_EXECUTABLE:
-    case INSTALL_FILE_PATCH:
         return s_Page == PAGE_LANGUAGES;
+    case INSTALL_FILE_PATCH:
+        return s_Page == PAGE_LANGUAGES && s_Choice.imageKind == INSTALL_FILE_JAPANESE;
     case INSTALL_FILE_TEXTURES:
         return s_Page == PAGE_EXTRAS;
     default:
@@ -329,7 +330,8 @@ static void AskForFile(const char *label, PlatformFileKind kind)
 
 static int NeedsLanguages(void)
 {
-    return s_Choice.imageKind == INSTALL_FILE_JAPANESE || s_Choice.imageKind == INSTALL_FILE_JAPANESE_DECRYPTED;
+    return s_Choice.imageKind == INSTALL_FILE_JAPANESE || s_Choice.imageKind == INSTALL_FILE_JAPANESE_OTHER ||
+           s_Choice.imageKind == INSTALL_FILE_JAPANESE_DECRYPTED;
 }
 
 static void DrawLanguage(void)
@@ -387,10 +389,13 @@ static void DrawDisc(void)
 static void DrawLanguages(void)
 {
     const int hasExecutable = s_Choice.executable[0] || s_Choice.imageKind == INSTALL_FILE_JAPANESE_DECRYPTED;
-    const int canPatch = s_Choice.imageKind != INSTALL_FILE_JAPANESE_DECRYPTED;
+    const int canPatch = s_Choice.imageKind == INSTALL_FILE_JAPANESE;
     float y;
     DrawPage("Languages");
-    y = DrawIntro("Your disc is the Japanese one. Choose at least one of these. Both together let you change the language in the game.");
+    y = DrawIntro(s_Choice.imageKind == INSTALL_FILE_JAPANESE_OTHER
+            ? "This is not the disc version, but one such as that of the PlayStation Store. The English patch does not fit it. For English, use an image "
+              "of the disc, or one with the patch already in it."
+            : "Your disc is the Japanese one. Choose at least one of these. Both together let you change the language in the game.");
     if (AddRow(y, "Japanese: the decrypted EBOOT.BIN, which PPSSPP can write", hasExecutable ? "Chosen" : "Choose...", hasExecutable))
         AskForFile("Executable (EBOOT.BIN)", PLATFORM_FILE_EXECUTABLE);
     y += ROW_STEP;

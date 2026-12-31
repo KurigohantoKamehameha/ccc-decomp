@@ -2,6 +2,7 @@
 
 #include "../platform/platform.h"
 #include "../psp/game_data.h"
+#include "../psp/hash.h"
 #include "../psp/pack.h"
 #include "../setup/setup.h"
 #include "disc.h"
@@ -19,6 +20,7 @@
 #define ENCRYPTED_MARK "\0PGD"
 // The executable of the Japanese disc as it is there. The English patch is made for this one.
 #define DISC_EXECUTABLE_PATH "PSP_GAME/SYSDIR/DISC.BIN"
+#define DISC_EXECUTABLE_MARK 0xD305C3865CEBB6EAull
 
 typedef struct DataFile {
     const char *path;
@@ -322,6 +324,8 @@ const char *Install_AddPatch(const char *path, int options)
     const char *problem = 0;
     if (!archive || !original) {
         problem = "For the English patch, please install the original Japanese disc image first.";
+    } else if (Hash_Make64(original, size, 0) != DISC_EXECUTABLE_MARK) {
+        problem = "The English patch only fits the disc version, and the installed game is another one, such as that of the PlayStation Store.";
     } else if (!EnglishPatch_Open(path, options, ReadInstalledArchive, archive) ||
                !(executable = EnglishPatch_Apply("EBOOT.BIN", original, size, &newSize)) ||
                GameData_Check(executable, newSize) != GAME_DATA_ENGLISH) {
@@ -418,10 +422,13 @@ const char *Install_Check(const char *path, InstallFile *kind)
     }
     problem = CheckDisc();
     if (!problem) {
-        free(LoadExecutableFromDisc(&size, &executable));
+        uint8_t *data = LoadExecutableFromDisc(&size, &executable);
+        const int isFromDisc = data && Hash_Make64(data, size, 0) == DISC_EXECUTABLE_MARK;
+        free(data);
         *kind = executable == GAME_DATA_ENGLISH ? INSTALL_FILE_ENGLISH :
             executable == GAME_DATA_GOOD        ? INSTALL_FILE_JAPANESE_DECRYPTED :
-                                                  INSTALL_FILE_JAPANESE;
+            isFromDisc                          ? INSTALL_FILE_JAPANESE :
+                                                  INSTALL_FILE_JAPANESE_OTHER;
     }
     Disc_Close();
     return problem;

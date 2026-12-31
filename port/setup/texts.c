@@ -35,6 +35,10 @@ static const char *const s_Texts[][2] = {
     // Languages
     {"Your disc is the Japanese one. Choose at least one of these. Both together let you change the language in the game.",
         "日本語版のディスクです。一つ以上選んでください。両方選ぶと、ゲーム内で言語を変更できます。"},
+    {"This is not the disc version, but one such as that of the PlayStation Store. The English patch does not fit it. For English, use an image of the "
+     "disc, or one with the patch already in it.",
+        "ディスク版ではなく、PlayStation Store版などのイメージです。英語パッチは適用できません。"
+        "英語で遊ぶには、ディスク版か、パッチ適用済みのイメージが必要です。"},
     {"English patch (.zip)", "英語パッチ（.zip）"},
     {"English: the ZIP file of the patch, as its team hands it out", "英語：パッチの配布ZIPファイル"},
     {"Japanese: the decrypted EBOOT.BIN, which PPSSPP can write", "日本語：PPSSPPで書き出した復号済みEBOOT.BIN"},
@@ -90,6 +94,8 @@ static const char *const s_Texts[][2] = {
         "英語版には、パッチ適用済みのディスクイメージか、パッチのZIPファイルを選択してください。"},
     {"For the English patch, please install the original Japanese disc image first.",
         "英語パッチには、先に元の日本語版ディスクイメージのインストールが必要です。"},
+    {"The English patch only fits the disc version, and the installed game is another one, such as that of the PlayStation Store.",
+        "英語パッチはディスク版専用です。インストールされているのはPlayStation Store版など、別のバージョンです。"},
     {"This English patch cannot be used. It has to be version 1.0 for Fate/Extra CCC, from December 2023.",
         "この英語パッチは使用できません。2023年12月公開の「CCC」用バージョン1.0が必要です。"},
     {"This executable is still encrypted. Please choose a decrypted one.", "この実行ファイルは暗号化されています。復号済みのものを選択してください。"},

@@ -92,7 +92,7 @@ the game reads, about 1 GB, into `data/` next to itself. The image is not needed
 - **The English patch** (version 1.0, by its team, not part of this project) can be applied right there: choose the ZIP file as its team hands it
   out, and its three options: Praetor or Maestro, Meltlilith or Meltryllis, and the small letters made for a real PSP. This needs no executable.
   It keeps what differs from the Japanese disc, about 130 MB, in `data/english/`. Dropping the ZIP file on the program later adds it, or changes
-  its options.
+  its options. It only fits the disc version: the executable in the PlayStation Store version is encrypted in another way.
 - A disc image that has the patch already works as it is, alone or beside the Japanese game.
 
 With both languages, the PC Settings change between them (System); the game starts again and goes on in the same place. Saves work in both. As
