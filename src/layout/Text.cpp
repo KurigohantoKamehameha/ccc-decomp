@@ -25,6 +25,10 @@
 #include "game/text_globals.h"
 #include "game/vec.h"
 
+#ifdef CCC_PORT
+#include "button_names.h"
+#endif
+
 extern "C" {
 extern int g_TextDefaultColor;
 extern char s_RUBS[UNSIZED];
@@ -287,6 +291,9 @@ char *Text_Expand(const char *src, char *out, int size)
     char *dst;
     int skip = 0;
     const char *p = src;
+#ifdef CCC_PORT
+    p = src = ButtonNames_Follow(src);
+#endif
     if (!out)
         start = (char *)GfxCmd_New(size);
     dst = start;
@@ -580,6 +587,9 @@ int Text_Parse(const char *src, int charWidth, int charHeight, int wrap, int max
 #ifdef CCC_PORT
     if (Language_Get() == LANGUAGE_ENGLISH)
         curWidth = charWidth = 15;
+    // Whoever wants the length is about to expand the text.
+    if (length)
+        p = src = ButtonNames_Follow(src);
 #endif
     if (width)
         *width = 0;

@@ -143,6 +143,7 @@ In English the letters stay those of the English patch, only smoother; everythin
 
 The pictures of the game show the buttons of the device that was used last; PC Settings can also keep one kind. They are found by checksum
 (`psp/symbol_places.h`, made by `tools/find_symbols.py`) and painted over by `psp/symbols.c`. Test builds choose them with `--labels N`.
+Dialogues that name a button follow as well (`compat/button_names.cpp`).
 
 Mods replace files of the game without changing the installed data. Every folder in `mods` is one mod and holds files under the names the game
 uses, such as `mods/My music/sound/bgm/M01.at3`. A folder named like a pack replaces single files in that pack, such as

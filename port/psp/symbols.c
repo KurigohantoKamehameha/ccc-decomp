@@ -1,6 +1,7 @@
 #include "symbols.h"
 
 #include "../platform/platform.h"
+#include "button_label.h"
 #include "hash.h"
 
 #include <math.h>
@@ -52,9 +53,10 @@ static char s_Names[SYMBOL_COUNT][NAME_SIZE];
 static PlatformDevice s_Device;
 static int s_Version = 1;
 
+static const uint32_t s_Buttons[SYMBOL_COUNT] = {0x2000, 0x4000, 0x8000, 0x1000, 0x0100, 0x0200, 0x0008, 0x0001};
+
 int Symbols_Update(void)
 {
-    static const uint32_t buttons[SYMBOL_COUNT] = {0x2000, 0x4000, 0x8000, 0x1000, 0x0100, 0x0200, 0x0008, 0x0001};
     static int wait;
     static int seen = -1;
     const int change = Platform_GetLabelChange();
@@ -65,7 +67,7 @@ int Symbols_Update(void)
     seen = change;
     for (i = 0; i < SYMBOL_COUNT; i++) {
         char name[NAME_SIZE] = "";
-        const PlatformDevice device = Platform_GetButtonLabel(buttons[i], name, sizeof(name));
+        const PlatformDevice device = Platform_GetButtonLabel(s_Buttons[i], name, sizeof(name));
         if (device != s_Device || strcmp(name, s_Names[i])) {
             s_Device = device;
             strcpy(s_Names[i], name);
@@ -73,6 +75,17 @@ int Symbols_Update(void)
         }
     }
     return s_Version;
+}
+
+const char *ButtonLabel_Get(uint32_t button, int *isGamepad)
+{
+    int i;
+    *isGamepad = s_Device == PLATFORM_DEVICE_GAMEPAD;
+    for (i = 0; i < SYMBOL_COUNT; i++) {
+        if (s_Buttons[i] == button)
+            return s_Names[i];
+    }
+    return "";
 }
 
 // Finding

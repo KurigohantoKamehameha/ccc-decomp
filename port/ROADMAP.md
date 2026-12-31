@@ -56,7 +56,7 @@ Still to do:
 
 1. [x] The whole Japanese game playable from start to finish
 2. [x] Renderer for graphics cards: Vulkan, Direct3D 12, OpenGL, smooth motion and texture packs
-3. [ ] Keyboard, mouse and text input; button symbols
+3. [x] Keyboard, mouse and text input; button symbols
 4. [ ] PC Settings
 5. [ ] Better 2D pictures, font and movies
 6. [x] English, and changing the language in the game
@@ -77,7 +77,7 @@ Parts of 3 to 6 can be done side by side. PC Settings gets each option when the 
       apart, the second name 85 points after the first, the given name first, and Hakuno, Kishinami and Hakunon as the automatic names.
 - [x] The on-screen keyboard depends on the device in use: with a keyboard the player types and it does not appear, with a controller it
       appears as in the original.
-- [ ] Button symbols for PlayStation, Xbox, and mouse and keyboard. They follow the device used last, also inside texts and tutorials.
+- [x] Button symbols for PlayStation, Xbox, and mouse and keyboard. They follow the device used last, also inside texts and tutorials.
 
 ## Picture
 

@@ -224,6 +224,27 @@ static SDL_GamepadType GetGamepadType(void)
     return type;
 }
 
+static const char *GetStartName(SDL_GamepadType type)
+{
+    return type == SDL_GAMEPAD_TYPE_PS4 || type == SDL_GAMEPAD_TYPE_PS5 ? "Options" : type == SDL_GAMEPAD_TYPE_XBOXONE ? "Menu" : 0;
+}
+
+static const char *GetBackName(SDL_GamepadType type)
+{
+    switch (type) {
+    case SDL_GAMEPAD_TYPE_PS3:
+        return "Select";
+    case SDL_GAMEPAD_TYPE_PS4:
+        return "Share";
+    case SDL_GAMEPAD_TYPE_PS5:
+        return "Create";
+    case SDL_GAMEPAD_TYPE_XBOXONE:
+        return "View";
+    default:
+        return 0;
+    }
+}
+
 static void GetButtonName(SDL_GamepadType type, int code, char *name, int size)
 {
     static const char *const labels[] = {0, "A", "B", "X", "Y", "×", "○", "□", "△"};
@@ -235,6 +256,10 @@ static void GetButtonName(SDL_GamepadType type, int code, char *name, int size)
         SDL_strlcpy(name, code == PLATFORM_FIRST_TRIGGER ? (isXbox ? "LT" : "L2") : isXbox ? "RT" : "R2", size);
     else if (isXbox && (code - 1 == SDL_GAMEPAD_BUTTON_LEFT_SHOULDER || code - 1 == SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER))
         SDL_strlcpy(name, code - 1 == SDL_GAMEPAD_BUTTON_LEFT_SHOULDER ? "LB" : "RB", size);
+    else if (code - 1 == SDL_GAMEPAD_BUTTON_START && GetStartName(type))
+        SDL_strlcpy(name, GetStartName(type), size);
+    else if (code - 1 == SDL_GAMEPAD_BUTTON_BACK && GetBackName(type))
+        SDL_strlcpy(name, GetBackName(type), size);
     else if (label > 0 && label < SDL_arraysize(labels))
         SDL_strlcpy(name, labels[label], size);
     else if (code <= (int)SDL_arraysize(names))

@@ -57,7 +57,7 @@ add_custom_command(OUTPUT ${GEN}/data.s ${GEN}/pointed_functions.c
             ${NAMING_SOURCES} VERBATIM)
 
 add_library(ccc_game OBJECT ${GAME_SOURCES} ${GEN}/data.s ${GEN}/pointed_functions.c compat/english.cpp compat/game_text.cpp compat/gu_matrix.c compat/libc.c compat/menu_pointer.cpp compat/mod_files.cpp
-    compat/name_typing.cpp compat/pc_settings.cpp compat/backlog_voice.cpp compat/fast_forward.cpp compat/free_camera.cpp compat/gamepad_light.cpp compat/photo_mode.cpp compat/quick_save.cpp compat/reading.cpp compat/subtitles.cpp compat/vector.cpp compat/vibration.cpp
+    compat/name_typing.cpp compat/pc_settings.cpp compat/backlog_voice.cpp compat/button_names.cpp compat/fast_forward.cpp compat/free_camera.cpp compat/gamepad_light.cpp compat/photo_mode.cpp compat/quick_save.cpp compat/reading.cpp compat/subtitles.cpp compat/vector.cpp compat/vibration.cpp
     compat/wide.cpp)
 target_include_directories(ccc_game PRIVATE ${CCC_ROOT}/include compat)
 file(GLOB OWN_SOURCES compat/*.cpp)
