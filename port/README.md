@@ -87,6 +87,7 @@ save folder from the PSP (`NPJH50247DATA00`) into `save/`.
 | I, J, K, L | Triangle, Square, Cross, Circle |
 | Space or left mouse button | Circle: confirm |
 | Escape or right mouse button | Cross: back |
+| Mouse wheel | up, down |
 | Q, E | L, R |
 | Enter, Backspace or Tab | Start, Select |
 | F11 or Alt+Enter, F12 | full screen, save a picture |

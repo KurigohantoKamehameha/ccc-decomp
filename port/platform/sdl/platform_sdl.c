@@ -13,6 +13,9 @@
 #define START_SCALE 2
 // The game looks at the buttons every second frame, so a quick tap has to last a little longer than it did.
 #define TAP_FRAMES 3
+// The game looks at the buttons every second frame and has to see one released before it is pressed again.
+#define WHEEL_FRAMES 5
+#define MOST_WHEEL 6
 #define MAX_TEXT 256
 // About the size of a name on the PSP's screen
 #define TYPING_WIDTH 72
@@ -102,6 +105,8 @@ static int s_IsComposing;
 static char s_Text[MAX_TEXT];
 static uint32_t s_Tapped;
 static int s_TapFramesLeft;
+static float s_Wheel;
+static int s_WheelFramesLeft;
 static SDL_AudioStream *s_Audio;
 static const uint8_t s_Silence[2048 * SOUND_FRAME];
 static uint32_t s_Picture[PICTURE_WIDTH * PICTURE_HEIGHT];
@@ -361,6 +366,18 @@ static int IsButton(SDL_Scancode key)
         || (key >= SDL_SCANCODE_RIGHT && key <= SDL_SCANCODE_UP)));
 }
 
+// Every notch of the wheel is a press up or down, one after the other.
+static void UpdateWheel(void)
+{
+    if (s_WheelFramesLeft && --s_WheelFramesLeft)
+        return;
+    if (s_Wheel < 1 && s_Wheel > -1)
+        return;
+    Tap(s_Wheel > 0 ? PAD_UP : PAD_DOWN);
+    s_Wheel += s_Wheel > 0 ? -1 : 1;
+    s_WheelFramesLeft = WHEEL_FRAMES;
+}
+
 static uint32_t GetMouseButton(int button)
 {
     return button == SDL_BUTTON_LEFT ? PAD_CIRCLE : button == SDL_BUTTON_RIGHT ? PAD_CROSS : 0;
@@ -394,6 +411,7 @@ int Platform_PumpEvents(void)
     if (s_TapFramesLeft && !--s_TapFramesLeft)
         s_Tapped = 0;
     UpdateTyping();
+    UpdateWheel();
     while (SDL_PollEvent(&event)) {
         switch (event.type) {
         case SDL_EVENT_QUIT:
@@ -422,6 +440,10 @@ int Platform_PumpEvents(void)
         case SDL_EVENT_GAMEPAD_AXIS_MOTION:
             if (SDL_abs(event.gaxis.value) > STICK_MOVED)
                 s_Device = PLATFORM_DEVICE_GAMEPAD;
+            break;
+        case SDL_EVENT_MOUSE_WHEEL:
+            s_Device = PLATFORM_DEVICE_KEYBOARD;
+            s_Wheel = SDL_clamp(s_Wheel + event.wheel.y, -MOST_WHEEL, MOST_WHEEL);
             break;
         case SDL_EVENT_MOUSE_BUTTON_DOWN:
             s_Device = PLATFORM_DEVICE_KEYBOARD;
