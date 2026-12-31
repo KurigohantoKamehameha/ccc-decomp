@@ -365,11 +365,12 @@ void Platform_Tell(const char *text)
     (void)text;
 }
 
-int Platform_Ask(const char *text, const char *first, const char *second)
+int Platform_Ask(const char *text, const char *first, const char *second, const char *third)
 {
     (void)text;
     (void)first;
     (void)second;
+    (void)third;
     return -1;
 }
 

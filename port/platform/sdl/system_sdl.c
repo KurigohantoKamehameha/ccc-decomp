@@ -45,8 +45,9 @@ static const char *GetHome(void)
 
 void System_GetPath(char *out, size_t size, PlatformFolder folder, const char *path)
 {
-    static const char *const names[] = {"data", "save", "mods", "pictures"};
-    static const char *const variables[] = {"CCC_DATA_FOLDER", "CCC_SAVE_FOLDER", "CCC_MODS_FOLDER", "CCC_PICTURES_FOLDER"};
+    static const char *const names[] = {"data", "save", "mods", "pictures", "modding"};
+    static const char *const variables[] = {"CCC_DATA_FOLDER", "CCC_SAVE_FOLDER", "CCC_MODS_FOLDER", "CCC_PICTURES_FOLDER",
+        "CCC_MODDING_FOLDER"};
     const char *root = folder == PLATFORM_FOLDER_NONE ? 0 : SDL_getenv(variables[folder]);
     if (folder == PLATFORM_FOLDER_NONE)
         SDL_strlcpy(out, path, size);

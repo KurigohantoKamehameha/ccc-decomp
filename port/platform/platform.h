@@ -19,6 +19,8 @@ typedef enum PlatformFolder {
     PLATFORM_FOLDER_SAVE,
     PLATFORM_FOLDER_MODS,
     PLATFORM_FOLDER_PICTURES,
+    // Files of the game in common formats, for making mods
+    PLATFORM_FOLDER_MODDING,
     PLATFORM_FOLDER_NONE
 } PlatformFolder;
 
@@ -49,8 +51,8 @@ int Platform_GetChoice(int setting, int index, int *value, char *name, int size)
 void Platform_ShowFolder(PlatformFolder folder);
 // Whether this is a machine to hold, with a small screen, buttons and no mouse to answer a window with.
 int Platform_IsHandheld(void);
-// Before the game runs: a question with two answers. Returns 0 for the first, 1 for the second and -1 when nobody is there to answer.
-int Platform_Ask(const char *text, const char *first, const char *second);
+// Before the game runs: a question with two answers, or three when the last one is not 0. Returns their number from 0 on, or -1 when nobody is there to answer.
+int Platform_Ask(const char *text, const char *first, const char *second, const char *third);
 // The size of the monitor the game is on, or 0 when it is not known
 int Platform_GetMonitorSize(int *width, int *height);
 // Before the game runs, for installing its data. AskForFile shows the text, if there is one, lets the player choose a file and returns

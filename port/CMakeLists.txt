@@ -92,6 +92,7 @@ target_compile_options(layout PRIVATE -DCCC_PORT -std=gnu++11 -w -fsigned-char)
 
 # The PSP's system calls. Whatever port/psp does not define yet gets a stand-in that logs its name.
 file(GLOB PSP_SOURCES CONFIGURE_DEPENDS psp/*.c dialog/*.c)
+file(GLOB MODDING_SOURCES CONFIGURE_DEPENDS modding/*.c)
 add_custom_command(OUTPUT ${GEN}/missing_calls.c
     COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tools/gen_missing.py ${GEN}/missing_calls.c ${PSP_SOURCES}
     DEPENDS ${PSP_SOURCES} psp/imports.txt tools/gen_missing.py VERBATIM)
@@ -109,7 +110,7 @@ if(CCC_LINK)
     if(NOT EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/platform/${CCC_PLATFORM}/CMakeLists.txt)
         message(FATAL_ERROR "There is no platform '${CCC_PLATFORM}' in port/platform")
     endif()
-    add_library(ccc_psp OBJECT ${PSP_SOURCES} codec/inflate.c codec/png.c)
+    add_library(ccc_psp OBJECT ${PSP_SOURCES} codec/deflate.c codec/inflate.c codec/png.c ${MODDING_SOURCES})
     target_include_directories(ccc_psp PRIVATE ${CCC_ROOT}/include)
     target_compile_options(ccc_psp PRIVATE -fno-pic $<$<NOT:$<CONFIG:Debug>>:-O3>)
     # Music, voices and movies need a small FFmpeg (tools/build_ffmpeg.sh). Without it the game runs, but leaves them out.

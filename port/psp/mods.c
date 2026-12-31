@@ -1,6 +1,11 @@
 #include "mods.h"
 
+#include "../modding/game_texture.h"
+#include "../modding/zip.h"
+#include "../codec/png.h"
+#include "game_pack.h"
 #include "kernel.h"
+#include "pack.h"
 
 #include <ctype.h>
 #include <stdlib.h>
@@ -10,8 +15,8 @@
 #define MOST_PATH 512
 #define MOST_DEPTH 8
 #define TEXTURES "textures"
-#define PACK_NAME 64
-#define HAS_NAMES 0x80000000u
+#define ZIP_END ".zip"
+#define MOST_KEPT (64 << 20)
 
 // The name is a part of the path, in lower case, as the game's archive does not care about it either.
 typedef struct ModFile {
@@ -19,6 +24,9 @@ typedef struct ModFile {
     char *path;
     char *name;
     int order;
+    // In a mod that is a ZIP file
+    const Zip *zip;
+    const ZipEntry *zipped;
 } ModFile;
 
 typedef struct BuiltPack {
@@ -43,19 +51,6 @@ static BuiltPack *s_Packs;
 static char *s_ModNames[MOST_MODS];
 static int s_ModCount;
 
-static uint32_t Read32(const uint8_t *p)
-{
-    return p[0] | p[1] << 8 | p[2] << 16 | (uint32_t)p[3] << 24;
-}
-
-static void Write32(uint8_t *p, uint32_t value)
-{
-    p[0] = (uint8_t)value;
-    p[1] = (uint8_t)(value >> 8);
-    p[2] = (uint8_t)(value >> 16);
-    p[3] = (uint8_t)(value >> 24);
-}
-
 // Compares without a difference between upper and lower case, up to a length.
 static int CompareNames(const char *a, const char *b, size_t length)
 {
@@ -79,11 +74,30 @@ static int CompareMods(const void *a, const void *b)
 
 // Searching
 
+static ModFile *AddFile(PlatformFolder folder, const char *path, int nameAt, int order)
+{
+    ModFile *more;
+    if (s_FileCount == s_FileRoom) {
+        more = realloc(s_Files, (s_FileRoom ? s_FileRoom * 2 : 64) * sizeof(*more));
+        if (!more)
+            return 0;
+        s_FileRoom = s_FileRoom ? s_FileRoom * 2 : 64;
+        s_Files = more;
+    }
+    more = &s_Files[s_FileCount];
+    memset(more, 0, sizeof(*more));
+    more->path = strdup(path);
+    more->name = more->path + nameAt;
+    more->folder = folder;
+    more->order = order;
+    s_FileCount += more->path != 0;
+    return more->path ? more : 0;
+}
+
 static void TakeEntry(void *argument, const char *name, int isFolder)
 {
     Search *search = argument;
     const size_t length = strlen(search->path);
-    ModFile *more;
     if (name[0] == '.' || length + strlen(name) + 2 > sizeof(search->path))
         return;
     strcat(strcat(search->path, "/"), name);
@@ -94,27 +108,40 @@ static void TakeEntry(void *argument, const char *name, int isFolder)
             search->depth--;
         }
     } else {
-        if (s_FileCount == s_FileRoom) {
-            more = realloc(s_Files, (s_FileRoom ? s_FileRoom * 2 : 64) * sizeof(*more));
-            if (!more)
-                return;
-            s_FileRoom = s_FileRoom ? s_FileRoom * 2 : 64;
-            s_Files = more;
-        }
-        more = &s_Files[s_FileCount];
-        more->path = strdup(search->path);
-        more->name = more->path + search->nameAt;
-        more->folder = search->folder;
-        more->order = search->order;
-        s_FileCount += more->path != 0;
+        AddFile(search->folder, search->path, search->nameAt, search->order);
     }
     search->path[length] = 0;
+}
+
+// A texture pack is no mod, although it lies in the same folder.
+static int IsZip(const char *name)
+{
+    const size_t length = strlen(name);
+    return length > strlen(ZIP_END) && !CompareNames(name + length - strlen(ZIP_END), ZIP_END, MOST_PATH) &&
+           CompareNames(name, PACK_FILE, MOST_PATH);
+}
+
+// Where the game's own folders start. Many people pack their files together with the folder these lie in.
+static int FindGameFolder(const char *path)
+{
+    static const char *const folders[] = {"pack/", "sound/", "cv/", "saveutil/", "psp_game/"};
+    const char *part = path;
+    size_t i;
+    while (part) {
+        for (i = 0; i < sizeof(folders) / sizeof(folders[0]); i++) {
+            if (!CompareNames(part, folders[i], strlen(folders[i])))
+                return (int)(part - path);
+        }
+        part = strchr(part, '/');
+        part = part ? part + 1 : 0;
+    }
+    return -1;
 }
 
 static void TakeMod(void *argument, const char *name, int isFolder)
 {
     (void)argument;
-    if (isFolder && name[0] != '.' && CompareNames(name, TEXTURES, MOST_PATH) && s_ModCount < MOST_MODS)
+    if (name[0] != '.' && s_ModCount < MOST_MODS && (isFolder ? CompareNames(name, TEXTURES, MOST_PATH) != 0 : IsZip(name)))
         s_ModNames[s_ModCount++] = strdup(name);
 }
 
@@ -129,6 +156,30 @@ static void TakeFiles(PlatformFolder folder, const char *name, int order)
     Kernel_Log("mod %s: %d files", name, s_FileCount - before);
 }
 
+// The ZIP file stays open while the game runs.
+static void TakeZip(const char *name, int order)
+{
+    PlatformFile *file = Platform_Open(PLATFORM_FOLDER_MODS, name, 0);
+    Zip *zip = file ? malloc(sizeof(*zip)) : 0;
+    int i;
+    if (!zip || !Zip_Open(zip, file)) {
+        Kernel_Log("mod %s cannot be read", name);
+        if (file)
+            Platform_Close(file);
+        free(zip);
+        return;
+    }
+    for (i = 0; i < zip->count; i++) {
+        const int nameAt = FindGameFolder(zip->entries[i].name);
+        ModFile *added = nameAt < 0 ? 0 : AddFile(PLATFORM_FOLDER_MODS, zip->entries[i].name, nameAt, order);
+        if (added) {
+            added->zip = zip;
+            added->zipped = &zip->entries[i];
+        }
+    }
+    Kernel_Log("mod %s: %d files", name, zip->count);
+}
+
 void Mods_Start(const char *base)
 {
     int i;
@@ -137,7 +188,10 @@ void Mods_Start(const char *base)
     if (base)
         TakeFiles(PLATFORM_FOLDER_DATA, base, -1);
     for (i = 0; i < s_ModCount; i++)
-        TakeFiles(PLATFORM_FOLDER_MODS, s_ModNames[i], i);
+        if (IsZip(s_ModNames[i]))
+            TakeZip(s_ModNames[i], i);
+        else
+            TakeFiles(PLATFORM_FOLDER_MODS, s_ModNames[i], i);
     if (s_FileCount)
         qsort(s_Files, s_FileCount, sizeof(s_Files[0]), CompareFiles);
 }
@@ -222,214 +276,155 @@ int Mods_NeedsPack(const char *name)
     return HasParts(name) && !FindBuilt(name);
 }
 
-// Packs: the number of files, the size of each, and from the next place that can be divided by 16 on every file behind its name
-
-static int Round16(int size)
+static uint8_t *LoadFile(const ModFile *file, int *size)
 {
-    return (size + 15) & ~15;
-}
-
-static int GetSize(const ModFile *file)
-{
-    PlatformFile *opened = Platform_Open(file->folder, file->path, 0);
-    const int size = opened ? (int)Platform_GetSize(opened) : 0;
-    if (opened)
-        Platform_Close(opened);
-    return size;
-}
-
-static void ReadFile(const ModFile *file, uint8_t *to, int size)
-{
-    PlatformFile *opened = Platform_Open(file->folder, file->path, 0);
-    if (!opened)
-        return;
-    if (Platform_ReadAt(opened, 0, to, size) != size)
+    PlatformFile *opened;
+    uint8_t *data;
+    if (file->zipped) {
+        data = Zip_Load(file->zip, file->zipped);
+        *size = (int)file->zipped->size;
+    } else {
+        opened = Platform_Open(file->folder, file->path, 0);
+        *size = opened ? (int)Platform_GetSize(opened) : 0;
+        data = opened ? malloc((size_t)*size + 1) : 0;
+        if (data && Platform_ReadAt(opened, 0, data, *size) != *size) {
+            free(data);
+            data = 0;
+        }
+        if (opened)
+            Platform_Close(opened);
+    }
+    if (!data)
         Kernel_Log("mods: %s cannot be read", file->path);
-    Platform_Close(opened);
+    return data;
 }
 
-// How many files are in the pack, or 0 when it is damaged or has no names.
-static int CountFiles(const uint8_t *data, int size)
+// The game counts with the original size of a picture, so another one would not fit.
+static uint8_t *LoadPicture(const ModFile *file, const uint8_t *original, int size, int *newSize)
 {
-    const uint32_t count = size >= 4 ? Read32(data) & ~HAS_NAMES : 0;
-    int64_t end = Round16((int)(count & 0xFFFF) * 4 + 4);
-    uint32_t i;
-    if (!count || count > 0xFFFF || !(Read32(data) & HAS_NAMES) || end > size)
+    int width, height, newWidth, newHeight, pngSize;
+    uint8_t *png, *texture = 0;
+    uint32_t *pixels, *before;
+    if (!GameTexture_ReadSize(original, size, &width, &height) || !(png = LoadFile(file, &pngSize)))
         return 0;
-    for (i = 0; i < count; i++)
-        end += PACK_NAME + (int64_t)Read32(data + 4 + i * 4);
-    return end <= size ? (int)count : 0;
+    if (!Png_ReadSize(png, pngSize, &newWidth, &newHeight)) {
+        Kernel_Log("mods: %s is no PNG picture", file->path);
+    } else if (newWidth != width || newHeight != height) {
+        Kernel_Log("mods: %s has to stay %d x %d points large", file->path, width, height);
+    } else {
+        pixels = malloc((size_t)width * height * sizeof(*pixels));
+        before = malloc((size_t)width * height * sizeof(*before));
+        // Somebody may pack all pictures again after changing one. The others stay as they are.
+        if (pixels && before && Png_Decode(png, pngSize, pixels, width * height) && GameTexture_Decode(original, size, before) &&
+            memcmp(pixels, before, (size_t)width * height * sizeof(*pixels)))
+            texture = GameTexture_Encode(original, size, pixels, newSize);
+        free(before);
+        free(pixels);
+    }
+    free(png);
+    return texture;
 }
 
-// Some packs are compressed: single bytes, and copies of 3 to 18 bytes from the last 4096. Eight of them share a byte that says which
-// is which. A copy names its place in a window that starts at WINDOW_START and holds zeros at first.
+static uint8_t *BuildPack(const char *name, const uint8_t *original, int size, int *newSize);
 
-#define COMPRESSED_MARK "IECP"
-#define COMPRESSED_HEAD 8
-#define WINDOW 4096
-#define WINDOW_START 0xFEE
-#define SHORTEST 3
-#define LONGEST 18
-#define LARGEST_PACK (64 << 20)
-
-static uint8_t *Decompress(const uint8_t *data, int size, int *outSize)
+// What the mods have for one file of a pack, or 0 when it stays as it is
+static uint8_t *LoadPart(const char *pack, const GamePackFile *file, int *size)
 {
-    const uint32_t length = Read32(data + 4);
-    uint8_t *out = length <= LARGEST_PACK ? calloc(1, length + 1) : 0;
-    uint32_t to = 0;
-    int at = COMPRESSED_HEAD;
-    int flags = 0;
-    if (!out)
+    char name[MOST_PATH], picture[MOST_PATH];
+    const ModFile *whole, *painted;
+    uint8_t *data = 0;
+    if (!file->name[0] || strlen(pack) + sizeof(file->name) + 8 > sizeof(name))
         return 0;
-    while (at < size && to < length) {
-        flags >>= 1;
-        if (!(flags & 0x100)) {
-            flags = data[at++] | 0xFF00;
-            if (at >= size)
-                break;
-        }
-        if (flags & 1) {
-            out[to++] = data[at++];
-        } else if (at + 1 < size) {
-            const int place = data[at] | (data[at + 1] & 0xF0) << 4;
-            int count = (data[at + 1] & 15) + SHORTEST;
-            const uint32_t back = (to + WINDOW_START - place) & (WINDOW - 1);
-            for (; count && to < length; count--, to++)
-                out[to] = to >= (back ? back : WINDOW) ? out[to - (back ? back : WINDOW)] : 0;
-            at += 2;
-        } else {
-            break;
-        }
-    }
-    *outSize = (int)length;
-    return out;
+    strcat(strcat(strcpy(name, pack), "/"), file->name);
+    GamePack_GetPictureName(picture, sizeof(picture), name);
+    whole = FindFile(name);
+    painted = FindName(picture);
+    if (painted && (!whole || painted->order >= whole->order))
+        data = LoadPicture(painted, file->data, file->size, size);
+    if (!data && whole)
+        data = LoadFile(whole, size);
+    if (!data && HasParts(name))
+        data = BuildPack(name, file->data, file->size, size);
+    return data;
 }
 
-static uint8_t *Compress(const uint8_t *data, int size, int *outSize)
+// Puts a pack together from the original one and what the mods have for it. Returns 0 when nothing changes.
+static uint8_t *BuildPack(const char *name, const uint8_t *original, int size, int *newSize)
 {
-    uint8_t *out = malloc((size_t)size + size / 8 + COMPRESSED_HEAD + 2);
-    // Where three bytes with this sum were last, plus one
-    int *last = calloc(WINDOW, sizeof(*last));
-    int at = 0, to = COMPRESSED_HEAD, flagsAt = 0, used = 8;
-    if (!out || !last) {
-        free(out);
-        free(last);
-        return 0;
+    uint8_t *plain = 0, *built = 0, *packed;
+    uint8_t **changed = 0;
+    GamePackFile *files = 0;
+    GamePack pack;
+    int i, changes = 0;
+    if (GamePack_IsCompressed(original, size)) {
+        plain = GamePack_Decompress(original, size, &size);
+        if (!plain)
+            return 0;
     }
-    memcpy(out, COMPRESSED_MARK, 4);
-    Write32(out + 4, size);
-    while (at < size) {
-        int length = 0, from = 0, end;
-        if (used == 8) {
-            used = 0;
-            flagsAt = to++;
-            out[flagsAt] = 0;
+    if (GamePack_Open(&pack, plain ? plain : original, size)) {
+        files = calloc((size_t)pack.count, sizeof(*files));
+        changed = calloc((size_t)pack.count, sizeof(*changed));
+        for (i = 0; i < pack.count && files && changed; i++) {
+            GamePack_Next(&pack, &files[i]);
+            changed[i] = LoadPart(name, &files[i], &size);
+            if (changed[i]) {
+                files[i].data = changed[i];
+                files[i].size = size;
+                changes++;
+            }
         }
-        if (at + SHORTEST <= size) {
-            int *place = &last[(data[at] ^ data[at + 1] << 3 ^ data[at + 2] << 6) & (WINDOW - 1)];
-            from = *place - 1;
-            if (from >= 0 && at - from < WINDOW)
-                while (length < LONGEST && at + length < size && data[from + length] == data[at + length])
-                    length++;
-        }
-        if (length >= SHORTEST) {
-            const int place = (from + WINDOW_START) & (WINDOW - 1);
-            out[to++] = (uint8_t)place;
-            out[to++] = (uint8_t)((place >> 4 & 0xF0) | (length - SHORTEST));
-        } else {
-            length = 1;
-            out[flagsAt] |= 1 << used;
-            out[to++] = data[at];
-        }
-        used++;
-        for (end = at + length; at < end; at++)
-            if (at + SHORTEST <= size)
-                last[(data[at] ^ data[at + 1] << 3 ^ data[at + 2] << 6) & (WINDOW - 1)] = at + 1;
+        if (changes)
+            built = GamePack_Make(files, pack.count, newSize);
+        for (i = 0; i < pack.count && changed; i++)
+            free(changed[i]);
+        free(changed);
+        free(files);
+    } else {
+        Kernel_Log("mods: %s is no pack with names, so single files in it cannot be replaced", name);
     }
-    free(last);
-    *outSize = to;
-    return out;
-}
-
-static void BuildCompressed(const char *name, const uint8_t *original, int size)
-{
-    int plainSize = 0, packedSize = 0;
-    uint8_t *plain = Decompress(original, size, &plainSize);
-    uint8_t *packed = 0;
-    if (plain)
-        Mods_BuildPack(name, plain, plainSize);
+    if (built && plain) {
+        packed = GamePack_Compress(built, *newSize, newSize);
+        free(built);
+        built = packed;
+    }
     free(plain);
-    if (plain && s_Packs && s_Packs->data && !CompareNames(s_Packs->name, name, MOST_PATH)) {
-        packed = Compress(s_Packs->data, s_Packs->size, &packedSize);
-        if (packed) {
-            free(s_Packs->data);
-            s_Packs->data = packed;
-            s_Packs->size = packedSize;
-        }
+    return built;
+}
+
+static void KeepInMemory(const char *name, uint8_t *data, int size)
+{
+    BuiltPack *pack = data ? calloc(1, sizeof(*pack)) : 0;
+    if (!pack) {
+        free(data);
+        return;
     }
+    pack->name = strdup(name);
+    pack->data = data;
+    pack->size = size;
+    pack->next = s_Packs;
+    s_Packs = pack;
 }
 
 void Mods_BuildPack(const char *name, const uint8_t *original, int size)
 {
-    const int count = CountFiles(original, size);
-    BuiltPack *pack = calloc(1, sizeof(*pack));
-    const uint8_t *from;
-    uint8_t *to;
-    int pass, i;
-    if (size > COMPRESSED_HEAD && !memcmp(original, COMPRESSED_MARK, 4)) {
-        free(pack);
-        BuildCompressed(name, original, size);
-        return;
-    }
-    if (!pack)
-        return;
-    pack->name = strdup(name);
-    if (!count)
-        Kernel_Log("mods: %s is no pack with names, so single files in it cannot be replaced", name);
-    // First only to learn how large it gets
-    for (pass = 0; pass < 2 && count; pass++) {
-        const int head = Round16(count * 4 + 4);
-        int at = head;
-        if (pass) {
-            pack->data = calloc(1, pack->size);
-            if (!pack->data)
-                break;
-            Write32(pack->data, count | HAS_NAMES);
-        }
-        from = original + head;
-        for (i = 0; i < count; i++) {
-            const int oldSize = (int)Read32(original + 4 + i * 4);
-            const ModFile *file = FindPart(name, (const char *)from);
-            const int length = file ? GetSize(file) : oldSize;
-            const int newSize = file ? Round16(length) : oldSize;
-            if (pass) {
-                to = pack->data + at;
-                Write32(pack->data + 4 + i * 4, newSize);
-                memcpy(to, from, PACK_NAME);
-                if (file)
-                    ReadFile(file, to + PACK_NAME, length);
-                else
-                    memcpy(to + PACK_NAME, from + PACK_NAME, oldSize);
-            }
-            at += PACK_NAME + newSize;
-            from += PACK_NAME + oldSize;
-        }
-        pack->size = at;
-    }
-    if (!pack->data) {
-        pack->size = size;
-        pack->data = malloc(size);
-        if (pack->data)
-            memcpy(pack->data, original, size);
-    }
-    pack->next = s_Packs;
-    s_Packs = pack;
+    int newSize = size;
+    uint8_t *data = BuildPack(name, original, size, &newSize);
+    if (!data && (data = malloc((size_t)size + 1)) != 0)
+        memcpy(data, original, (size_t)size);
+    KeepInMemory(name, data, newSize);
 }
 
 int Mods_Open(const char *name, PlatformFile **file, const uint8_t **memory, int64_t *size)
 {
     BuiltPack *pack = FindBuilt(name);
     const ModFile *found = pack ? 0 : FindFile(name);
+    int length;
+    if (found && found->zipped) {
+        uint8_t *data = LoadFile(found, &length);
+        KeepInMemory(name, data, length);
+        pack = FindBuilt(name);
+        found = 0;
+    }
     *file = 0;
     *memory = 0;
     if (pack && pack->data) {
@@ -445,17 +440,53 @@ int Mods_Open(const char *name, PlatformFile **file, const uint8_t **memory, int
     return *file != 0;
 }
 
-void Mods_CloseMemory(const uint8_t *memory)
+static void Forget(BuiltPack **link)
 {
-    BuiltPack **link = &s_Packs;
-    BuiltPack *pack;
-    while (*link && (*link)->data != memory)
-        link = &(*link)->next;
-    pack = *link;
-    if (!pack || --pack->users > 0)
-        return;
+    BuiltPack *pack = *link;
     *link = pack->next;
     free(pack->name);
     free(pack->data);
     free(pack);
+}
+
+// The newest ones stay for a while, because the game often opens a file again. They come first in the list.
+static void ForgetOldPacks(void)
+{
+    BuiltPack **link = &s_Packs;
+    int64_t size = 0;
+    while (*link) {
+        size += (*link)->size;
+        if (size > MOST_KEPT && !(*link)->users && link != &s_Packs)
+            Forget(link);
+        else
+            link = &(*link)->next;
+    }
+}
+
+void Mods_CloseMemory(const uint8_t *memory)
+{
+    BuiltPack *pack = s_Packs;
+    while (pack && pack->data != memory)
+        pack = pack->next;
+    if (pack)
+        pack->users--;
+    ForgetOldPacks();
+}
+
+int64_t Mods_GetSize(const char *name)
+{
+    const BuiltPack *pack = FindBuilt(name);
+    const ModFile *found = pack ? 0 : FindFile(name);
+    PlatformFile *file;
+    int64_t size = -1;
+    if (pack)
+        return pack->size;
+    if (found && found->zipped)
+        return found->zipped->size;
+    file = found ? Platform_Open(found->folder, found->path, 0) : 0;
+    if (file) {
+        size = Platform_GetSize(file);
+        Platform_Close(file);
+    }
+    return size;
 }

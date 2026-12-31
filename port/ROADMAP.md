@@ -8,7 +8,7 @@ owner first. Tick a box only when it works in the running program.
 ## Rules for all of it
 
 - Lightweight and portable. The 32-bit PC version is the base of every later port, older consoles included. It stays beside the 64-bit one,
-  from the same source, and big-endian ports will be built on it.
+  from the same source.
 - Operating system and library code only in `platform/<name>/`, behind `platform.h`. A platform that lacks something (a keyboard, a second
   monitor, a renderer) says so, and the option is greyed out or left away.
 - The PSP build stays byte-identical. Changes in `src/` go behind `CCC_PORT`.
@@ -35,13 +35,9 @@ Still to do:
 - [x] Clang: builds the whole game and draws the same pictures. An attribute keeps private helpers with the same name apart.
 - [x] A test that compares the sizes and places of the game's structures with the PSP's (`-t layout`). 32-bit PCs need `-malign-double` for
       them, and ARM processors need `-fsigned-char`. On a 64-bit system it names every structure that has to change: half of them.
-- [ ] Big-endian processors, before the rest of the 64-bit work, because both change the places where the game's files are loaded. The preset
-      `linux-ppc-test` builds for 32-bit PowerPC, and `qemu-ppc` runs the result.
-  - [x] Everything compiles and links
-  - [ ] Tables of the executable: turned while loading. The types in the source say how wide the numbers in them are.
-  - [ ] Files of the game: turned while loading, each kind where its offsets are changed to pointers
-  - [ ] The port's own code: `ge.c`, `vertex.c`, `texture.c` and `raster.c` read numbers straight from memory
-  - [ ] The same pictures as on little-endian processors, and saves that can be exchanged
+- [ ] Big-endian processors: not a goal for now, only kept possible. New code does not assume a byte order, and the preset `linux-ppc-test` has to
+      go on compiling. For a port, the numbers in the executable's tables and in the game's files would have to be turned while loading, and
+      `ge.c`, `vertex.c`, `texture.c` and `raster.c` would have to read numbers byte by byte.
 - [ ] Files of the game that hold 4-byte pointers: change them while loading, in one place
 - [ ] Pointers kept in `int` in `src/`, as native 64-bit code, no translated or emulated program. `include/game/addr.h` has `Addr`, a number that
       can hold a pointer and stays an `int` on the PSP.
@@ -72,7 +68,8 @@ Still to do:
 4. [ ] PC Settings
 5. [ ] Better 2D pictures, font and movies
 6. [x] English, and changing the language in the game
-7. [ ] Installer; [x] game data out of the executable
+7. [ ] A traditional installer for Windows, which asks for the disc image, a texture pack and, under "Advanced", the files for modding (the
+   program itself asks for all of these at its first start already); [x] game data out of the executable
 8. [ ] 64-bit, then macOS
 9. [ ] Last polish: achievements. [x] On a Steam Deck the first start chooses the full screen and its aspect ratio (not tested on one yet)
 
@@ -218,6 +215,10 @@ Features these need, besides the ones under Input and Picture:
 - [x] A folder for mods, which can replace every file of the game, also single files inside packs
 - [x] A tool that unpacks every file of the game for making mods (`port/tools/unpack_files.py`), compressed packs included, in the folders a mod
   has to have. The unpacked files stay on the computer of the player.
+- [x] The program itself writes files for modding, under "Advanced" at the end of the installation or with `--unpack`: ZIP files with pictures as
+      PNG, music and voices as WAV. Changed files work under the same names, and a mod can be a ZIP file.
+  - [ ] Pictures inside models and effects as PNG
+  - [ ] Banks of sound effects (`.phd` and `.pbd`) as WAV
   - [x] Music and voices as WAV files, because hardly any program writes the ATRAC3 of the game
 - [x] Import and export of PSP saves (PC Settings, System). Encrypted ones are decrypted on the way in with
       code and constants of `dialog/save_cipher.c`, the only ones of the PSP here (decided by the owner on 2026-12-31).

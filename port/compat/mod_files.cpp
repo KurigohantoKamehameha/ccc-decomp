@@ -35,7 +35,7 @@ static void BuildPack(int binder, const char *name)
 {
     long long size;
     PlatformFile *file;
-    const uint8_t *memory;
+    const uint8_t *memory = 0;
     uint8_t *data;
     bool isLoaded;
     // One mod can bring the whole pack and another one a file for it.
@@ -43,9 +43,16 @@ static void BuildPack(int binder, const char *name)
     if (!isFromMod && func_08972DA0(binder, (int)name, (int)&size))
         return;
     data = (uint8_t *)malloc((size_t)size + 1);
-    isLoaded = data && (isFromMod ? Platform_ReadAt(file, 0, data, (int)size) == size : LoadOriginal(binder, name, data, size));
-    if (isFromMod)
-        Platform_Close(file);
+    if (memory) {
+        isLoaded = data != 0;
+        if (isLoaded)
+            memcpy(data, memory, (size_t)size);
+        Mods_CloseMemory(memory);
+    } else {
+        isLoaded = data && (isFromMod ? Platform_ReadAt(file, 0, data, (int)size) == size : LoadOriginal(binder, name, data, size));
+        if (isFromMod)
+            Platform_Close(file);
+    }
     if (isLoaded)
         Mods_BuildPack(name, data, (int)size);
     free(data);
@@ -53,18 +60,11 @@ static void BuildPack(int binder, const char *name)
 
 long long ModFiles_GetSize(int binder, const char *name)
 {
-    long long size = -1;
-    PlatformFile *file;
-    const uint8_t *memory;
     if (!Mods_HasFile(name))
         return -1;
     if (Mods_NeedsPack(name))
         BuildPack(binder, name);
-    if (!Mods_Open(name, &file, &memory, &size))
-        return -1;
-    if (file)
-        Platform_Close(file);
-    return size;
+    return Mods_GetSize(name);
 }
 
 int ModFiles_GetPath(const char *name, char *path, unsigned int size)

@@ -1,5 +1,6 @@
 #include "install/install.h"
 #include "language.h"
+#include "modding/unpack.h"
 #include "platform/platform.h"
 #include "psp/game_data.h"
 #include "psp/hardware.h"
@@ -17,19 +18,52 @@ int Game_Main(int argc, void *argv);
 #define MAIN_PRIORITY 0x20
 #define MAIN_STACK 0x40000
 
-// Only after the first installation. Later a pack can be dropped on the program.
+static void Unpack(int kind)
+{
+    const char *problem = Unpack_Run((UnpackKind)kind);
+    if (problem) {
+        Platform_Log(problem);
+        Platform_Tell(problem);
+    }
+}
+
+static void AskForModding(void)
+{
+    const int answer = Platform_Ask("Files for making mods: the program can write the game's pictures (PNG), music and voices (WAV) as ZIP files into "
+                                    "the folder \"modding\". They are not needed for playing. Pictures and music take 1.3 GB, voices 7 GB.",
+        "Back", "Pictures and music", "Voices");
+    if (answer == 1) {
+        Unpack(UNPACK_PICTURES);
+        Unpack(UNPACK_MUSIC);
+    } else if (answer == 2) {
+        Unpack(UNPACK_VOICES);
+    }
+}
+
 static void AskForPack(void)
 {
     char chosen[1024];
     const char *problem;
-    if (Platform_Ask("Do you have an HD texture pack for this game, made for PPSSPP (.zip)? It is optional, and you can also add one later by "
-                     "dropping it on the program.",
-            "No", "Choose file...") != 1 ||
-        !Platform_AskForFile(0, PLATFORM_FILE_PACK, chosen, sizeof(chosen)))
+    if (!Platform_AskForFile(0, PLATFORM_FILE_PACK, chosen, sizeof(chosen)))
         return;
     problem = Install_Run(chosen);
     if (problem)
         Platform_Tell(problem);
+}
+
+// Only after the first installation. Later a pack can be dropped on the program.
+static void AskForExtras(void)
+{
+    int answer;
+    do {
+        answer = Platform_Ask("The game is installed. Do you have an HD texture pack for it, made for PPSSPP (.zip)? It is optional, and you can "
+                              "also add one later by dropping it on the program.",
+            "Play", "Choose file...", "Advanced...");
+        if (answer == 2)
+            AskForModding();
+    } while (answer == 2);
+    if (answer == 1)
+        AskForPack();
 }
 
 // Asks until the data is there. A file given at the start is always installed, so that a disc image can be replaced by another.
@@ -63,7 +97,7 @@ static int Install(const char *path)
         path = 0;
     }
     if (isFirst)
-        AskForPack();
+        AskForExtras();
     return 1;
 }
 
@@ -86,7 +120,7 @@ static void AskForShape(void)
     answer = Platform_Ask("お使いのモニターは１６：９ではありません。画面全体に表示しますか？\n１６：９がおすすめです。後から「PC SETTINGS」で変更できます。\n\n"
                           "Your monitor is not 16:9, the shape this game was made for. Do you want to fill the whole screen?\n"
                           "16:9 is recommended. You can change this later in the PC Settings.",
-        "16:9", "全画面 / Fill");
+        "16:9", "全画面 / Fill", 0);
     if (answer < 0)
         return;
     if (answer)
@@ -116,6 +150,7 @@ int Port_Main(int argc, char **argv)
     GraphicsOptions options = {1, 0};
     const char *image = 0;
     const char *pack = 0;
+    int unpacked = -1;
     int i;
     // First of all, before graphics drivers settle in the places the game needs.
     Kernel_InitMemory();
@@ -127,6 +162,8 @@ int Port_Main(int argc, char **argv)
             image = argv[i + 1];
         else if (!strcmp(argv[i], "--textures"))
             pack = argv[i + 1];
+        else if (!strcmp(argv[i], "--unpack"))
+            unpacked = Unpack_FindKind(argv[i + 1]);
         else if (!strcmp(argv[i], "--language"))
             Settings_Override(SETTING_LANGUAGE, !strcmp(argv[i + 1], "english"));
     }
@@ -136,6 +173,11 @@ int Port_Main(int argc, char **argv)
     if (!Install(image)) {
         Platform_Shutdown();
         return 1;
+    }
+    if (unpacked >= 0) {
+        Unpack(unpacked);
+        Platform_Shutdown();
+        return 0;
     }
     if (!LoadGame())
         Platform_Fatal("the game's executable in the data folder is damaged. To replace it, drop your decrypted EBOOT.BIN on the program.");

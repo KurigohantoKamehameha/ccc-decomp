@@ -154,11 +154,19 @@ The pictures of the game show the buttons of the device that was used last; PC S
 (`psp/symbol_places.h`, made by `tools/find_symbols.py`) and painted over by `psp/symbols.c`. Test builds choose them with `--labels N`.
 Dialogues that name a button follow as well (`compat/button_names.cpp`).
 
-Mods replace files of the game without changing the installed data. Every folder in `mods` is one mod and holds files under the names the game
-uses, such as `mods/My music/sound/bgm/M01.at3`. A folder named like a pack replaces single files in that pack, such as
+Mods replace files of the game without changing the installed data. Every folder and every ZIP file in `mods` is one mod and holds files under
+the names the game uses, such as `mods/My music/sound/bgm/M01.wav`. A folder named like a pack replaces single files in that pack, such as
 `mods/My texts/pack/title.pak/interface/title/msg.bin`. If two mods have the same file, the later one in the alphabet counts.
-Music and voices can also be 16-bit WAV files: `M01.wav` stands for `M01.at3`. Music repeats from its start, or between the loop points of a `smpl`
+
+Music and voices can be 16-bit WAV files: `M01.wav` stands for `M01.at3`. Music repeats from its start, or between the loop points of a `smpl`
 part that lies before the sound in the file.
+
+To make a mod, choose "Advanced..." at the end of the installation, or start the program with `--unpack pictures`, `music`, `voices` or `files`.
+It writes ZIP files into the folder `modding`: pictures as PNG, music and voices as WAV (with their loop points), and all other files as they
+are. Change what you like and put only the changed files, with their folders, into a mod. A picture has to keep its size. Most textures have a
+table of 16 or 256 colours; if a changed picture has more, the closest ones are taken. Pictures inside models and effects are not among them yet;
+an HD texture pack can replace those.
+
 `python3 port/tools/unpack_files.py GAME.DNS` lists the names, and with a folder behind it unpacks all files or the ones that match a
 pattern, as a mod has to have them. Packs (`.pak` and the compressed `.cmp`) become folders. These files belong to the game, so please
 only share what you made yourself.

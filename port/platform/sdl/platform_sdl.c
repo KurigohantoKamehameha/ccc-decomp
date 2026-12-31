@@ -259,10 +259,10 @@ void Platform_Tell(const char *text)
         SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_INFORMATION, "Fate/Extra CCC", BreakLines(text), s_Window);
 }
 
-int Platform_Ask(const char *text, const char *first, const char *second)
+int Platform_Ask(const char *text, const char *first, const char *second, const char *third)
 {
-    const SDL_MessageBoxButtonData buttons[] = {{SDL_MESSAGEBOX_BUTTON_RETURNKEY_DEFAULT, 0, first}, {0, 1, second}};
-    const SDL_MessageBoxData box = {SDL_MESSAGEBOX_INFORMATION, s_Window, "Fate/Extra CCC", BreakLines(text), 2, buttons, 0};
+    const SDL_MessageBoxButtonData buttons[] = {{SDL_MESSAGEBOX_BUTTON_RETURNKEY_DEFAULT, 0, first}, {0, 1, second}, {0, 2, third}};
+    const SDL_MessageBoxData box = {SDL_MESSAGEBOX_INFORMATION, s_Window, "Fate/Extra CCC", BreakLines(text), third ? 3 : 2, buttons, 0};
     int button = -1;
     if (s_FramesLeft >= 0 || !SDL_ShowMessageBox(&box, &button))
         return -1;
