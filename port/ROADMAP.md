@@ -35,6 +35,13 @@ Still to do:
 - [x] Clang: builds the whole game and draws the same pictures. An attribute keeps private helpers with the same name apart.
 - [x] A test that compares the sizes and places of the game's structures with the PSP's (`-t layout`). 32-bit PCs need `-malign-double` for
       them, and ARM processors need `-fsigned-char`. On a 64-bit system it names every structure that has to change: half of them.
+- [ ] Big-endian processors, before the rest of the 64-bit work, because both change the places where the game's files are loaded. The preset
+      `linux-ppc-test` builds for 32-bit PowerPC, and `qemu-ppc` runs the result.
+  - [x] Everything compiles and links
+  - [ ] Tables of the executable: turned while loading. The types in the source say how wide the numbers in them are.
+  - [ ] Files of the game: turned while loading, each kind where its offsets are changed to pointers
+  - [ ] The port's own code: `ge.c`, `vertex.c`, `texture.c` and `raster.c` read numbers straight from memory
+  - [ ] The same pictures as on little-endian processors, and saves that can be exchanged
 - [ ] Files of the game that hold 4-byte pointers: change them while loading, in one place
 - [ ] Pointers kept in `int` in `src/`, as native 64-bit code, no translated or emulated program. `include/game/addr.h` has `Addr`, a number that
       can hold a pointer and stays an `int` on the PSP.

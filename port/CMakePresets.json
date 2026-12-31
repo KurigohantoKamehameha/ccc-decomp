@@ -35,6 +35,12 @@
             "cacheVariables": { "CCC_PLATFORM": "sdl" }
         },
         {
+            "name": "linux-ppc-test",
+            "inherits": "base",
+            "displayName": "Linux, 32-bit big-endian PowerPC, without window, for testing the byte order",
+            "toolchainFile": "${sourceDir}/cmake/linux-ppc.cmake"
+        },
+        {
             "name": "windows-x86",
             "inherits": "base",
             "displayName": "Windows, 32-bit (MinGW-w64)",
@@ -47,6 +53,10 @@
         { "name": "linux-x86-test", "configurePreset": "linux-x86-test" },
         { "name": "linux-x86-clang", "configurePreset": "linux-x86-clang" },
         { "name": "linux-x86", "configurePreset": "linux-x86" },
+        {
+            "name": "linux-ppc-test",
+            "configurePreset": "linux-ppc-test"
+        },
         { "name": "windows-x86", "configurePreset": "windows-x86" }
     ]
 }
