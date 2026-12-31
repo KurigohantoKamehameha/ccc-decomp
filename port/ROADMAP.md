@@ -64,8 +64,11 @@ Parts of 3 to 6 can be done side by side. PC Settings gets each option when the 
 - [ ] Proper keyboard and mouse control everywhere: the field, menus, battles, dungeons, dialogs. Today the keys and two mouse buttons
       only stand in for PSP buttons.
 - [ ] Mouse in menus: pointing selects, left click confirms, right click goes back, the wheel scrolls.
-- [ ] Typing with the system's own input methods (Windows IME for Japanese, and every other keyboard layout) wherever the game asks for text.
-- [ ] The on-screen keyboard depends on the device in use: with a keyboard the player types and it does not appear, with a controller it
+- [x] Typing with the system's own input methods (Windows IME and Japanese keyboards, and every other layout) wherever the game asks for text.
+      The Japanese input method is the default while the game is in Japanese, plain Latin letters while it is in English.
+- [ ] English names as in the English patch, together with the English game: up to 11 letters of one byte in each of the three names, 7 points
+      apart, the second name 85 points after the first, the given name first, and Hakuno, Kishinami and Hakunon as the automatic names.
+- [x] The on-screen keyboard depends on the device in use: with a keyboard the player types and it does not appear, with a controller it
       appears as in the original.
 - [ ] Button symbols for PlayStation, Xbox, and mouse and keyboard. They follow the device used last, also inside texts and tutorials.
 

@@ -1,5 +1,6 @@
 // Desktop computers: window, keyboard, gamepad and clock through SDL3.
 #include "../platform.h"
+#include "input_method.h"
 #include "graphics_sdl.h"
 
 #include <SDL3/SDL.h>
@@ -12,6 +13,11 @@
 #define START_SCALE 2
 // The game looks at the buttons every second frame, so a quick tap has to last a little longer than it did.
 #define TAP_FRAMES 3
+#define MAX_TEXT 256
+// About the size of a name on the PSP's screen
+#define TYPING_WIDTH 72
+#define TYPING_HEIGHT 18
+#define STICK_MOVED 16000
 #define SAMPLE_RATE 44100
 #define SOUND_FRAME 4
 // Sound that waits is sound that comes late, but the next piece only arrives with the next frame. In sample pairs.
@@ -64,6 +70,7 @@ static const KeyMap s_Keys[] = {
     {SDL_SCANCODE_E, PAD_R},
     {SDL_SCANCODE_RETURN, PAD_START},
     {SDL_SCANCODE_BACKSPACE, PAD_SELECT},
+    {SDL_SCANCODE_TAB, PAD_SELECT},
 };
 
 static const GamepadMap s_Buttons[] = {
@@ -87,6 +94,12 @@ static SDL_Texture *s_Texture;
 static const GraphicsDevice *s_Graphics;
 static int s_IsWindowOld;
 static SDL_Gamepad *s_Gamepad;
+static PlatformDevice s_Device;
+static PlatformTyping s_Typing;
+static int s_TypingX, s_TypingY;
+// What the input method has not finished yet, and what waits to be read
+static int s_IsComposing;
+static char s_Text[MAX_TEXT];
 static uint32_t s_Tapped;
 static int s_TapFramesLeft;
 static SDL_AudioStream *s_Audio;
@@ -158,6 +171,7 @@ int Platform_Init(int argc, char **argv)
 
 void Platform_Shutdown(void)
 {
+    InputMethod_Stop();
     GraphicsSdl_Close();
     SDL_Quit();
 }
@@ -276,6 +290,77 @@ static void Tap(uint32_t button)
     s_TapFramesLeft = TAP_FRAMES;
 }
 
+static void AddText(const char *text)
+{
+    if (SDL_strlen(s_Text) + SDL_strlen(text) < sizeof(s_Text))
+        SDL_strlcat(s_Text, text, sizeof(s_Text));
+}
+
+void Platform_SetTyping(PlatformTyping typing, int x, int y)
+{
+    s_TypingX = x;
+    s_TypingY = y;
+    if (s_Typing == typing)
+        return;
+    s_Typing = typing;
+    s_IsComposing = 0;
+    s_Text[0] = 0;
+}
+
+// Only the thread of the window may do this.
+static void UpdateTyping(void)
+{
+    static PlatformTyping now;
+    static SDL_Rect place;
+    SDL_Rect wanted = {0, 0, TYPING_WIDTH, TYPING_HEIGHT};
+    int width, height;
+    float scale;
+    if (now != s_Typing) {
+        if (now)
+            InputMethod_Stop();
+        if (s_Typing && SDL_StartTextInput(s_Window))
+            InputMethod_Start(s_Window, s_Typing == PLATFORM_TYPING_JAPANESE);
+        else
+            SDL_StopTextInput(s_Window);
+        now = s_Typing;
+        place.w = 0;
+    }
+    if (!now)
+        return;
+    SDL_GetWindowSize(s_Window, &width, &height);
+    scale = SDL_min((float)width / PICTURE_WIDTH, (float)height / PICTURE_HEIGHT);
+    wanted.x = (int)((width - PICTURE_WIDTH * scale) / 2 + s_TypingX * scale);
+    wanted.y = (int)((height - PICTURE_HEIGHT * scale) / 2 + s_TypingY * scale);
+    wanted.w = (int)(TYPING_WIDTH * scale);
+    wanted.h = (int)(TYPING_HEIGHT * scale);
+    if (!SDL_RectsEqual(&wanted, &place))
+        SDL_SetTextInputArea(s_Window, &wanted, 0);
+    place = wanted;
+}
+
+int Platform_ReadText(char text[PLATFORM_TEXT_SIZE])
+{
+    const char *next = s_Text;
+    if (!s_Text[0])
+        return 0;
+    SDL_StepUTF8(&next, 0);
+    SDL_strlcpy(text, s_Text, next - s_Text + 1);
+    SDL_memmove(s_Text, next, SDL_strlen(next) + 1);
+    return 1;
+}
+
+PlatformDevice Platform_GetDevice(void)
+{
+    return s_Device;
+}
+
+// While the player types, only keys that write nothing are buttons.
+static int IsButton(SDL_Scancode key)
+{
+    return !s_Typing || (!s_IsComposing && (key == SDL_SCANCODE_ESCAPE || key == SDL_SCANCODE_TAB
+        || (key >= SDL_SCANCODE_RIGHT && key <= SDL_SCANCODE_UP)));
+}
+
 static uint32_t GetMouseButton(int button)
 {
     return button == SDL_BUTTON_LEFT ? PAD_CIRCLE : button == SDL_BUTTON_RIGHT ? PAD_CROSS : 0;
@@ -284,10 +369,17 @@ static uint32_t GetMouseButton(int button)
 static void HandleKey(const SDL_KeyboardEvent *key)
 {
     unsigned int i;
+    s_Device = PLATFORM_DEVICE_KEYBOARD;
+    if (s_Typing && !s_IsComposing && !(key->mod & SDL_KMOD_ALT)) {
+        if (key->scancode == SDL_SCANCODE_BACKSPACE)
+            AddText("\b");
+        else if (!key->repeat && (key->scancode == SDL_SCANCODE_RETURN || key->scancode == SDL_SCANCODE_KP_ENTER))
+            AddText("\n");
+    }
     if (key->repeat)
         return;
     for (i = 0; i < SDL_arraysize(s_Keys); i++) {
-        if (key->scancode == s_Keys[i].key && !(key->mod & SDL_KMOD_ALT))
+        if (key->scancode == s_Keys[i].key && IsButton(key->scancode) && !(key->mod & SDL_KMOD_ALT))
             Tap(s_Keys[i].button);
     }
     if (key->scancode == SDL_SCANCODE_F11 || (key->scancode == SDL_SCANCODE_RETURN && key->mod & SDL_KMOD_ALT))
@@ -301,6 +393,7 @@ int Platform_PumpEvents(void)
     SDL_Event event;
     if (s_TapFramesLeft && !--s_TapFramesLeft)
         s_Tapped = 0;
+    UpdateTyping();
     while (SDL_PollEvent(&event)) {
         switch (event.type) {
         case SDL_EVENT_QUIT:
@@ -308,7 +401,30 @@ int Platform_PumpEvents(void)
         case SDL_EVENT_KEY_DOWN:
             HandleKey(&event.key);
             break;
+        case SDL_EVENT_WINDOW_FOCUS_GAINED:
+            // Windows gives a window in front the keyboard of the one before it.
+            if (s_Typing)
+                InputMethod_Start(s_Window, s_Typing == PLATFORM_TYPING_JAPANESE);
+            break;
+        case SDL_EVENT_WINDOW_FOCUS_LOST:
+            InputMethod_Stop();
+            break;
+        case SDL_EVENT_TEXT_INPUT:
+            s_IsComposing = 0;
+            AddText(event.text.text);
+            break;
+        case SDL_EVENT_TEXT_EDITING:
+            s_IsComposing = event.edit.text && event.edit.text[0];
+            break;
+        case SDL_EVENT_GAMEPAD_BUTTON_DOWN:
+            s_Device = PLATFORM_DEVICE_GAMEPAD;
+            break;
+        case SDL_EVENT_GAMEPAD_AXIS_MOTION:
+            if (SDL_abs(event.gaxis.value) > STICK_MOVED)
+                s_Device = PLATFORM_DEVICE_GAMEPAD;
+            break;
         case SDL_EVENT_MOUSE_BUTTON_DOWN:
+            s_Device = PLATFORM_DEVICE_KEYBOARD;
             Tap(GetMouseButton(event.button.button));
             break;
         case SDL_EVENT_GAMEPAD_ADDED:
@@ -375,12 +491,12 @@ static uint8_t ToStick(int value)
 void Platform_ReadPad(PlatformPad *pad)
 {
     const bool *keys = SDL_GetKeyboardState(0);
-    int x = (keys[SDL_SCANCODE_D] - keys[SDL_SCANCODE_A]) * 32767;
-    int y = (keys[SDL_SCANCODE_S] - keys[SDL_SCANCODE_W]) * 32767;
+    int x = s_Typing ? 0 : (keys[SDL_SCANCODE_D] - keys[SDL_SCANCODE_A]) * 32767;
+    int y = s_Typing ? 0 : (keys[SDL_SCANCODE_S] - keys[SDL_SCANCODE_W]) * 32767;
     unsigned int i;
     pad->buttons = 0;
     for (i = 0; i < SDL_arraysize(s_Keys); i++) {
-        if (keys[s_Keys[i].key])
+        if (keys[s_Keys[i].key] && IsButton(s_Keys[i].key))
             pad->buttons |= s_Keys[i].button;
     }
     if (SDL_GetModState() & SDL_KMOD_ALT)

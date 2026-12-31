@@ -37,6 +37,11 @@ static int s_RepeatStep;
 static int s_RepeatEnd;
 static uint32_t s_RepeatButton;
 
+// --type FRAME:TEXT types the text, one character per read, with \b and \n for the keys that erase and confirm.
+static int s_TypeFrom;
+static const char *s_Type = "";
+static int s_IsTyping;
+
 int main(int argc, char **argv)
 {
     return Port_Main(argc, argv);
@@ -58,7 +63,10 @@ int Platform_Init(int argc, char **argv)
             s_PictureStep = atoi(argv[i + 1]);
         else if (!strcmp(argv[i], "--stick"))
             sscanf(argv[i + 1], "%d:%d:%d", &s_StickFrom, &s_StickX, &s_StickY);
-        else if (!strcmp(argv[i], "--pictures-from"))
+        else if (!strcmp(argv[i], "--type")) {
+            s_TypeFrom = atoi(argv[i + 1]);
+            s_Type = strchr(argv[i + 1], ':') ? strchr(argv[i + 1], ':') + 1 : "";
+        } else if (!strcmp(argv[i], "--pictures-from"))
             s_PicturesFrom = atoi(argv[i + 1]);
         else if (!strcmp(argv[i], "--draw-from"))
             s_DrawFrom = atoi(argv[i + 1]);
@@ -227,6 +235,37 @@ void Platform_ReadPad(PlatformPad *pad)
     }
     pad->stickX = s_StickFrom && s_Frame >= s_StickFrom ? s_StickX : 128;
     pad->stickY = s_StickFrom && s_Frame >= s_StickFrom ? s_StickY : 128;
+}
+
+PlatformDevice Platform_GetDevice(void)
+{
+    return s_TypeFrom ? PLATFORM_DEVICE_KEYBOARD : PLATFORM_DEVICE_GAMEPAD;
+}
+
+void Platform_SetTyping(PlatformTyping typing, int x, int y)
+{
+    (void)x;
+    (void)y;
+    s_IsTyping = typing != PLATFORM_TYPING_OFF;
+}
+
+int Platform_ReadText(char text[PLATFORM_TEXT_SIZE])
+{
+    int length = 1;
+    if (!s_IsTyping || s_Frame < s_TypeFrom || !*s_Type)
+        return 0;
+    if (s_Type[0] == '\\' && s_Type[1]) {
+        text[0] = s_Type[1] == 'b' ? '\b' : '\n';
+        text[1] = 0;
+        s_Type += 2;
+        return 1;
+    }
+    while ((s_Type[length] & 0xC0) == 0x80 && length < PLATFORM_TEXT_SIZE - 1)
+        length++;
+    memcpy(text, s_Type, length);
+    text[length] = 0;
+    s_Type += length;
+    return 1;
 }
 
 void Platform_WriteAudio(const int16_t *samples, int frames)

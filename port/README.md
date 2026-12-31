@@ -88,8 +88,11 @@ save folder from the PSP (`NPJH50247DATA00`) into `save/`.
 | Space or left mouse button | Circle: confirm |
 | Escape or right mouse button | Cross: back |
 | Q, E | L, R |
-| Enter, Backspace | Start, Select |
+| Enter, Backspace or Tab | Start, Select |
 | F11 or Alt+Enter, F12 | full screen, save a picture |
+
+Names are typed. The game's table of characters only appears for a gamepad. In Japanese the port turns on the Japanese input method of Windows, if
+it is installed, and gives back the keyboard in use before. Only characters the game itself offers can be part of a name.
 
 The graphics card draws the game, at about the resolution of the screen. Until there are settings, start options change that:
 `--renderer automatic`, `vulkan`, `direct3d12`, `opengl` (2.1, for old cards) or `software` (the slow and exact one, also used when there is no suitable card), and

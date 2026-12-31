@@ -9,7 +9,13 @@ typedef enum Language {
     LANGUAGE_COUNT
 } Language;
 
+#ifdef __cplusplus
+extern "C" {
+#endif
 Language Language_Get(void);
 void Language_Set(Language language);
+#ifdef __cplusplus
+}
+#endif
 
 #endif

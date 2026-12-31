@@ -42,6 +42,26 @@ typedef struct PlatformPad {
 } PlatformPad;
 void Platform_ReadPad(PlatformPad *pad);
 
+// What the player used last.
+typedef enum PlatformDevice {
+    PLATFORM_DEVICE_KEYBOARD,
+    PLATFORM_DEVICE_GAMEPAD
+} PlatformDevice;
+PlatformDevice Platform_GetDevice(void);
+
+// Typing with the input methods of the system. While it is on, keys that write something are not buttons of the game.
+// For Japanese it starts with a Japanese input method if the system has one. What that shows appears at the given place,
+// in points of the PSP's screen.
+typedef enum PlatformTyping {
+    PLATFORM_TYPING_OFF,
+    PLATFORM_TYPING_LATIN,
+    PLATFORM_TYPING_JAPANESE
+} PlatformTyping;
+void Platform_SetTyping(PlatformTyping typing, int x, int y);
+// Gets the next character in UTF-8, "\b" to erase one and "\n" for the Enter key. Returns 0 when there is none.
+#define PLATFORM_TEXT_SIZE 5
+int Platform_ReadText(char text[PLATFORM_TEXT_SIZE]);
+
 // Sound: signed 16-bit stereo at 44100 Hz. Must not wait; it is called with what the last frame needs.
 void Platform_WriteAudio(const int16_t *samples, int frames);
 

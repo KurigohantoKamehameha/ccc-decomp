@@ -41,6 +41,9 @@
 #include "game/tex_bank_funcs.h"
 #include "game/vec.h"
 #include "game/vec_copy.h"
+#ifdef CCC_PORT
+#include "name_typing.h"
+#endif
 
 extern "C" {
 extern char *g_NameEntryBlankNick;
@@ -88,6 +91,9 @@ void NameEntry_Close(void)
     if (g_NameEntry) {
         g_NameEntry->done = 1;
         g_NameEntry = 0;
+#ifdef CCC_PORT
+        NameTyping_Close();
+#endif
     }
     g_GameState.flags &= ~GAME_SCREEN_OPEN;
 }
@@ -105,6 +111,12 @@ extern const ScreenStateFunc NameEntry_UpdateNick_method;
 
 void NameEntry_Update(NameEntry *entry)
 {
+#ifdef CCC_PORT
+    NameTypingField field = NameEntry_IsState(&entry->state, NameEntry_UpdateName_method)   ? NAME_TYPING_NAME
+                            : NameEntry_IsState(&entry->state, NameEntry_UpdateNick_method) ? NAME_TYPING_NICK
+                                                                                            : NAME_TYPING_NONE;
+    NameTyping_Update(entry, field, entry->state.phase == 2);
+#endif
     NameEntry_CallState(&entry->state, entry);
     NameEntry_UpdateListScroll(entry);
     NameEntry_UpdateTextColors(entry);
@@ -143,7 +155,10 @@ void NameEntry_Draw(NameEntry *entry)
     if (NameEntry_IsState(&entry->state, NameEntry_UpdateName_method) ||
         NameEntry_IsState(&entry->state, NameEntry_UpdateNick_method) ||
         NameEntry_IsState(&entry->state, NameEntry_UpdateMessage_method))
-        NameEntry_DrawTable(entry, entry->tableOpen, &entry->cursorOffset);
+#ifdef CCC_PORT
+        if (!NameTyping_HidesTable())
+#endif
+            NameEntry_DrawTable(entry, entry->tableOpen, &entry->cursorOffset);
     LayoutColor unused;
     unused.word = 0;
     LayoutColor base = Layout_GetPartColorNamed(&entry->layout, s_tab_add);
@@ -172,6 +187,9 @@ void NameEntry_Draw(NameEntry *entry)
     const char *part = NameEntry_GetTabPart(entry, entry->prevTab);
     if (part)
         Tint(entry, part);
+#ifdef CCC_PORT
+    NameTyping_Draw(entry);
+#endif
     Layout_Draw(&entry->layout);
     PopupDialog_Draw(&entry->dialog);
     int barColor = Layout_GetPartColorNamed(&entry->layout, s_tab_font00).word;
