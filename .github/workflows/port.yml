@@ -118,8 +118,10 @@ jobs:
       - name: Get the libraries
         if: steps.libraries.outputs.cache-hit != 'true'
         run: |
-          sudo apt-get install -y libwayland-bin lib{x11,xext,xrandr,xcursor,xfixes,xi,xss,xkbcommon,wayland,egl,asound2,pulse,pipewire-0.3,dbus-1,udev}-dev:i386
+          sudo apt-get install -y libwayland-bin libpulse0:i386 lib{x11,xext,xrandr,xcursor,xfixes,xi,xss,xkbcommon,wayland,egl,asound2,pipewire-0.3,dbus-1,udev}-dev:i386
           mkdir -p ~/libraries ~/sources && cd ~/sources
+          # Its headers are enough. The package wants a 32-bit GLib with its tools, which cannot be installed.
+          apt-get download libpulse-dev:i386 && sudo dpkg -x libpulse-dev_*.deb /
           curl -fsSL -o sdl.tar.gz https://github.com/libsdl-org/SDL/releases/download/release-$SDL/SDL3-$SDL.tar.gz
           echo "$SDL_SHA256  sdl.tar.gz" | sha256sum -c
           tar xzf sdl.tar.gz
