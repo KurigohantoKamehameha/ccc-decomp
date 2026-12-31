@@ -4,6 +4,7 @@
 #include "../install/archive.h"
 #include "../platform/platform.h"
 #include "../psp/game_pack.h"
+#include "../setup/setup.h"
 #include "game_texture.h"
 #include "zip.h"
 
@@ -280,7 +281,8 @@ static int FinishPart(Job *job, int isWanted)
 
 const char *Unpack_Run(UnpackKind kind)
 {
-    char text[64];
+    static const char *const texts[UNPACK_COUNT] = {"Unpacking the pictures for modding", "Unpacking the music for modding",
+        "Unpacking the voices for modding", "Unpacking the files for modding"};
     const char *problem = 0;
     PlatformFile *file = Platform_Open(PLATFORM_FOLDER_DATA, ARCHIVE_PATH, 0);
     Job job = {0};
@@ -291,7 +293,6 @@ const char *Unpack_Run(UnpackKind kind)
             Platform_Close(file);
         return s_Unreadable;
     }
-    snprintf(text, sizeof(text), "Unpacking for modding: %s", s_Names[kind]);
     for (i = 0; i < archive.count; i++)
         wanted += IsWanted(kind, archive.files[i].name);
     job.kind = kind;
@@ -314,7 +315,7 @@ const char *Unpack_Run(UnpackKind kind)
         else if (!isFine)
             problem = s_Full;
         free(data);
-        if (!problem && !Platform_ShowProgress(text, (int)((int64_t)++done * 100 / wanted)))
+        if (!problem && !Setup_ShowProgress(texts[kind], (int)((int64_t)++done * 100 / wanted)))
             problem = "Unpacking was cancelled.";
     }
     if (!FinishPart(&job, !problem) && !problem)

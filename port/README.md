@@ -14,7 +14,8 @@ start to finish yet. What comes next is in [ROADMAP.md](ROADMAP.md).
 src/                 the game, gu, CRI and sound libraries, shared with the PSP build
 port/compat/         what other compilers lack: vector unit, C++ runtime differences, a few C functions
 port/psp/            the PSP's system calls (kernel, display lists, audio, files, ...), the same for every platform
-port/install/        copies the game's data from a disc image
+port/install/        copies the game's data from a disc image and applies the English patch
+port/setup/          the window of the installation, with its own letters and texts in both languages
 port/codec/          decoders for music, voices and movies, through a small FFmpeg or none at all
 port/dialog/         the system's own windows: list of saves and messages, and the save files
 port/language.h      which language is on; it can change while the game runs
@@ -81,16 +82,24 @@ The option to redraw movies uses two networks of [Anime4K](https://github.com/bl
 
 ## Installing the game's data
 
-At its first start the program asks for your own disc image (`.iso`) and copies the three files the game reads, about 1 GB, into `data/` next
-to itself. The image is not needed after that. It also needs the decrypted executable once, because the game's tables and texts are in it: from
-the image if it is decrypted there, otherwise as a file of its own, which PPSSPP can write (Developer tools: Dump decrypted EBOOT.BIN on game
-boot). The program does not decrypt anything itself. Dropping an image or that file on the program or `ccc --install FILE` installs it again. The
-environment variables `CCC_DATA_FOLDER` and `CCC_SAVE_FOLDER` choose other folders.
+At its first start the program shows its own window for this, which looks the same on every system and works with mouse, keyboard and gamepad
+(`setup/`). It asks for the language and for your own disc image (`.iso`), by a button or by dropping the file on it, and copies the three files
+the game reads, about 1 GB, into `data/` next to itself. The image is not needed after that. Then there is one question left:
 
-The game can be played in Japanese and in English. The English texts come from your own disc image with the English patch (version 1.0, by its
-team, not part of this project). Drop it on the program as well, in any order: what differs from the Japanese disc, about 160 MB, is then kept in
-`data/english/`. The PC Settings change the language (System); the game starts again and goes on in the same place. Saves work in both. The English
-image also works alone. As on the English PSP, × means yes and ○ means no then on the controller.
+- **The Japanese game** also needs its decrypted executable once, because the game's tables and texts are in it: from the image if it is
+  decrypted there, otherwise as a file of its own, which PPSSPP can write (Developer tools: Dump decrypted EBOOT.BIN on game boot). The program
+  does not decrypt anything itself.
+- **The English patch** (version 1.0, by its team, not part of this project) can be applied right there: choose the ZIP file as its team hands it
+  out, and its three options: Praetor or Maestro, Meltlilith or Meltryllis, and the small letters made for a real PSP. This needs no executable.
+  It keeps what differs from the Japanese disc, about 130 MB, in `data/english/`. Dropping the ZIP file on the program later adds it, or changes
+  its options.
+- A disc image that has the patch already works as it is, alone or beside the Japanese game.
+
+With both languages, the PC Settings change between them (System); the game starts again and goes on in the same place. Saves work in both. As
+on the English PSP, × means yes and ○ means no then on the controller.
+
+`ccc --install FILE` installs a file without questions, and `--english patch.zip --english-options maestro,meltryllis,small-ruby` the patch. The
+environment variables `CCC_DATA_FOLDER` and `CCC_SAVE_FOLDER` choose other folders. To remove the game, delete its folder; the saves are in it.
 
 All of it stays next to the program, so its folder can be moved as a whole. Only where the program may not write, such as in `Program Files` or in a
 Linux package, does it use the player's own folder: `%APPDATA%\fate-extra-ccc` or `~/.local/share/fate-extra-ccc`.
@@ -145,7 +154,7 @@ The graphics card draws the game, at about the resolution of the screen. Until t
 `--renderer automatic`, `vulkan`, `direct3d12`, `opengl` (2.1, for old cards) or `software` (the slow and exact one, also used when there is no suitable card), and
 `--scale N` for N times the points of the PSP's screen. `--low-power` takes the power-saving chip of computers with two.
 
-Texture packs made for PPSSPP work when their pictures are KTX2 or PNG files. The pack stays as it was downloaded: choose the ZIP file after
+Texture packs made for PPSSPP work when their pictures are KTX2 or PNG files. The pack stays as it was downloaded: choose the ZIP file during
 the installation, drop it on the program at any time, put it as `textures.zip`, or its unpacked contents as the folder `textures`, into a folder `mods` next to the program, or name its place with `--textures PATH`. Packs are
 not part of this project, and the software renderer does not use them.
 In English the letters stay those of the English patch, only smoother; everything else comes from the pack.
@@ -161,7 +170,7 @@ the names the game uses, such as `mods/My music/sound/bgm/M01.wav`. A folder nam
 Music and voices can be 16-bit WAV files: `M01.wav` stands for `M01.at3`. Music repeats from its start, or between the loop points of a `smpl`
 part that lies before the sound in the file.
 
-To make a mod, choose "Advanced..." at the end of the installation, or start the program with `--unpack pictures`, `music`, `voices` or `files`.
+To make a mod, choose "Advanced..." during the installation, or start the program with `--unpack pictures`, `music`, `voices` or `files`.
 It writes ZIP files into the folder `modding`: pictures as PNG, music and voices as WAV (with their loop points), and all other files as they
 are. Change what you like and put only the changed files, with their folders, into a mod. A picture has to keep its size. Most textures have a
 table of 16 or 256 colours; if a changed picture has more, the closest ones are taken. Pictures inside models and effects are not among them yet;
@@ -177,6 +186,15 @@ A gamepad works too. The test build has no window and its own clock, so a run is
 build/port/linux-x86-test/ccc --install game.iso --frames 3000 --pictures 100    # saves every 100th picture as picture-NNNNN.ppm
 build/port/linux-x86-test/ccc --press 1500:8,1700:2000        # Start at frame 1500, Circle at frame 1700
 ```
+
+The window of the installation can be tested the same way. Every different picture of it becomes `window-NNNNN.ppm`:
+
+```
+build/port/linux-x86-test/ccc --window 960x544 --drop 60:game.iso,120:patch.zip --press 30:2000,80:40,90:2000 --frames 200
+```
+
+Its texts are in `setup/texts.c`. After a change, `tools/check_installer_texts.py` looks for missing ones and `tools/make_installer_letters.py`
+takes the letters out of the two fonts, M PLUS 1p and Orbitron.
 
 `GAME.DNS` on the image must not be encrypted. The original Japanese disc has it encrypted; the English patch does not.
 

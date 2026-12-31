@@ -2,6 +2,7 @@
 
 #include "../platform/platform.h"
 #include "../psp/game_data.h"
+#include "../setup/setup.h"
 
 #include <ctype.h>
 #include <stdio.h>
@@ -170,7 +171,7 @@ const char *Translation_Install(ArchiveReader readJapanese, void *japanese, Arch
         done += translated.files[i].size;
         if (!problem && percent != (int)(done * 100 / total)) {
             percent = (int)(done * 100 / total);
-            if (!Platform_ShowProgress("Installing the English version", percent))
+            if (!Setup_ShowProgress("Installing the English version", percent))
                 problem = "The installation was cancelled.";
         }
     }

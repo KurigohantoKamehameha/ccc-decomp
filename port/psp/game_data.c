@@ -23,8 +23,9 @@
 // The Japanese disc. What follows after this length is only left over from the encryption.
 #define GAME_DATA_LENGTH 2858833
 #define GOOD_MARK 0x52B7BCA756DCC651ull
-// Version 1.0 of the English patch
-#define ENGLISH_MARK 0x80E9D53C959FBDA6ull
+
+// Version 1.0 of the English patch. Its program asks how a name is written and which small letters to use, and both change the executable.
+static const uint64_t s_EnglishMarks[] = {0x95FFD7D14A68C768ull, 0x80E9D53C959FBDA6ull, 0xF31929AF33C6D678ull, 0xC0CCC5C09BB6F512ull};
 
 extern const PointedFunction g_PointedFunctions[];
 extern const int g_PointedFunctionCount;
@@ -45,6 +46,7 @@ static uint32_t Read32(const uint8_t *p)
 GameDataKind GameData_Check(const uint8_t *file, int size)
 {
     uint64_t mark;
+    size_t i;
     if (size < 64)
         return GAME_DATA_UNKNOWN;
     if (!memcmp(file, "~PSP", 4))
@@ -54,7 +56,11 @@ GameDataKind GameData_Check(const uint8_t *file, int size)
     if (size < GAME_DATA_LENGTH)
         return GAME_DATA_OTHER;
     mark = Hash_Make64(file, GAME_DATA_LENGTH, 0);
-    return mark == GOOD_MARK ? GAME_DATA_GOOD : mark == ENGLISH_MARK ? GAME_DATA_ENGLISH : GAME_DATA_OTHER;
+    for (i = 0; i < sizeof(s_EnglishMarks) / sizeof(s_EnglishMarks[0]); i++) {
+        if (mark == s_EnglishMarks[i])
+            return GAME_DATA_ENGLISH;
+    }
+    return mark == GOOD_MARK ? GAME_DATA_GOOD : GAME_DATA_OTHER;
 }
 
 uint8_t *GameData_GetPlace(uint32_t address)

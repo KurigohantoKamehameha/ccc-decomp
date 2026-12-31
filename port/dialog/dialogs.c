@@ -4,6 +4,7 @@
 #include "game/utility_status.h"
 
 #include "../language.h"
+#include "../platform/buttons.h"
 #include "../psp/kernel.h"
 #include "overlay.h"
 #include "save_file.h"
@@ -37,16 +38,6 @@
 #define COLOR_BOX 0xF8301C10
 #define COLOR_TEXT 0xFFFFFFFF
 #define COLOR_FAINT 0xFFC0B0A8
-
-enum {
-    PAD_UP = 0x10,
-    PAD_RIGHT = 0x20,
-    PAD_DOWN = 0x40,
-    PAD_LEFT = 0x80,
-    PAD_CIRCLE = 0x2000,
-    PAD_CROSS = 0x4000,
-    PAD_DIRECTIONS = 0xF0
-};
 
 enum {
     RESULT_DONE = 0,

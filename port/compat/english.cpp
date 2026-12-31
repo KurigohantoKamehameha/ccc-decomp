@@ -24,6 +24,8 @@
 #define PATCH_SIZE 0x27360u
 #define PATCH_TEXTS 0x08FE86C4u
 
+#define RUBY_NAME 0x089BE14Cu
+
 #define MARK "!rmap>"
 #define MARK_LENGTH 6
 #define DIGITS 8
@@ -42,6 +44,12 @@ static unsigned char *ReadPatch()
     }
     Platform_Close(file);
     return patch;
+}
+
+bool English_HasSmallRuby(void)
+{
+    // The patch puts another name here for its larger letters.
+    return !strcmp((const char *)GameData_GetPlace(RUBY_NAME), "ruby.txb");
 }
 
 const char *English_GetText(unsigned int address)

@@ -68,8 +68,8 @@ Still to do:
 4. [ ] PC Settings
 5. [ ] Better 2D pictures, font and movies
 6. [x] English, and changing the language in the game
-7. [ ] A traditional installer for Windows, which asks for the disc image, a texture pack and, under "Advanced", the files for modding (the
-   program itself asks for all of these at its first start already); [x] game data out of the executable
+7. [x] An installer: the program shows its own window at the first start, the same on every system, for the language, the disc image, the English
+   patch with its options, a texture pack, a shortcut and, under "Advanced", the files for modding. [x] Game data out of the executable
 8. [ ] 64-bit, then macOS
 9. [ ] Last polish: achievements. [x] On a Steam Deck the first start chooses the full screen and its aspect ratio (not tested on one yet)
 

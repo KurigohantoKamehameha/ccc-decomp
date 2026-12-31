@@ -88,17 +88,20 @@ static int s_IsPictureNew;
 static int s_PictureCount;
 static int s_PictureStep;
 static int s_FramesLeft = -1;
+static char s_Dropped[1024];
 
 int main(int argc, char **argv)
 {
     return Port_Main(argc, argv);
 }
 
-// Shows finished pictures from memory, for the software renderer and while installing.
+// Shows finished pictures from memory, for the software renderer.
 static void OpenSimpleRenderer(void)
 {
     if (s_Renderer)
         return;
+    // A window has either this or the surface the installation draws on.
+    SDL_DestroyWindowSurface(s_Window);
     s_Renderer = SDL_CreateRenderer(s_Window, 0);
     SDL_SetRenderLogicalPresentation(s_Renderer, PICTURE_WIDTH, PICTURE_HEIGHT, SDL_LOGICAL_PRESENTATION_LETTERBOX);
     s_Texture =
@@ -114,6 +117,7 @@ const GraphicsDevice *Platform_GetGraphics(GraphicsOptions *options)
     if (s_Renderer)
         SDL_DestroyRenderer(s_Renderer);
     s_Renderer = 0;
+    SDL_DestroyWindowSurface(s_Window);
     s_Graphics = GraphicsSdl_Open(&s_Window, options);
     if (!s_Graphics)
         OpenSimpleRenderer();
@@ -139,7 +143,8 @@ static void StartAgain(void)
     int count = 0;
     int i;
     for (i = 0; i < s_ArgumentCount && count < MOST_ARGUMENTS; i++) {
-        if (!strcmp(s_Arguments[i], "--language") || !strcmp(s_Arguments[i], "--install"))
+        if (!strcmp(s_Arguments[i], "--language") || !strcmp(s_Arguments[i], "--install") || !strcmp(s_Arguments[i], "--english") ||
+            !strcmp(s_Arguments[i], "--english-options"))
             i++;
         // A disc image that was dropped on the program is already installed.
         else if (i != 1 || s_ArgumentCount != 2)
@@ -253,22 +258,6 @@ static void SDLCALL TakeFile(void *data, const char *const *files, int filter)
     SDL_SetAtomicInt(&choice->done, 1);
 }
 
-void Platform_Tell(const char *text)
-{
-    if (s_FramesLeft < 0)
-        SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_INFORMATION, "Fate/Extra CCC", BreakLines(text), s_Window);
-}
-
-int Platform_Ask(const char *text, const char *first, const char *second, const char *third)
-{
-    const SDL_MessageBoxButtonData buttons[] = {{SDL_MESSAGEBOX_BUTTON_RETURNKEY_DEFAULT, 0, first}, {0, 1, second}, {0, 2, third}};
-    const SDL_MessageBoxData box = {SDL_MESSAGEBOX_INFORMATION, s_Window, "Fate/Extra CCC", BreakLines(text), third ? 3 : 2, buttons, 0};
-    int button = -1;
-    if (s_FramesLeft >= 0 || !SDL_ShowMessageBox(&box, &button))
-        return -1;
-    return button;
-}
-
 int Platform_IsHandheld(void)
 {
     // Steam says so to every game.
@@ -284,25 +273,14 @@ int Platform_GetMonitorSize(int *width, int *height)
     return mode != 0;
 }
 
-int Platform_AskForFile(const char *text, PlatformFileKind kind, char *path, int size)
+int Platform_AskForFile(const char *label, PlatformFileKind kind, char *path, int size)
 {
-    static const SDL_DialogFileFilter all[][2] = {{{"Disc image (*.iso)", "iso"}, {"All files", "*"}},
-        {{"Executable (*.BIN, *.elf, *.prx)", "bin;elf;prx"}, {"All files", "*"}}, {{"Texture pack (*.zip)", "zip"}, {"All files", "*"}}};
-    const SDL_DialogFileFilter *filters = all[kind];
-    static const SDL_MessageBoxButtonData buttons[] = {{SDL_MESSAGEBOX_BUTTON_ESCAPEKEY_DEFAULT, 0, "Quit"},
-        {SDL_MESSAGEBOX_BUTTON_RETURNKEY_DEFAULT, 1, "Choose file..."}};
-    SDL_MessageBoxData box = {SDL_MESSAGEBOX_INFORMATION, 0, "Fate/Extra CCC", 0, 2, buttons, 0};
+    static const char *const endings[] = {"iso", "bin;elf;prx", "zip", "zip"};
+    const SDL_DialogFileFilter filters[] = {{label, endings[kind]}, {"*", "*"}};
     FileChoice choice = {{0}, path, size};
-    int button = 0;
     *path = 0;
     // Nobody is there to answer in an automatic run.
-    if (s_FramesLeft >= 0) {
-        Platform_Log(text ? text : "a file is asked for");
-        return 0;
-    }
-    box.window = s_Window;
-    box.message = text ? BreakLines(text) : 0;
-    if (text && (!SDL_ShowMessageBox(&box, &button) || button != 1))
+    if (s_FramesLeft >= 0)
         return 0;
     SDL_ShowOpenFileDialog(TakeFile, &choice, s_Window, filters, 2, 0, 0);
     while (!SDL_GetAtomicInt(&choice.done)) {
@@ -313,26 +291,24 @@ int Platform_AskForFile(const char *text, PlatformFileKind kind, char *path, int
     return *path != 0;
 }
 
-int Platform_ShowProgress(const char *text, int percent)
+int Platform_TakeDropped(char *path, int size)
 {
-    const SDL_FRect frame = {90, 140, 300, 14};
-    const SDL_FRect bar = {92, 142, 296 * percent / 100.0f, 10};
-    SDL_Event event;
-    OpenSimpleRenderer();
-    while (SDL_PollEvent(&event)) {
-        if (event.type == SDL_EVENT_QUIT)
-            return 0;
-    }
-    SDL_SetRenderDrawColor(s_Renderer, 0, 0, 0, 255);
-    SDL_RenderClear(s_Renderer);
-    SDL_SetRenderDrawColor(s_Renderer, 90, 220, 200, 255);
-    SDL_RenderDebugText(s_Renderer, 90, 120, text);
-    SDL_RenderDebugTextFormat(s_Renderer, 362, 120, "%d%%", percent);
-    SDL_RenderRect(s_Renderer, &frame);
-    SDL_RenderFillRect(s_Renderer, &bar);
-    SDL_SetRenderDrawColor(s_Renderer, 0, 0, 0, 255);
-    SDL_RenderPresent(s_Renderer);
+    if (!s_Dropped[0])
+        return 0;
+    SDL_strlcpy(path, s_Dropped, size);
+    s_Dropped[0] = 0;
     return 1;
+}
+
+void Platform_ShowWindow(const uint32_t *pixels, int width, int height)
+{
+    SDL_Surface *window = SDL_GetWindowSurface(s_Window);
+    SDL_Surface *picture = SDL_CreateSurfaceFrom(width, height, SDL_PIXELFORMAT_XBGR8888, (void *)pixels, width * 4);
+    if (window && picture) {
+        SDL_BlitSurface(picture, 0, window, 0);
+        SDL_UpdateWindowSurface(s_Window);
+    }
+    SDL_DestroySurface(picture);
 }
 
 static void TakeSmallPicture(void)
@@ -604,6 +580,9 @@ int Platform_PumpEvents(void)
         switch (event.type) {
         case SDL_EVENT_QUIT:
             return 0;
+        case SDL_EVENT_DROP_FILE:
+            SDL_strlcpy(s_Dropped, event.drop.data, sizeof(s_Dropped));
+            break;
         case SDL_EVENT_KEY_DOWN:
             HandleKey(&event.key);
             break;

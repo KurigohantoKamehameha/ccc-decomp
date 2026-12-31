@@ -1,3 +1,4 @@
+#include "install/english_patch.h"
 #include "install/install.h"
 #include "language.h"
 #include "modding/unpack.h"
@@ -8,8 +9,8 @@
 #include "psp/mods.h"
 #include "psp/pack.h"
 #include "settings.h"
+#include "setup/setup.h"
 
-#include <stdio.h>
 #include <string.h>
 
 int Game_Main(int argc, void *argv);
@@ -17,89 +18,6 @@ int Game_Main(int argc, void *argv);
 // The values the game's own start-up code uses.
 #define MAIN_PRIORITY 0x20
 #define MAIN_STACK 0x40000
-
-static void Unpack(int kind)
-{
-    const char *problem = Unpack_Run((UnpackKind)kind);
-    if (problem) {
-        Platform_Log(problem);
-        Platform_Tell(problem);
-    }
-}
-
-static void AskForModding(void)
-{
-    const int answer = Platform_Ask("Files for making mods: the program can write the game's pictures (PNG), music and voices (WAV) as ZIP files into "
-                                    "the folder \"modding\". They are not needed for playing. Pictures and music take 1.3 GB, voices 7 GB.",
-        "Back", "Pictures and music", "Voices");
-    if (answer == 1) {
-        Unpack(UNPACK_PICTURES);
-        Unpack(UNPACK_MUSIC);
-    } else if (answer == 2) {
-        Unpack(UNPACK_VOICES);
-    }
-}
-
-static void AskForPack(void)
-{
-    char chosen[1024];
-    const char *problem;
-    if (!Platform_AskForFile(0, PLATFORM_FILE_PACK, chosen, sizeof(chosen)))
-        return;
-    problem = Install_Run(chosen);
-    if (problem)
-        Platform_Tell(problem);
-}
-
-// Only after the first installation. Later a pack can be dropped on the program.
-static void AskForExtras(void)
-{
-    int answer;
-    do {
-        answer = Platform_Ask("The game is installed. Do you have an HD texture pack for it, made for PPSSPP (.zip)? It is optional, and you can "
-                              "also add one later by dropping it on the program.",
-            "Play", "Choose file...", "Advanced...");
-        if (answer == 2)
-            AskForModding();
-    } while (answer == 2);
-    if (answer == 1)
-        AskForPack();
-}
-
-// Asks until the data is there. A file given at the start is always installed, so that a disc image can be replaced by another.
-static int Install(const char *path)
-{
-    char chosen[1024];
-    char text[768];
-    const char *problem = 0;
-    const int isFirst = Install_GetState() != INSTALL_COMPLETE;
-    InstallState state;
-    while ((state = Install_GetState()) != INSTALL_COMPLETE || path) {
-        if (!path) {
-            snprintf(text, sizeof(text), "%s%s%s", problem ? problem : "", problem ? "\n\n" : "", state == INSTALL_NEEDS_IMAGE ?
-                "The game's data is not installed yet. Please choose your own disc image (.iso) of Fate/Extra CCC, Japanese or with the "
-                "English patch (version 1.0). About 1 GB is "
-                "copied into the data folder next to the program. After that the image is not needed any more." :
-                "One file is still missing: the decrypted executable of the game. On your disc image it is encrypted. Please choose "
-                "your own decrypted EBOOT.BIN of the Japanese disc. PPSSPP can write it (Settings, Tools, Developer tools: Dump decrypted "
-                "EBOOT.BIN on game boot). It is only needed once.");
-            if (!Platform_AskForFile(
-                    text, state == INSTALL_NEEDS_IMAGE ? PLATFORM_FILE_IMAGE : PLATFORM_FILE_EXECUTABLE, chosen, sizeof(chosen)))
-                return 0;
-            path = chosen;
-        }
-        problem = Install_Run(path);
-        if (problem)
-            Platform_Log(problem);
-        // Otherwise the next question tells it.
-        if (problem && Install_GetState() == INSTALL_COMPLETE)
-            Platform_Tell(problem);
-        path = 0;
-    }
-    if (isFirst)
-        AskForExtras();
-    return 1;
-}
 
 // The original shape is the best one, but whoever has another monitor should know that there is a choice.
 static void AskForShape(void)
@@ -117,10 +35,9 @@ static void AskForShape(void)
     // Some monitors that are sold as 16:9 miss it by a few points.
     if (width * 9 > height * 16 - height / 4 && width * 9 < height * 16 + height / 4)
         return;
-    answer = Platform_Ask("お使いのモニターは１６：９ではありません。画面全体に表示しますか？\n１６：９がおすすめです。後から「PC SETTINGS」で変更できます。\n\n"
-                          "Your monitor is not 16:9, the shape this game was made for. Do you want to fill the whole screen?\n"
-                          "16:9 is recommended. You can change this later in the PC Settings.",
-        "16:9", "全画面 / Fill", 0);
+    answer = Setup_Ask("Your monitor", "Your monitor is not 16:9, the shape this game was made for. Do you want to fill the whole screen? 16:9 is "
+                                       "recommended. You can change this later in the PC SETTINGS.",
+        "16:9", "Fill the screen");
     if (answer < 0)
         return;
     if (answer)
@@ -144,12 +61,26 @@ static int LoadGame(void)
     return 1;
 }
 
+static void Report(const char *problem)
+{
+    if (problem)
+        Platform_Log(problem);
+}
+
+static int ReadPatchOptions(const char *text)
+{
+    return (strstr(text, "maestro") ? PATCH_MAESTRO : 0) | (strstr(text, "meltryllis") ? PATCH_MELTRYLLIS : 0) |
+           (strstr(text, "small-ruby") ? PATCH_SMALL_RUBY : 0);
+}
+
 int Port_Main(int argc, char **argv)
 {
     const GraphicsDevice *graphics;
     GraphicsOptions options = {1, 0};
     const char *image = 0;
     const char *pack = 0;
+    const char *patch = 0;
+    int patchOptions = 0;
     int unpacked = -1;
     int i;
     // First of all, before graphics drivers settle in the places the game needs.
@@ -160,6 +91,10 @@ int Port_Main(int argc, char **argv)
     for (i = 1; i + 1 < argc; i++) {
         if (!strcmp(argv[i], "--install"))
             image = argv[i + 1];
+        else if (!strcmp(argv[i], "--english"))
+            patch = argv[i + 1];
+        else if (!strcmp(argv[i], "--english-options"))
+            patchOptions = ReadPatchOptions(argv[i + 1]);
         else if (!strcmp(argv[i], "--textures"))
             pack = argv[i + 1];
         else if (!strcmp(argv[i], "--unpack"))
@@ -167,15 +102,17 @@ int Port_Main(int argc, char **argv)
         else if (!strcmp(argv[i], "--language"))
             Settings_Override(SETTING_LANGUAGE, !strcmp(argv[i + 1], "english"));
     }
-    // A disc image dropped on the program arrives as its only argument.
-    if (argc == 2)
-        image = argv[1];
-    if (!Install(image)) {
+    if (image)
+        Report(Install_Run(image));
+    if (patch)
+        Report(Install_AddPatch(patch, patchOptions));
+    // A file dropped on the program arrives as its only argument.
+    if (!Setup_Run(argc == 2 ? argv[1] : 0)) {
         Platform_Shutdown();
         return 1;
     }
     if (unpacked >= 0) {
-        Unpack(unpacked);
+        Report(Unpack_Run((UnpackKind)unpacked));
         Platform_Shutdown();
         return 0;
     }

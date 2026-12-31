@@ -51,16 +51,18 @@ int Platform_GetChoice(int setting, int index, int *value, char *name, int size)
 void Platform_ShowFolder(PlatformFolder folder);
 // Whether this is a machine to hold, with a small screen, buttons and no mouse to answer a window with.
 int Platform_IsHandheld(void);
-// Before the game runs: a question with two answers, or three when the last one is not 0. Returns their number from 0 on, or -1 when nobody is there to answer.
-int Platform_Ask(const char *text, const char *first, const char *second, const char *third);
 // The size of the monitor the game is on, or 0 when it is not known
 int Platform_GetMonitorSize(int *width, int *height);
-// Before the game runs, for installing its data. AskForFile shows the text, if there is one, lets the player choose a file and returns
-// 0 when they do not want to. ShowProgress returns 0 when they cancel.
-typedef enum PlatformFileKind { PLATFORM_FILE_IMAGE, PLATFORM_FILE_EXECUTABLE, PLATFORM_FILE_PACK } PlatformFileKind;
-int Platform_AskForFile(const char *text, PlatformFileKind kind, char *path, int size);
-int Platform_ShowProgress(const char *text, int percent);
-void Platform_Tell(const char *text);
+// Before the game runs, for the window of the installation. It is drawn like any picture, but as large as Platform_GetDrawableSize says.
+void Platform_ShowWindow(const uint32_t *pixels, int width, int height);
+// Lets the player choose a file in the window the system has for that. The label says what the files are. Returns 0 when they do not want to.
+typedef enum PlatformFileKind { PLATFORM_FILE_IMAGE, PLATFORM_FILE_EXECUTABLE, PLATFORM_FILE_PACK, PLATFORM_FILE_PATCH } PlatformFileKind;
+int Platform_AskForFile(const char *label, PlatformFileKind kind, char *path, int size);
+// Gets a file that was dropped on the window since the last call. Returns 0 when there is none.
+int Platform_TakeDropped(char *path, int size);
+// A shortcut to the program on the desktop, on systems that have one. Make returns 0 when it did not work.
+int Platform_HasShortcuts(void);
+int Platform_MakeShortcut(void);
 
 // Input, already mapped to PSP buttons (the bits of sceCtrlReadBufferPositive). The stick runs from 0 to 255, centre 128.
 typedef struct PlatformPad {

@@ -3,7 +3,9 @@
 #include "../platform/platform.h"
 #include "../psp/game_data.h"
 #include "../psp/pack.h"
+#include "../setup/setup.h"
 #include "disc.h"
+#include "english_patch.h"
 #include "translation.h"
 
 #include <stdio.h>
@@ -13,7 +15,10 @@
 #define CHUNK 0x100000
 #define GAME_ID "NPJH-50505"
 #define MOST_EXECUTABLE 0x1000000
+#define MOST_MOVIE 0x4000000
 #define ENCRYPTED_MARK "\0PGD"
+// The executable of the Japanese disc as it is there. The English patch is made for this one.
+#define DISC_EXECUTABLE_PATH "PSP_GAME/SYSDIR/DISC.BIN"
 
 typedef struct DataFile {
     const char *path;
@@ -29,6 +34,10 @@ static DataFile s_Files[] = {
     {"PSP_GAME/USRDIR/MOVIE/DEMO02.PMF", 0, 0},
 };
 #define FILE_COUNT ((int)(sizeof(s_Files) / sizeof(s_Files[0])))
+
+static const char s_WrongPatch[] = "This English patch cannot be used. It has to be version 1.0 for Fate/Extra CCC, from December 2023.";
+static const char s_UnknownFile[] =
+    "This file is no disc image (.iso), no decrypted executable of the game (EBOOT.BIN), no texture pack and no English patch (.zip).";
 
 static int64_t s_Done;
 static int64_t s_Total;
@@ -80,7 +89,7 @@ static const char *CopyFile(const DataFile *data)
 {
     static char chunk[CHUNK];
     const char *problem = 0;
-    char part[128];
+    char part[160];
     int64_t at = 0;
     PlatformFile *file;
     GetPartName(part, sizeof(part), data);
@@ -95,7 +104,7 @@ static const char *CopyFile(const DataFile *data)
             problem = "The data could not be written. Is the drive full? The game needs about 1 GB.";
         at += size;
         s_Done += size;
-        if (!problem && !Platform_ShowProgress("Installing the game's data", (int)(s_Done * 100 / s_Total)))
+        if (!problem && !Setup_ShowProgress("Installing the game's data", (int)(s_Done * 100 / s_Total)))
             problem = "The installation was cancelled.";
     }
     if (!Platform_Close(file) && !problem)
@@ -105,7 +114,7 @@ static const char *CopyFile(const DataFile *data)
 
 static const char *SaveExecutable(const char *path, const uint8_t *data, int size)
 {
-    char part[128];
+    char part[160];
     PlatformFile *file;
     int isGood;
     snprintf(part, sizeof(part), "%s.part", path);
@@ -120,11 +129,11 @@ static const char *SaveExecutable(const char *path, const uint8_t *data, int siz
 }
 
 // Returns the whole file, to be freed, or 0 when there is none.
-static uint8_t *LoadExecutable(PlatformFolder folder, const char *path, int *size)
+static uint8_t *LoadWhole(PlatformFolder folder, const char *path, int most, int *size)
 {
     PlatformFile *file = Platform_Open(folder, path, 0);
     const int64_t length = file ? Platform_GetSize(file) : 0;
-    uint8_t *data = length > 0 && length <= MOST_EXECUTABLE ? malloc((size_t)length) : 0;
+    uint8_t *data = length > 0 && length <= most ? malloc((size_t)length) : 0;
     *size = (int)length;
     if (data && Platform_ReadAt(file, 0, data, *size) != *size) {
         free(data);
@@ -133,6 +142,11 @@ static uint8_t *LoadExecutable(PlatformFolder folder, const char *path, int *siz
     if (file)
         Platform_Close(file);
     return data;
+}
+
+static uint8_t *LoadExecutable(PlatformFolder folder, const char *path, int *size)
+{
+    return LoadWhole(folder, path, MOST_EXECUTABLE, size);
 }
 
 static GameDataKind GetInstalledKind(void)
@@ -144,22 +158,33 @@ static GameDataKind GetInstalledKind(void)
     return kind;
 }
 
+static const char *DescribeExecutable(GameDataKind kind)
+{
+    switch (kind) {
+    case GAME_DATA_GOOD:
+        return 0;
+    case GAME_DATA_ENGLISH:
+        return "For the English version, please choose the disc image with the patch, or the ZIP file of the patch, instead.";
+    case GAME_DATA_ENCRYPTED:
+        return "This executable is still encrypted. Please choose a decrypted one.";
+    case GAME_DATA_OTHER:
+        return "This executable belongs to another version of the game. It has to be the one of the Japanese disc (NPJH-50505), unchanged.";
+    default:
+        return s_UnknownFile;
+    }
+}
+
 static const char *InstallExecutable(const char *path)
 {
-    const char *problem = "This file is no disc image (.iso), no decrypted executable of the game (EBOOT.BIN) and no texture pack (.zip).";
+    const char *problem;
     int size;
     uint8_t *data = LoadExecutable(PLATFORM_FOLDER_NONE, path, &size);
     const GameDataKind kind = data ? GameData_Check(data, size) : GAME_DATA_UNKNOWN;
-    if (kind == GAME_DATA_GOOD && GetInstalledKind() == GAME_DATA_ENGLISH)
+    problem = DescribeExecutable(kind);
+    if (!problem && GetInstalledKind() == GAME_DATA_ENGLISH)
         problem = "For the Japanese version, the Japanese disc image is needed first.";
-    else if (kind == GAME_DATA_GOOD)
+    if (!problem)
         problem = SaveExecutable(GAME_DATA_PATH, data, size);
-    else if (kind == GAME_DATA_ENGLISH)
-        problem = "For the English version, please choose the disc image with the patch instead.";
-    else if (kind == GAME_DATA_ENCRYPTED)
-        problem = "This executable is still encrypted. Please choose a decrypted one.";
-    else if (kind == GAME_DATA_OTHER)
-        problem = "This executable belongs to another version of the game. It has to be the one of the Japanese disc (NPJH-50505), unchanged.";
     free(data);
     return problem;
 }
@@ -220,7 +245,7 @@ static const char *CopyTranslatedMovies(void)
         movie.path = path;
         problem = CopyFile(&movie);
         if (!problem) {
-            char part[128];
+            char part[160];
             GetPartName(part, sizeof(part), &movie);
             if (!Platform_Rename(PLATFORM_FOLDER_DATA, part, path))
                 problem = "The data folder next to the program cannot be written to.";
@@ -265,10 +290,63 @@ static void MoveEnglish(void)
     Platform_Rename(PLATFORM_FOLDER_DATA, GAME_DATA_PATH, GAME_DATA_ENGLISH_PATH);
 }
 
+// The movies of the patch are made from those of the Japanese disc.
+static const char *PatchMovies(void)
+{
+    const char *problem = 0;
+    int i;
+    for (i = ARCHIVE + 1; i < FILE_COUNT && !problem; i++) {
+        char path[128];
+        int size, newSize = 0;
+        uint8_t *original = LoadWhole(PLATFORM_FOLDER_DATA, s_Files[i].path, MOST_MOVIE, &size);
+        uint8_t *movie = original ? EnglishPatch_Apply(strrchr(s_Files[i].path, '/') + 1, original, size, &newSize) : 0;
+        snprintf(path, sizeof(path), ENGLISH_FOLDER "/%s", s_Files[i].path);
+        problem = movie ? SaveExecutable(path, movie, newSize) : s_WrongPatch;
+        free(original);
+        free(movie);
+    }
+    return problem;
+}
+
+int Install_CanPatch(void)
+{
+    return IsThere(DISC_EXECUTABLE_PATH) && IsThere(s_Files[ARCHIVE].path);
+}
+
+const char *Install_AddPatch(const char *path, int options)
+{
+    PlatformFile *archive = Platform_Open(PLATFORM_FOLDER_DATA, s_Files[ARCHIVE].path, 0);
+    int size = 0, newSize = 0;
+    uint8_t *original = LoadExecutable(PLATFORM_FOLDER_DATA, DISC_EXECUTABLE_PATH, &size);
+    uint8_t *executable = 0;
+    const char *problem = 0;
+    if (!archive || !original) {
+        problem = "For the English patch, please install the original Japanese disc image first.";
+    } else if (!EnglishPatch_Open(path, options, ReadInstalledArchive, archive) ||
+               !(executable = EnglishPatch_Apply("EBOOT.BIN", original, size, &newSize)) ||
+               GameData_Check(executable, newSize) != GAME_DATA_ENGLISH) {
+        problem = s_WrongPatch;
+    } else {
+        // The executable comes last, as it says that all is there.
+        Platform_Remove(PLATFORM_FOLDER_DATA, GAME_DATA_ENGLISH_PATH);
+        problem = Translation_Install(ReadInstalledArchive, archive, EnglishPatch_ReadArchive, 0);
+        if (!problem)
+            problem = PatchMovies();
+        if (!problem)
+            problem = SaveExecutable(GAME_DATA_ENGLISH_PATH, executable, newSize);
+    }
+    EnglishPatch_Close();
+    if (archive)
+        Platform_Close(archive);
+    free(original);
+    free(executable);
+    return problem;
+}
+
 static const char *InstallDisc(int keepsEnglish)
 {
     const char *problem = keepsEnglish ? CompareWithInstalled(0) : 0;
-    char part[128];
+    char part[160];
     int i;
     for (i = 0; i < FILE_COUNT && !problem; i++)
         problem = CopyFile(&s_Files[i]);
@@ -302,7 +380,7 @@ static const char *InstallPack(const char *path)
         else if (Platform_Write(to, chunk, size) != size)
             problem = "The texture pack could not be written. Is the drive full?";
         at += size;
-        if (!problem && !Platform_ShowProgress("Copying the texture pack", (int)(at * 100 / whole)))
+        if (!problem && !Setup_ShowProgress("Copying the texture pack", (int)(at * 100 / whole)))
             problem = "The installation was cancelled.";
     }
     if (from)
@@ -316,12 +394,56 @@ static const char *InstallPack(const char *path)
     return problem;
 }
 
+static const char *CheckExecutableFile(const char *path)
+{
+    int size;
+    uint8_t *data = LoadExecutable(PLATFORM_FOLDER_NONE, path, &size);
+    const char *problem = DescribeExecutable(data ? GameData_Check(data, size) : GAME_DATA_UNKNOWN);
+    free(data);
+    return problem;
+}
+
+const char *Install_Check(const char *path, InstallFile *kind)
+{
+    const char *problem;
+    GameDataKind executable;
+    int size;
+    *kind = EnglishPatch_Check(path) ? INSTALL_FILE_PATCH : Pack_Check(path) ? INSTALL_FILE_TEXTURES : INSTALL_FILE_UNKNOWN;
+    if (*kind != INSTALL_FILE_UNKNOWN)
+        return 0;
+    if (!Disc_Open(path)) {
+        problem = CheckExecutableFile(path);
+        *kind = problem ? INSTALL_FILE_UNKNOWN : INSTALL_FILE_EXECUTABLE;
+        return problem;
+    }
+    problem = CheckDisc();
+    if (!problem) {
+        free(LoadExecutableFromDisc(&size, &executable));
+        *kind = executable == GAME_DATA_ENGLISH ? INSTALL_FILE_ENGLISH :
+            executable == GAME_DATA_GOOD        ? INSTALL_FILE_JAPANESE_DECRYPTED :
+                                                  INSTALL_FILE_JAPANESE;
+    }
+    Disc_Close();
+    return problem;
+}
+
+// The image is new and all of its files are there. Keeps the executable too, in one of two places.
+static const char *KeepExecutable(const uint8_t *executable, int size, GameDataKind kind)
+{
+    Platform_Remove(PLATFORM_FOLDER_DATA, DISC_EXECUTABLE_PATH);
+    if (kind == GAME_DATA_ENCRYPTED)
+        return SaveExecutable(DISC_EXECUTABLE_PATH, executable, size);
+    return kind == GAME_DATA_GOOD || kind == GAME_DATA_ENGLISH ? SaveExecutable(GAME_DATA_PATH, executable, size) : 0;
+}
+
 const char *Install_Run(const char *path)
 {
     const char *problem;
     uint8_t *executable;
     GameDataKind kind;
     int size;
+    if (EnglishPatch_Check(path))
+        return Install_AddPatch(path, 0);
     if (Pack_Check(path))
         return InstallPack(path);
     if (!Disc_Open(path))
@@ -330,13 +452,14 @@ const char *Install_Run(const char *path)
     s_Done = 0;
     if (!problem) {
         executable = LoadExecutableFromDisc(&size, &kind);
-        const GameDataKind installed = Install_GetState() == INSTALL_COMPLETE ? GetInstalledKind() : GAME_DATA_UNKNOWN;
-        if (kind == GAME_DATA_ENGLISH && installed == GAME_DATA_GOOD) {
+        const GameDataKind installed = GetInstalledKind();
+        const int hasJapanese = installed == GAME_DATA_GOOD || (installed == GAME_DATA_UNKNOWN && Install_CanPatch());
+        if (kind == GAME_DATA_ENGLISH && hasJapanese) {
             problem = AddEnglish(executable, size);
         } else {
             problem = InstallDisc(kind != GAME_DATA_ENGLISH && installed == GAME_DATA_ENGLISH);
-            if (!problem && (kind == GAME_DATA_GOOD || kind == GAME_DATA_ENGLISH))
-                problem = SaveExecutable(GAME_DATA_PATH, executable, size);
+            if (!problem)
+                problem = KeepExecutable(executable, size, kind);
         }
         free(executable);
     }

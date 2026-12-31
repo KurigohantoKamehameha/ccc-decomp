@@ -18,6 +18,8 @@ extern "C" {
 const char *English_Follow(const char *text);
 // A text the patch added to the executable, by its address on the PSP
 const char *English_GetText(unsigned int address);
+// Whether the player chose the small letters above words that the patch has for a real PSP
+bool English_HasSmallRuby(void);
 // Points from the start of a text to its end, with a space behind it
 float English_GetWidth(const char *text);
 // Small letters above a word are at least this far apart.

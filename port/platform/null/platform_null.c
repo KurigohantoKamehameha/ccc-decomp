@@ -54,6 +54,9 @@ static const char *s_Looks = "";
 static int s_LastAction;
 // --point FRAME:X:Y,FRAME:X:Y:1 moves the mouse there; with 1 it also clicks.
 static const char *s_Points = "";
+// --window WIDTHxHEIGHT is the size of the window while installing, and --drop FRAME:FILE,FRAME:FILE drops files on it.
+static int s_WindowWidth, s_WindowHeight;
+static const char *s_Drops = "";
 
 int main(int argc, char **argv)
 {
@@ -93,6 +96,10 @@ int Platform_Init(int argc, char **argv)
             s_PictureStep = atoi(argv[i + 1]);
         else if (!strcmp(argv[i], "--stick"))
             sscanf(argv[i + 1], "%d:%d:%d", &s_StickFrom, &s_StickX, &s_StickY);
+        else if (!strcmp(argv[i], "--window"))
+            sscanf(argv[i + 1], "%dx%d", &s_WindowWidth, &s_WindowHeight);
+        else if (!strcmp(argv[i], "--drop"))
+            s_Drops = argv[i + 1];
         else if (!strcmp(argv[i], "--point"))
             s_Points = argv[i + 1];
         else if (!strcmp(argv[i], "--fast"))
@@ -325,8 +332,8 @@ void Platform_GetLocalDate(PlatformDate *date)
 
 void Platform_GetDrawableSize(int *width, int *height)
 {
-    *width = 480;
-    *height = 272;
+    *width = s_WindowWidth ? s_WindowWidth : 480;
+    *height = s_WindowHeight ? s_WindowHeight : 272;
 }
 
 void Platform_PeekLook(PlatformLook *look)
@@ -360,20 +367,6 @@ int Platform_WantsPicture(void)
     return SmallPicture_IsWanted() || (s_PictureStep && (s_PictureCount + DRAWN_BEFORE) % s_PictureStep <= DRAWN_BEFORE);
 }
 
-void Platform_Tell(const char *text)
-{
-    (void)text;
-}
-
-int Platform_Ask(const char *text, const char *first, const char *second, const char *third)
-{
-    (void)text;
-    (void)first;
-    (void)second;
-    (void)third;
-    return -1;
-}
-
 int Platform_IsHandheld(void)
 {
     return 0;
@@ -385,36 +378,47 @@ int Platform_GetMonitorSize(int *width, int *height)
     return 0;
 }
 
-int Platform_AskForFile(const char *text, PlatformFileKind kind, char *path, int size)
+int Platform_AskForFile(const char *label, PlatformFileKind kind, char *path, int size)
 {
     (void)kind;
     (void)path;
     (void)size;
-    Platform_Log(text);
-    Platform_Log("Start with --install and the path of the image.");
+    Platform_Log(label);
     return 0;
 }
 
-int Platform_ShowProgress(const char *text, int percent)
+int Platform_TakeDropped(char *path, int size)
 {
-    (void)text;
-    (void)percent;
+    const char *next = s_Drops;
+    while (*next) {
+        char *name;
+        const int frame = (int)strtol(next, &name, 10);
+        const int length = (int)strcspn(name, ",");
+        if (*name == ':' && frame == s_Frame) {
+            snprintf(path, (size_t)size, "%.*s", length - 1, name + 1);
+            return 1;
+        }
+        next = name + length;
+        next += *next == ',';
+    }
+    return 0;
+}
+
+int Platform_HasShortcuts(void)
+{
     return 1;
 }
 
-// Saves every so many pictures as picture-NNNNN.ppm in the current folder, with --pictures-from N only from frame N on.
-void Platform_Present(const uint32_t *pixels, int width, int height)
+int Platform_MakeShortcut(void)
 {
-    char name[32];
-    FILE *file;
+    Platform_Log("test: shortcut made");
+    return 1;
+}
+
+static void SavePicture(const char *name, const uint32_t *pixels, int width, int height)
+{
+    FILE *file = fopen(name, "wb");
     int i;
-    int number = s_PictureCount++;
-    if (SmallPicture_IsWanted())
-        SmallPicture_Take(pixels, width, height);
-    if (!s_PictureStep || number % s_PictureStep || s_Frame < s_PicturesFrom)
-        return;
-    snprintf(name, sizeof(name), "picture-%05d.ppm", number);
-    file = fopen(name, "wb");
     if (!file)
         return;
     fprintf(file, "P6 %d %d 255\n", width, height);
@@ -423,6 +427,35 @@ void Platform_Present(const uint32_t *pixels, int width, int height)
         fwrite(rgb, 1, sizeof(rgb), file);
     }
     fclose(file);
+}
+
+// With --window every different picture of the installation is saved as window-NNNNN.ppm, with the number of its frame.
+void Platform_ShowWindow(const uint32_t *pixels, int width, int height)
+{
+    static uint32_t last;
+    uint32_t sum = 0;
+    char name[32];
+    int i;
+    for (i = 0; i < width * height; i++)
+        sum = sum * 31 + pixels[i];
+    if (!s_WindowWidth || sum == last)
+        return;
+    last = sum;
+    snprintf(name, sizeof(name), "window-%05d.ppm", s_Frame);
+    SavePicture(name, pixels, width, height);
+}
+
+// Saves every so many pictures as picture-NNNNN.ppm in the current folder, with --pictures-from N only from frame N on.
+void Platform_Present(const uint32_t *pixels, int width, int height)
+{
+    char name[32];
+    int number = s_PictureCount++;
+    if (SmallPicture_IsWanted())
+        SmallPicture_Take(pixels, width, height);
+    if (!s_PictureStep || number % s_PictureStep || s_Frame < s_PicturesFrom)
+        return;
+    snprintf(name, sizeof(name), "picture-%05d.ppm", number);
+    SavePicture(name, pixels, width, height);
 }
 
 // With --story-seed N the repeated presses vary: mostly the button itself, sometimes down for other answers cross to leave,

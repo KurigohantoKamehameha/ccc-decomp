@@ -26,13 +26,14 @@ void Font_SetCellSize(int *size, int width, int height)
 int Font_Init(void)
 {
     TexBank_Load("font.txb", 0x20, 0);
-    TexBank_Load((char *)BY_LANGUAGE("ruby.txb", "font.txb"), 0x21, 0);
+    TexBank_Load((char *)BY_LANGUAGE("ruby.txb", English_HasSmallRuby() ? "ruby.txb" : "font.txb"), 0x21, 0);
     Font_LoadGlyphMap(&g_GlyphMap1, "kanzi.bin");
     Font_LoadGlyphMap(&g_GlyphMap0, "kanzi.bin");
-    Font_LoadGlyphMap(&g_GlyphMap2, BY_LANGUAGE("ruby.bin", "kanzi.bin"));
+    Font_LoadGlyphMap(&g_GlyphMap2, BY_LANGUAGE("ruby.bin", English_HasSmallRuby() ? "ruby.bin" : "kanzi.bin"));
     Font_SetCellSize((int *)&g_GlyphMap1, 0x10, 0x10);
     Font_SetCellSize((int *)&g_GlyphMap0, 0x10, 0x10);
-    Font_SetCellSize((int *)&g_GlyphMap2, BY_LANGUAGE(0x9, 0x10), BY_LANGUAGE(0x9, 0x10));
+    Font_SetCellSize((int *)&g_GlyphMap2, BY_LANGUAGE(0x9, English_HasSmallRuby() ? 0x9 : 0x10),
+        BY_LANGUAGE(0x9, English_HasSmallRuby() ? 0x9 : 0x10));
     return 0x1;
 }
 

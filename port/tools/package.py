@@ -22,13 +22,16 @@ FOLDER = "fate-extra-ccc"
 MOST_BYTES = 40_000_000
 TEXT = """Fate/Extra CCC for {system}, version {version}
 
-You need your own disc image (.iso) of the Japanese game or of the game with the English patch (version 1.0), and the decrypted executable
-EBOOT.BIN of the Japanese game. PPSSPP can write that file from your game: Settings, Tools, Developer tools, "Dump decrypted EBOOT.BIN on game
-boot".
+You need your own disc image (.iso) of the Japanese game or of the game with the English patch (version 1.0).
 
 1. Unpack this folder to a place where you may write.
-2. Start {program}. It asks for both files once and copies what it needs, about 1 GB.
-3. For both languages, drop the second image on the program as well. "PC SETTINGS" in the options of the game changes the language.
+2. Start {program}. It asks for everything once and copies what it needs, about 1 GB.
+
+With the Japanese image you also need one of these, or both:
+- For Japanese, the decrypted executable EBOOT.BIN. PPSSPP can write it from your game: Settings, Tools, Developer tools, "Dump decrypted
+  EBOOT.BIN on game boot".
+- For English, the ZIP file of the English patch, as its team hands it out.
+"PC SETTINGS" in the options of the game changes the language. A file you get later can be dropped on the program at any time.
 
 To update, replace the files of this folder with the new ones. Your saves and settings are in the folder "save".
 {extra}
