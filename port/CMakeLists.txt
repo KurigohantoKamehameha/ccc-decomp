@@ -94,7 +94,7 @@ if(CCC_LINK)
     if(NOT EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/platform/${CCC_PLATFORM}/CMakeLists.txt)
         message(FATAL_ERROR "There is no platform '${CCC_PLATFORM}' in port/platform")
     endif()
-    add_library(ccc_psp OBJECT ${PSP_SOURCES})
+    add_library(ccc_psp OBJECT ${PSP_SOURCES} codec/inflate.c codec/png.c)
     target_include_directories(ccc_psp PRIVATE ${CCC_ROOT}/include)
     target_compile_options(ccc_psp PRIVATE -fno-pic $<$<NOT:$<CONFIG:Debug>>:-O3>)
     # Music, voices and movies need a small FFmpeg (tools/build_ffmpeg.sh). Without it the game runs, but leaves them out.

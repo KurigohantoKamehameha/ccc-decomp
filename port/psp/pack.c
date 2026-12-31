@@ -1,6 +1,8 @@
 #include "pack.h"
 
+#include "../codec/inflate.h"
 #include "../codec/picture.h"
+#include "../codec/png.h"
 #include "../platform/platform.h"
 #include "hash.h"
 #include "kernel.h"
@@ -15,6 +17,7 @@
 #define MAX_PICTURE (64 << 20)
 #define TEXTURE_SEED 0xBACD7814u
 #define PALETTE_SEED 0xC0108888u
+#define ZIP_DEFLATED 8
 #define MAX_WORKERS 8
 #define MAX_WAITING 1024
 #define WORKER_STACK (1 << 20)
@@ -24,6 +27,8 @@ typedef struct Entry {
     uint64_t name;
     uint32_t offset;
     uint32_t size;
+    // How many bytes it takes in the ZIP file when it is compressed there, otherwise 0
+    uint32_t packedSize;
 } Entry;
 
 // A picture of the list: address, palette and contents of the texture, then where its path stands in the list.
@@ -55,6 +60,8 @@ static char s_Folder[MAX_PATH];
 static PlatformFile *s_Zip;
 static PlatformFile *s_ListFile;
 static uint32_t s_ListAt;
+// The whole list, if it is compressed in the ZIP file
+static char *s_PackedList;
 static Entry *s_Entries;
 static int s_EntryCount;
 static Picture *s_Pictures;
@@ -172,12 +179,13 @@ static int ReadContents(void)
         if (p + 46 + nameSize > table + size)
             break;
         KeepShortestFolder((const char *)p + 46, nameSize);
-        // Pictures are compressed already. The few packs that compress them again, or are larger than 4 GB, have to be unpacked.
-        if (Read16(p + 10) == 0 && at != 0xFFFFFFFF) {
+        // ZIP files that are larger than 4 GB have to be unpacked.
+        if ((Read16(p + 10) == 0 || Read16(p + 10) == ZIP_DEFLATED) && at != 0xFFFFFFFF) {
             Entry *entry = &s_Entries[s_EntryCount++];
             entry->name = Hash_Make64(p + 46, nameSize, 0);
             entry->offset = at;
             entry->size = Read32(p + 24);
+            entry->packedSize = Read16(p + 10) ? Read32(p + 20) : 0;
         }
         p += 46 + nameSize + Read16(p + 30) + Read16(p + 32);
     }
@@ -187,13 +195,14 @@ static int ReadContents(void)
 }
 
 // Returns the file or where it lies in the ZIP file. What is no part of the ZIP file has to be closed.
-static PlatformFile *OpenPart(const char *path, int64_t *offset, int64_t *size)
+static PlatformFile *OpenPart(const char *path, int64_t *offset, int64_t *size, int *packedSize)
 {
     char full[MAX_PATH * 2];
     PlatformFile *file;
     const Entry *entry;
     uint8_t head[30];
     snprintf(full, sizeof(full), "%s%s", s_Folder, path);
+    *packedSize = 0;
     if (!s_Zip) {
         file = Platform_Open(s_Root, full, 0);
         *offset = 0;
@@ -205,18 +214,34 @@ static PlatformFile *OpenPart(const char *path, int64_t *offset, int64_t *size)
         return 0;
     *offset = (int64_t)entry->offset + sizeof(head) + Read16(head + 26) + Read16(head + 28);
     *size = entry->size;
+    *packedSize = (int)entry->packedSize;
     return s_Zip;
+}
+
+static uint8_t *ReadPacked(PlatformFile *file, int64_t offset, int packedSize, int size)
+{
+    uint8_t *packed = packedSize > 0 && packedSize <= MAX_PICTURE ? ReadPart(file, offset, packedSize) : 0;
+    uint8_t *data = packed ? malloc(size + 1) : 0;
+    if (data && Inflate(packed, packedSize, data, size) != size) {
+        free(data);
+        data = 0;
+    }
+    if (data)
+        data[size] = 0;
+    free(packed);
+    return data;
 }
 
 static uint8_t *ReadFile(const char *path, int *size)
 {
     int64_t offset, length;
-    PlatformFile *file = OpenPart(path, &offset, &length);
+    int packedSize;
+    PlatformFile *file = OpenPart(path, &offset, &length, &packedSize);
     uint8_t *data = 0;
     if (!file)
         return 0;
     if (length > 0 && length <= MAX_PICTURE)
-        data = ReadPart(file, offset, (int)length);
+        data = packedSize ? ReadPacked(file, offset, packedSize, (int)length) : ReadPart(file, offset, (int)length);
     *size = (int)length;
     if (file != s_Zip)
         Platform_Close(file);
@@ -316,7 +341,8 @@ static int ReadList(void)
 
 static void DecodePicture(PackPicture *picture)
 {
-    if (!Picture_Decode(picture->file, picture->size, picture->pixels, picture->count))
+    if (!Png_Decode(picture->file, picture->size, picture->pixels, picture->count) &&
+        !Picture_Decode(picture->file, picture->size, picture->pixels, picture->count))
         memset(picture->pixels, 0, (size_t)picture->count * 4);
 }
 
@@ -398,6 +424,7 @@ static int OpenPlace(PlatformFolder root, const char *path)
 int Pack_Open(const char *path)
 {
     int64_t at, size;
+    int packedSize;
     char text[128];
     if (path ? !OpenPlace(PLATFORM_FOLDER_NONE, path) : !OpenPlace(PLATFORM_FOLDER_MODS, "textures.zip")) {
         if (path || s_Zip) {
@@ -410,16 +437,17 @@ int Pack_Open(const char *path)
         s_PictureCount = 0;
         return 0;
     }
-    s_ListFile = OpenPart(LIST_NAME, &at, &size);
+    s_ListFile = OpenPart(LIST_NAME, &at, &size, &packedSize);
     s_ListAt = (uint32_t)at;
+    if (packedSize)
+        s_PackedList = (char *)ReadFile(LIST_NAME, &packedSize);
     snprintf(text, sizeof(text), "texture pack: %d pictures", s_PictureCount);
     Platform_Log(text);
-    s_IsOpen = Picture_Start();
-    if (s_IsOpen)
-        StartWorkers();
-    else
-        Platform_Log("texture pack: this program was built without the decoder for it");
-    return s_IsOpen;
+    if (!Picture_Start())
+        Platform_Log("texture pack: this program was built without the decoder for KTX2 pictures");
+    StartWorkers();
+    s_IsOpen = 1;
+    return 1;
 }
 
 int Pack_IsOpen(void)
@@ -504,10 +532,14 @@ static PackPicture *StartPicture(const Picture *picture, int *width, int *height
     char path[MAX_PATH];
     PackPicture *result;
     uint8_t *data;
-    int size = Platform_ReadAt(s_ListFile, (int64_t)s_ListAt + picture->path, path, sizeof(path) - 1);
+    int size;
+    if (s_PackedList)
+        size = snprintf(path, sizeof(path), "%.*s", (int)strcspn(s_PackedList + picture->path, "\r\n"), s_PackedList + picture->path);
+    else
+        size = Platform_ReadAt(s_ListFile, (int64_t)s_ListAt + picture->path, path, sizeof(path) - 1);
     if (size <= 0)
         return 0;
-    path[size] = 0;
+    path[size < (int)sizeof(path) ? size : (int)sizeof(path) - 1] = 0;
     path[strcspn(path, "#\r\n")] = 0;
     for (size = (int)strlen(path); size && (path[size - 1] == ' ' || path[size - 1] == '\t'); size--)
         path[size - 1] = 0;
@@ -515,7 +547,7 @@ static PackPicture *StartPicture(const Picture *picture, int *width, int *height
     if (!data)
         return 0;
     result = calloc(1, sizeof(*result));
-    if (result && Picture_ReadSize(data, size, width, height)) {
+    if (result && (Png_ReadSize(data, size, width, height) || Picture_ReadSize(data, size, width, height))) {
         result->file = data;
         result->size = size;
         result->count = *width * *height;

@@ -22,7 +22,9 @@ cbuffer Shade : register(b0, space3)
     float g_Blend;
     // The exponent for the brightness of a finished picture, or 0
     float g_Gamma;
-    float2 g_Unused2;
+    // Whether an enlarged picture gets sharp edges
+    float g_Sharpens;
+    float g_Unused2;
     float4 g_FogColor;
     float4 g_Environment;
 };
@@ -126,14 +128,107 @@ float4 Finish(float4 color)
     return color / 255;
 }
 
+float4 ReadPoint(float2 at)
+{
+    float4 color = g_Texture.Sample(g_Sampler, (at + 0.5) * g_Texel);
+    return float4(color.rgb * color.a, color.a);
+}
+
+float GetLight(float4 color)
+{
+    return color.r + 2 * color.g + color.b + 2 * color.a;
+}
+
+// Makes a picture larger than it is. Lines and outlines keep their direction and get narrow edges. The four points around give the
+// range of the colours, so nothing glows around an edge. piece says where in its part of the picture the place is, from 0 to 1, and
+// how large that part is: what lies beside it belongs to something else.
+float4 ReadSharp(float2 place, float2 piece, float packedSize)
+{
+    float2 size;
+    size.y = floor((packedSize + 0.5) / 1024);
+    size.x = floor(packedSize - size.y * 1024 + 0.5);
+    float2 at = place / g_Texel;
+    float2 first = floor(at - piece * size + 0.5);
+    float2 last = first + max(size - 1, 0);
+    at -= 0.5;
+    float2 corner = floor(at);
+    float2 part = at - corner;
+    float4 points[16];
+    float light[16];
+    int i;
+    [unroll] for (i = 0; i < 16; i++) {
+        points[i] = ReadPoint(clamp(corner + float2(i % 4 - 1, i / 4 - 1), first, last));
+    }
+    // Large pictures lie in memory as many small ones, so the points beyond the border are guessed: the shades go on as they were.
+    [unroll] for (i = 0; i < 4; i++) {
+        if (corner.x < first.x)
+            points[i * 4 + 1] = points[i * 4] = 2 * points[i * 4 + 2] - points[i * 4 + 3];
+        else if (corner.x == first.x)
+            points[i * 4] = 2 * points[i * 4 + 1] - points[i * 4 + 2];
+        if (corner.x >= last.x)
+            points[i * 4 + 2] = points[i * 4 + 3] = 2 * points[i * 4 + 1] - points[i * 4];
+        else if (corner.x == last.x - 1)
+            points[i * 4 + 3] = 2 * points[i * 4 + 2] - points[i * 4 + 1];
+    }
+    [unroll] for (i = 0; i < 4; i++) {
+        if (corner.y < first.y)
+            points[i + 4] = points[i] = 2 * points[i + 8] - points[i + 12];
+        else if (corner.y == first.y)
+            points[i] = 2 * points[i + 4] - points[i + 8];
+        if (corner.y >= last.y)
+            points[i + 8] = points[i + 12] = 2 * points[i + 4] - points[i];
+        else if (corner.y == last.y - 1)
+            points[i + 12] = 2 * points[i + 8] - points[i + 4];
+    }
+    [unroll] for (i = 0; i < 16; i++) {
+        points[i] = saturate(points[i]);
+        light[i] = GetLight(points[i]);
+    }
+    // The direction in which the light changes. Looking between the points finds lines that are only one point wide.
+    float3 change = 0;
+    [unroll] for (i = 0; i < 9; i++) {
+        int x = i % 3, y = i / 3, k = y * 4 + x;
+        float2 near = max(1.5 - abs(float2(x, y) - 0.5 - part), 0);
+        float right = light[k + 1] + light[k + 5] - light[k] - light[k + 4];
+        float down = light[k + 4] + light[k + 5] - light[k] - light[k + 1];
+        change += near.x * near.y * float3(right * right, down * down, right * down);
+    }
+    float2 turn = float2(change.x - change.y, 2 * change.z);
+    float strength = length(turn);
+    // 1 for a straight edge, 0 for a corner or a crossing
+    float clear = strength / (change.x + change.y + 0.0001);
+    clear = clear * clear;
+    // Half the angle, from whichever of the two ways does not end in 0
+    float2 across = turn.x >= 0 ? float2(strength + turn.x + 0.0001, turn.y) : float2(turn.y, strength - turn.x);
+    across = normalize(across);
+    float2 stretch = float2(1 - 0.4 * clear, 1 + 0.3 * clear);
+    // Near points count most, and along an edge the reach is longer than across it.
+    float4 sum = 0;
+    float total = 0;
+    [unroll] for (i = 0; i < 16; i++) {
+        float2 way = float2(i % 4 - 1, i / 4 - 1) - part;
+        float2 turned = float2(dot(way, float2(-across.y, across.x)), dot(way, across)) * stretch;
+        float distance = min(dot(turned, turned) * 0.25, 1);
+        float weight = (1 - distance) * (1 - distance) * (1 - 2.2 * distance);
+        sum += points[i] * weight;
+        total += weight;
+    }
+    float4 low = min(min(points[5], points[6]), min(points[9], points[10]));
+    float4 high = max(max(points[5], points[6]), max(points[9], points[10]));
+    float4 color = clamp(sum / total, low, high);
+    return color.a > 0 ? saturate(float4(color.rgb / color.a, color.a)) : 0;
+}
+
 float4 MainPixel(Middle input) : SV_Target0
 {
     float4 color = floor(input.color + 0.5);
     if (g_HasTexture != 0) {
         float2 place = input.uvqFog.xy / input.uvqFog.z * g_Texel;
-        color = ApplyTexture(color, floor(g_Texture.Sample(g_Sampler, place) * 255 + 0.5));
+        float4 texel = g_Sharpens != 0 ? ReadSharp(place, input.specular.xy / 255, input.uvqFog.w) : g_Texture.Sample(g_Sampler, place);
+        color = ApplyTexture(color, floor(texel * 255 + 0.5));
     }
-    color.rgb = min(color.rgb + floor(input.specular + 0.5), 255);
+    if (g_Sharpens == 0)
+        color.rgb = min(color.rgb + floor(input.specular + 0.5), 255);
     if (g_HasFog != 0) {
         float fog = floor(input.uvqFog.w * 255);
         color.rgb = floor((color.rgb * fog + g_FogColor.rgb * (255 - fog)) / 255);

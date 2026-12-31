@@ -41,6 +41,8 @@ typedef struct Shape {
     float depthStart, depthScale;
     int isSmooth;
     int isBlack;
+    // An enlarged picture with sharp edges
+    int isSharp;
     int hidesFace, shownFace;
     Edges edges;
 } Shape;
@@ -89,6 +91,8 @@ typedef struct Step {
     int shown, width, height;
     int scale;
     int isMovie;
+    // How bright the picture is, from 0 to 255
+    int light;
     int isPlayed;
     // It builds on its own last picture and must not be drawn more than once.
     int isOnce;

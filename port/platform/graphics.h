@@ -80,7 +80,9 @@ typedef struct GraphicsShade {
     float blend;
     // The exponent for the brightness of a finished picture, or 0
     float gamma;
-    float unused[2];
+    // Whether an enlarged picture gets sharp edges
+    float sharpens;
+    float unused;
     float fogColor[4];
     float environment[4];
 } GraphicsShade;

@@ -28,6 +28,8 @@
 // Shapes that end this close to the edge of the picture still cover it.
 #define COVER_EDGE 1.5f
 #define COPY_EDGE 0.75f
+// Like in game.hlsl
+#define PIECE_SIZE 1024
 #define MOST_COVER_VERTICES 6
 #define LEAST_OPAQUE 250
 // A thing at the edge of the screen that is this wide spans it. Others belong to the side where they begin.
@@ -45,6 +47,7 @@
 #define LIGHT_STRIDE 8
 #define NARROWEST 1.0f
 #define WIDEST 4.0f
+#define NARROWEST_SIDE 4
 
 // A picture in the game's memory whose pixels are on the graphics card. The mark is made from what the memory holds instead;
 // when it changes, the game has put something else there. Sizes are those of the PSP.
@@ -81,6 +84,8 @@ typedef struct Texture {
     int usedAt;
     // Whether a part of it lets nothing through, and whether that has only one colour
     int isChecked, isOpaque, isPlain;
+    // The picture comes from a texture pack.
+    int isReplaced;
     int checkedParts[4];
 } Texture;
 
@@ -90,6 +95,7 @@ static int s_MarginX, s_MarginY;
 static int s_MarginsSince;
 static int s_IsOn;
 static int s_Now = 1;
+static int s_Light;
 static Picture s_Pictures[MAX_PICTURES];
 static Picture *s_Target;
 static Texture s_Textures[MAX_TEXTURES];
@@ -360,6 +366,7 @@ static int FillTexture(Texture *texture, const Level *level, Fetch fetch)
     }
     texture->width = width;
     texture->height = height;
+    texture->isReplaced = picture != 0;
     FillImage(texture->image, picture ? 0 : Decode(level, fetch), picture);
     return 1;
 }
@@ -489,6 +496,7 @@ static void SetUpTexture(void)
         s_Fetch = fetch;
         s_Next.shade.texelU = 1.0f / levels[0].width;
         s_Next.shade.texelV = 1.0f / levels[0].height;
+        s_Next.shade.sharpens = s_Scale > 1 && Ge_Bits(GE_VERTEX_TYPE, 23, 1) && !s_Texture->isReplaced && Settings_Get(SETTING_SHARPENS);
         s_Next.clampsU = Ge_Bits(GE_TEXTURE_WRAP, 0, 1);
         s_Next.clampsV = Ge_Bits(GE_TEXTURE_WRAP, 8, 1);
     }
@@ -498,8 +506,9 @@ static void SetUpTexture(void)
     if (isCopied && !Ge_Bits(GE_DITHER_ON, 0, 1))
         s_Next.shade.isStored = 0;
     s_Next.texture = image;
-    s_Next.isLinear = Ge_Bits(GE_TEXTURE_FILTER, 8, 1);
+    s_Next.isLinear = Ge_Bits(GE_TEXTURE_FILTER, 8, 1) && !s_Next.shade.sharpens;
     s_Next.shade.hasTexture = 1;
+    s_Shape.isSharp = s_Next.shade.sharpens != 0;
     s_Next.shade.function = Ge_Bits(GE_TEXTURE_FUNCTION, 0, 3);
     s_Next.shade.usesAlpha = Ge_Bits(GE_TEXTURE_FUNCTION, 8, 1);
     s_Next.shade.isDoubled = Ge_Bits(GE_TEXTURE_FUNCTION, 16, 1);
@@ -693,6 +702,8 @@ static void Keep(const VertexBatch *batch, const ClipVertex *vertices)
 // The sides of a page: the grid of the battles, dark and calm, darker outwards and with a shadow next to the page.
 typedef struct FrameBrush {
     int light, alpha;
+    // How wide the sides are
+    int x, y;
 } FrameBrush;
 
 static void AddBox(float left, float top, float right, float bottom, const uint8_t colors[4][4])
@@ -725,8 +736,8 @@ static void GetFrameColor(const FrameBrush *brush, const uint8_t color[3], float
 // One side. Along is the way out from the page, which is across for the sides and down for above and below.
 static void AddFrameBox(const FrameBrush *brush, const uint8_t color[3], int side, float from, float to, float start, float end)
 {
-    const int isAcross = s_MarginX > 0;
-    const float size = isAcross ? s_MarginX : s_MarginY;
+    const int isAcross = brush->x > 0;
+    const float size = isAcross ? brush->x : brush->y;
     const float page = isAcross ? SCREEN_WIDTH : SCREEN_HEIGHT;
     uint8_t near[4], far[4], colors[4][4];
     const float a = side < 0 ? size - from : size + page + from;
@@ -744,17 +755,36 @@ static void AddFrameBox(const FrameBrush *brush, const uint8_t color[3], int sid
         AddBox(start, a < b ? a : b, end, a < b ? b : a, colors);
 }
 
-static void DrawFrame(int light, int alpha)
+static void AddFrame(const FrameBrush *brush)
 {
     static const uint8_t ground[3] = {10, 24, 38};
     static const uint8_t line[3] = {26, 78, 96};
     static const uint8_t black[3] = {0, 0, 0};
-    const FrameBrush brush = {light, alpha};
-    const float size = s_MarginX ? s_MarginX : s_MarginY;
-    const float length = s_MarginX ? SCREEN_HEIGHT : SCREEN_WIDTH;
-    GraphicsDraw draw;
+    const float size = brush->x ? brush->x : brush->y;
+    const float length = brush->x ? SCREEN_HEIGHT : SCREEN_WIDTH;
+    const float shadow = size < FRAME_SHADOW ? size : FRAME_SHADOW;
     int side;
     float at;
+    for (side = -1; side <= 1; side += 2) {
+        if (Settings_Get(SETTING_PLAIN_FRAME)) {
+            AddFrameBox(brush, black, side, 0, size, 0, length);
+            continue;
+        }
+        AddFrameBox(brush, ground, side, 0, shadow, 0, length);
+        AddFrameBox(brush, ground, side, shadow, size, 0, length);
+        for (at = FRAME_CELL / 2; at < size; at += FRAME_CELL)
+            AddFrameBox(brush, line, side, at, at + FRAME_LINE, 0, length);
+        for (at = FRAME_CELL / 2; at < length; at += FRAME_CELL) {
+            AddFrameBox(brush, line, side, 0, shadow, at, at + FRAME_LINE);
+            AddFrameBox(brush, line, side, shadow, size, at, at + FRAME_LINE);
+        }
+    }
+}
+
+static void DrawFrame(int light, int alpha)
+{
+    const FrameBrush brush = {light, alpha, s_MarginX, s_MarginY};
+    GraphicsDraw draw;
     memset(&draw, 0, sizeof(draw));
     draw.firstVertex = s_Step->vertices.count;
     draw.texture = s_White;
@@ -767,19 +797,7 @@ static void DrawFrame(int light, int alpha)
     draw.shade.alphaTest = GRAPHICS_ALWAYS;
     if (s_PicturesPerStep > 1)
         Motion_BeginPart(s_Step);
-    for (side = -1; side <= 1 && !Settings_Get(SETTING_PLAIN_FRAME); side += 2) {
-        const float shadow = size < FRAME_SHADOW ? size : FRAME_SHADOW;
-        AddFrameBox(&brush, ground, side, 0, shadow, 0, length);
-        AddFrameBox(&brush, ground, side, shadow, size, 0, length);
-        for (at = FRAME_CELL / 2; at < size; at += FRAME_CELL)
-            AddFrameBox(&brush, line, side, at, at + FRAME_LINE, 0, length);
-        for (at = FRAME_CELL / 2; at < length; at += FRAME_CELL) {
-            AddFrameBox(&brush, line, side, 0, shadow, at, at + FRAME_LINE);
-            AddFrameBox(&brush, line, side, shadow, size, at, at + FRAME_LINE);
-        }
-    }
-    for (side = -1; side <= 1 && Settings_Get(SETTING_PLAIN_FRAME); side += 2)
-        AddFrameBox(&brush, black, side, 0, size, 0, length);
+    AddFrame(&brush);
     draw.vertexCount = s_Step->vertices.count - draw.firstVertex;
     AddCommand(GRAPHICS_DRAW)->as.draw = draw;
     if (s_PicturesPerStep > 1)
@@ -899,6 +917,34 @@ static void NotePicture(void)
     }
 }
 
+// How bright the picture is, as far as large shapes tell. Clearing makes it dark, and a fade covers what was there before.
+static void NoteLight(void)
+{
+    const GraphicsVertex *list = &s_Step->vertices.list[s_Next.firstVertex];
+    float left = SCREEN_WIDTH, top = SCREEN_HEIGHT, right = 0, bottom = 0;
+    int light = 0, alpha = 255;
+    int i, k;
+    if (s_MarginX || s_MarginY || !s_Target || s_Target->width != SCREEN_STRIDE || s_Next.blend > GRAPHICS_BLEND_ALPHA)
+        return;
+    if (s_Next.vertexCount > MOST_COVER_VERTICES) {
+        s_Light = 255;
+        return;
+    }
+    for (i = 0; i < s_Next.vertexCount; i++) {
+        left = list[i].x < left ? list[i].x : left;
+        right = list[i].x > right ? list[i].x : right;
+        top = list[i].y < top ? list[i].y : top;
+        bottom = list[i].y > bottom ? list[i].y : bottom;
+        for (k = 0; k < 3; k++)
+            light = list[i].color[k] > light ? list[i].color[k] : light;
+        alpha = list[i].color[3] < alpha ? list[i].color[3] : alpha;
+    }
+    if (left > COVER_EDGE || top > COVER_EDGE || right < SCREEN_WIDTH - COVER_EDGE || bottom < SCREEN_HEIGHT - COVER_EDGE)
+        return;
+    alpha = s_Next.blend == GRAPHICS_BLEND_OFF ? 255 : alpha;
+    s_Light = (s_Light * (255 - alpha) + light * alpha) / 255;
+}
+
 static void MoveVertices(GraphicsVertex *list, int count, const Edges *edges)
 {
     int i;
@@ -998,6 +1044,7 @@ static void End(void)
         return;
     if (s_Thing.place == LABEL_PICTURE || s_Thing.place == LABEL_MOVIE)
         NotePicture();
+    NoteLight();
     if (!s_IsThingNew && last && last->kind == GRAPHICS_DRAW && IsSameDraw(&last->as.draw, &s_Next))
         last->as.draw.vertexCount += s_Next.vertexCount;
     else
@@ -1056,6 +1103,27 @@ static GraphicsVertex *AddVertex(const GeVertex *place, const GeVertex *color)
     return to;
 }
 
+// The filter for sharp pictures must not read beyond the part of the texture that is meant. These pictures have neither fog nor a shine,
+// so the two carry the size of that part and where in it each corner is.
+static void MarkPiece(GraphicsVertex *list, int count)
+{
+    float lowU = list[0].u, highU = lowU, lowV = list[0].v, highV = lowV;
+    int i;
+    if (!s_Shape.isSharp)
+        return;
+    for (i = 1; i < count; i++) {
+        lowU = list[i].u < lowU ? list[i].u : lowU;
+        highU = list[i].u > highU ? list[i].u : highU;
+        lowV = list[i].v < lowV ? list[i].v : lowV;
+        highV = list[i].v > highV ? list[i].v : highV;
+    }
+    for (i = 0; i < count; i++) {
+        list[i].fog = (float)((int)(highU - lowU + 0.5f) + (int)(highV - lowV + 0.5f) * PIECE_SIZE);
+        list[i].specular[0] = highU > lowU ? (uint8_t)((list[i].u - lowU) * 255 / (highU - lowU) + 0.5f) : 0;
+        list[i].specular[1] = highV > lowV ? (uint8_t)((list[i].v - lowV) * 255 / (highV - lowV) + 0.5f) : 0;
+    }
+}
+
 static void DrawTriangle(const GeVertex *a, const GeVertex *b, const GeVertex *c)
 {
     const float area = (b->x - a->x) * (c->y - a->y) - (c->x - a->x) * (b->y - a->y);
@@ -1063,7 +1131,7 @@ static void DrawTriangle(const GeVertex *a, const GeVertex *b, const GeVertex *c
         return;
     AddVertex(a, s_Shape.isSmooth ? a : c);
     AddVertex(b, s_Shape.isSmooth ? b : c);
-    AddVertex(c, c);
+    MarkPiece(AddVertex(c, c) - 2, 3);
 }
 
 // A rectangle from two corners. Depth and colours come from the second one.
@@ -1092,7 +1160,7 @@ static void DrawSprite(const GeVertex *a, const GeVertex *b)
     AddVertex(&corners[2], b);
     AddVertex(&corners[2], b);
     AddVertex(&corners[1], b);
-    AddVertex(&corners[3], b);
+    MarkPiece(AddVertex(&corners[3], b) - 5, 6);
 }
 
 static void DrawBox(GeVertex corners[4])
@@ -1255,60 +1323,125 @@ static void PlayBetween(float along)
     s_Device->play(vertices.list, vertices.count, commands, s_Done->commandCount);
 }
 
-// The picture itself stays as it is, because the game may still read it. Returns the image to show.
-static int Brighten(const Step *step)
+// The shorter way stays as long as it is, so that nothing of the PSP's picture is lost.
+static void FitMargins(float shape, int *x, int *y)
 {
-    static const float corners[6][2] = {{0, 0}, {1, 0}, {0, 1}, {0, 1}, {1, 0}, {1, 1}};
-    static int image, imageWidth, imageHeight;
-    const int level = Settings_Get(SETTING_BRIGHTNESS) - Settings_GetDefault(SETTING_BRIGHTNESS);
-    const int width = step->width / step->scale;
-    const int height = step->height / step->scale;
-    GraphicsVertex vertices[6];
-    GraphicsCommand commands[2];
-    GraphicsDraw *draw = &commands[1].as.draw;
+    *x = *y = 0;
+    if (shape < NARROWEST || shape > WIDEST)
+        return;
+    if (shape > (float)SCREEN_WIDTH / SCREEN_HEIGHT)
+        *x = (int)((SCREEN_HEIGHT * shape - SCREEN_WIDTH) / 2 + 0.5f);
+    else
+        *y = (int)((SCREEN_WIDTH / shape - SCREEN_HEIGHT) / 2 + 0.5f);
+}
+
+static float GetWindowShape(void)
+{
+    int width, height;
+    Platform_GetDrawableSize(&width, &height);
+    return height > 0 ? (float)width / height : 0;
+}
+
+static void ReadMargins(int *x, int *y)
+{
+    const int shape = Settings_Get(SETTING_SHAPE);
+    FitMargins(shape == SHAPE_AUTOMATIC ? GetWindowShape() : shape / 1000.0f, x, y);
+}
+
+// What the original picture leaves free of another window. A few points are not worth a frame.
+static void ReadSides(int *x, int *y)
+{
+    *x = *y = 0;
+    if (Settings_Get(SETTING_SHAPE) == SHAPE_ORIGINAL && !Settings_Get(SETTING_PLAIN_FRAME) && !s_IsTest)
+        FitMargins(GetWindowShape(), x, y);
+    *x = *x < NARROWEST_SIDE ? 0 : *x;
+    *y = *y < NARROWEST_SIDE ? 0 : *y;
+}
+
+static void AddShownPicture(const Step *step, GraphicsDraw *draw, int sideX, int sideY)
+{
+    static const uint8_t white[4][4] = {{255, 255, 255, 255}, {255, 255, 255, 255}, {255, 255, 255, 255}, {255, 255, 255, 255}};
+    const float width = step->width / step->scale;
+    const float height = step->height / step->scale;
     int i;
-    if (!level)
-        return step->shown;
-    if (image && (imageWidth != step->width || imageHeight != step->height)) {
+    AddBox(sideX, sideY, sideX + width, sideY + height, white);
+    for (i = 0; i < s_Out->count; i++) {
+        s_Out->list[i].u = s_Out->list[i].x - sideX;
+        s_Out->list[i].v = s_Out->list[i].y - sideY;
+    }
+    draw->vertexCount = s_Out->count;
+    draw->texture = step->shown;
+    draw->clampsU = draw->clampsV = 1;
+    draw->shade.texelU = 1.0f / (width + (step->isMovie ? 0 : SCREEN_STRIDE - SCREEN_WIDTH));
+    draw->shade.texelV = 1.0f / height;
+    draw->shade.hasTexture = 1;
+    draw->shade.function = TEXTURE_REPLACES;
+}
+
+// Without jumps, because a cut would be a flash at the edge of the eye.
+static int FollowLight(int light)
+{
+    static int now;
+    const int most = 255 / LIGHT_STEPS;
+    const int change = light - now;
+    now += change > most ? most : change < -most ? -most : change;
+    return now;
+}
+
+// Puts the frame around the picture and changes its brightness. The picture itself stays as it is, because the game may still read it.
+static void ShowPicture(const Step *step)
+{
+    static int image, imageWidth, imageHeight;
+    static VertexList vertices;
+    const int level = Settings_Get(SETTING_BRIGHTNESS) - Settings_GetDefault(SETTING_BRIGHTNESS);
+    FrameBrush brush = {FollowLight(step->light), 255, 0, 0};
+    GraphicsCommand commands[3];
+    int width, height, scale, i;
+    ReadSides(&brush.x, &brush.y);
+    // A picture from the game's memory is small, but the lines of the frame are thin.
+    scale = brush.x || brush.y ? s_Scale : step->scale;
+    width = step->width / step->scale + 2 * brush.x;
+    height = step->height / step->scale + 2 * brush.y;
+    if (image && (imageWidth != width * scale || imageHeight != height * scale)) {
         s_Device->freeImage(image);
         image = 0;
     }
-    if (!image)
-        image = s_Device->newImage(GRAPHICS_TARGET, step->width, step->height);
-    if (!image)
-        return step->shown;
-    imageWidth = step->width;
-    imageHeight = step->height;
-    memset(vertices, 0, sizeof(vertices));
+    if (!image && (level || brush.x || brush.y))
+        image = s_Device->newImage(GRAPHICS_TARGET, width * scale, height * scale);
+    if (!image || (!level && !brush.x && !brush.y)) {
+        s_Device->show(step->shown, step->width, step->height);
+        return;
+    }
+    imageWidth = width * scale;
+    imageHeight = height * scale;
     memset(commands, 0, sizeof(commands));
     commands[0].kind = GRAPHICS_SET_TARGET;
     commands[0].as.target.color = image;
     commands[0].as.target.width = width;
     commands[0].as.target.height = height;
     commands[0].as.target.isNew = 1;
-    commands[1].kind = GRAPHICS_DRAW;
-    draw->vertexCount = 6;
-    draw->texture = step->shown;
-    draw->clampsU = draw->clampsV = 1;
-    draw->depthTest = GRAPHICS_ALWAYS;
-    draw->writesColor = draw->writesAlpha = 1;
-    draw->right = width;
-    draw->bottom = height;
-    draw->maxDepth = 1;
-    draw->shade.texelU = 1.0f / (width + (step->isMovie ? 0 : SCREEN_STRIDE - SCREEN_WIDTH));
-    draw->shade.texelV = 1.0f / height;
-    draw->shade.hasTexture = 1;
-    draw->shade.function = TEXTURE_REPLACES;
-    draw->shade.alphaTest = GRAPHICS_ALWAYS;
-    draw->shade.gamma = Settings_GetGamma();
-    for (i = 0; i < 6; i++) {
-        vertices[i].x = vertices[i].u = corners[i][0] * width;
-        vertices[i].y = vertices[i].v = corners[i][1] * height;
-        vertices[i].q = 1;
-        memset(vertices[i].color, 255, sizeof(vertices[i].color));
+    vertices.count = 0;
+    s_Out = &vertices;
+    AddShownPicture(step, &commands[1].as.draw, brush.x, brush.y);
+    commands[2].as.draw.firstVertex = vertices.count;
+    commands[2].as.draw.texture = s_White;
+    if (brush.x || brush.y)
+        AddFrame(&brush);
+    s_Out = &s_Step->vertices;
+    commands[2].as.draw.vertexCount = vertices.count - commands[2].as.draw.firstVertex;
+    for (i = 1; i < 3; i++) {
+        GraphicsDraw *draw = &commands[i].as.draw;
+        commands[i].kind = GRAPHICS_DRAW;
+        draw->depthTest = GRAPHICS_ALWAYS;
+        draw->writesColor = draw->writesAlpha = 1;
+        draw->right = width;
+        draw->bottom = height;
+        draw->maxDepth = 1;
+        draw->shade.alphaTest = GRAPHICS_ALWAYS;
+        draw->shade.gamma = level ? Settings_GetGamma() : 0;
     }
-    s_Device->play(vertices, 6, commands, 2);
-    return image;
+    s_Device->play(vertices.list, vertices.count, commands, commands[2].as.draw.vertexCount ? 3 : 2);
+    s_Device->show(image, imageWidth, imageHeight);
 }
 
 static void ShowNext(void)
@@ -1322,7 +1455,7 @@ static void ShowNext(void)
         PlayBetween((float)s_ShownPictures / s_PicturesPerStep);
     Kernel_CountPicture();
     if (s_Done->shown)
-        s_Device->show(Brighten(s_Done), s_Done->width, s_Done->height);
+        ShowPicture(s_Done);
 }
 
 // Pictures per second are 30 or a multiple of 60. The game always makes 30; the others lie between two of those.
@@ -1335,24 +1468,6 @@ static int ReadRate(void)
         Kernel_SetPictureRate(pictures * STEPS_PER_SECOND);
     now = pictures;
     return Kernel_GetSpeed() > 1 ? 1 : pictures;
-}
-
-// The shorter way stays as long as it is, so that nothing of the PSP's picture is lost.
-static void ReadMargins(int *x, int *y)
-{
-    float shape = Settings_Get(SETTING_SHAPE) / 1000.0f;
-    *x = *y = 0;
-    if (Settings_Get(SETTING_SHAPE) == SHAPE_AUTOMATIC) {
-        int width, height;
-        Platform_GetDrawableSize(&width, &height);
-        shape = height > 0 ? (float)width / height : 0;
-    }
-    if (shape < NARROWEST || shape > WIDEST)
-        return;
-    if (shape > (float)SCREEN_WIDTH / SCREEN_HEIGHT)
-        *x = (int)((SCREEN_HEIGHT * shape - SCREEN_WIDTH) / 2 + 0.5f);
-    else
-        *y = (int)((SCREEN_WIDTH / shape - SCREEN_HEIGHT) / 2 + 0.5f);
 }
 
 // Pictures that are drawn again get the new size by themselves.
@@ -1393,6 +1508,8 @@ static void Show(const void *frame, int stride, int format)
     s_Step->width = (SCREEN_WIDTH + (picture ? 2 * picture->marginX : 0)) * s_Step->scale;
     s_Step->height = (SCREEN_HEIGHT + (picture ? 2 * picture->marginY : 0)) * s_Step->scale;
     s_Step->isMovie = !picture;
+    s_Step->light = picture ? s_Light : 255;
+    s_Light = 0;
     // The next step builds on the last one, even when there was no time to show it.
     PlayDone();
     s_Before = s_Done;

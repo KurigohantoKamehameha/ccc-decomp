@@ -44,6 +44,7 @@ static const Setting s_Settings[SETTING_COUNT] = {
     [SETTING_AUTOSAVES] = {"autosave", 1, 0, 1},
     [SETTING_BRIGHTNESS] = {"brightness", 5, 0, 10},
     [SETTING_SMOOTHS_EDGES] = {"smooth edges", 0, 0, 1},
+    [SETTING_SHARPENS] = {"sharp 2d", 0, 0, 1},
     [SETTING_SMOOTHS_DISTANCE] = {"smooth distance", 0, 0, 1},
     [SETTING_PRESET] = {"preset", PRESET_HIGH, PRESET_OWN, PRESET_ULTRA},
     [SETTING_MOVIE_VOLUME] = {"movie volume", 10, 0, 10},

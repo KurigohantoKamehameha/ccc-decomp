@@ -75,14 +75,16 @@ Parts of 3 to 6 can be done side by side. PC Settings gets each option when the 
 ## Picture
 
 - [x] 3D drawn at the output resolution, 4K included.
-- [ ] 2D pictures enlarged: replacement pictures made beforehand by an optional AI step in the installer, a light filter for everyone else.
+- [ ] 2D pictures enlarged:
+  - [x] a light filter for everyone, which smooths the steps of drawings and letters ("Sharp text and 2D", off by default)
+  - [ ] replacement pictures made beforehand by an optional AI step in the installer
 - [x] HD texture packs made for PPSSPP (`textures.ini` with KTX2 pictures) can be put into the mods folder, as a ZIP
       file or unpacked. They are optional, come from the player and are never part of the port. A picture is found by the same fingerprint as in
       PPSSPP.
   - All pieces of a large drawing are replaced together or not at all, and the pieces keep an edge so that no lines show between them.
   - [ ] They can be chosen in the installer.
-  - [ ] Packs with PNG pictures.
-- [ ] A sharp font for text, and Anime4K for movies.
+  - [x] Packs with PNG pictures, also in compressed ZIP files.
+- [ ] Anime4K for movies, and a font drawn larger if the filter is not enough for the letters.
 - [x] Any resolution. It follows the monitor by itself and can be changed.
 - [x] Any aspect ratio: 16:9, 16:10, 4:3, 3:2, ultrawide and others. 16:9 is the original, comes first in the list, is the recommended one
       and the default; "Automatic" follows the window. Black bars fill the rest where picture and monitor differ. When the monitor is not
@@ -125,7 +127,7 @@ Nothing is ever stretched. The picture is laid out for the chosen shape before i
   - drawn from plain lines at the full resolution, so that no picture of it is needed
   - dark and calm, darker towards the outer edge, with a soft shadow where it meets the picture; it moves very slowly or not at all
   - fades in and out together with the movie or drawing, and is black while the picture itself is black
-  - [ ] the same frame can fill the sides when 16:9 is kept on another monitor
+  - [x] the same frame can fill the sides when 16:9 is kept on another monitor
   - an option in PC Settings under Display: grid (default) or black
 - [ ] Scenes that show something unbuilt in a wide picture get a limit of their own, as with the free camera.
 
@@ -161,7 +163,7 @@ Options asked for:
 | Audio | output device; separate volume for music, voices, effects and movies, where the game has none of its own; mute while the window is in the background |
 | Controls | button symbols: automatic, PlayStation, Xbox, keyboard and mouse; swap confirm and back; vibration; dead zone and sensitivity of the sticks; camera on the right stick or the mouse |
 | Buttons and keys | changing every button and key, those for fast-forward, quick save and quick load included |
-| System | language, changed without a restart; text size; text speed with an "instant" choice; auto mode; autosave when changing areas; pause when the window loses focus; open the folders of saves and screenshots; import and export PSP saves |
+| System | language, changed without a restart; text size (the speed is in the game's own options, "instant" included); auto mode; autosave when changing areas; pause when the window loses focus; open the folders of saves and screenshots; import and export PSP saves |
 
 Blur and glow need no switch: of the 197 settings for places only two have the glow on, and there it is fully transparent. The blur behind
 narration belongs to the text.
