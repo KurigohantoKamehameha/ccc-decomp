@@ -24,7 +24,7 @@ def commands(build):
     seen = set()
     for entry in json.loads(out):
         path = Path(entry["file"]).resolve()
-        if path.suffix in (".c", ".cpp") and PORT in path.parents and " -c " in entry["command"] and path not in seen:
+        if path.suffix in (".c", ".cpp") and PORT in path.parents and PORT / "tests" not in path.parents and " -c " in entry["command"] and path not in seen:
             seen.add(path)
             yield path, entry["directory"], shlex.split(entry["command"])
 
