@@ -505,6 +505,8 @@ static int FindOption(const Row &row, char *name, int size, int *count)
 // The name of the row and its value
 static const char *const s_InstallParts[] = {"opt_cgr_07", "opt_stg_07"};
 
+static const int LIGHT_PICTURE = 0x134000C;
+
 static void ShowParts(OptionMenu *menu, const char *const *names, int count, bool isShown)
 {
     for (int i = 0; i < count; i++)
@@ -522,7 +524,11 @@ static void ShowPage(OptionMenu *menu)
         Layout_ShowPartImageNamed(&menu->layout, g_OptionBgParts[i], isOwn || (!IsTable() && i < GetPage().rowCount));
     Layout_ShowPartImageNamed(&menu->layout, g_OptionBgParts[BACK_ROW], isOwn || !IsTable());
     // The light behind the chosen row
-    Layout_ShowPartImageNamed(&menu->layout, g_OptionMenuShar32x3201Part, !(s_Page != PAGE_NONE && IsTable()));
+    // Shown again it has its first picture, not the one that the game gave it.
+    if (!isOwn && IsTable())
+        Layout_ShowPartImageNamed(&menu->layout, g_OptionMenuShar32x3201Part, false);
+    else
+        Layout_SetPartNamed(&menu->layout, g_OptionMenuShar32x3201Part, LIGHT_PICTURE);
     menu->helpChars = 0;
 }
 

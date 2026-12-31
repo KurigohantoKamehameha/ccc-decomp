@@ -35,6 +35,8 @@ typedef enum LabelPlace {
     LABEL_MENU_LIST,
     // The same with only the numbers at the right, because above the list are values that belong together
     LABEL_MENU_NUMBERS,
+    // One whose words stay together in the middle
+    LABEL_MENU_MIDDLE,
     // One with a box in the middle
     LABEL_MENU_BOX,
     // It fills the picture by itself.

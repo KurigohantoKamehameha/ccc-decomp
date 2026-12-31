@@ -1319,7 +1319,7 @@ static int IsBar(float left, float top, float right, float bottom)
 {
     return (s_Thing.place == LABEL_PICTURE || IsMenu()) && s_Shape.edges.kind == EDGE_NONE && !s_HasPage && s_MarginX &&
         s_Thing.hasColor && s_Thing.isSmooth &&
-        left <= BAR_EDGE && (right >= SCREEN_WIDTH - BAR_EDGE || (s_HasMenuPage && s_Thing.isPlain && left <= 0)) && right - left <= SCREEN_WIDTH + BAR_EDGE && bottom - top < LEAST_EFFECT_HEIGHT;
+        left <= BAR_EDGE && (right >= SCREEN_WIDTH - BAR_EDGE || ((s_HasMenuPage || s_Thing.place == LABEL_MENU_MIDDLE) && s_Thing.isPlain && left <= COVER_EDGE)) && right - left <= SCREEN_WIDTH + BAR_EDGE && bottom - top < LEAST_EFFECT_HEIGHT;
 }
 
 static void StretchBar(int isShifted, int isTitle)
@@ -1395,7 +1395,9 @@ static void PlaceInMenu(float left, float top, float right, float bottom)
         StretchThing(s_MarginX, s_MarginY);
         s_HasMenuPage = 1;
     } else if (IsBar(left, top, right, bottom)) {
-        StretchBar(IsMenu(), 0);
+        StretchBar(s_Thing.place != LABEL_MENU_MIDDLE, 0);
+    } else if (s_Thing.place == LABEL_MENU_MIDDLE) {
+        return;
     } else if (s_MarginX && left <= MENU_LINE_LEFT && right >= MENU_LINE_RIGHT && bottom - top <= MENU_LINE_HEIGHT) {
         // A line that begins where it did, but goes on to the right edge
         const float part = (2 * s_MarginX + BAR_EDGE) / (MENU_LINE_RIGHT - left);
@@ -2087,6 +2089,8 @@ int Hardware_GetMenuMove(float x, float y, int place)
     const int columnLeft = place == LABEL_MENU ? SCREEN_WIDTH : place == LABEL_MENU_NUMBERS ? MENU_NUMBERS_LEFT : MENU_COLUMN_LEFT;
     const int isHint = y < MENU_HEADING_END && x >= MENU_HINT_LEFT;
     const int isInCorner = (y > MENU_CORNER_TOP && x >= MENU_CORNER_LEFT) || (y > MENU_BUTTONS_TOP && x >= MENU_BUTTONS_LEFT);
+    if (place == LABEL_MENU_MIDDLE)
+        return 0;
     if (place == LABEL_MENU_BOX && y > MENU_BOX_TOP && y < MENU_BUTTONS_TOP)
         return 0;
     return isHint || isInCorner || x >= columnLeft ? s_MarginX : -s_MarginX;

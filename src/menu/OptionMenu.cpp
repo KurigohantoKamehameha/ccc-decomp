@@ -859,7 +859,7 @@ static inline void SetNumberColor(OptionMenu *optionMenu, int row, LayoutColor &
 void OptionMenu_Draw(OptionMenu *optionMenu)
 {
 #ifdef CCC_PORT
-    WidePlace page(LABEL_MENU);
+    WidePlace page(LABEL_MENU_MIDDLE);
     if (PcSettings_Draw(optionMenu))
         return;
 #endif
