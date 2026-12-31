@@ -38,11 +38,11 @@ Still to do:
 - [ ] Big-endian processors: not a goal for now, only kept possible. New code does not assume a byte order, and the preset `linux-ppc-test` has to
       go on compiling. For a port, the numbers in the executable's tables and in the game's files would have to be turned while loading, and
       `ge.c`, `vertex.c`, `texture.c` and `raster.c` would have to read numbers byte by byte.
-- [ ] Files of the game that hold 4-byte pointers: change them while loading, in one place
-- [ ] Pointers kept in `int` in `src/`, as native 64-bit code, no translated or emulated program. `include/game/addr.h` has `Addr`, a number that
+- [x] Files of the game that hold 4-byte pointers: they stay as they are, because stored pointers have 4 bytes
+- [x] Pointers kept in `int` in `src/`, as native 64-bit code, no translated or emulated program. `include/game/addr.h` has `Addr`, a number that
       can hold a pointer and stays an `int` on the PSP.
   - [x] Casts, arguments, results and variables
-  - [ ] Pointers stored in structures, in tables of the executable and in the numbers of scripts
+  - [x] Pointers stored in structures, in tables of the executable and in the numbers of scripts
     - The game's memory is a fixed block inside the program, so everything the game points at (that memory, tables, texts, functions) is less
       than 2 GB away from one place in it. A stored pointer is the 4-byte distance from there, on 64-bit systems only. Structures keep the
       sizes of the PSP, and with them the game's files and every size that is written out in the code.
@@ -50,8 +50,10 @@ Still to do:
       into a real pointer when it is read. In calculations and arguments pointers have 8 bytes as usual.
     - For that the 64-bit version compiles the C files as C++.
     - [x] All 721 C files of the game are valid as 64-bit C++
-    - [ ] Fields in the headers (about 550), then those in the sources, folder by folder, each tested with the 32-bit version
-    - [ ] Addresses kept in `int` fields and globals (about 180), tables of the executable, scripts
+    - [x] Fields in the headers (about 550), then those in the sources, folder by folder, each tested with the 32-bit version
+    - [x] Addresses kept in `int` fields and globals (about 180), tables of the executable, scripts
+    - [x] Compared with the 32-bit version on Windows and Linux: pictures, sound, saves and installation are the same
+    - [ ] A start other than 0 for stored pointers, for systems without low addresses such as macOS on ARM
 - [ ] Renderer behind a small interface, with a simple one for old graphics chips and today's software renderer always as a fallback.
       Shaders in one source for all.
 - [ ] Budgets for memory and processor time, measured now and then, for small machines; settings for texture size and effects to reach them
@@ -79,7 +81,7 @@ Still to do:
 6. [x] English, and changing the language in the game
 7. [x] An installer: the program shows its own window at the first start, the same on every system, for the language, the disc image, the English
    patch with its options, a texture pack, a shortcut and, under "Advanced", the files for modding. [x] Game data out of the executable
-8. [ ] 64-bit, then macOS
+8. [x] 64-bit. [ ] macOS
 9. [ ] Last polish: achievements. [x] On a Steam Deck the first start chooses the full screen and its aspect ratio (not tested on one yet)
 
 Parts of 3 to 6 can be done side by side. PC Settings gets each option when the feature behind it works; there are no options without effect.

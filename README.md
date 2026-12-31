@@ -12,8 +12,8 @@ This project has two parts:
 
 ## The port
 
-It is not released yet. The first release will have a 32-bit and a 64-bit version together; the 32-bit one runs, and the 64-bit one is being
-made. Until then it can be [built from source](port/README.md). You need your own copy of the game.
+It is not released yet. The first release will have a 32-bit and a 64-bit version together; both run and are being tested. Until then it can be
+[built from source](port/README.md). You need your own copy of the game.
 
 ### Picture
 
@@ -136,7 +136,7 @@ WAV for that. How it works is in the [port's own guide](port/README.md).
 
 ### What comes next
 
-The 64-bit version, then macOS, touch controls and achievements. The full list is in the [roadmap](port/ROADMAP.md).
+The first release, then macOS, touch controls and achievements. The full list is in the [roadmap](port/ROADMAP.md).
 
 # The decompilation
 

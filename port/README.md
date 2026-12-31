@@ -4,7 +4,7 @@ Builds the decompiled game for other machines than the PSP. It compiles the same
 copied. Everything the game shipped with is compiled too, including its graphics, file and sound libraries, so only the PSP's
 system calls have to be replaced.
 
-**State:** on 32-bit Windows and Linux the game installs its data from a disc image once and then runs without it in a window, shows its logos and title screen and can be
+**State:** on Windows and Linux, with 32 and with 64 bits, the game installs its data from a disc image once and then runs without it in a window, shows its logos and title screen and can be
 played into the prologue. Sound, movies and saves work. Every scene, dungeon and boss was run by the test build; nobody has played it from
 start to finish yet. What comes next is in [ROADMAP.md](ROADMAP.md).
 
@@ -54,7 +54,9 @@ cmake --preset linux-x86 && cmake --build --preset linux-x86          # and the 
 cmake --preset windows-x86 && cmake --build --preset windows-x86      # needs MinGW-w64 (i686) and SDL3 for MinGW
 ```
 
-Point `SDL3_DIR` at SDL3's `cmake` folder when CMake does not find it. `port/tools/build_sdl.sh` builds it for 32-bit Linux as a part of the
+`linux-x64-test`, `linux-x64` and `windows-x64` are the same with 64 bits, from the same sources, and need the 64-bit libraries.
+
+Point `SDL3_DIR` at SDL3's `cmake` folder when CMake does not find it. `port/tools/build_sdl.sh` builds it for Linux as a part of the
 program. `port/tools/package.py` packs a finished program with the licences of everything in it, about 4 MB. The automatic builds on GitHub do all
 of this for Windows and Linux with every change; the packages are at the end of each run. A tag such as `port-0.1` puts them into a draft of a
 release.
@@ -205,6 +207,7 @@ takes the letters out of the two fonts, M PLUS 1p and Orbitron.
   changing declarations. What it still lists is harmless.
 - `python3 port/tools/check_portable.py build/port/linux-x86-test` compiles the port's own code for 64 bit. It has to report 0 places.
   With `--game` it counts the places in the game's own code instead, by folder.
+- The 64-bit test programs stop with a message where a pointer that needs 8 bytes is about to be kept in 4.
 - `python3 port/tests/names.py build/port/linux-x86-clang` finds private classes with the same name but another body, which other compilers than GCC
   mix up. It has to report 0.
 - `cmake --preset linux-x86-test -DCCC_SANITIZE=ON` builds the port's own code with the compiler's sanitizers, which report every wrong use of memory.
@@ -237,13 +240,16 @@ new platform until something in `psp/` calls them.
 - **Threads.** The PSP has one processor. `psp/kernel.c` lets one thread run at a time, by the PSP's priorities, and switches only
   inside system calls. The game relies on that, so do not call it from threads of the platform.
 - **Memory.** Graphics commands hold 28-bit addresses. The heaps and video memory lie at fixed places below 256 MB.
+- **64 bits.** Calculations, arguments and results use the system's own pointers. A pointer that lies in the game's memory is a `REF(T)`
+  (`include/game/ref.h`) with 4 bytes, because files and sizes count on it. So the game's memory, its tables and the stacks of its threads lie
+  at low addresses. Everything else may lie anywhere; what the game shall keep the address of comes from `Platform_NewLowMemory`.
 - **`new` can return null** and the code expects that, hence `-fcheck-new`.
 - **`rand`** is the original generator, because results depend on it.
 
 ## Known limits
 
-- **32-bit only.** The game keeps pointers in `int`, and structs in its files hold 4-byte pointers. 64-bit targets (macOS, current
-  phones and consoles) need those places changed first.
+- **Low addresses.** The 64-bit version needs its own data at places that fit into 4 bytes. macOS on ARM processors does not allow that; there
+  `psp/address.h` will have to count from another start.
 - **Little-endian only**, like the game's files. In the port's own code two places still depend on it: `psp/vertex.c`, `raster.c` and
   `ge.c` read numbers straight from game memory, and the data in a save is the game's memory as it is.
 - **GCC or Clang.** Other compilers have no `-fcheck-new` and no way to keep private names apart.
