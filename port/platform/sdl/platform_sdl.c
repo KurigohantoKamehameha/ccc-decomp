@@ -41,6 +41,7 @@
 #define MOST_SPEED_CHANGE 0.005f
 
 static char **s_Arguments;
+static int s_StartsAgain;
 static int s_ArgumentCount;
 static SDL_Window *s_Window;
 static SDL_Renderer *s_Renderer;
@@ -117,7 +118,7 @@ static void OpenSound(void)
         SDL_ResumeAudioStreamDevice(s_Audio);
 }
 
-int Platform_Restart(void)
+static void StartAgain(void)
 {
     const char *arguments[MOST_ARGUMENTS + 1];
     int count = 0;
@@ -130,12 +131,16 @@ int Platform_Restart(void)
             arguments[count++] = s_Arguments[i];
     }
     arguments[count] = 0;
-    if (!SDL_CreateProcess(arguments, false)) {
+    if (!SDL_CreateProcess(arguments, false))
         Platform_Log(SDL_GetError());
-        return 0;
-    }
-    Platform_Shutdown();
-    exit(0);
+}
+
+// The game's threads do not own the window, so the main one has to close it first.
+int Platform_Restart(void)
+{
+    SDL_Event event = {SDL_EVENT_QUIT};
+    s_StartsAgain = SDL_PushEvent(&event);
+    return s_StartsAgain;
 }
 
 int Platform_Init(int argc, char **argv)
@@ -169,6 +174,8 @@ void Platform_Shutdown(void)
     InputMethod_Stop();
     GraphicsSdl_Close();
     SDL_Quit();
+    if (s_StartsAgain)
+        StartAgain();
 }
 
 void Platform_Log(const char *text)

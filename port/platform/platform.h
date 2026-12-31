@@ -38,8 +38,8 @@ void Platform_GetDrawableSize(int *width, int *height);
 int Platform_WantsPicture(void);
 void Platform_Present(const uint32_t *pixels, int width, int height);
 
-// Starts the program again with the same options, except those that only choose a language or install something. Returns 0 when that
-// does not work; otherwise it ends this one.
+// Ends the program soon, as when its window is closed, and starts it again with the same options, except those that only choose a
+// language or install something. Returns 0 when that does not work.
 int Platform_Restart(void);
 
 // What the player can choose in the PC Settings on this machine, such as its monitors. The setting is a SettingId of settings.h.
