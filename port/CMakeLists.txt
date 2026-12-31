@@ -81,7 +81,7 @@ target_compile_options(ccc_game PRIVATE
     # Clang has no such option: compat.h makes helpers private, and tests/names.py looks for classes.
     $<$<COMPILE_LANG_AND_ID:CXX,GNU>:-fno-weak>
     # What Clang calls an error and the original compilers accepted. The Microsoft mode allows functions as `void *`.
-    $<$<COMPILE_LANG_AND_ID:C,Clang,AppleClang>:-Wno-int-conversion -Wno-implicit-function-declaration -Wno-return-mismatch -Wno-parentheses>
+    $<$<COMPILE_LANG_AND_ID:C,Clang,AppleClang>:-Wno-int-conversion -Wno-implicit-function-declaration -Wno-return-mismatch -Wno-return-type -Wno-parentheses>
     $<$<COMPILE_LANG_AND_ID:CXX,Clang,AppleClang>:-fms-compatibility -fgnuc-version=4.2.1 -Wno-address-of-temporary -Wno-parentheses>
     $<$<COMPILE_LANGUAGE:CXX>:-fno-exceptions -fno-rtti -fno-threadsafe-statics>)
 
