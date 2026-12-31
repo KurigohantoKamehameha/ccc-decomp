@@ -3,6 +3,7 @@
 #include "hardware.h"
 
 #include "../compat/label.h"
+#include "../compat/own_letters.h"
 #include "../platform/platform.h"
 #include "kernel.h"
 #include "motion.h"
@@ -92,6 +93,8 @@ typedef struct Texture {
     int isChecked, isOpaque, isPlain;
     // The picture comes from a texture pack.
     int isReplaced;
+    // Letters a texture pack is not used for. They are sharpened, to go with everything it makes finer.
+    int isLetters;
     // For a movie: its picture redrawn with twice the points
     int enlarged;
     int checkedParts[4];
@@ -381,7 +384,8 @@ static int FillTexture(Texture *texture, const Level *level, Fetch fetch)
 {
     int width = level->width;
     int height = level->height;
-    PackPicture *picture = Pack_IsOpen() ? Pack_Find(level, &width, &height) : 0;
+    const int isLetters = Pack_IsOpen() && English_HasOwnLetters(level->pixels);
+    PackPicture *picture = Pack_IsOpen() && !isLetters ? Pack_Find(level, &width, &height) : 0;
     ImageFill *fill;
     if (texture->image && (texture->width != width || texture->height != height)) {
         ForgetImage(texture->image);
@@ -398,6 +402,7 @@ static int FillTexture(Texture *texture, const Level *level, Fetch fetch)
     texture->width = width;
     texture->height = height;
     texture->isReplaced = picture != 0;
+    texture->isLetters = isLetters;
     fill = FillImage(texture->image, picture ? 0 : Decode(level, fetch), picture);
     if (s_Device->enlarge && s_Scale > 1 && Settings_Get(SETTING_REDRAWS_MOVIES) && IsMovie(texture, level))
         EnlargeMovie(texture, fill);
@@ -533,7 +538,7 @@ static void SetUpTexture(void)
         s_Next.shade.texelU = 1.0f / levels[0].width;
         s_Next.shade.texelV = 1.0f / levels[0].height;
         s_Next.shade.sharpens = s_Scale > 1 && Ge_Bits(GE_VERTEX_TYPE, 23, 1) && !s_Texture->isReplaced && !s_Texture->enlarged &&
-            Settings_Get(SETTING_SHARPENS);
+            (Settings_Get(SETTING_SHARPENS) || s_Texture->isLetters);
         s_Next.clampsU = Ge_Bits(GE_TEXTURE_WRAP, 0, 1);
         s_Next.clampsV = Ge_Bits(GE_TEXTURE_WRAP, 8, 1);
     }

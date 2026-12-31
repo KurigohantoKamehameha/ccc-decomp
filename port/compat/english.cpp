@@ -1,4 +1,5 @@
 #include "english.h"
+#include "own_letters.h"
 
 #include "../platform/platform.h"
 #include "../psp/game_data.h"
@@ -9,6 +10,9 @@
 #include "game/info_matrix_globals.h"
 #include "game/save.h"
 #include "game/save_globals.h"
+#include "game/tex_bank_funcs.h"
+#include "game/tex_ref.h"
+#include "game/texture.h"
 
 #include <stdlib.h>
 #include <string.h>
@@ -182,4 +186,47 @@ float English_GetProfileOffset(int chara, int row)
 float English_GetQuestionTop(const char *part, float top)
 {
     return !strcmp(part, "qes2_title") ? 20.0f : !strcmp(part, "qes3_title") ? 33.0f : top;
+}
+
+// Pictures with letters of the patch, by the numbers of the game
+struct Letters {
+    int first, last;
+};
+
+static const Letters s_Letters[] = {
+    // The font for all texts, with a bank for the small letters above them
+    {0x200000, 0x20001F}, {0x210000, 0x21001F},
+    // The start of the game
+    {0x1950004, 0x1950004}, {0x10A0001, 0x10A0005}, {0x10A0007, 0x10A0008}, {0x1050003, 0x1050003}, {0x1050005, 0x1050006},
+    {0x105000C, 0x105000C},
+    // Options, saving and game over
+    {0x13B0004, 0x13B000A}, {0x13B001C, 0x13B001C}, {0x1330006, 0x133000B}, {0x1140003, 0x1140004},
+    // Shop, equipment and items
+    {0x130000D, 0x130000D}, {0x132000E, 0x132000F}, {0x135000B, 0x135000B},
+    // Classes in the status and in the matrix
+    {0x136000D, 0x1360011}, {0x136001C, 0x136001E}, {0x1360051, 0x1360052}, {0x13D001A, 0x13D0020},
+    // Floors, who speaks, and the questions of the profiles
+    {0x26C0001, 0x26C0014}, {0x1C20000, 0x1C20025}, {0x258002D, 0x258002F},
+};
+
+static bool IsInPicture(int number, const char *pixels)
+{
+    const TexRef *picture = TexBank_GetImage(number);
+    if (!picture || !(picture->flags & TEX_REF_TEXTURE) || !picture->texture || !picture->texture->image)
+        return false;
+    const TexImage *image = picture->texture->image;
+    return pixels >= (const char *)image->data && pixels < (const char *)image->data + image->size;
+}
+
+int English_HasOwnLetters(const void *pixels)
+{
+    if (Language_Get() != LANGUAGE_ENGLISH)
+        return 0;
+    for (unsigned int i = 0; i < sizeof(s_Letters) / sizeof(s_Letters[0]); i++) {
+        for (int number = s_Letters[i].first; number <= s_Letters[i].last; number++) {
+            if (IsInPicture(number, (const char *)pixels))
+                return 1;
+        }
+    }
+    return 0;
 }

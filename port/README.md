@@ -66,6 +66,7 @@ cmake --preset windows-x86 -DFFMPEG_DIR=/path/to/ffmpeg-windows
 
 The pictures of texture packs are decoded with Basis Universal (Apache License 2.0) and the Zstandard decoder it contains (BSD license). It is
 optional as well; without it only packs with PNG pictures work.
+In English the letters stay those of the English patch, only smoother; everything else comes from the pack.
 
 ```
 git clone --depth 1 https://github.com/BinomialLLC/basis_universal.git basis
