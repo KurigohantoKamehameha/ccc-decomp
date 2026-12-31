@@ -1,6 +1,7 @@
-// Files: disc0: is the folder with the installed data, ms0: (the memory stick) is the save folder.
+// Files: disc0: is the folder with the installed data, ms0: (the memory stick) is the save folder, mods0: is what the mods have.
 #include "../platform/platform.h"
 #include "kernel.h"
+#include "mods.h"
 
 #include <ctype.h>
 #include <string.h>
@@ -21,6 +22,8 @@ typedef struct File {
     int64_t size;
     int64_t position;
     PlatformFile *file;
+    // Instead of the file
+    const uint8_t *memory;
 } File;
 
 static File s_Files[MAX_FILES];
@@ -46,6 +49,8 @@ static int OpenFile(File *file, const char *path, int forWriting)
     char name[256];
     int i;
     memset(file, 0, sizeof(*file));
+    if (!strncmp(path, MODS_DEVICE, strlen(MODS_DEVICE)))
+        return !forWriting && Mods_Open(SkipDevice(path), &file->file, &file->memory, &file->size);
     path = SkipDevice(path);
     // A disc does not care about upper and lower case, but some systems do. The installed files are in upper case.
     for (i = 0; path[i] && i < (int)sizeof(name) - 1; i++)
@@ -58,6 +63,14 @@ static int OpenFile(File *file, const char *path, int forWriting)
         return 0;
     file->size = Platform_GetSize(file->file);
     return 1;
+}
+
+static void CloseFile(File *file)
+{
+    if (file->memory)
+        Mods_CloseMemory(file->memory);
+    else
+        Platform_Close(file->file);
 }
 
 int sceIoOpen(const char *path, int flags, int mode)
@@ -79,7 +92,7 @@ int sceIoClose(int handle)
     File *file = GetFile(handle);
     if (!file)
         return ERROR_BAD_HANDLE;
-    Platform_Close(file->file);
+    CloseFile(file);
     file->used = 0;
     return 0;
 }
@@ -107,7 +120,12 @@ int sceIoRead(int handle, void *to, unsigned int size)
         return 0;
     if (size > file->size - file->position)
         size = (unsigned int)(file->size - file->position);
-    done = Platform_ReadAt(file->file, file->position, to, size);
+    if (file->memory) {
+        memcpy(to, file->memory + file->position, size);
+        done = (int)size;
+    } else {
+        done = Platform_ReadAt(file->file, file->position, to, size);
+    }
     if (done > 0)
         file->position += done;
     return done;
@@ -121,7 +139,7 @@ int sceIoWrite(int handle, const void *from, unsigned int size)
         Kernel_Log("%.*s", (int)size, (const char *)from);
         return size;
     }
-    if (!file)
+    if (!file || !file->file)
         return ERROR_BAD_HANDLE;
     done = Platform_Write(file->file, from, size);
     if (done > 0)
@@ -147,7 +165,7 @@ int sceIoGetstat(const char *path, FileStatus *status)
     status->mode = 0x21FF;
     status->attributes = 0x20;
     status->size = file.size;
-    Platform_Close(file.file);
+    CloseFile(&file);
     return 0;
 }
 

@@ -3,6 +3,7 @@
 #define _FILE_OFFSET_BITS 64
 #include "../platform.h"
 
+#include <dirent.h>
 #include <pthread.h>
 #include <semaphore.h>
 #include <stdio.h>
@@ -94,6 +95,25 @@ void Platform_ShowFolder(PlatformFolder folder)
     char full[1024];
     GetPath(full, sizeof(full), folder, "");
     Platform_Log(full);
+}
+
+void Platform_ListFolder(
+    PlatformFolder folder, const char *path, void (*take)(void *argument, const char *name, int isFolder), void *argument)
+{
+    char full[1024];
+    struct dirent *entry;
+    struct stat status;
+    DIR *opened;
+    GetPath(full, sizeof(full), folder, path);
+    opened = opendir(full);
+    while (opened && (entry = readdir(opened)) != 0) {
+        char inside[2048];
+        snprintf(inside, sizeof(inside), "%s/%s", full, entry->d_name);
+        if (!stat(inside, &status))
+            take(argument, entry->d_name, S_ISDIR(status.st_mode));
+    }
+    if (opened)
+        closedir(opened);
 }
 
 int Platform_Remove(PlatformFolder folder, const char *path)

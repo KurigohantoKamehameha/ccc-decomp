@@ -1,0 +1,77 @@
+#include "mod_files.h"
+
+#include "../psp/mods.h"
+
+#include "game/file_funcs.h"
+#include "game/file_globals.h"
+#include "game/libc_funcs.h"
+
+#include <stdlib.h>
+
+extern "C" {
+int func_08972DA0(int binder, int path, int size);
+int func_0897AF9C(void *loader, int binder, int path, long long offset, long long size, int to, long long room);
+void func_0897C300(void *loader, int *state);
+void func_0896E640(void);
+int sceKernelDelayThread(unsigned int);
+}
+
+// As File_LoadDirect does. Its loader is free here, because sizes are asked for before a file is loaded.
+static bool LoadOriginal(int binder, const char *name, void *to, long long size)
+{
+    int state = CRI_LOADER_STOPPED;
+    void *loader = (void *)g_FileLoader;
+    if (func_0897AF9C(loader, binder, (int)name, 0, size, (int)to, size))
+        return false;
+    while (state != CRI_LOADER_COMPLETE && state != CRI_LOADER_ERROR) {
+        func_0896E640();
+        sceKernelDelayThread(1000);
+        func_0897C300(loader, &state);
+    }
+    return state == CRI_LOADER_COMPLETE;
+}
+
+static void BuildPack(int binder, const char *name)
+{
+    long long size;
+    PlatformFile *file;
+    const uint8_t *memory;
+    uint8_t *data;
+    bool isLoaded;
+    // One mod can bring the whole pack and another one a file for it.
+    bool isFromMod = Mods_Open(name, &file, &memory, &size) != 0;
+    if (!isFromMod && func_08972DA0(binder, (int)name, (int)&size))
+        return;
+    data = (uint8_t *)malloc((size_t)size + 1);
+    isLoaded = data && (isFromMod ? Platform_ReadAt(file, 0, data, (int)size) == size : LoadOriginal(binder, name, data, size));
+    if (isFromMod)
+        Platform_Close(file);
+    if (isLoaded)
+        Mods_BuildPack(name, data, (int)size);
+    free(data);
+}
+
+long long ModFiles_GetSize(int binder, const char *name)
+{
+    long long size = -1;
+    PlatformFile *file;
+    const uint8_t *memory;
+    if (!Mods_HasFile(name))
+        return -1;
+    if (Mods_NeedsPack(name))
+        BuildPack(binder, name);
+    if (!Mods_Open(name, &file, &memory, &size))
+        return -1;
+    if (file)
+        Platform_Close(file);
+    return size;
+}
+
+int ModFiles_GetPath(const char *name, char *path, unsigned int size)
+{
+    if (!Mods_HasFile(name) || strlen(name) + sizeof(MODS_DEVICE "/") > size)
+        return 0;
+    strcpy(path, MODS_DEVICE "/");
+    strcat(path, name);
+    return 1;
+}

@@ -123,6 +123,9 @@ int Platform_Close(PlatformFile *file);
 // Replaces a file that already has the new name. Like Remove, only for single files.
 int Platform_Rename(PlatformFolder folder, const char *from, const char *to);
 int Platform_Remove(PlatformFolder folder, const char *path);
+// Calls the function for everything in a folder, in no order. Nothing happens when there is no such folder.
+void Platform_ListFolder(
+    PlatformFolder folder, const char *path, void (*take)(void *argument, const char *name, int isFolder), void *argument);
 
 // Time. Sleep may return early.
 // Puts the picture that is shown into the folder of the player's pictures.

@@ -3,6 +3,7 @@
 #include "psp/game_data.h"
 #include "psp/hardware.h"
 #include "psp/kernel.h"
+#include "psp/mods.h"
 #include "psp/pack.h"
 #include "settings.h"
 
@@ -91,6 +92,7 @@ int Port_Main(int argc, char **argv)
     }
     if (!GameData_Load())
         Platform_Fatal("the game's executable in the data folder is damaged. To replace it, drop your decrypted EBOOT.BIN on the program.");
+    Mods_Start();
     AskForShape();
     graphics = Platform_GetGraphics(&options);
     if (Hardware_Start(graphics, &options) && (pack || Settings_Get(SETTING_TEXTURE_PACK)) && !Pack_Open(pack) && pack)

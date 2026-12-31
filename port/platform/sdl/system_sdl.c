@@ -111,6 +111,31 @@ int Platform_Remove(PlatformFolder folder, const char *path)
     return SDL_RemovePath(full);
 }
 
+typedef struct FolderList {
+    void (*take)(void *argument, const char *name, int isFolder);
+    void *argument;
+} FolderList;
+
+static SDL_EnumerationResult SDLCALL TakeEntry(void *argument, const char *folder, const char *name)
+{
+    const FolderList *list = argument;
+    char full[1024];
+    SDL_PathInfo info;
+    SDL_snprintf(full, sizeof(full), "%s%s", folder, name);
+    if (SDL_GetPathInfo(full, &info))
+        list->take(list->argument, name, info.type == SDL_PATHTYPE_DIRECTORY);
+    return SDL_ENUM_CONTINUE;
+}
+
+void Platform_ListFolder(
+    PlatformFolder folder, const char *path, void (*take)(void *argument, const char *name, int isFolder), void *argument)
+{
+    FolderList list = {take, argument};
+    char full[1024];
+    System_GetPath(full, sizeof(full), folder, path);
+    SDL_EnumerateDirectory(full, TakeEntry, &list);
+}
+
 typedef struct ThreadStart {
     void (*entry)(void *);
     void *argument;

@@ -122,6 +122,12 @@ Texture packs made for PPSSPP work when their pictures are KTX2 or PNG files. Th
 or its unpacked contents as the folder `textures`, into a folder `mods` next to the program, or name its place with `--textures PATH`. Packs are
 not part of this project, and the software renderer does not use them.
 
+Mods replace files of the game without changing the installed data. Every folder in `mods` is one mod and holds files under the names the game
+uses, such as `mods/My music/sound/bgm/M01.at3`. A folder named like a pack replaces single files in that pack, such as
+`mods/My texts/pack/title.pak/interface/title/msg.bin`. If two mods have the same file, the later one in the alphabet counts.
+`python3 port/tools/unpack_files.py GAME.DNS` lists the names, and unpacks files to start from. These files belong to the game, so please
+only share what you made yourself.
+
 A gamepad works too. The test build has no window and its own clock, so a run is always the same and as fast as the machine allows:
 
 ```

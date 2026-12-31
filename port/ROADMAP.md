@@ -189,7 +189,8 @@ Features these need, besides the ones under Input and Picture:
       Views the game fixes can be zoomed, and moved within what they show.
 - [x] A small picture of the location in every save. The game has 100 places, so more are not needed.
 - [x] Backups of older saves, so that a damaged file never costs progress
-- [ ] A folder for mods: replacement pictures, music and texts. It uses the same loading as the enlarged pictures.
+- [x] A folder for mods, which can replace every file of the game, also single files inside packs
+  - [ ] Music and sounds in common formats such as OGG, not only the ATRAC3 of the game
 - [ ] Import and export of PSP saves. On the PSP they are encrypted, and no keys may come into the repository.
 
 The original menu is in `src/menu/OptionMenu.cpp` and `src/menu/OptionConfig.cpp`. The language has its hooks in `language.h`.
