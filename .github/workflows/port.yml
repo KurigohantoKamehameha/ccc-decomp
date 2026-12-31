@@ -178,4 +178,7 @@ jobs:
       - name: Make the draft
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft --title "PC port ${GITHUB_REF_NAME#port-}" fate-extra-ccc-*
+        run: |
+          sha256sum fate-extra-ccc-* > SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft --title "PC port ${GITHUB_REF_NAME#port-}" \
+            --notes "$(echo '## Checksums (SHA-256)'; echo; sed 's/^/    /' SHA256SUMS.txt)" fate-extra-ccc-* SHA256SUMS.txt

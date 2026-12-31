@@ -15,6 +15,9 @@ This project has two parts:
 **[Download version 0.1.1](https://github.com/KurigohantoKamehameha/ccc-decomp/releases)** for Windows and Linux. You need your own disc image (`.iso`) of the game; the program asks for it at the first
 start. This is an early version, so please keep more than one save and [report bugs](#found-a-bug).
 
+The program is not signed, so Windows may say "Windows protected your PC" at the first start: click **More info**, then **Run anyway**. The
+checksums on the download page show whether your file is the real one.
+
 ### Picture
 
 The PSP's own resolution on the left, the port on the right:
