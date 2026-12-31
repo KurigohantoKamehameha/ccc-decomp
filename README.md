@@ -60,9 +60,19 @@ In battles the health and the commands go to the edges of the picture:
 
 ![A battle in 32:9](docs/pictures/battle-32-9.webp)
 
-A dialogue in 21:9:
+Long sentences in dialogues use the extra width:
 
-![A dialogue in 21:9](docs/pictures/dialogue-21-9.webp)
+| 4:3 | 16:10 |
+|---|---|
+| ![A dialogue in 4:3](docs/pictures/dialogue-4-3.webp) | ![A dialogue in 16:10](docs/pictures/dialogue-16-10.webp) |
+
+| 16:9 | 21:9 |
+|---|---|
+| ![A dialogue in 16:9](docs/pictures/dialogue-16-9.webp) | ![A dialogue in 21:9](docs/pictures/dialogue-21-9.webp) |
+
+32:9:
+
+![A dialogue in 32:9](docs/pictures/dialogue-32-9.webp)
 
 ### Battles, dungeons and menus
 
