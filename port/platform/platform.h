@@ -41,6 +41,8 @@ typedef struct PlatformPad {
     uint8_t stickY;
 } PlatformPad;
 void Platform_ReadPad(PlatformPad *pad);
+// Shakes the gamepad, if that is what the player uses. The strength goes from 0 to 1; a new call replaces the one before.
+void Platform_Vibrate(float strength, int milliseconds);
 // Whether the player holds the button for fast-forward.
 int Platform_WantsFast(void);
 

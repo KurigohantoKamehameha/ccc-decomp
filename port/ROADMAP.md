@@ -160,7 +160,7 @@ Features these need, besides the ones under Input and Picture:
 - [x] Fast-forward while a button is held: up to four times as fast, or as fast as the computer can. It is silent and turns no pages.
 - [ ] Quick save and quick load
 - [ ] Autosave when changing areas, in a place of its own so that it never replaces a save of the player
-- [ ] Vibration
+- [x] Vibration, which follows the shakes of the camera in the game
 - [ ] DualSense: adaptive triggers and light bar, the touchpad as a mouse, motion for the free camera, and real haptic feedback instead of
       plain vibration. The haptic feedback is played like sound and only works over a cable; without one it becomes ordinary vibration.
       The game has no data for any of this, so the effects are the port's own. Each part can be switched off.

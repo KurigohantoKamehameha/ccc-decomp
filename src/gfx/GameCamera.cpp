@@ -41,6 +41,9 @@
 #include "game/force_inline.h"
 #include "game/collision.h"
 #include "game/actor_kinds.h"
+#ifdef CCC_PORT
+#include "vibration.h"
+#endif
 
 extern "C" {
 #ifdef CCC_PORT
@@ -2019,6 +2022,9 @@ void GameCamera_UpdateShake(GameCamera *camera)
     }
     (*(Vec3A *)&camera->eye) = eye;
     (*(Vec3A *)&camera->target) = target;
+#ifdef CCC_PORT
+    Vibration_FollowCamera(camera);
+#endif
 }
 
 static inline Pos3W &UpdateFollowPos(Vec3WA &v)

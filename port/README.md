@@ -94,6 +94,8 @@ save folder from the PSP (`NPJH50247DATA00`) into `save/`.
 | Enter, Backspace or Tab | Start, Select |
 | F11 or Alt+Enter, F12 | full screen, save a picture |
 
+A gamepad vibrates whenever the camera of the game shakes, such as with every heavy hit.
+
 Names are typed. The game's table of characters only appears for a gamepad. In Japanese the port turns on the Japanese input method of Windows, if
 it is installed, and gives back the keyboard in use before. Only characters the game itself offers can be part of a name.
 

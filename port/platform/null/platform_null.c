@@ -137,6 +137,12 @@ int Platform_PumpEvents(void)
     return s_FramesLeft != 0;
 }
 
+void Platform_Vibrate(float strength, int milliseconds)
+{
+    (void)strength;
+    (void)milliseconds;
+}
+
 int Platform_WantsFast(void)
 {
     return s_Frame >= s_FastFrom && s_Frame < s_FastTo;

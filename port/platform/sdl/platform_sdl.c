@@ -543,6 +543,12 @@ void Platform_ReadPad(PlatformPad *pad)
     pad->stickY = ToStick(y);
 }
 
+void Platform_Vibrate(float strength, int milliseconds)
+{
+    if (s_Gamepad && s_Device == PLATFORM_DEVICE_GAMEPAD)
+        SDL_RumbleGamepad(s_Gamepad, (Uint16)(strength * 0xFFFF), (Uint16)(strength * strength * 0xFFFF), milliseconds);
+}
+
 int Platform_WantsFast(void)
 {
     // Input methods have uses of their own for Ctrl.
