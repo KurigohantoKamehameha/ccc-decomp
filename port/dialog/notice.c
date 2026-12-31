@@ -5,6 +5,7 @@
 #include "overlay.h"
 
 #include <stdio.h>
+#include <string.h>
 
 #define SCREEN_WIDTH 480
 #define TOP 6
@@ -13,6 +14,7 @@
 #define MARGIN 6
 // In vertical blanks
 #define SHOWN_TIME 90
+#define TIME_PER_BYTE 4
 #define COLOR_BOX 0xC0301C10
 #define COLOR_TEXT 0xFFFFFFFF
 
@@ -22,7 +24,7 @@ static int s_Until;
 void Notice_Show(const char *const text[LANGUAGE_COUNT])
 {
     s_Text = text;
-    s_Until = Kernel_GetVblankCount() + SHOWN_TIME;
+    s_Until = Kernel_GetVblankCount() + SHOWN_TIME + (int)strlen(text[Language_Get()]) * TIME_PER_BYTE;
 }
 
 static void DrawBox(const char *text, int right)

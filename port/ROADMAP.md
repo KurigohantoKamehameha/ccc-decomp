@@ -205,7 +205,8 @@ Features these need, besides the ones under Input and Picture:
 - [x] Backups of older saves, so that a damaged file never costs progress
 - [x] A folder for mods, which can replace every file of the game, also single files inside packs
   - [x] Music and voices as WAV files, because hardly any program writes the ATRAC3 of the game
-- [ ] Import and export of PSP saves. On the PSP they are encrypted, and no keys may come into the repository.
+- [x] Import and export of PSP saves (PC Settings, System). On the PSP they are encrypted, and no keys may come into the repository, so only
+      saves without encryption work, as PPSSPP writes them with `EncryptSave = False`.
 
 The original menu is in `src/menu/OptionMenu.cpp` and `src/menu/OptionConfig.cpp`. The language has its hooks in `language.h`.
 

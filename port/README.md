@@ -99,6 +99,11 @@ Each save is one file in `save/`, named after its place in the list (`NPJH50505D
 saves before it are in `save/backup/`; when a save is damaged, the newest good one of them is used. For the bonus of a finished Fate/Extra, copy its
 save folder from the PSP (`NPJH50247DATA00`, or `ULUS10576DATA00` of the American version) into `save/`.
 
+PSP saves can be brought over in the PC Settings (System, PSP saves). Import takes the folders in `save/psp/import/` to free places and replaces
+nothing; export writes all saves to `save/psp/export/`. Saves of a PSP are encrypted, and the port has no keys for that. PPSSPP can change them: close
+it, set `EncryptSave = False` in `PSP/SYSTEM/ppsspp.ini`, load the game there and save again. It also reads what the port exports, and with
+`EncryptSave = True` its next save is one for a real PSP.
+
 | Keyboard | PSP |
 |---|---|
 | Arrow keys, W A S D | D-pad, stick |

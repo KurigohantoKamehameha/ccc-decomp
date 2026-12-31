@@ -19,6 +19,7 @@
 #include "game/vec.h"
 
 #include "../dialog/notice.h"
+#include "../dialog/psp_save.h"
 #include "../language.h"
 #include "../platform/platform.h"
 #include "../psp/game_data.h"
@@ -116,6 +117,8 @@ enum Kind {
     // From 0 to the largest value, shown as a bar
     KIND_BAR,
     KIND_FOLDER,
+    KIND_IMPORT,
+    KIND_EXPORT,
     KIND_KEY,
     KIND_BUTTON
 };
@@ -148,6 +151,7 @@ enum PageId {
     PAGE_KEYS,
     PAGE_BUTTONS,
     PAGE_GAMEPAD,
+    PAGE_PSP_SAVES,
     PAGE_COUNT,
     PAGE_NONE = -1
 };
@@ -220,8 +224,14 @@ static const Row s_SystemRows[] = {
     {KIND_CHOICE, SETTING_READS_ALONE, {{"オートモード", "Auto mode"}}, {{"会話を自動で進めます", "Dialogues go on by themselves."}}, s_OffOn, COUNT(s_OffOn)},
     {KIND_CHOICE, SETTING_AUTOSAVES, {{"オートセーブ", "Autosave"}}, {{"場所が変わるとセーブします", "When the area changes."}}, s_OffOn, COUNT(s_OffOn)},
     {KIND_CHOICE, SETTING_WAITS_BEHIND, {{"背面で一時停止", "Pause behind"}}, {{"背面では一時停止します", "Waits behind other windows."}}, s_OffOn, COUNT(s_OffOn)},
+    {KIND_PAGE, PAGE_PSP_SAVES, {{"ＰＳＰのセーブ", "PSP saves"}}, {{"取り込みと書き出しをします", "Import and export."}}},
     {KIND_FOLDER, PLATFORM_FOLDER_SAVE, {{"セーブフォルダー", "Folder of saves"}}, {{"セーブデータのフォルダーを開きます", "Opens the folder."}}},
     {KIND_FOLDER, PLATFORM_FOLDER_PICTURES, {{"画像フォルダー", "Folder of pictures"}}, {{"Ｆ１２で保存した画像を開きます", "Pictures saved with F12."}}},
+};
+static const Row s_PspSaveRows[] = {
+    {KIND_IMPORT, 0, {{"取り込む", "Import"}}, {{"暗号化されたものは使えません", "Only without encryption."}}},
+    {KIND_EXPORT, 0, {{"書き出す", "Export"}}, {{"ＰＰＳＳＰＰなどで使えます", "For PPSSPP and others."}}},
+    {KIND_FOLDER, PLATFORM_FOLDER_SAVE, {{"フォルダーを開く", "Open the folder"}}, {{"セーブデータのフォルダーを開きます", "Both are in psp there."}}},
 };
 static const Row s_DisplayRows[] = {
     {KIND_CHOICE, SETTING_WINDOW, {{"表示モード", "Window"}}, {{"画面の表示方法を変更します", "Window or full screen."}}, s_Windows, COUNT(s_Windows)},
@@ -337,6 +347,7 @@ static const Page s_Pages[PAGE_COUNT] = {
     PAGE("キーの割り当て", "Keyboard keys", s_KeyRows),
     PAGE("ボタンの割り当て", "Controller buttons", s_ButtonRows),
     PAGE("ＰＳコントローラー", "PlayStation controller", s_GamepadRows),
+    PAGE("ＰＳＰのセーブ", "PSP saves", s_PspSaveRows),
 };
 static const char *const s_OneLanguage[LANGUAGE_COUNT] = {
     "英語版のディスクイメージをプログラムにドロップすると選べます", "Drop the other disc image on the program first"};
@@ -434,7 +445,7 @@ static bool HasValue(const Row &row)
 
 static int GetParent(int page)
 {
-    return page == PAGE_MAIN ? PAGE_NONE : page >= PAGE_KEYS && page <= PAGE_GAMEPAD ? PAGE_CONTROLS : PAGE_MAIN;
+    return page == PAGE_MAIN ? PAGE_NONE : page == PAGE_PSP_SAVES ? PAGE_SYSTEM : page >= PAGE_KEYS && page <= PAGE_GAMEPAD ? PAGE_CONTROLS : PAGE_MAIN;
 }
 
 static PlatformDevice GetDevice(const Row &row)
@@ -883,6 +894,12 @@ static void Confirm(OptionMenu *menu, const Row &row)
     } else if (row.kind == KIND_FOLDER) {
         Se_Play(SE_CONFIRM);
         Platform_ShowFolder((PlatformFolder)row.target);
+    } else if (row.kind == KIND_IMPORT || row.kind == KIND_EXPORT) {
+        Se_Play(SE_CONFIRM);
+        if (row.kind == KIND_IMPORT)
+            PspSave_Import();
+        else
+            PspSave_Export();
     } else if (IsInput(row)) {
         Se_Play(SE_CONFIRM);
         s_IsWaiting = true;
