@@ -31,9 +31,9 @@
 #include <string.h>
 
 extern "C" {
-extern const char *g_OptionBgParts[8];
+extern REF(const char) g_OptionBgParts[8];
 extern int g_LayoutHidden;
-extern const char *g_OptionMenuShar32x3201Part;
+extern REF(const char) g_OptionMenuShar32x3201Part;
 }
 
 static const int ROWS = 7;
@@ -383,9 +383,13 @@ static const char *Get(const Text &text)
     return text.in[Language_Get()];
 }
 
+// The image with the English patch in it has no Japanese to change to, so the first row is left out.
+static const Page s_EnglishSystemPage = {{{"システム", "System"}}, s_SystemRows + 1, COUNT(s_SystemRows) - 1};
+
 static const Page &GetPage()
 {
-    return s_Pages[s_Page];
+    const bool isEnglishOnly = Language_Get() == LANGUAGE_ENGLISH && !GameData_HasBothLanguages();
+    return s_Page == PAGE_SYSTEM && isEnglishOnly ? s_EnglishSystemPage : s_Pages[s_Page];
 }
 
 // More than fits below each other, so it is a table.

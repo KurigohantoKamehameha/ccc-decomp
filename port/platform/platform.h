@@ -63,6 +63,8 @@ int Platform_TakeDropped(char *path, int size);
 // A shortcut to the program on the desktop, on systems that have one. Make returns 0 when it did not work.
 int Platform_HasShortcuts(void);
 int Platform_MakeShortcut(void);
+// Shows a web page in the browser of the system. Returns 0 when it did not work.
+int Platform_OpenWebPage(const char *address);
 
 // Input, already mapped to PSP buttons (the bits of sceCtrlReadBufferPositive). The stick runs from 0 to 255, centre 128.
 typedef struct PlatformPad {

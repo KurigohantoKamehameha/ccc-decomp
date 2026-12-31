@@ -426,6 +426,12 @@ int Platform_MakeShortcut(void)
     return 1;
 }
 
+int Platform_OpenWebPage(const char *address)
+{
+    Platform_Log(address);
+    return 1;
+}
+
 static void SavePicture(const char *name, const uint32_t *pixels, int width, int height)
 {
     FILE *file = fopen(name, "wb");

@@ -66,6 +66,14 @@ def count_game(build):
     print(f"{len(places)} lines in {len({name for name, _ in places})} of {len(jobs)} files keep pointers in 32-bit numbers")
 
 
+def raw_pointers():
+    """The game's own tables hold 4-byte REF, which a plain pointer in a declaration of the port would read as 8 bytes."""
+    for path in sorted((PORT / "compat").glob("*.c*")):
+        for number, text in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            if re.match(r"\s*extern [^(]*\*[^(]*;", text):
+                yield path, number, "a pointer of the game has to be REF"
+
+
 def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
@@ -84,6 +92,8 @@ def main():
         for number, line in enumerate(path.read_text().splitlines(), 1):
             if "uintptr_t" in line:
                 found[(str(path), number, "an address changed by hand, use address.h")] = True
+    for path, number, text in raw_pointers():
+        found[(str(path), number, text)] = True
     for file, line, text in found:
         name = Path(folder, file).resolve()
         print(f"{name.relative_to(PORT.parent) if PORT.parent in name.parents else name}:{line}: {text}")

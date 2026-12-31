@@ -5,6 +5,11 @@
 
 #define NAME "Fate Extra CCC"
 
+int Platform_OpenWebPage(const char *address)
+{
+    return SDL_OpenURL(address);
+}
+
 int Platform_HasShortcuts(void)
 {
 #if defined(_WIN32) || defined(__linux__)

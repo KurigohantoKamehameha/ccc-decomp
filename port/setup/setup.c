@@ -41,6 +41,8 @@
 #define SHOW_AGAIN 20
 #define PROGRESS_TIME 33000
 #define MOST_ITEMS 16
+#define PATCH_SITE "iwakuraproductions.wordpress.com"
+#define PATCH_PAGE "https://" PATCH_SITE "/2023/12/08/fate-extra-ccc-english-patch-released/"
 #define MOST_PATH 1024
 // Two directions count as the same way when the second is this much smaller.
 #define SIDEWAYS 2.5f
@@ -404,6 +406,10 @@ static void DrawLanguages(void)
         AskForFile("Executable (EBOOT.BIN)", PLATFORM_FILE_EXECUTABLE);
     if (canPatch && AddRow(y, "English patch (.zip)", s_Choice.patch[0] ? "Chosen" : "Choose...", s_Choice.patch[0] != 0))
         AskForFile("English patch (.zip)", PLATFORM_FILE_PATCH);
+    if (canPatch && !s_Choice.patch[0] && AddRow(y + ROW_STEP, "Download the English patch", PATCH_SITE, 0) && !Platform_OpenWebPage(PATCH_PAGE)) {
+        s_Problem = "The web page could not be opened.";
+        s_FramesToDraw = 2;
+    }
     if (canPatch && s_Choice.patch[0]) {
         y += ROW_STEP;
         AddWords(y, "Nero calls you", "Praetor", "Maestro", PATCH_MAESTRO);

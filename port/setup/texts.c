@@ -46,6 +46,7 @@ static const char *const s_Texts[][2] = {
     {"The executable on this image cannot be read. Please choose a decrypted EBOOT.BIN of the game, which PPSSPP can write.",
         "このイメージの実行ファイルを読み込めません。PPSSPPで書き出した復号済みのEBOOT.BINを選択してください。"},
     {"English patch (.zip)", "英語パッチ（.zip）"},
+    {"Download the English patch", "英語パッチをダウンロード"},
     {"Executable (EBOOT.BIN)", "実行ファイル（EBOOT.BIN）"},
     {"Chosen", "選択済み"},
     {"Nero calls you", "「奏者」の英訳"},
@@ -70,6 +71,7 @@ static const char *const s_Texts[][2] = {
      "later in the PC SETTINGS.",
         "お使いのモニターは16:9ではありません。画面全体に表示しますか？16:9がおすすめです。後から「PC SETTINGS」で変更できます。"},
     {"Fill the screen", "画面全体"},
+    {"The web page could not be opened.", "ウェブページを開けませんでした。"},
     // While it works
     {"Installing the game's data", "ゲームデータをインストールしています"},
     {"Installing the English version", "英語版をインストールしています"},
