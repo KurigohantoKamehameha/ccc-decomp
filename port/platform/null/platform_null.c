@@ -56,6 +56,8 @@ static int s_LastAction;
 static const char *s_Points = "";
 // --window WIDTHxHEIGHT is the size of the window while installing, and --drop FRAME:FILE,FRAME:FILE drops files on it.
 static int s_WindowWidth, s_WindowHeight;
+// --monitor WIDTHxHEIGHT, for the question about its shape
+static int s_MonitorWidth, s_MonitorHeight;
 static const char *s_Drops = "";
 
 int main(int argc, char **argv)
@@ -98,6 +100,8 @@ int Platform_Init(int argc, char **argv)
             sscanf(argv[i + 1], "%d:%d:%d", &s_StickFrom, &s_StickX, &s_StickY);
         else if (!strcmp(argv[i], "--window"))
             sscanf(argv[i + 1], "%dx%d", &s_WindowWidth, &s_WindowHeight);
+        else if (!strcmp(argv[i], "--monitor"))
+            sscanf(argv[i + 1], "%dx%d", &s_MonitorWidth, &s_MonitorHeight);
         else if (!strcmp(argv[i], "--drop"))
             s_Drops = argv[i + 1];
         else if (!strcmp(argv[i], "--point"))
@@ -374,8 +378,9 @@ int Platform_IsHandheld(void)
 
 int Platform_GetMonitorSize(int *width, int *height)
 {
-    *width = *height = 0;
-    return 0;
+    *width = s_MonitorWidth;
+    *height = s_MonitorHeight;
+    return s_MonitorWidth != 0;
 }
 
 int Platform_AskForFile(const char *label, PlatformFileKind kind, char *path, int size)
