@@ -330,8 +330,9 @@ int Platform_GetMonitorSize(int *width, int *height)
     return 0;
 }
 
-int Platform_AskForFile(const char *text, char *path, int size)
+int Platform_AskForFile(const char *text, PlatformFileKind kind, char *path, int size)
 {
+    (void)kind;
     (void)path;
     (void)size;
     Platform_Log(text);

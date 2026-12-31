@@ -3,7 +3,6 @@ project(fate_extra_ccc_port C CXX ASM)
 
 get_filename_component(CCC_ROOT ${CMAKE_CURRENT_SOURCE_DIR}/.. ABSOLUTE)
 set(CCC_PLATFORM null CACHE STRING "Folder in port/platform to build with")
-set(CCC_EXECUTABLE ${CCC_ROOT}/bin/jp_dump.bin CACHE FILEPATH "Your own decrypted Japanese executable")
 option(CCC_LINK "Link the program (off: only compile, which needs no 32-bit system libraries)" ON)
 option(CCC_SANITIZE "Build the port's own code with the address and undefined behaviour sanitizers" OFF)
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
@@ -51,12 +50,12 @@ set(DATA_FLAGS)
 if(WIN32 OR APPLE)
     set(DATA_FLAGS --underscore)
 endif()
-add_custom_command(OUTPUT ${GEN}/data.s
-    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tools/gen_data.py ${CCC_EXECUTABLE} ${GEN}/data.s ${DATA_FLAGS}
-    DEPENDS ${CCC_EXECUTABLE} ${CCC_ROOT}/symbols/symbol_addrs.txt ${CCC_ROOT}/symbols/matches.tsv tools/gen_data.py
+add_custom_command(OUTPUT ${GEN}/data.s ${GEN}/pointed_functions.c
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tools/gen_data.py ${GEN}/data.s ${GEN}/pointed_functions.c ${DATA_FLAGS}
+    DEPENDS tools/pointed_functions.txt ${CCC_ROOT}/symbols/symbol_addrs.txt ${CCC_ROOT}/symbols/matches.tsv tools/gen_data.py
             ${NAMING_SOURCES} VERBATIM)
 
-add_library(ccc_game OBJECT ${GAME_SOURCES} ${GEN}/data.s compat/game_text.cpp compat/gu_matrix.c compat/libc.c compat/menu_pointer.cpp
+add_library(ccc_game OBJECT ${GAME_SOURCES} ${GEN}/data.s ${GEN}/pointed_functions.c compat/game_text.cpp compat/gu_matrix.c compat/libc.c compat/menu_pointer.cpp
     compat/name_typing.cpp compat/pc_settings.cpp compat/backlog_voice.cpp compat/free_camera.cpp compat/photo_mode.cpp compat/quick_save.cpp compat/reading.cpp compat/vector.cpp compat/vibration.cpp
     compat/wide.cpp)
 target_include_directories(ccc_game PRIVATE ${CCC_ROOT}/include compat)

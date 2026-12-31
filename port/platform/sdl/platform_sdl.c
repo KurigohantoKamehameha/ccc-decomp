@@ -194,11 +194,13 @@ int Platform_GetMonitorSize(int *width, int *height)
     return mode != 0;
 }
 
-int Platform_AskForFile(const char *text, char *path, int size)
+int Platform_AskForFile(const char *text, PlatformFileKind kind, char *path, int size)
 {
-    static const SDL_DialogFileFilter filters[] = {{"Disc image (*.iso)", "iso"}, {"All files", "*"}};
+    static const SDL_DialogFileFilter all[][2] = {{{"Disc image (*.iso)", "iso"}, {"All files", "*"}},
+        {{"Executable (*.BIN, *.elf, *.prx)", "bin;elf;prx"}, {"All files", "*"}}};
+    const SDL_DialogFileFilter *filters = all[kind];
     static const SDL_MessageBoxButtonData buttons[] = {{SDL_MESSAGEBOX_BUTTON_ESCAPEKEY_DEFAULT, 0, "Quit"},
-        {SDL_MESSAGEBOX_BUTTON_RETURNKEY_DEFAULT, 1, "Choose image..."}};
+        {SDL_MESSAGEBOX_BUTTON_RETURNKEY_DEFAULT, 1, "Choose file..."}};
     SDL_MessageBoxData box = {SDL_MESSAGEBOX_INFORMATION, 0, "Fate/Extra CCC", 0, 2, buttons, 0};
     FileChoice choice = {{0}, path, size};
     int button = 0;

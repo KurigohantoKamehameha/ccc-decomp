@@ -1,13 +1,16 @@
 #include "install.h"
 
 #include "../platform/platform.h"
+#include "../psp/game_data.h"
 #include "disc.h"
 
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 #define CHUNK 0x100000
 #define GAME_ID "NPJH-50505"
+#define MOST_EXECUTABLE 0x1000000
 #define ENCRYPTED_MARK "\0PGD"
 
 typedef struct DataFile {
@@ -27,16 +30,22 @@ static DataFile s_Files[] = {
 static int64_t s_Done;
 static int64_t s_Total;
 
-int Install_IsComplete(void)
+static int IsThere(const char *path)
+{
+    PlatformFile *file = Platform_Open(PLATFORM_FOLDER_DATA, path, 0);
+    if (file)
+        Platform_Close(file);
+    return file != 0;
+}
+
+InstallState Install_GetState(void)
 {
     int i;
     for (i = 0; i < FILE_COUNT; i++) {
-        PlatformFile *file = Platform_Open(PLATFORM_FOLDER_DATA, s_Files[i].path, 0);
-        if (!file)
-            return 0;
-        Platform_Close(file);
+        if (!IsThere(s_Files[i].path))
+            return INSTALL_NEEDS_IMAGE;
     }
-    return 1;
+    return IsThere(GAME_DATA_PATH) ? INSTALL_COMPLETE : INSTALL_NEEDS_EXECUTABLE;
 }
 
 static const char *CheckDisc(void)
@@ -91,13 +100,60 @@ static const char *CopyFile(const DataFile *data)
     return problem;
 }
 
-const char *Install_Run(const char *image)
+static const char *SaveExecutable(const uint8_t *data, int size)
+{
+    static const char part[] = GAME_DATA_PATH ".part";
+    PlatformFile *file = Platform_Open(PLATFORM_FOLDER_DATA, part, 1);
+    int isGood = file && Platform_Write(file, data, size) == size;
+    if (file)
+        isGood &= Platform_Close(file);
+    if (isGood && Platform_Rename(PLATFORM_FOLDER_DATA, part, GAME_DATA_PATH))
+        return 0;
+    Platform_Remove(PLATFORM_FOLDER_DATA, part);
+    return "The data folder next to the program cannot be written to.";
+}
+
+static const char *InstallExecutable(const char *path)
+{
+    const char *problem = "This file is neither a disc image (.iso) nor the decrypted executable of the game (EBOOT.BIN).";
+    PlatformFile *file = Platform_Open(PLATFORM_FOLDER_NONE, path, 0);
+    const int64_t size = file ? Platform_GetSize(file) : 0;
+    uint8_t *data = size > 0 && size <= MOST_EXECUTABLE ? malloc((size_t)size) : 0;
+    if (data && Platform_ReadAt(file, 0, data, (int)size) == size) {
+        const GameDataKind kind = GameData_Check(data, (int)size);
+        if (kind == GAME_DATA_GOOD)
+            problem = SaveExecutable(data, (int)size);
+        else if (kind == GAME_DATA_ENCRYPTED)
+            problem = "This executable is still encrypted. Please choose a decrypted one.";
+        else if (kind == GAME_DATA_OTHER)
+            problem = "This executable belongs to another version of the game. It has to be the one of the Japanese disc (NPJH-50505), unchanged.";
+    }
+    free(data);
+    if (file)
+        Platform_Close(file);
+    return problem;
+}
+
+// Most images have it encrypted. That is no problem yet, because it can also come as a file of its own.
+static void TakeExecutableFromDisc(void)
+{
+    int64_t offset, size;
+    uint8_t *data;
+    if (!Disc_Find(GAME_DATA_PATH, &offset, &size) || size <= 0 || size > MOST_EXECUTABLE)
+        return;
+    data = malloc((size_t)size);
+    if (data && Disc_Read(offset, data, (int)size) == size && GameData_Check(data, (int)size) == GAME_DATA_GOOD)
+        SaveExecutable(data, (int)size);
+    free(data);
+}
+
+const char *Install_Run(const char *path)
 {
     const char *problem;
     char part[128];
     int i;
-    if (!Disc_Open(image))
-        return "This file is not a disc image the installer can read. It has to be an .iso file.";
+    if (!Disc_Open(path))
+        return InstallExecutable(path);
     problem = CheckDisc();
     s_Done = 0;
     for (i = 0; i < FILE_COUNT && !problem; i++)
@@ -109,6 +165,8 @@ const char *Install_Run(const char *image)
         else if (!Platform_Rename(PLATFORM_FOLDER_DATA, part, s_Files[i].path))
             problem = "The data folder next to the program cannot be written to.";
     }
+    if (!problem)
+        TakeExecutableFromDisc();
     Disc_Close();
     return problem;
 }

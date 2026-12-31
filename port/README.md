@@ -42,7 +42,7 @@ Three rules keep it portable:
 
 ## Building
 
-You need CMake 3.20, Ninja, Python 3, GCC, and your own `bin/jp_dump.bin`.
+You need CMake 3.20, Ninja, Python 3 and GCC. No file of the game is needed to build it.
 
 ```
 cd port
@@ -75,7 +75,9 @@ cmake --preset windows-x86 -DBASIS_DIR=/path/to/basis-windows
 ## Installing the game's data
 
 At its first start the program asks for your own disc image (`.iso`) and copies the three files the game reads, about 1 GB, into `data/` next
-to itself. The image is not needed after that. Dropping an image on the program or `ccc --install game.iso` installs it again. The
+to itself. The image is not needed after that. It also needs the decrypted executable once, because the game's tables and texts are in it: from
+the image if it is decrypted there, otherwise as a file of its own, which PPSSPP can write (Developer tools: Dump decrypted EBOOT.BIN on game
+boot). The program does not decrypt anything itself. Dropping an image or that file on the program or `ccc --install FILE` installs it again. The
 environment variables `CCC_DATA_FOLDER` and `CCC_SAVE_FOLDER` choose other folders.
 
 The options of the game have a row for the settings of the PC version: window, renderer, frame rate, sound, controller and more. They are kept in
@@ -138,7 +140,7 @@ build/port/linux-x86-test/ccc --press 1500:8,1700:2000        # Start at frame 1
   Start it with `ASAN_OPTIONS=detect_leaks=0`. With `--check 60` it also plays the pictures of the graphics card renderer, at 60 per second, on a
   stand-in that draws nothing and logs what no real card could do.
 - `python3 port/tools/check_returns.py` finds functions that are declared with a struct result in one file and without in another.
-- The build folder contains the game's own data (`generated/data.s`). Never commit or share it, or a program built from it.
+- Neither the build folder nor the program contains data of the game: `generated/data.s` has only names and places.
 
 ## Adding a platform
 
@@ -150,8 +152,11 @@ new platform until something in `psp/` calls them.
 
 ## How the PSP parts are handled
 
-- **Data.** `gen_data.py` takes tables, strings and variables from your executable. Its relocation table says which words are
-  pointers, so they become symbols. The order stays the same, because some code reads from one table into the next.
+- **Data.** The tables, strings and variables of the original executable are only empty places in the program. `psp/game_data.c` fills them
+  at every start from the player's own decrypted `EBOOT.BIN` in the data folder. That file's relocation table says which words are
+  pointers; those get the addresses of this program. `gen_data.py` writes the names and places at build time, and
+  `tools/pointed_functions.txt` lists the functions the data points to. The order stays the same, because some code reads from one table
+  into the next.
 - **Vector unit.** `gen_vfpu.py` translates the instructions in `src/vfpu` to C at build time.
 - **Virtual functions and method pointers.** The game's tables have the layout of the original compiler.
   `include/game/dispatch.h` reads them by hand. New code must use its macros, never a bare `virtual` or `->*`.

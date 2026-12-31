@@ -53,7 +53,7 @@ Still to do:
 4. [ ] PC Settings
 5. [ ] Better 2D pictures, font and movies
 6. [ ] English, and changing the language in the game
-7. [ ] Installer; game data out of the executable
+7. [ ] Installer; [x] game data out of the executable
 8. [ ] 64-bit, then macOS
 9. [ ] Last polish: achievements, and a preset for the Steam Deck (its screen and buttons)
 

@@ -10,6 +10,8 @@
 #define MAIN_ADDRESS 0x0B000000
 #define MAIN_SIZE 0x04000000
 #define VOLATILE_SIZE 0x00400000
+// No system puts a program lower. It holds the pictures and tables of the game that are not in its files.
+#define PROGRAM_ADDRESS 0x00400000
 #define MAX_BLOCKS 64
 #define GRAPHICS_LIMIT 0x10000000
 
@@ -26,14 +28,13 @@ static struct {
 static int s_UsedCount;
 static uint32_t s_Volatile;
 
-extern const char g_PortRodata[];
-extern char g_PortData[];
+extern char g_PortBss[];
 
 void Kernel_InitMemory(void)
 {
     if (!Platform_ReserveMemory(VIDEO_ADDRESS, VIDEO_SIZE) || !Platform_ReserveMemory(MAIN_ADDRESS, MAIN_SIZE))
         Platform_Fatal("the memory the game needs is taken");
-    if ((uintptr_t)g_PortData >= GRAPHICS_LIMIT)
+    if ((uintptr_t)g_PortBss >= GRAPHICS_LIMIT)
         Platform_Fatal("the program was loaded above 256 MB, where graphics commands cannot reach its data");
 }
 
@@ -46,7 +47,7 @@ int Kernel_IsGameAddress(uint32_t address)
 {
     return (address >= VIDEO_ADDRESS && address < VIDEO_ADDRESS + VIDEO_SIZE) ||
            (address >= MAIN_ADDRESS && address < MAIN_ADDRESS + MAIN_SIZE) ||
-           (address >= (uintptr_t)g_PortRodata && address < MAIN_ADDRESS);
+           (address >= PROGRAM_ADDRESS && address < MAIN_ADDRESS);
 }
 
 static uint32_t Take(uint32_t size, uint32_t alignment)

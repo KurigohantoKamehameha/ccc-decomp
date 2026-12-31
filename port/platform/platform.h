@@ -50,7 +50,8 @@ int Platform_Ask(const char *text, const char *first, const char *second);
 int Platform_GetMonitorSize(int *width, int *height);
 // Before the game runs, for installing its data. AskForFile shows the text, lets the player choose a file and returns 0 when
 // they do not want to. ShowProgress returns 0 when they cancel.
-int Platform_AskForFile(const char *text, char *path, int size);
+typedef enum PlatformFileKind { PLATFORM_FILE_IMAGE, PLATFORM_FILE_EXECUTABLE } PlatformFileKind;
+int Platform_AskForFile(const char *text, PlatformFileKind kind, char *path, int size);
 int Platform_ShowProgress(const char *text, int percent);
 
 // Input, already mapped to PSP buttons (the bits of sceCtrlReadBufferPositive). The stick runs from 0 to 255, centre 128.

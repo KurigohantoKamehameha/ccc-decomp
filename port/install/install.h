@@ -2,8 +2,16 @@
 #ifndef PORT_INSTALL_H
 #define PORT_INSTALL_H
 
-int Install_IsComplete(void);
-// Returns 0 when it worked, otherwise what to tell the player. An installation that is already there stays usable then.
-const char *Install_Run(const char *image);
+typedef enum InstallState {
+    INSTALL_COMPLETE,
+    // Only the decrypted executable is missing. Discs have it encrypted, so the player may have to choose it as a file of its own.
+    INSTALL_NEEDS_EXECUTABLE,
+    INSTALL_NEEDS_IMAGE
+} InstallState;
+
+InstallState Install_GetState(void);
+// Takes a disc image or the decrypted executable. Returns 0 when it worked, otherwise what to tell the player. An installation that is
+// already there stays usable then.
+const char *Install_Run(const char *path);
 
 #endif

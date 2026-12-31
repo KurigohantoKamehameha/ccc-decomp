@@ -1,5 +1,6 @@
 #include "install/install.h"
 #include "platform/platform.h"
+#include "psp/game_data.h"
 #include "psp/hardware.h"
 #include "psp/kernel.h"
 #include "psp/pack.h"
@@ -14,26 +15,30 @@ int Game_Main(int argc, void *argv);
 #define MAIN_PRIORITY 0x20
 #define MAIN_STACK 0x40000
 
-// Asks until the data is there. An image given at the start is always installed, so that one can be replaced by another.
-static int Install(const char *image)
+// Asks until the data is there. A file given at the start is always installed, so that a disc image can be replaced by another.
+static int Install(const char *path)
 {
     char chosen[1024];
-    char text[512];
+    char text[768];
     const char *problem = 0;
-    while (image || !Install_IsComplete()) {
-        if (!image) {
-            snprintf(text, sizeof(text),
-                "%s%sThe game's data is not installed yet. Please choose your own disc image (.iso) of Fate/Extra CCC. About 1 GB is "
-                "copied into the data folder next to the program. After that the image is not needed any more.",
-                problem ? problem : "", problem ? "\n\n" : "");
-            if (!Platform_AskForFile(text, chosen, sizeof(chosen)))
+    InstallState state;
+    while ((state = Install_GetState()) != INSTALL_COMPLETE || path) {
+        if (!path) {
+            snprintf(text, sizeof(text), "%s%s%s", problem ? problem : "", problem ? "\n\n" : "", state == INSTALL_NEEDS_IMAGE ?
+                "The game's data is not installed yet. Please choose your own disc image (.iso) of Fate/Extra CCC. About 1 GB is "
+                "copied into the data folder next to the program. After that the image is not needed any more." :
+                "One file is still missing: the decrypted executable of the game. On your disc image it is encrypted. Please choose "
+                "your own decrypted EBOOT.BIN of the Japanese disc. PPSSPP can write it (Settings, Tools, Developer tools: Dump decrypted "
+                "EBOOT.BIN on game boot). It is only needed once.");
+            if (!Platform_AskForFile(
+                    text, state == INSTALL_NEEDS_IMAGE ? PLATFORM_FILE_IMAGE : PLATFORM_FILE_EXECUTABLE, chosen, sizeof(chosen)))
                 return 0;
-            image = chosen;
+            path = chosen;
         }
-        problem = Install_Run(image);
+        problem = Install_Run(path);
         if (problem)
             Platform_Log(problem);
-        image = 0;
+        path = 0;
     }
     return 1;
 }
@@ -84,6 +89,8 @@ int Port_Main(int argc, char **argv)
         Platform_Shutdown();
         return 1;
     }
+    if (!GameData_Load())
+        Platform_Fatal("the game's executable in the data folder is damaged. To replace it, drop your decrypted EBOOT.BIN on the program.");
     AskForShape();
     graphics = Platform_GetGraphics(&options);
     if (Hardware_Start(graphics, &options) && (pack || Settings_Get(SETTING_TEXTURE_PACK)) && !Pack_Open(pack) && pack)
