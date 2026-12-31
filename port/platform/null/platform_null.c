@@ -60,6 +60,13 @@ int main(int argc, char **argv)
     return Port_Main(argc, argv);
 }
 
+// A test starts the program again by itself.
+int Platform_Restart(void)
+{
+    Platform_Log("restart");
+    exit(0);
+}
+
 int Platform_Init(int argc, char **argv)
 {
     int i;

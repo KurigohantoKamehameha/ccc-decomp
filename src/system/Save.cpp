@@ -1,3 +1,4 @@
+#include "game/by_language.h"
 #include "game/unsized.h"
 #include "game/save.h"
 #include "game/actor_funcs.h"
@@ -492,7 +493,7 @@ void Save_InitNew(void)
         ServantParam_Copy((ServantParam *)&g_Save.servantParam, paramIndex, -1);
     }
     sprintf(g_Save.familyName, g_DefaultFamilyName);
-    sprintf(g_Save.givenName, g_DefaultGivenName);
+    sprintf(g_Save.givenName, BY_LANGUAGE(g_DefaultGivenName, English_GetText(0x08A29B2C)));
     sprintf(g_Save.nickName, D_089A7AF8);
     g_GameState.flags = 0;
     g_GameState.nextArea = -1;

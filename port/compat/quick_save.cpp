@@ -59,8 +59,8 @@ static bool CanSaveHere(void)
     return SaveMenu_CanSaveHere(&menu) != 0;
 }
 
-// What is saved is this moment. The file is written as soon as the small picture is there.
-static void Prepare(const char *slot)
+// What is saved is this moment.
+static void TakeMoment()
 {
     const int flags = g_Save.startFlags;
     const float x = g_ResumePosX, y = g_PartnerResumeY, z = g_ResumePosZ;
@@ -77,6 +77,12 @@ static void Prepare(const char *slot)
     SaveData_FormatTitle(0, s_Info.title, (char *)s_Buffer + HEAD_SIZE);
     SaveData_FormatDetail(0, s_Info.detail, (Save *)((char *)s_Buffer + HEAD_SIZE));
     Platform_GetLocalDate(&s_Info.date);
+}
+
+// The file is written as soon as the small picture is there.
+static void Prepare(const char *slot)
+{
+    TakeMoment();
     s_Pending = slot;
     SmallPicture_Request();
 }
@@ -101,6 +107,14 @@ static void StartLoading(void)
     Sound_FadeOutStreams(g_Sound, FADE_TIME);
 }
 
+static void UseBuffer()
+{
+    // Not memcpy, because the type of g_Save only covers its known first part.
+    sceVfpuMemcpy((unsigned int *)&g_Save, (const unsigned int *)s_Buffer + HEAD_SIZE / 4, SAVE_SIZE);
+    Save_ApplyLoaded();
+    QuickSave_NoteLoaded();
+}
+
 // The same steps as after loading from the menu of the game
 static void FinishLoading(void)
 {
@@ -109,10 +123,7 @@ static void FinishLoading(void)
     s_IsLoading = false;
     Sound_StopEffects(g_Sound);
     MainMenu_ResetAndReleaseEquip();
-    // Not memcpy, because the type of g_Save only covers its known first part.
-    sceVfpuMemcpy((unsigned int *)&g_Save, (const unsigned int *)s_Buffer + HEAD_SIZE / 4, SAVE_SIZE);
-    Save_ApplyLoaded();
-    QuickSave_NoteLoaded();
+    UseBuffer();
     Field_RequestArea(g_GameState.nextArea, g_GameState.entryPoint);
     GameState_SetLoadFlag();
 }
@@ -162,4 +173,25 @@ void QuickSave_Update(int area, bool canOpenMenu)
 void QuickSave_NoteLoaded(void)
 {
     s_WasLoaded = true;
+}
+
+bool QuickSave_SaveForRestart(void)
+{
+    if (!CanSaveHere())
+        return false;
+    TakeMoment();
+    return SaveFile_Write(SAVE_GAME, SAVE_SLOT_LANGUAGE, &s_Info, s_Buffer, sizeof(s_Buffer), 0) != 0;
+}
+
+bool QuickSave_LoadAfterRestart(void)
+{
+    static bool isDone;
+    if (isDone)
+        return false;
+    isDone = true;
+    if (!SaveFile_Read(SAVE_GAME, SAVE_SLOT_LANGUAGE, s_Buffer, sizeof(s_Buffer)))
+        return false;
+    SaveFile_Remove(SAVE_GAME, SAVE_SLOT_LANGUAGE);
+    UseBuffer();
+    return true;
 }

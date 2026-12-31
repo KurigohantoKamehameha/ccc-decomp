@@ -1,3 +1,4 @@
+#include "game/by_language.h"
 #include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/layout_part_pos.h"
@@ -1250,7 +1251,8 @@ extern void StatusMenu_DrawProfile(StatusMenu *statusMenu)
         LayoutColor c = Layout_GetPartColorNamed(&statusMenu->layout, g_StatusMenuFont00Part);
         Layout_DrawText((Layout *)((char *)&statusMenu->layout), (const Vec2 *)&p, (const Vec2 *)&g_LayoutTextScale,
             nm->a, c.word, 16, 3);
-        p.x += g_DefaultTextSize * (Text_MeasureExpanded((unsigned char *)nm->a, -1) + 1);
+        p.x += BY_LANGUAGE(
+            g_DefaultTextSize * (Text_MeasureExpanded((unsigned char *)nm->a, -1) + 1), English_GetWidth(nm->a));
         Layout_DrawText((Layout *)((char *)&statusMenu->layout), (const Vec2 *)&p, (const Vec2 *)&g_LayoutTextScale,
             nm->b, c.word, 16, 3);
     }
@@ -1260,7 +1262,7 @@ extern void StatusMenu_DrawProfile(StatusMenu *statusMenu)
         Layout_GetPartPos(&statusMenu->layout,
             Layout_FindPart((Layout *)((char *)&statusMenu->layout), g_StatusMenuFont04Part), (Vec2 *)&p);
         int n = Text_MeasureExpanded((unsigned char *)q, -1);
-        p.x -= n * g_LayoutTextScale.x;
+        p.x -= BY_LANGUAGE(n * g_LayoutTextScale.x, English_GetWidth(q));
         LayoutColor c = Layout_GetPartColorNamed(&statusMenu->layout, g_StatusMenuFont04Part);
         Layout_DrawText((Layout *)((char *)&statusMenu->layout), (const Vec2 *)&p, (const Vec2 *)&g_LayoutTextScale, q,
             c.word, 16, 3);

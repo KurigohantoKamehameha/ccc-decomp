@@ -15,6 +15,7 @@
 
 // The name is a part of the path, in lower case, as the game's archive does not care about it either.
 typedef struct ModFile {
+    PlatformFolder folder;
     char *path;
     char *name;
     int order;
@@ -29,6 +30,7 @@ typedef struct BuiltPack {
 } BuiltPack;
 
 typedef struct Search {
+    PlatformFolder folder;
     char path[MOST_PATH];
     int depth;
     int nameAt;
@@ -88,7 +90,7 @@ static void TakeEntry(void *argument, const char *name, int isFolder)
     if (isFolder) {
         if (search->depth < MOST_DEPTH) {
             search->depth++;
-            Platform_ListFolder(PLATFORM_FOLDER_MODS, search->path, TakeEntry, search);
+            Platform_ListFolder(search->folder, search->path, TakeEntry, search);
             search->depth--;
         }
     } else {
@@ -102,6 +104,7 @@ static void TakeEntry(void *argument, const char *name, int isFolder)
         more = &s_Files[s_FileCount];
         more->path = strdup(search->path);
         more->name = more->path + search->nameAt;
+        more->folder = search->folder;
         more->order = search->order;
         s_FileCount += more->path != 0;
     }
@@ -115,20 +118,26 @@ static void TakeMod(void *argument, const char *name, int isFolder)
         s_ModNames[s_ModCount++] = strdup(name);
 }
 
-void Mods_Start(void)
+static void TakeFiles(PlatformFolder folder, const char *name, int order)
+{
+    const int before = s_FileCount;
+    Search search = {folder, {0}, 0, 0, 0};
+    strncpy(search.path, name, sizeof(search.path) - 1);
+    search.nameAt = (int)strlen(search.path) + 1;
+    search.order = order;
+    Platform_ListFolder(folder, search.path, TakeEntry, &search);
+    Kernel_Log("mod %s: %d files", name, s_FileCount - before);
+}
+
+void Mods_Start(const char *base)
 {
     int i;
     Platform_ListFolder(PLATFORM_FOLDER_MODS, "", TakeMod, 0);
     qsort(s_ModNames, s_ModCount, sizeof(s_ModNames[0]), CompareMods);
-    for (i = 0; i < s_ModCount; i++) {
-        const int before = s_FileCount;
-        Search search = {{0}, 0, 0, 0};
-        strncpy(search.path, s_ModNames[i], sizeof(search.path) - 1);
-        search.nameAt = (int)strlen(search.path) + 1;
-        search.order = i;
-        Platform_ListFolder(PLATFORM_FOLDER_MODS, search.path, TakeEntry, &search);
-        Kernel_Log("mod %s: %d files", s_ModNames[i], s_FileCount - before);
-    }
+    if (base)
+        TakeFiles(PLATFORM_FOLDER_DATA, base, -1);
+    for (i = 0; i < s_ModCount; i++)
+        TakeFiles(PLATFORM_FOLDER_MODS, s_ModNames[i], i);
     if (s_FileCount)
         qsort(s_Files, s_FileCount, sizeof(s_Files[0]), CompareFiles);
 }
@@ -222,7 +231,7 @@ static int Round16(int size)
 
 static int GetSize(const ModFile *file)
 {
-    PlatformFile *opened = Platform_Open(PLATFORM_FOLDER_MODS, file->path, 0);
+    PlatformFile *opened = Platform_Open(file->folder, file->path, 0);
     const int size = opened ? (int)Platform_GetSize(opened) : 0;
     if (opened)
         Platform_Close(opened);
@@ -231,7 +240,7 @@ static int GetSize(const ModFile *file)
 
 static void ReadFile(const ModFile *file, uint8_t *to, int size)
 {
-    PlatformFile *opened = Platform_Open(PLATFORM_FOLDER_MODS, file->path, 0);
+    PlatformFile *opened = Platform_Open(file->folder, file->path, 0);
     if (!opened)
         return;
     if (Platform_ReadAt(opened, 0, to, size) != size)
@@ -317,7 +326,7 @@ int Mods_Open(const char *name, PlatformFile **file, const uint8_t **memory, int
         return 1;
     }
     if (found)
-        *file = Platform_Open(PLATFORM_FOLDER_MODS, found->path, 0);
+        *file = Platform_Open(found->folder, found->path, 0);
     if (*file)
         *size = Platform_GetSize(*file);
     return *file != 0;

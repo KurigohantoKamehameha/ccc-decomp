@@ -1,3 +1,4 @@
+#include "game/by_language.h"
 #include "game/layout.h"
 #include "game/array_funcs.h"
 #include "game/gfx_cmd_funcs.h"
@@ -798,8 +799,8 @@ void Layout_DrawText(Layout *layout, const Vec2 *pos, const Vec2 *size, const ch
     int y = (int)size->y;
     const float scale = 1.0f;
     int font = Layout_GetLayer(layout);
-    Text_DrawFormatted(
-        left, top, x, y, 0, 0, 0, 0x18, text, limit, color, 0, scale, scale, 0x200000, font, base + style, 0, 0);
+    Text_DrawFormatted(left, top, x, y, 0, 0, 0, BY_LANGUAGE(0x18, 0x3B), text, limit, color, 0, scale, scale, 0x200000,
+        font, base + style, 0, 0);
 }
 
 void Layout_DrawFormattedText(Layout *layout, const Vec2 *pos, const Vec2 *size, const char *text, int fontSize,

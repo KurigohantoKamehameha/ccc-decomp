@@ -1,3 +1,4 @@
+#include "game/by_language.h"
 #include "game/tex_ref.h"
 #include "game/tex_bank_funcs.h"
 #include "game/bpt.h"
@@ -173,7 +174,7 @@ void Bpt_Draw(Bpt *bpt)
     halfWidth -= 5;
     halfWidth /= 2;
     float x = (float)(center->halfWidth - halfWidth + 240);
-    float y = (float)(center->halfHeight + 192);
+    float y = (float)(BY_LANGUAGE(center->halfHeight, 7) + 192);
     Image *left = (Image *)TexBank_GetImage(0x1210000);
     Draw(bpt, 0x1210000, x, y);
     int offset = (int)((float)left->width * 0.75f - 2.0f);
@@ -183,7 +184,8 @@ void Bpt_Draw(Bpt *bpt)
         offset += middle->width;
     }
     Image *right = (Image *)TexBank_GetImage(0x1210002);
-    Draw(bpt, 0x1210002, (float)(offset - halfWidth + right->halfWidth + 240), (float)(right->halfHeight + 192));
+    Draw(bpt, 0x1210002, (float)(offset - halfWidth + right->halfWidth + 240),
+        (float)(BY_LANGUAGE(right->halfHeight, 7) + 192));
     Text_Draw(x + 20.0f, y + 5.0f, 1.0f, 1.0f, -1, -1, ((const char *)bpt->text), 0, (bpt->alpha << 24) | 0xD9FDFF, 0,
         0x200000, 0, 0, 0, 0);
     switch (bpt->icon) {

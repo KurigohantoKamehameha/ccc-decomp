@@ -1,5 +1,6 @@
 #include "input.h"
 
+#include "../../language.h"
 #include "../platform.h"
 
 #define TRIGGER_PULLED 16000
@@ -48,6 +49,15 @@ static int IsChosen(SDL_Scancode key)
     return 0;
 }
 
+// Outside Japan × means yes and ○ means no.
+static uint32_t PutConfirm(uint32_t buttons, int isSwapped)
+{
+    const uint32_t both = PAD_CIRCLE | PAD_CROSS;
+    if (Language_Get() == LANGUAGE_ENGLISH)
+        isSwapped = !isSwapped;
+    return isSwapped && buttons & both && (buttons & both) != both ? buttons ^ both : buttons;
+}
+
 uint32_t Input_GetKeyButtons(SDL_Scancode key)
 {
     uint32_t buttons = 0;
@@ -56,6 +66,7 @@ uint32_t Input_GetKeyButtons(SDL_Scancode key)
         if (Settings_Get(SETTING_KEYS + i) == (int)key)
             buttons |= s_Bits[i];
     }
+    buttons = PutConfirm(buttons, 0);
     for (i = 0; i < SDL_arraysize(s_FixedKeys); i++) {
         if (s_FixedKeys[i].key == key && !IsChosen(key))
             buttons |= s_Bits[s_FixedKeys[i].action];
@@ -85,16 +96,13 @@ int Input_IsGamepadHeld(SDL_Gamepad *gamepad, InputAction action)
 
 uint32_t Input_GetGamepadButtons(SDL_Gamepad *gamepad)
 {
-    const uint32_t both = PAD_CIRCLE | PAD_CROSS;
     uint32_t buttons = 0;
     int i;
     for (i = 0; i < INPUT_BUTTON_COUNT; i++) {
         if (Input_IsGamepadHeld(gamepad, i))
             buttons |= s_Bits[i];
     }
-    if (Settings_Get(SETTING_SWAPS_CONFIRM) && buttons & both && (buttons & both) != both)
-        buttons ^= both;
-    return buttons;
+    return PutConfirm(buttons, Settings_Get(SETTING_SWAPS_CONFIRM));
 }
 
 static uint32_t s_Actions;

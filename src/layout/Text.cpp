@@ -1,3 +1,4 @@
+#include "game/by_language.h"
 #include "game/unsized.h"
 #include "game/cha_data_funcs.h"
 #include "game/chara_id_funcs.h"
@@ -49,7 +50,7 @@ int Text_Measure(const char *str, int maxChars, int maxLine)
         return 0;
     length = Text_Parse(str, -1, -1, -1, -1, 0, 0, 0, 0, &length, 10);
     str = Text_Expand(str, TextBuf_Reserve(length + 1), length + 1);
-    Text_Parse(str, maxChars, -1, -1, maxLine, &result, 0, 0, 0, 0, 10);
+    Text_Parse(str, maxChars, -1, -1, maxLine, &result, 0, 0, 0, 0, BY_LANGUAGE(10, ENGLISH_LETTER));
     return result;
 }
 
@@ -113,6 +114,9 @@ int Text_GetNumberVar(int i)
 int Text_Draw(float x, float y, float scaleX, float scaleY, int charWidth, int charHeight, const char *str, int align,
     unsigned int color, int blend, unsigned int image, int layer, int priority, int font, int rubyFont)
 {
+#ifdef CCC_PORT
+    str = English_Follow(str);
+#endif
     if (str) {
         struct GfxTextCmd *cmd = (GfxTextCmd *)GfxCmd_New(0x58);
         if (cmd) {
@@ -408,6 +412,9 @@ char *Text_Expand(const char *src, char *out, int size)
                 num[1] = p[8];
                 num[2] = 0;
                 name = ItemParam_FindData(kind, g_TextNumberVars[atoi(num)]);
+#ifdef CCC_PORT
+                name = English_Follow(name);
+#endif
                 if (name)
                     PUT(name);
                 SKIP(ItemVarTag);
@@ -449,6 +456,9 @@ char *Text_Expand(const char *src, char *out, int size)
                 num[0] = p[8];
                 num[1] = 0;
                 name = ItemParam_FindData(kind, atoi(num));
+#ifdef CCC_PORT
+                name = English_Follow(name);
+#endif
                 if (name)
                     PUT(name);
                 SKIP(ItemTag);
@@ -553,6 +563,9 @@ char *Text_Expand(const char *src, char *out, int size)
     if (time)                                                                                                          \
     *time += k
 
+// A Japanese letter has two bytes, an English one has one.
+#define NAME_SHIFT BY_LANGUAGE(1, 0)
+
 int Text_Parse(const char *src, int charWidth, int charHeight, int wrap, int maxLine, int *width, int *lines,
     int charDelay, int *time, int *length, int space)
 {
@@ -564,6 +577,10 @@ int Text_Parse(const char *src, int charWidth, int charHeight, int wrap, int max
     int column = 0;
     int curWidth = charWidth;
     int curDelay;
+#ifdef CCC_PORT
+    if (Language_Get() == LANGUAGE_ENGLISH)
+        curWidth = charWidth = 15;
+#endif
     if (width)
         *width = 0;
     if (time)
@@ -766,6 +783,9 @@ int Text_Parse(const char *src, int charWidth, int charHeight, int wrap, int max
                 num[1] = p[8];
                 num[2] = 0;
                 name = ItemParam_FindData(kind, g_TextNumberVars[atoi(num)]);
+#ifdef CCC_PORT
+                name = English_Follow(name);
+#endif
                 if (name) {
                     int amount = strlen(name);
                     GROW(amount * curWidth);
@@ -827,6 +847,9 @@ int Text_Parse(const char *src, int charWidth, int charHeight, int wrap, int max
                 num[0] = p[8];
                 num[1] = 0;
                 name = ItemParam_FindData(kind, atoi(num));
+#ifdef CCC_PORT
+                name = English_Follow(name);
+#endif
                 if (name) {
                     int amount = strlen(name);
                     GROW(amount * curWidth);
@@ -839,30 +862,30 @@ int Text_Parse(const char *src, int charWidth, int charHeight, int wrap, int max
                 continue;
             } else if (p[1] == 'F' && p[2] == 'A' && p[3] == 'M' && p[4] == 'I' && p[5] == 'L' && p[6] == 'Y') {
                 int amount = strlen(g_Save.familyName);
-                count += amount >> 1;
+                count += amount >> NAME_SHIFT;
                 bytes += amount;
                 p += 7;
-                GROW(curWidth * (amount >> 1));
-                WAIT(curDelay * (amount >> 1));
+                GROW(curWidth * (amount >> NAME_SHIFT));
+                WAIT(curDelay * (amount >> NAME_SHIFT));
                 continue;
             } else if (p[1] == 'G') {
                 if (p[2] == 'I' && p[3] == 'V' && p[4] == 'E' && p[5] == 'N') {
                     int amount = strlen(g_Save.givenName);
-                    count += amount >> 1;
+                    count += amount >> NAME_SHIFT;
                     bytes += amount;
                     p += 6;
-                    GROW(curWidth * (amount >> 1));
-                    WAIT(curDelay * (amount >> 1));
+                    GROW(curWidth * (amount >> NAME_SHIFT));
+                    WAIT(curDelay * (amount >> NAME_SHIFT));
                     continue;
                 }
             } else if (p[1] == 'N') {
                 if (p[2] == 'I' && p[3] == 'C' && p[4] == 'K') {
                     int amount = strlen(g_Save.nickName);
-                    count += amount >> 1;
+                    count += amount >> NAME_SHIFT;
                     bytes += amount;
                     p += 5;
-                    GROW(curWidth * (amount >> 1));
-                    WAIT(curDelay * (amount >> 1));
+                    GROW(curWidth * (amount >> NAME_SHIFT));
+                    WAIT(curDelay * (amount >> NAME_SHIFT));
                     continue;
                 }
             } else if (p[1] == 'V' && p[2] == 'A' && p[3] == 'L') {
@@ -997,6 +1020,9 @@ int Text_DrawFormatted(float x, float y, float scaleX, float scaleY, int charWid
     int priority, int font, int rubyFont)
 {
     int skip = 0;
+#ifdef CCC_PORT
+    str = English_Follow(str);
+#endif
     if (str) {
         struct GfxTextCmd *cmd = (struct GfxTextCmd *)GfxCmd_New(0x58);
         if (cmd) {
@@ -1224,7 +1250,7 @@ int Text_DrawFontGlyphs(GfxTextCmd *gfxTextCmd, Font *font, int perRow, int unus
     rate = (float)baseCount / (float)count;
     step = (width / count + width - 8) / count;
     if (step < 8)
-        step = 8;
+        step = BY_LANGUAGE(8, English_GetSmallStep());
     if ((gfxTextCmd->align & 0x80) && baseCount < 4) {
         int span = (count - 1) * step + 8;
         offset = width / 2 - span / 2;
@@ -1300,9 +1326,12 @@ struct DrawGlyphsFont {
 };
 
 #define DrawGlyphsSJIS(c) (((c) >= 0x81 && (c) < 0xA0) || ((c) >= 0xE0 && (c) < 0xFD))
+#define LETTER BY_LANGUAGE(10, ENGLISH_LETTER)
+// English letters use the whole height of their cell.
+#define LOWEST_ROW BY_LANGUAGE(1.0f, 0.0f)
 #define CENTER(line)                                                                                                   \
     if (cmd->align & 2) {                                                                                              \
-        Text_Parse(cmd->text, cmd->charWidth, cmd->charHeight, cmd->wrap, line, &width, 0, 0, 0, 0, 10);               \
+        Text_Parse(cmd->text, cmd->charWidth, cmd->charHeight, cmd->wrap, line, &width, 0, 0, 0, 0, LETTER);           \
         width >>= 1;                                                                                                   \
         x -= (float)width;                                                                                             \
     }
@@ -1400,7 +1429,7 @@ int Text_DrawGlyphs(GfxTextCmd *cmd)
                     const char *next = p + 5;
                     int baseCount = 0;
                     int span = 0;
-                    int unit = charWidth;
+                    int unit = BY_LANGUAGE(charWidth, ENGLISH_LETTER);
                     while (scan && *scan) {
                         switch (*scan) {
                         case '#':
@@ -1611,9 +1640,9 @@ int Text_DrawGlyphs(GfxTextCmd *cmd)
             }
             column++;
             if (cmd->align & 0x10)
-                x += 10.0f;
+                x += (float)LETTER;
             else
-                x += (float)cmd->charWidth;
+                x += (float)BY_LANGUAGE(cmd->charWidth, ENGLISH_LETTER);
             p++;
             draw = 0;
             break;
@@ -1659,13 +1688,13 @@ int Text_DrawGlyphs(GfxTextCmd *cmd)
                     cmd->vertices[i + 1].y += y;
                     cmd->vertices[i + 2].x = 0.0f;
                     cmd->vertices[i + 2].y = (float)charHeight;
-                    cmd->vertices[i + 2].y -= 1.0f;
+                    cmd->vertices[i + 2].y -= LOWEST_ROW;
                     cmd->vertices[i + 2].z = 0.0f;
                     cmd->vertices[i + 2].x += x;
                     cmd->vertices[i + 2].y += y;
                     cmd->vertices[i + 3].x = (float)charWidth;
                     cmd->vertices[i + 3].y = (float)charHeight;
-                    cmd->vertices[i + 3].y -= 1.0f;
+                    cmd->vertices[i + 3].y -= LOWEST_ROW;
                     cmd->vertices[i + 3].z = 0.0f;
                     cmd->vertices[i + 3].x += x;
                     cmd->vertices[i + 3].y += y;
@@ -1674,9 +1703,9 @@ int Text_DrawGlyphs(GfxTextCmd *cmd)
                     cmd->vertices[i + 1].u = (float)(u + font->w - 1);
                     cmd->vertices[i + 1].v = (float)v;
                     cmd->vertices[i + 2].u = (float)u;
-                    cmd->vertices[i + 2].v = (float)(v + font->h - 1);
+                    cmd->vertices[i + 2].v = (float)(v + font->h - (int)LOWEST_ROW);
                     cmd->vertices[i + 3].u = (float)(u + font->w - 1);
-                    cmd->vertices[i + 3].v = (float)(v + font->h - 1);
+                    cmd->vertices[i + 3].v = (float)(v + font->h - (int)LOWEST_ROW);
                     sceGuDrawArray(4, (void *)0x80019F, 4, 0, &cmd->vertices[i]);
                 }
             }
@@ -1693,9 +1722,9 @@ int Text_DrawGlyphs(GfxTextCmd *cmd)
                 } else {
                     p++;
                     {
-                        int step = 10;
+                        int step = LETTER;
                         if (!(cmd->align & 0x10))
-                            step = cmd->charWidth;
+                            step = BY_LANGUAGE(cmd->charWidth, ENGLISH_LETTER);
                         x += (float)step;
                     }
                 }
@@ -1724,6 +1753,12 @@ unsigned int TextField_CalcHeight(int text, unsigned int wrap)
         return 0;
     }
     lines = 0;
+#ifdef CCC_PORT
+    if (Language_Get() == LANGUAGE_ENGLISH) {
+        text = (int)English_Follow((const char *)text);
+        wrap = 0x43;
+    }
+#endif
     Text_Parse((char *)text, 0xf, 0xf, wrap, 0xffffffff, 0, (int *)&lines, 0, 0, 0, 10);
     return lines;
 }

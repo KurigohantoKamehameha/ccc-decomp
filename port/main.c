@@ -1,4 +1,5 @@
 #include "install/install.h"
+#include "language.h"
 #include "platform/platform.h"
 #include "psp/game_data.h"
 #include "psp/hardware.h"
@@ -65,6 +66,21 @@ static void AskForShape(void)
     Settings_Save();
 }
 
+// Both languages belong to the same program, and only one is there when only one disc image was installed.
+static int LoadGame(void)
+{
+    static const GameDataKind kinds[LANGUAGE_COUNT] = {GAME_DATA_GOOD, GAME_DATA_ENGLISH};
+    Language language = Settings_Get(SETTING_LANGUAGE);
+    if (!GameData_Load(kinds[language])) {
+        language = language == LANGUAGE_ENGLISH ? LANGUAGE_JAPANESE : LANGUAGE_ENGLISH;
+        if (!GameData_Load(kinds[language]))
+            return 0;
+        Settings_Override(SETTING_LANGUAGE, language);
+    }
+    Language_Set(language);
+    return 1;
+}
+
 int Port_Main(int argc, char **argv)
 {
     const GraphicsDevice *graphics;
@@ -82,6 +98,8 @@ int Port_Main(int argc, char **argv)
             image = argv[i + 1];
         else if (!strcmp(argv[i], "--textures"))
             pack = argv[i + 1];
+        else if (!strcmp(argv[i], "--language"))
+            Settings_Override(SETTING_LANGUAGE, !strcmp(argv[i + 1], "english"));
     }
     // A disc image dropped on the program arrives as its only argument.
     if (argc == 2)
@@ -90,9 +108,9 @@ int Port_Main(int argc, char **argv)
         Platform_Shutdown();
         return 1;
     }
-    if (!GameData_Load())
+    if (!LoadGame())
         Platform_Fatal("the game's executable in the data folder is damaged. To replace it, drop your decrypted EBOOT.BIN on the program.");
-    Mods_Start();
+    Mods_Start(Language_Get() == LANGUAGE_ENGLISH ? ENGLISH_FOLDER : 0);
     AskForShape();
     graphics = Platform_GetGraphics(&options);
     if (Hardware_Start(graphics, &options) && (pack || Settings_Get(SETTING_TEXTURE_PACK)) && !Pack_Open(pack) && pack)

@@ -1,5 +1,7 @@
 #include "name_typing.h"
 
+#include "english.h"
+
 #include "game/char_table_funcs.h"
 #include "game/font_globals.h"
 #include "game/glyph_map_funcs.h"
@@ -11,12 +13,13 @@
 #include "game/se_ids.h"
 #include "game/string_list_funcs.h"
 
-#include "../language.h"
 #include "../platform/platform.h"
 
 #include <string.h>
 
-#define NAME_LENGTH 4
+// As in NameEntry.cpp
+#define NAME_LENGTH BY_LANGUAGE(4, ENGLISH_NAME)
+#define LETTER_BYTES BY_LANGUAGE(2, 1)
 #define TABLE_ROWS 58
 // Where the names are on the screen
 #define NAME_LEFT 116
@@ -70,10 +73,12 @@ static bool IsOffered(NameEntry *entry, const char *letter)
     for (int i = 0; i < TABLE_ROWS; i++) {
         const char *text = StringList_Find(entry->strings, i);
         for (int k = 0; text && text[k] && text[k + 1]; k += 2) {
-            if (!memcmp(text + k, letter, 2))
+            if (!memcmp(text + k, letter, LETTER_BYTES))
                 return true;
         }
     }
+    if (Language_Get() == LANGUAGE_ENGLISH)
+        return false;
     const bool isFound = NameEntry_FindKanjiRow(entry, letter, place) == 1;
     entry->kanjiRow = row;
     return isFound;
@@ -82,6 +87,7 @@ static bool IsOffered(NameEntry *entry, const char *letter)
 // A full family name goes on to the given name by itself. An Enter right after it has nothing left to do.
 static bool s_HasMovedOn;
 static bool s_IsNick;
+static bool s_IsTableHidden;
 
 struct Field {
     char *name;
@@ -103,7 +109,7 @@ static void Write(NameEntry *entry, bool isNick, const char *letter)
         Se_Play(SE_REFUSED);
         return;
     }
-    memcpy(field.name + *field.cursor * 2, letter, 2);
+    memcpy(field.name + *field.cursor * LETTER_BYTES, letter, LETTER_BYTES);
     ++*field.cursor;
     if (!isNick && !entry->edited && *field.cursor == NAME_LENGTH)
         s_HasMovedOn = entry->edited = 1;
@@ -120,7 +126,7 @@ static void Erase(NameEntry *entry, bool isNick)
     if (!*field.cursor)
         return;
     --*field.cursor;
-    memcpy(field.name + *field.cursor * 2, g_NameEntryBlankChar, 2);
+    memcpy(field.name + *field.cursor * LETTER_BYTES, BY_LANGUAGE(g_NameEntryBlankChar, " "), LETTER_BYTES);
     Se_Play(SE_CANCEL);
 }
 
@@ -208,8 +214,12 @@ void NameTyping_Update(NameEntry *entry, NameTypingField typed, bool isReady)
         if (text[0] == '\n' || (!isNick && !entry->edited && entry->familyCursor))
             Finish(entry, isNick);
     } else {
-        Widen(text);
-        if (FindLetter(text, letter) && IsOffered(entry, letter))
+        const bool isEnglish = Language_Get() == LANGUAGE_ENGLISH;
+        if (isEnglish)
+            letter[0] = text[0];
+        else
+            Widen(text);
+        if ((isEnglish ? text[0] > ' ' && !text[1] : FindLetter(text, letter)) && IsOffered(entry, letter))
             Write(entry, isNick, letter);
         else
             Se_Play(SE_REFUSED);
@@ -244,7 +254,10 @@ void NameTyping_Draw(NameEntry *entry)
 {
     static const char *const help[LANGUAGE_COUNT][4] = {
         {"Enter：決定", "Space：次へ", "Tab：おまかせ", "Esc：戻る"}, {"Enter: OK", "Space: next", "Tab: automatic", "Esc: back"}};
-    ShowTable(entry, !NameTyping_HidesTable());
+    if (s_IsTableHidden != NameTyping_HidesTable()) {
+        s_IsTableHidden = !s_IsTableHidden;
+        ShowTable(entry, !s_IsTableHidden);
+    }
     if (!NameTyping_HidesTable() || !entry->tableOpen)
         return;
     for (int i = 0; i < 4; i++) {
@@ -256,5 +269,6 @@ void NameTyping_Draw(NameEntry *entry)
 
 void NameTyping_Close(void)
 {
+    s_IsTableHidden = false;
     Platform_SetTyping(PLATFORM_TYPING_OFF, 0, 0);
 }

@@ -1,3 +1,6 @@
+#ifdef CCC_PORT
+#include "subtitles.h"
+#endif
 #include "game/pak_funcs.h"
 #include "game/save.h"
 #include "game/save_funcs.h"
@@ -75,6 +78,9 @@ FORCE_INLINE void PlayVoiceById(Script *script, int *&a, int *&b, int *&c)
     int id = *a;
     int fade = *b;
     int volume = *c;
+#ifdef CCC_PORT
+    Subtitles_NoteScene();
+#endif
     PlayVoice(g_Sound, id, CHANNEL_VOICE, 0, fade, volume);
 }
 

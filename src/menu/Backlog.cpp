@@ -1,3 +1,4 @@
+#include "game/by_language.h"
 #include "game/render_task.h"
 #include "game/backlog.h"
 #include "game/backlog_buffer.h"
@@ -400,13 +401,13 @@ void Backlog_Draw(Backlog *backlog)
                     color = BacklogVoice_DrawLine(text[index], y - (float)(lines * 24) + 8.0f, lines * 24, normalColor);
 #endif
                     if (y > -272.0f && y < 515.0f) {
-                        int left = 144;
+                        int left = BY_LANGUAGE(144, 118);
                         if (!name[index])
                             left = (int)x;
                         Text_Expand(text[index], TextBuf_Reserve(length + 1), length + 1);
                         Text_DrawFormatted((float)(left + 8), y - (float)(lines * 24) + 8.0f, 1.0f, 1.0f, 15, -1, 0, 0,
-                            -1, ((BacklogBuffer *)backlog->log)->font, text[index], 160, color, 0, 0x200000, layer,
-                            priority, 0, 0);
+                            -1, BY_LANGUAGE(((BacklogBuffer *)backlog->log)->font, 80), text[index], 160, color, 0,
+                            0x200000, layer, priority, 0, 0);
                         if (name[index])
                             Text_DrawFormatted(x + 8.0f, y - (float)(lines * 24) + 8.0f, 1.0f, 1.0f, 15, -1, 0, 0, -1,
                                 ((BacklogBuffer *)backlog->log)->font, name[index], 160, color, 0, 0x200000, layer,

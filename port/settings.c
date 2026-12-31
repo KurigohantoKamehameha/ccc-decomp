@@ -21,6 +21,8 @@ typedef struct Setting {
 } Setting;
 
 static const Setting s_Settings[SETTING_COUNT] = {
+    // One of language.h
+    [SETTING_LANGUAGE] = {"language", 0, 0, 1},
     [SETTING_WINDOW] = {"window", WINDOW_NORMAL, WINDOW_NORMAL, WINDOW_FULL_SCREEN},
     [SETTING_MONITOR] = {"monitor", 0, 0, 15},
     // Width * 65536 + height, or 0 for the one that suits

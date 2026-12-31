@@ -2,6 +2,7 @@
 
 #include "game_text.h"
 #include "menu_pointer.h"
+#include "quick_save.h"
 
 #include "game/layout_funcs.h"
 #include "game/menu_indicator_funcs.h"
@@ -11,8 +12,10 @@
 #include "game/se_ids.h"
 #include "game/vec.h"
 
+#include "../dialog/notice.h"
 #include "../language.h"
 #include "../platform/platform.h"
+#include "../psp/game_data.h"
 #include "../psp/hardware.h"
 #include "../settings.h"
 
@@ -149,6 +152,7 @@ static const Option s_Presets[] = {
     {PRESET_HIGH, {{"高", "High"}}},
     {PRESET_ULTRA, {{"最高", "Ultra"}}},
 };
+static const Option s_Languages[] = {{LANGUAGE_JAPANESE, {{"日本語", "日本語"}}}, {LANGUAGE_ENGLISH, {{"English", "English"}}}};
 static const Option s_Devices[] = {{0, {{"自動", "Automatic"}}}};
 static const Option s_Rates[] = {{30, {{"30", "30"}}}, {60, {{"60", "60"}}}, {120, {{"120", "120"}}}};
 
@@ -256,6 +260,7 @@ static const Row s_ButtonRows[] = {
     {KIND_BUTTON, SETTING_BUTTONS + INPUT_PHOTO, {{"フォトモード", "Photo mode"}}, BUTTON_HELP},
 };
 static const Row s_SystemRows[] = {
+    {KIND_CHOICE, SETTING_LANGUAGE, {{"言語／Language", "Language／言語"}}, {{"ゲームが再起動します", "The game starts again."}}, s_Languages, COUNT(s_Languages)},
     {KIND_CHOICE, SETTING_READS_ALONE, {{"オートモード", "Auto mode"}}, {{"会話を自動で進めます", "Dialogues go on by themselves."}}, s_OffOn, COUNT(s_OffOn)},
     {KIND_CHOICE, SETTING_AUTOSAVES, {{"オートセーブ", "Autosave"}}, {{"場所が変わるとセーブします", "When the area changes."}}, s_OffOn, COUNT(s_OffOn)},
     {KIND_CHOICE, SETTING_WAITS_BEHIND, {{"背面で一時停止", "Pause behind"}}, {{"背面では一時停止します", "Waits behind other windows."}}, s_OffOn, COUNT(s_OffOn)},
@@ -277,6 +282,9 @@ static const Page s_Pages[PAGE_COUNT] = {
     PAGE("コントローラー", "Controller", s_ButtonRows),
     PAGE("システム", "System", s_SystemRows),
 };
+static const char *const s_OneLanguage[LANGUAGE_COUNT] = {
+    "英語版のディスクイメージをプログラムにドロップすると選べます", "Drop the other disc image on the program first"};
+static const char *const s_NextStart[LANGUAGE_COUNT] = {"次の起動から変わります", "From the next start on"};
 static const Text s_WaitText = {{"入力待ち", "Press it"}};
 static const Text s_BackText = {{"戻る", "Back"}};
 
@@ -312,6 +320,8 @@ static bool IsUsable(const Row &row)
     if (row.kind != KIND_CHOICE)
         return true;
     switch (row.target) {
+    case SETTING_LANGUAGE:
+        return GameData_HasBothLanguages() != 0;
     case SETTING_SIZE:
         return Settings_Get(SETTING_WINDOW) != WINDOW_BORDERLESS;
     case SETTING_VSYNC:
@@ -464,9 +474,19 @@ void PcSettings_Open(OptionMenu *menu)
     GoTo(menu, PAGE_MAIN);
 }
 
+// The texts are loaded all over the game, so the other language needs a new start. It goes on in the same place.
+static void ChangeLanguage()
+{
+    const bool isOther = GameData_HasBothLanguages() && Settings_Get(SETTING_LANGUAGE) != Language_Get();
+    if (isOther && !(QuickSave_SaveForRestart() && Platform_Restart()))
+        Notice_Show(s_NextStart);
+}
+
 static void Leave(OptionMenu *menu)
 {
     Settings_Save();
+    if (s_Page == PAGE_SYSTEM)
+        ChangeLanguage();
     GoTo(menu, GetParent(s_Page));
 }
 
@@ -582,6 +602,8 @@ static void ChangeValue(OptionMenu *menu, const Row &row)
         return;
     if (!IsUsable(row)) {
         Se_Play(SE_REFUSED);
+        if (row.target == SETTING_LANGUAGE)
+            Notice_Show(s_OneLanguage);
         return;
     }
     Layout_PlayMotion(&menu->layoutB0, isLeft ? 0 : 1, 1, 0);
@@ -596,7 +618,7 @@ static void Reset()
     const Page &page = GetPage();
     for (int i = 0; i < page.rowCount; i++) {
         const Row &row = page.rows[i];
-        if (HasValue(row))
+        if (HasValue(row) && row.target != SETTING_LANGUAGE)
             Settings_Set((SettingId)row.target, Settings_GetDefault((SettingId)row.target));
     }
     FindPreset();

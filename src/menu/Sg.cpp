@@ -1,3 +1,7 @@
+#ifdef CCC_PORT
+#include "subtitles.h"
+#endif
+#include "game/by_language.h"
 #include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/layout_part_pos.h"
@@ -711,6 +715,10 @@ void Sg_PositionProfileIcons(Sg *sg)
         for (int i = 0; i < count; i++) {
             Layout_SetPartAlpha(&sg->profileBarLayout, i, color);
         }
+#ifdef CCC_PORT
+        if (Language_Get() == LANGUAGE_ENGLISH && params->menuRow)
+            pos.x += English_GetProfileOffset(sg->list.ids[params->entry], params->menuRow - 1);
+#endif
         *(Pos2W *)&sg->profileBarLayout.pos = pos;
     }
 }
@@ -915,7 +923,7 @@ static inline void InitProfileTextScale()
     if (!g_SgProfileTextSizeReady) {
         g_SgProfileTextSizeReady = 1;
         g_SgProfileTextSize.x = g_DefaultTextSize;
-        g_SgProfileTextSize.y = g_DefaultTextSize;
+        g_SgProfileTextSize.y = BY_LANGUAGE(g_DefaultTextSize, 27.0f);
     }
 }
 
@@ -954,7 +962,7 @@ static inline void PlaceListFrame(Sg *screen, float scroll, Pos2W &listPos, int 
         pos.y -= params->scroll * g_SgProfileTextSize.y;                                                               \
         LayoutColor rowColor = Layout_GetPartColorNamed(&screen->layout110, bodyPart);                                 \
         Text_DrawFormattedVec((const Vec2 *)&pos, (const Vec2 *)&g_SgProfileScale, (const Vec2 *)&g_SgProfileTextSize, \
-            body, 28, rowColor.word, 1, 14, 0);                                                                        \
+            body, BY_LANGUAGE(28, 0x43), rowColor.word, 1, 14, 0);                                                     \
         ScrollBar_SetBarColor(&screen->scrollBar, rowColor.word);                                                      \
         ScrollBar_Draw(&screen->scrollBar);                                                                            \
         Gfx_PushScreenScissor((void *)1, (void *)14);                                                                  \
@@ -1051,6 +1059,9 @@ void Sg_DrawProfile(Sg *screen)
     Layout_ClearFlags(&screen->profileBarLayout, (unsigned int)(g_LayoutHidden));
     if (screen->mode == 1) {
         LayoutColor partColor = Layout_GetPartColorNamed(&screen->layoutB0, g_SgProfileFontParts[0]);
+#ifdef CCC_PORT
+        Subtitles_SetProfileAlpha(partColor.rgba[3]);
+#endif
         if (partColor.rgba[3] && !cur.menuRow) {
             ShowProfileParts(screen, 0);
             Layout_SetFlags(&screen->profileBarLayout, (unsigned int)(g_LayoutHidden));
@@ -1069,6 +1080,10 @@ void Sg_DrawProfile(Sg *screen)
                 Pos2W firstPos(0.0f, 0.0f);
                 Layout_ReadPartPos(&screen->layoutB0, g_SgProfileTitleParts[0], firstPos);
                 framePos = Sub(Add(titlePos, selectPos), firstPos);
+#ifdef CCC_PORT
+                if (Language_Get() == LANGUAGE_ENGLISH && framePos.y)
+                    framePos.y = English_GetQuestionTop(g_SgProfileTitleParts[i], framePos.y);
+#endif
                 Layout_SetPartPos(
                     &screen->layoutB0, Layout_FindPart(&screen->layoutB0, s_select), (const Vec2 *)&framePos);
             }

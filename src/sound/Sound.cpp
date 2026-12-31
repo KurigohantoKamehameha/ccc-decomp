@@ -1,3 +1,6 @@
+#ifdef CCC_PORT
+#include "subtitles.h"
+#endif
 #include "game/unsized.h"
 #include "game/sound.h"
 #include "game/at3_funcs.h"
@@ -242,6 +245,9 @@ template <class T> inline T Clamp(const T &v, const T &lo, const T &hi)
 
 int Sound_PlaySe(Sound *sound, int bank, int program, int tone, unsigned char single, int fade, int volume, int pan)
 {
+#ifdef CCC_PORT
+    Subtitles_ShowSe(bank, tone);
+#endif
     if (bank < 0 || bank >= SOUND_BANK_COUNT || sound->banks[bank] == -1)
         return 0;
     volume = Clamp<int>(volume, 0, FULL_VOLUME);
@@ -704,6 +710,9 @@ void Sound_Update(Sound *sound)
     for (int i = 0; i < SOUND_CHANNEL_COUNT; i++) {
         if (g_SoundChannelStarted[i] && !At3_IsPlaying(i)) {
             sound->channels[i] = g_NextStreams[i];
+#ifdef CCC_PORT
+            Subtitles_ShowVoice(i, g_NextStreams[i].name);
+#endif
             sound->fades[i] = g_NextFades[i];
             g_SoundChannelStarted[i] = 0;
             if (Sound_PlayAt3(&sound->channels[i]) >= 0) {
@@ -796,6 +805,9 @@ int Sound_PlayVoice(Sound *sound, int id, int channel, unsigned char resume, int
     }
     if (!Sound_IsStreamPlaying(sound, channel)) {
         sound->channels[channel] = stream;
+#ifdef CCC_PORT
+        Subtitles_ShowVoice(channel, stream.name);
+#endif
         sound->fades[channel] = fadeState;
         if (Sound_PlayAt3(&sound->channels[channel]) < 0)
             goto fail;

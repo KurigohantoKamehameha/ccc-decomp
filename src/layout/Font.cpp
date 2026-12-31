@@ -1,3 +1,4 @@
+#include "game/by_language.h"
 #include "game/file_funcs.h"
 #include "game/font_funcs.h"
 #include "game/font_globals.h"
@@ -25,13 +26,13 @@ void Font_SetCellSize(int *size, int width, int height)
 int Font_Init(void)
 {
     TexBank_Load("font.txb", 0x20, 0);
-    TexBank_Load("ruby.txb", 0x21, 0);
+    TexBank_Load(BY_LANGUAGE("ruby.txb", "font.txb"), 0x21, 0);
     Font_LoadGlyphMap(&g_GlyphMap1, "kanzi.bin");
     Font_LoadGlyphMap(&g_GlyphMap0, "kanzi.bin");
-    Font_LoadGlyphMap(&g_GlyphMap2, "ruby.bin");
+    Font_LoadGlyphMap(&g_GlyphMap2, BY_LANGUAGE("ruby.bin", "kanzi.bin"));
     Font_SetCellSize((int *)&g_GlyphMap1, 0x10, 0x10);
     Font_SetCellSize((int *)&g_GlyphMap0, 0x10, 0x10);
-    Font_SetCellSize((int *)&g_GlyphMap2, 0x9, 0x9);
+    Font_SetCellSize((int *)&g_GlyphMap2, BY_LANGUAGE(0x9, 0x10), BY_LANGUAGE(0x9, 0x10));
     return 0x1;
 }
 

@@ -55,6 +55,7 @@ typedef enum PresetKind {
 } PresetKind;
 
 typedef enum SettingId {
+    SETTING_LANGUAGE,
     SETTING_WINDOW,
     SETTING_MONITOR,
     SETTING_SIZE,

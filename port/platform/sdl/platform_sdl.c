@@ -15,6 +15,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#define MOST_ARGUMENTS 32
 #define PICTURE_WIDTH 480
 #define PICTURE_HEIGHT 272
 // The game looks at the buttons every second frame, so a quick tap has to last a little longer than it did.
@@ -39,6 +40,8 @@
 // Nobody hears a change of speed this small.
 #define MOST_SPEED_CHANGE 0.005f
 
+static char **s_Arguments;
+static int s_ArgumentCount;
 static SDL_Window *s_Window;
 static SDL_Renderer *s_Renderer;
 static SDL_Texture *s_Texture;
@@ -114,9 +117,32 @@ static void OpenSound(void)
         SDL_ResumeAudioStreamDevice(s_Audio);
 }
 
+int Platform_Restart(void)
+{
+    const char *arguments[MOST_ARGUMENTS + 1];
+    int count = 0;
+    int i;
+    for (i = 0; i < s_ArgumentCount && count < MOST_ARGUMENTS; i++) {
+        if (!strcmp(s_Arguments[i], "--language") || !strcmp(s_Arguments[i], "--install"))
+            i++;
+        // A disc image that was dropped on the program is already installed.
+        else if (i != 1 || s_ArgumentCount != 2)
+            arguments[count++] = s_Arguments[i];
+    }
+    arguments[count] = 0;
+    if (!SDL_CreateProcess(arguments, false)) {
+        Platform_Log(SDL_GetError());
+        return 0;
+    }
+    Platform_Shutdown();
+    exit(0);
+}
+
 int Platform_Init(int argc, char **argv)
 {
     int i;
+    s_ArgumentCount = argc;
+    s_Arguments = argv;
     for (i = 1; i + 1 < argc; i++) {
         if (!strcmp(argv[i], "--frames"))
             s_FramesLeft = atoi(argv[i + 1]);

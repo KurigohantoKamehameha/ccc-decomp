@@ -1,3 +1,4 @@
+#include "game/by_language.h"
 #include "game/unsized.h"
 #include "game/screen_state.h"
 #include "game/layout.h"
@@ -64,7 +65,12 @@ static inline void ShowCursorMove(NameEntry *entry, int old, int moved)
     }
     if (old != 0 && entry->cur.row == 0)
         entry->lastColumn = entry->cur.col;
-    if (Same(entry->prev, entry->cur))
+#ifdef CCC_PORT
+    if (Language_Get() == LANGUAGE_ENGLISH && entry->prev.row == entry->cur.row && !entry->cur.col)
+        Layout_ShowPartNamed(&entry->lay, s_tab_add, 0);
+    else
+#endif
+        if (Same(entry->prev, entry->cur))
         Layout_ShowPartNamed(&entry->lay, s_tab_add, 0);
     else
         Layout_ShowPartNamed(&entry->lay, s_tab_add, 1);
@@ -179,6 +185,11 @@ void NameEntry_UpdateListScroll(NameEntry *entry)
                 entry->cur.col = left ? 4 : 0;
         }
     }
+#ifdef CCC_PORT
+    // There is only one table of letters, so the buttons for the two others are left out.
+    if (Language_Get() == LANGUAGE_ENGLISH && entry->cur.row == 0 && (entry->cur.col == 1 || entry->cur.col == 2))
+        entry->cur.col = old == 0 && col == 3 ? 0 : 3;
+#endif
     if (col != entry->cur.col)
         moved = 1;
     ShowCursorMove(entry, old, moved);

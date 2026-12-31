@@ -1,3 +1,6 @@
+#ifdef CCC_PORT
+#include "subtitles.h"
+#endif
 #include "game/unsized.h"
 #include "game/actor_funcs.h"
 #include "game/actor_kinds.h"
@@ -31,6 +34,9 @@ inline Pos2W Scaled(const Pos2W &pos, float factor)
 
 void NextObjective_Draw(char *objective)
 {
+#ifdef CCC_PORT
+    Subtitles_Draw();
+#endif
     Layout *layout = (Layout *)(objective + 0x50);
 #ifdef CCC_PORT
     WidePlace edges(LABEL_EDGE);

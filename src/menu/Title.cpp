@@ -60,6 +60,9 @@
 #include "game/vec_copy.h"
 #ifdef CCC_PORT
 #include "menu_pointer.h"
+#include "quick_save.h"
+
+#define TITLE_LOAD 1
 #endif
 
 extern "C" {
@@ -450,6 +453,16 @@ void Title_UpdateMenu(Title *title)
         Effect *effect = title->startEffect = EffectSystem_Create(0x2032348, 1);
         if (effect)
             effect->flags |= EFFECT_DRAWN_OVERLAY;
+#ifdef CCC_PORT
+        if (QuickSave_LoadAfterRestart()) {
+            g_TitleResult = TITLE_LOAD;
+            title->state = 1;
+            title->installState = 60;
+            Title_StartFade(title, 0xFF, 0xFF, 2);
+            Sound_StopVoiceById((int)g_Sound, 0, 2);
+            Sound_ReleaseSe((int)g_Sound, title->bgm, 0x1A);
+        }
+#endif
         break;
     }
     case 1:

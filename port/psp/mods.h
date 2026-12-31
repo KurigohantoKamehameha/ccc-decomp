@@ -13,7 +13,8 @@ extern "C" {
 // The device name under which files.c opens what is found here
 #define MODS_DEVICE "mods0:"
 
-void Mods_Start(void);
+// The base is a folder of the data folder that every mod comes after, or 0.
+void Mods_Start(const char *base);
 // Whether some mod has this file, or parts of it.
 int Mods_HasFile(const char *name);
 // Whether only parts of this pack are replaced, and it was not put together yet.

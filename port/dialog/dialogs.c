@@ -109,9 +109,9 @@ static const char *const s_Texts[TEXT_COUNT][LANGUAGE_COUNT] = {
     [TEXT_NO_INSTALL] = {"データはすでにインストールされています。", "The data is already installed."},
     [TEXT_YES] = {"はい", "Yes"},
     [TEXT_NO] = {"いいえ", "No"},
-    [TEXT_KEYS_LIST] = {"○ 決定　× 戻る", "○ Choose  × Back"},
-    [TEXT_KEYS_ASK] = {"○ 決定　× 戻る", "○ Choose  × Back"},
-    [TEXT_KEYS_TELL] = {"○ 決定", "○ OK"},
+    [TEXT_KEYS_LIST] = {"○ 決定　× 戻る", "× Choose  ○ Back"},
+    [TEXT_KEYS_ASK] = {"○ 決定　× 戻る", "× Choose  ○ Back"},
+    [TEXT_KEYS_TELL] = {"○ 決定", "× OK"},
 };
 
 typedef enum Step {

@@ -1,3 +1,4 @@
+#include "game/by_language.h"
 #include "game/popup_dialog.h"
 #include "game/gfx_funcs.h"
 #include "game/layout.h"
@@ -102,6 +103,14 @@ struct Two {
 
 inline float Half(const char *t, int line)
 {
+#ifdef CCC_PORT
+    // The second line can be the wider one.
+    if (Language_Get() == LANGUAGE_ENGLISH) {
+        const int first = Text_Measure(t, g_DefaultTextSize, line);
+        const int second = Text_Measure(t, g_DefaultTextSize, 1);
+        return (first > second ? first : second) >> 1;
+    }
+#endif
     return Text_Measure(t, g_DefaultTextSize, line) >> 1;
 }
 

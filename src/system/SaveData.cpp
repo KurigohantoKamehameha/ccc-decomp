@@ -1,3 +1,4 @@
+#include "game/by_language.h"
 #include "game/unsized.h"
 #include "game/file_funcs.h"
 #include "game/font_globals.h"
@@ -109,10 +110,11 @@ void SaveData_FormatDetail(void *self, char *out, Save *save)
 {
     u64 pad[2];
     u64 *pp = pad;
-    const char *full = D_08A1D0A8;
-    const char *mid = D_08A1D0E8;
-    const char *brief = D_08A1D110;
-    const char *sexes[2] = {D_08A1D12C, D_08A1D130};
+    const char *full = BY_LANGUAGE(D_08A1D0A8, English_GetText(0x08A29EA4));
+    const char *mid = BY_LANGUAGE(D_08A1D0E8, English_GetText(0x08A29F28));
+    const char *brief = BY_LANGUAGE(D_08A1D110, English_GetText(0x08A29F60));
+    const char *sexes[2] = {
+        BY_LANGUAGE(D_08A1D12C, English_GetText(0x08A29EEC)), BY_LANGUAGE(D_08A1D130, English_GetText(0x08A29EF4))};
     const char *names[5] = {D_08A1D134, D_08A1D140, D_08A1D14C, D_08A1D158, D_08A1D168};
     char text[1024];
     char conv[1024];
@@ -212,14 +214,14 @@ void SaveData_FormatTitle(int unused, char *out, void *save)
     fc = "%s";
     fd = D_08A1D1A8;
     names[0] = D_08A1D1B0;
-    names[1] = D_08A1D1BC;
-    names[2] = D_08A1D1C4;
-    names[3] = D_08A1D1CC;
-    names[4] = D_08A1D1D4;
-    names[5] = D_08A1D1DC;
-    names[6] = D_08A1D1E4;
-    names[7] = D_08A1D1EC;
-    names[8] = D_08A1D1F4;
+    names[1] = BY_LANGUAGE(D_08A1D1BC, English_GetText(0x08A29EFC));
+    names[2] = BY_LANGUAGE(D_08A1D1C4, English_GetText(0x08A29F88));
+    names[3] = BY_LANGUAGE(D_08A1D1CC, English_GetText(0x08A29F94));
+    names[4] = BY_LANGUAGE(D_08A1D1D4, English_GetText(0x08A29FA0));
+    names[5] = BY_LANGUAGE(D_08A1D1DC, English_GetText(0x08A29FAC));
+    names[6] = BY_LANGUAGE(D_08A1D1E4, English_GetText(0x08A29FB8));
+    names[7] = BY_LANGUAGE(D_08A1D1EC, English_GetText(0x08A29FC4));
+    names[8] = BY_LANGUAGE(D_08A1D1F4, English_GetText(0x08A29FD0));
     chapter = Var_Get(VAR_CHAPTER);
     id = ((Save *)save)->checkpointArea;
     name = D_08A1D1FC;

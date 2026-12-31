@@ -12,6 +12,8 @@ extern "C" {
 #define SAVE_GAME "NPJH50505"
 #define SAVE_SLOT_AUTO "AUTO"
 #define SAVE_SLOT_QUICK "QUICK"
+// Only there while the program starts again in the other language
+#define SAVE_SLOT_LANGUAGE "LANGUAGE"
 
 #define SAVE_TITLE_SIZE 0x80
 #define SAVE_DETAIL_SIZE 0x400

@@ -1,3 +1,6 @@
+#ifdef CCC_PORT
+#include "subtitles.h"
+#endif
 #include "game/unsized.h"
 #include "game/battle_effect_paths.h"
 #include "game/dispatch.h"
@@ -573,6 +576,9 @@ inline void *operator new(unsigned int size)
 
 void Battle_Enter(Battle *battle)
 {
+#ifdef CCC_PORT
+    Subtitles_SetBattle(1);
+#endif
     ((EnterB *)battle)->camera = File_Load(s_battle_Script_camSp_dat, 0, 0, -1, 0, 0);
     ((EnterB *)battle)->script = new NewScript;
     Script_LoadFile(((EnterB *)battle)->script, s_battle_Script_battleSeq_dat);
@@ -784,6 +790,9 @@ int Battle_TakeNextShot(Battle *battle)
 
 void Battle_Exit(Battle *battle, int flag)
 {
+#ifdef CCC_PORT
+    Subtitles_SetBattle(0);
+#endif
     if (battle) {
         *(void **)((char *)battle + 0x44) = Battle_vtable;
         Battle_Cleanup(battle);

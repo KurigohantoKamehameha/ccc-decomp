@@ -23,6 +23,8 @@
 // The Japanese disc. What follows after this length is only left over from the encryption.
 #define GAME_DATA_LENGTH 2858833
 #define GOOD_MARK 0x52B7BCA756DCC651ull
+// Version 1.0 of the English patch
+#define ENGLISH_MARK 0x80E9D53C959FBDA6ull
 
 extern const PointedFunction g_PointedFunctions[];
 extern const int g_PointedFunctionCount;
@@ -42,16 +44,20 @@ static uint32_t Read32(const uint8_t *p)
 
 GameDataKind GameData_Check(const uint8_t *file, int size)
 {
+    uint64_t mark;
     if (size < 64)
         return GAME_DATA_UNKNOWN;
     if (!memcmp(file, "~PSP", 4))
         return GAME_DATA_ENCRYPTED;
     if (memcmp(file, "\177ELF", 4))
         return GAME_DATA_UNKNOWN;
-    return size >= GAME_DATA_LENGTH && Hash_Make64(file, GAME_DATA_LENGTH, 0) == GOOD_MARK ? GAME_DATA_GOOD : GAME_DATA_OTHER;
+    if (size < GAME_DATA_LENGTH)
+        return GAME_DATA_OTHER;
+    mark = Hash_Make64(file, GAME_DATA_LENGTH, 0);
+    return mark == GOOD_MARK ? GAME_DATA_GOOD : mark == ENGLISH_MARK ? GAME_DATA_ENGLISH : GAME_DATA_OTHER;
 }
 
-static uint8_t *GetPlace(uint32_t address)
+uint8_t *GameData_GetPlace(uint32_t address)
 {
     if (address < DATA)
         return g_PortRodata + (address - RODATA);
@@ -79,10 +85,10 @@ static void SetPointer(uint32_t place, uint32_t address)
 {
     uint32_t pointer;
     if (address >= RODATA && address < END)
-        pointer = Address_Of(GetPlace(address));
+        pointer = Address_Of(GameData_GetPlace(address));
     else
         pointer = Address_OfFunction(FindFunction(address));
-    memcpy(GetPlace(place), &pointer, sizeof(pointer));
+    memcpy(GameData_GetPlace(place), &pointer, sizeof(pointer));
 }
 
 static void SetPointers(const uint8_t *file, const uint8_t *relocations, uint32_t size)
@@ -98,14 +104,14 @@ static void SetPointers(const uint8_t *file, const uint8_t *relocations, uint32_
     }
 }
 
-int GameData_Load(void)
+static int LoadFile(const char *path, GameDataKind kind)
 {
-    PlatformFile *file = Platform_Open(PLATFORM_FOLDER_DATA, GAME_DATA_PATH, 0);
+    PlatformFile *file = Platform_Open(PLATFORM_FOLDER_DATA, path, 0);
     const int size = file ? (int)Platform_GetSize(file) : 0;
     uint8_t *data = size >= GAME_DATA_LENGTH ? malloc(size) : 0;
     const uint8_t *section;
     uint32_t i;
-    const int isGood = data && Platform_ReadAt(file, 0, data, size) == size && GameData_Check(data, size) == GAME_DATA_GOOD;
+    const int isGood = data && Platform_ReadAt(file, 0, data, size) == size && GameData_Check(data, size) == kind;
     if (file)
         Platform_Close(file);
     if (isGood) {
@@ -119,4 +125,26 @@ int GameData_Load(void)
     }
     free(data);
     return isGood;
+}
+
+// Both files are there after an installation from both disc images, and only the first one after a single one.
+int GameData_Load(GameDataKind kind)
+{
+    return (kind == GAME_DATA_ENGLISH && LoadFile(GAME_DATA_ENGLISH_PATH, kind)) || LoadFile(GAME_DATA_PATH, kind);
+}
+
+static int IsThere(const char *path)
+{
+    PlatformFile *file = Platform_Open(PLATFORM_FOLDER_DATA, path, 0);
+    if (file)
+        Platform_Close(file);
+    return file != 0;
+}
+
+int GameData_HasBothLanguages(void)
+{
+    static int hasBoth = -1;
+    if (hasBoth < 0)
+        hasBoth = IsThere(GAME_DATA_ENGLISH_PATH) && IsThere(GAME_DATA_PATH);
+    return hasBoth;
 }

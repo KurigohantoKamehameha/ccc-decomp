@@ -1,3 +1,4 @@
+#include "game/by_language.h"
 #include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/layout_part_pos.h"
@@ -1028,7 +1029,7 @@ void InfoMatrix_DrawEntry(InfoMatrix *infoMatrix, const char *text1, const char 
             color.b = 240;
         }
         Text_DrawFormattedVec((const Vec2 *)&pos, (const Vec2 *)&g_InfoMatrixEntryScale,
-            (const Vec2 *)&g_InfoMatrixEntryTextSize, text1, 28, color.word, 1, 14, 0);
+            (const Vec2 *)&g_InfoMatrixEntryTextSize, text1, BY_LANGUAGE(28, 0x25), color.word, 1, 14, 0);
         if (icon) {
             Layout_GetPartPos(&infoMatrix->tabLayout, Layout_FindPart(&infoMatrix->tabLayout, part3), (Vec2 *)&pos);
             pos += offset3;
@@ -1054,7 +1055,7 @@ void InfoMatrix_DrawEntry(InfoMatrix *infoMatrix, const char *text1, const char 
         }
         if (&infoMatrix->texts)
             Text_DrawFormattedVec((const Vec2 *)&pos, (const Vec2 *)&g_InfoMatrixEntrySmallScale,
-                (const Vec2 *)&g_InfoMatrixEntryTextSize2, text2, 16, color.word, 1, 14, 0);
+                (const Vec2 *)&g_InfoMatrixEntryTextSize2, text2, BY_LANGUAGE(16, 0x43), color.word, 1, 14, 0);
     }
 }
 
@@ -1354,10 +1355,10 @@ void InfoMatrix_DrawHeader(
         pos.x -= g_InfoMatrixHeaderTextSize.x * 0.5f;
         LayoutColor color, unused;
         color = Layout_GetPartColorNamed(&matrix->layout170, titlePart);
-        Text_DrawFormattedVec(
-            &pos, &g_InfoMatrixHeaderScale, &g_InfoMatrixHeaderTextSize, title, 0x1C, V(&color), 1, 0xE, 0);
+        Text_DrawFormattedVec(&pos, &g_InfoMatrixHeaderScale, &g_InfoMatrixHeaderTextSize, title,
+            BY_LANGUAGE(0x1C, 0x25), V(&color), 1, 0xE, 0);
         InfoMatrixParams *params = &matrix->params;
-        Gfx_PushScissorRect(15.0f, 47.0f, 190.0f, 429.0f, 1, 0xE);
+        Gfx_PushScissorRect(15.0f, 47.0f, 190.0f, BY_LANGUAGE(429.0f, 430.0f), 1, 0xE);
         Layout_GetPartPos(&matrix->layout170, Layout_FindPart(&matrix->layout170, textPart), &pos);
         pos.x -= g_InfoMatrixHeaderTallTextSize.x * 0.5f;
         pos.y -= params->scroll * g_InfoMatrixHeaderTallTextSize.y;
@@ -1365,8 +1366,8 @@ void InfoMatrix_DrawHeader(
         color.r = 0x3F;
         color.g = 0xDE;
         color.b = 0xBD;
-        Text_DrawFormattedVec(
-            &pos, &g_InfoMatrixHeaderScale, &g_InfoMatrixHeaderTallTextSize, text, 0x1C, color.word, 1, 0xE, 0);
+        Text_DrawFormattedVec(&pos, &g_InfoMatrixHeaderScale, &g_InfoMatrixHeaderTallTextSize, text,
+            BY_LANGUAGE(0x1C, 0x43), color.word, 1, 0xE, 0);
         ScrollBar_SetAlphaFromColor(&matrix->scrollBar, V(&color));
         ScrollBar_Draw(&matrix->scrollBar);
         Gfx_PushScreenScissor((void *)1, (void *)0xE);
@@ -2198,7 +2199,7 @@ void InfoMatrix_Update(InfoMatrix *infoMatrix)
         for (int i = 0; i < 5; i++) {
             (infoMatrix->icons[i].pos) = p;
             SetAlpha(&infoMatrix->icons[i], color);
-            p.x += 59.0f;
+            p.x += BY_LANGUAGE(59.0f, English_GetRankStep(i));
         }
     }
     {
@@ -2266,28 +2267,28 @@ void InfoMatrix_Update(InfoMatrix *infoMatrix)
         if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 17, shown->chara)) {
             Pos2W p(0.0f, 0.0f);
             Layout_GetPartPos(&infoMatrix->tabLayout, 0x1A, (Vec2 *)&p);
-            p.x += 57.0f;
+            p.x += BY_LANGUAGE(57.0f, 90.0f);
             p += offset;
             SHOW_PULSING(surfacesAE0[6], p, color)
         }
         if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 18, shown->chara)) {
             Pos2W p(0.0f, 0.0f);
             Layout_GetPartPos(&infoMatrix->tabLayout, 0x1A, (Vec2 *)&p);
-            p.x += 114.0f;
+            p.x += BY_LANGUAGE(114.0f, 170.0f);
             p += offset;
             SHOW_PULSING(surfacesAE0[7], p, color)
         }
         if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 19, shown->chara)) {
             Pos2W p(0.0f, 0.0f);
             Layout_GetPartPos(&infoMatrix->tabLayout, 0x1A, (Vec2 *)&p);
-            p.x += 171.0f;
+            p.x += BY_LANGUAGE(171.0f, 234.0f);
             p += offset;
             SHOW_PULSING(surfacesAE0[8], p, color)
         }
         if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 20, shown->chara)) {
             Pos2W p(0.0f, 0.0f);
             Layout_GetPartPos(&infoMatrix->tabLayout, 0x1A, (Vec2 *)&p);
-            p.x += 228.0f;
+            p.x += BY_LANGUAGE(228.0f, 298.0f);
             p += offset;
             SHOW_PULSING(surfacesAE0[9], p, color)
         }
@@ -2301,7 +2302,7 @@ void InfoMatrix_Update(InfoMatrix *infoMatrix)
             int image = -1;
             int width = 0;
             if (InfoMatrix_GetNameImage((int)infoMatrix, entry, &image, &width))
-                widths[i].x = (float)width;
+                widths[i].x = (float)BY_LANGUAGE(width, English_GetNameWidth(shown->chara, i, entry, width));
         }
         Pos2W pos(0.0f, 0.0f);
         Layout_ReadPartPos(&infoMatrix->tabLayout, g_InfoMatrixMtxSkill00Part, pos);
@@ -2326,11 +2327,19 @@ void InfoMatrix_Update(InfoMatrix *infoMatrix)
             Pos2W p(pos.x, pos.y);
             p += widths[0];
             p += widths[1];
+#ifdef CCC_PORT
+            if (English_HasNameLines(shown->chara))
+                p.y += ENGLISH_LINE_STEP;
+#endif
             SHOW_PULSING(surfacesAE0[12], p, color)
         } else if (InfoMatrixEx_SelectAvailableGroup(&infoMatrix->current, 26, shown->chara)) {
             Pos2W p(pos.x, pos.y);
             p += widths[0];
             p += widths[1];
+#ifdef CCC_PORT
+            if (English_HasNameLines(shown->chara))
+                p.y += ENGLISH_LINE_STEP;
+#endif
             SHOW_PULSING(surfacesAE0[12], p, color)
         }
     }
@@ -2384,11 +2393,16 @@ void InfoMatrix_Update(InfoMatrix *infoMatrix)
             int image = -1;
             int width = 0;
             if (InfoMatrix_GetNameImage((int)infoMatrix, entry, &image, &width)) {
+#ifdef CCC_PORT
+                // The last word of the English names stands in a second line.
+                if (i == 2 && English_HasNameLines(shown->chara))
+                    p.y = ENGLISH_NAME_LINE;
+#endif
                 (infoMatrix->surfaces1120[i].pos) = p;
                 Surface_SetResource(&infoMatrix->surfaces1120[i], image);
                 SetAlpha(&infoMatrix->surfaces1120[i], color);
                 Show(&infoMatrix->surfaces1120[i]);
-                p.x += (float)width;
+                p.x += (float)BY_LANGUAGE(width, English_GetNameWidth(shown->chara, i, entry, width));
             } else
                 Hide(&infoMatrix->surfaces1120[i]);
         }

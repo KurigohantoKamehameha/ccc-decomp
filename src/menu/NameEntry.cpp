@@ -1,3 +1,4 @@
+#include "game/by_language.h"
 #include "game/unsized.h"
 #include "game/dispatch.h"
 #include "game/layout_part_pos.h"
@@ -70,6 +71,17 @@ extern const ScreenStateFunc NameEntry_UpdateGender_method, NameEntry_UpdateName
 extern const char s_tab_font00[UNSIZED], s_tab_font01[UNSIZED], s_tab_font02[UNSIZED], s_tab_font03[UNSIZED],
     s_tab_font04[UNSIZED];
 }
+
+// Japanese names have up to 4 letters of two bytes, English ones up to 11 of one byte.
+#define LETTER_BYTES BY_LANGUAGE(2, 1)
+#define NAME_LETTERS BY_LANGUAGE(4, ENGLISH_NAME)
+#define NAME_BYTES BY_LANGUAGE(8, ENGLISH_NAME)
+#define BLANK_LETTER BY_LANGUAGE(g_NameEntryBlankChar, s_EnglishBlanks)
+#define BLANK_NAME BY_LANGUAGE(g_NameEntryBlankName, s_EnglishBlanks)
+
+#ifdef CCC_PORT
+static const char s_EnglishBlanks[] = "           ";
+#endif
 
 int NameEntry_Open(void)
 {
@@ -408,19 +420,19 @@ int NameEntry_UpdateButtons(NameEntry *entry, int locked, int se)
 bool NameEntry_HasFamilyName(NameEntry *entry)
 {
     char *params2 = (char *)&entry->params;
-    return memcmp(params2 + 16, g_NameEntryBlankName, 8) != 0;
+    return memcmp(params2 + 16, BLANK_NAME, NAME_BYTES) != 0;
 }
 
 bool NameEntry_HasGivenName(NameEntry *entry)
 {
     char *params = (char *)&entry->params;
-    return memcmp(params + 4, g_NameEntryBlankName, 8) != 0;
+    return memcmp(params + 4, BLANK_NAME, NAME_BYTES) != 0;
 }
 
 bool NameEntry_HasNick(NameEntry *entry)
 {
     char *params = (char *)&entry->params;
-    return memcmp(params + 28, g_NameEntryBlankNick, 8) != 0;
+    return memcmp(params + 28, BY_LANGUAGE(g_NameEntryBlankNick, s_EnglishBlanks), NAME_BYTES) != 0;
 }
 
 void NameEntry_DrawName(NameEntry *menu)
@@ -439,7 +451,7 @@ void NameEntry_DrawName(NameEntry *menu)
     if (value) {
         Pos2W pos(0.0f, 0.0f);
         Layout_ReadPartPos(&menu->layout, g_NameEntryFont02Part, pos);
-        pos.x += 80.0f;
+        pos.x += BY_LANGUAGE(80.0f, 85.0f);
         pos.y += g_LayoutTextOffsetY;
         Pos2W size(18.0f, 18.0f);
         Layout_DrawText(&menu->layout, (const Vec2 *)&pos, (const Vec2 *)&size, value, color.word, 0, 3);
@@ -606,9 +618,9 @@ void NameEntry_WriteFamilyNameChar(NameEntry *entry, const char *character)
     if (!character)
         return;
     int next = entry->familyCursor + 1;
-    if (next == 4)
+    if (next == NAME_LETTERS)
         entry->edited = 1;
-    else if (next > 4)
+    else if (next > NAME_LETTERS)
         return;
     NameEntryParams values;
     Se_Play(SE_ENTER_CHAR);
@@ -624,9 +636,12 @@ void NameEntry_WriteFamilyNameChar(NameEntry *entry, const char *character)
         values.nickName[aI] = entry->params.nickName[aI];
     values.started = entry->params.started;
     values.finished = entry->params.finished;
-    next = 2 * entry->familyCursor;
+    next = LETTER_BYTES * entry->familyCursor;
     values.familyName[next] = character[0];
-    values.familyName[next + 1] = character[1];
+#ifdef CCC_PORT
+    if (LETTER_BYTES == 2)
+#endif
+        values.familyName[next + 1] = character[1];
     ++entry->familyCursor;
     NameEntry_SetParam(&entry->state, (NameRequest *)&values);
 }
@@ -660,22 +675,28 @@ void NameEntry_WriteGivenNameChar(NameEntry *screen, const char *ch)
         return;
     Se_Play(SE_ENTER_CHAR);
     int next = screen->givenCursor + 1;
-    if (next >= 5) {
+    if (next >= BY_LANGUAGE(5, ENGLISH_NAME)) {
         NameEntryParams full;
         COPY_NAME_PARAMS(full, screen->params);
         char lead = ch[0], trail = ch[1];
-        int offset = 3;
-        offset *= 2;
+        int offset = BY_LANGUAGE(3, ENGLISH_NAME - 1);
+        offset *= LETTER_BYTES;
         NameEntryParams *fullPtr = &full;
         full.givenName[offset] = lead;
-        full.givenName[offset + 1] = trail;
+#ifdef CCC_PORT
+        if (LETTER_BYTES == 2)
+#endif
+            full.givenName[offset + 1] = trail;
         NameEntry_SetParam((ScreenState *)&screen->state, (NameRequest *)fullPtr);
         return;
     }
     COPY_NAME_PARAMS(request, screen->params);
     char lead = ch[0], trail = ch[1];
-    request.givenName[2 * screen->givenCursor] = lead;
-    request.givenName[2 * screen->givenCursor + 1] = trail;
+    request.givenName[LETTER_BYTES * screen->givenCursor] = lead;
+#ifdef CCC_PORT
+    if (LETTER_BYTES == 2)
+#endif
+        request.givenName[LETTER_BYTES * screen->givenCursor + 1] = trail;
     screen->givenCursor = next;
     NameEntry_SetParam((ScreenState *)&screen->state, (NameRequest *)&request);
 }
@@ -688,21 +709,27 @@ void NameEntry_WriteNickChar(NameEntry *screen, const char *ch)
         return;
     Se_Play(SE_ENTER_CHAR);
     int next = screen->nickCursor + 1;
-    int offset = 6;
-    if (next >= 5) {
+    int offset = BY_LANGUAGE(6, ENGLISH_NAME - 1);
+    if (next >= BY_LANGUAGE(5, ENGLISH_NAME)) {
         NameEntryParams full;
         COPY_NAME_PARAMS(full, screen->params);
         char lead = ch[0], trail = ch[1];
         NameEntryParams *fullPtr = &full;
         full.nickName[offset] = lead;
-        full.nickName[1 + offset] = trail;
+#ifdef CCC_PORT
+        if (LETTER_BYTES == 2)
+#endif
+            full.nickName[1 + offset] = trail;
         NameEntry_SetParam((ScreenState *)&screen->state, (NameRequest *)fullPtr);
         return;
     }
     COPY_NAME_PARAMS(request, screen->params);
     char lead = ch[0], trail = ch[1];
-    request.nickName[2 * screen->nickCursor] = lead;
-    request.nickName[2 * screen->nickCursor + 1] = trail;
+    request.nickName[LETTER_BYTES * screen->nickCursor] = lead;
+#ifdef CCC_PORT
+    if (LETTER_BYTES == 2)
+#endif
+        request.nickName[LETTER_BYTES * screen->nickCursor + 1] = trail;
     screen->nickCursor = next;
     NameEntry_SetParam((ScreenState *)&screen->state, (NameRequest *)&request);
 }
@@ -713,7 +740,7 @@ void NameEntry_DeleteFamilyNameChar(NameEntry *screen)
         NameEntryParams request;
         int i;
         COPY_NAME_PARAMS(request, screen->params);
-        memcpy(&request.familyName[screen->familyCursor * 2], g_NameEntryBlankChar, 2);
+        memcpy(&request.familyName[screen->familyCursor * LETTER_BYTES], BLANK_LETTER, LETTER_BYTES);
         --screen->familyCursor;
         screen->familyCursor = screen->familyCursor < 0 ? 0 : screen->familyCursor;
         NameEntry_SetParam((ScreenState *)&screen->state, (NameRequest *)&request);
@@ -733,13 +760,14 @@ void NameEntry_DeleteGivenNameChar(NameScreen *screen)
         NameRequest changed;
         int i;
         COPY_NAME_REQUEST(changed, screen->request);
-        memcpy(&changed.last[screen->last * 2], g_NameEntryBlankChar, 2);
+        memcpy(&changed.last[screen->last * LETTER_BYTES], BLANK_LETTER, LETTER_BYTES);
         --screen->last;
         if (screen->last < 0) {
             screen->last = 0;
             NameEntry_DeleteFamilyNameChar((NameEntry *)screen);
-        } else if (screen->last == 3 && memcmp(&changed.last[3], g_NameEntryBlankChar, 2) != 0) {
-            memcpy(&changed.last[screen->last * 2], g_NameEntryBlankChar, 2);
+        } else if (screen->last == BY_LANGUAGE(3, ENGLISH_NAME) &&
+                   memcmp(&changed.last[3], g_NameEntryBlankChar, 2) != 0) {
+            memcpy(&changed.last[screen->last * LETTER_BYTES], BLANK_LETTER, LETTER_BYTES);
             --screen->last;
         }
         NameEntry_SetParam((ScreenState *)screen->state, &changed);
@@ -753,12 +781,13 @@ void NameEntry_DeleteNickChar(NameScreen *screen)
         NameRequest changed;
         int i;
         COPY_NAME_REQUEST(changed, screen->request);
-        memcpy(&changed.nick[screen->nick * 2], g_NameEntryBlankChar, 2);
+        memcpy(&changed.nick[screen->nick * LETTER_BYTES], BLANK_LETTER, LETTER_BYTES);
         --screen->nick;
         if (screen->nick < 0) {
             screen->nick = 0;
-        } else if (screen->nick == 3 && memcmp(&changed.nick[3], g_NameEntryBlankChar, 2) != 0) {
-            memcpy(&changed.nick[screen->nick * 2], g_NameEntryBlankChar, 2);
+        } else if (screen->nick == BY_LANGUAGE(3, ENGLISH_NAME) &&
+                   memcmp(&changed.nick[3], g_NameEntryBlankChar, 2) != 0) {
+            memcpy(&changed.nick[screen->nick * LETTER_BYTES], BLANK_LETTER, LETTER_BYTES);
             --screen->nick;
         }
         NameEntry_SetParam((ScreenState *)screen->state, &changed);
@@ -769,9 +798,9 @@ void NameEntry_DeleteNickChar(NameScreen *screen)
 void NameEntry_MoveFamilyNameCursorRight(NameEntry *screen)
 {
     int next = screen->familyCursor + 1;
-    if (next == 4)
+    if (next == NAME_LETTERS)
         screen->edited = 1;
-    else if (next >= 5)
+    else if (next >= NAME_LETTERS + 1)
         return;
     {
         NameEntryParams request;
@@ -785,7 +814,7 @@ void NameEntry_MoveFamilyNameCursorRight(NameEntry *screen)
 
 void NameEntry_MoveGivenNameCursorRight(NameEntry *screen)
 {
-    if (screen->givenCursor + 1 < 4) {
+    if (screen->givenCursor + 1 < NAME_LETTERS) {
         NameEntryParams request;
         int i;
         Se_Play(10);
@@ -797,7 +826,7 @@ void NameEntry_MoveGivenNameCursorRight(NameEntry *screen)
 
 void NameEntry_MoveNickCursorRight(NameEntry *screen)
 {
-    if (screen->nickCursor + 1 < 4) {
+    if (screen->nickCursor + 1 < NAME_LETTERS) {
         NameEntryParams request;
         int i;
         Se_Play(10);
@@ -1001,7 +1030,7 @@ NameEntry *NameEntry_Init(NameEntry *nameEntry)
     nameEntry->nickCursor = 0;
     nameEntry->error = 0;
     nameEntry->lastColumn = 0;
-    nameEntry->tableMode = 0;
+    nameEntry->tableMode = BY_LANGUAGE(0, 2);
     nameEntry->edited = 0;
     nameEntry->tableOpen = 0;
     nameEntry->scrollLocked = 0;
@@ -1026,10 +1055,10 @@ NameEntry *NameEntry_Init(NameEntry *nameEntry)
         request.nick[i] = nameEntry->params.nickName[i];
     request.x = nameEntry->params.started;
     request.y = nameEntry->params.finished;
-    for (i = 0; i < 4; i++) {
-        memcpy(&request.first[i * 2], g_NameEntryBlankChar, 2);
-        memcpy(&request.last[i * 2], g_NameEntryBlankChar, 2);
-        memcpy(&request.nick[i * 2], g_NameEntryBlankChar, 2);
+    for (i = 0; i < NAME_LETTERS; i++) {
+        memcpy(&request.first[i * LETTER_BYTES], BLANK_LETTER, LETTER_BYTES);
+        memcpy(&request.last[i * LETTER_BYTES], BLANK_LETTER, LETTER_BYTES);
+        memcpy(&request.nick[i * LETTER_BYTES], BLANK_LETTER, LETTER_BYTES);
     }
     NameEntry_SetParam(&nameEntry->state, &request);
     ScrollBar_SetupEx(&nameEntry->scrollBar, 101.0f, 0.0f, 0xFFB2E463, 0.0f, 0xFF323800, 0, 8);
@@ -1232,13 +1261,13 @@ void NameEntry_UpdateName(NameEntry *entry)
         break;
     }
     if (isFamilyName) {
-        entry->cursorOffset.x = entry->familyCursor * 18.0f;
+        entry->cursorOffset.x = entry->familyCursor * BY_LANGUAGE(18.0f, 7.0f);
         entry->cursorOffset.y = 0.0f;
     } else {
         int column = entry->givenCursor;
-        if (column >= 4)
-            column = 3;
-        entry->cursorOffset.x = column * 18 + 80;
+        if (column >= NAME_LETTERS)
+            column = NAME_LETTERS - 1;
+        entry->cursorOffset.x = column * BY_LANGUAGE(18, ENGLISH_LETTER) + BY_LANGUAGE(80, 85);
         entry->cursorOffset.y = 0.0f;
     }
 }
@@ -1325,9 +1354,9 @@ void NameEntry_UpdateNick(NameEntry *menu)
         break;
     }
     int column = menu->nickCursor;
-    if (column >= 4)
-        column = 3;
-    menu->cursorOffset.x = column * 18.0f;
+    if (column >= NAME_LETTERS)
+        column = NAME_LETTERS - 1;
+    menu->cursorOffset.x = column * BY_LANGUAGE(18.0f, 7.0f);
     menu->cursorOffset.y = 0.0f;
     menu->tableOpen = (phase >= 0) & (phase < 5);
 }
@@ -1407,11 +1436,11 @@ struct UpdateFinishH {
 };
 
 #define TRIM(s)                                                                                                        \
-    for (int i = strlen(s) - 2; i >= 0; i -= 2) {                                                                      \
-        if (memcmp(&s[i], g_NameEntryBlankChar, 2) != 0)                                                               \
+    for (int i = strlen(s) - LETTER_BYTES; i >= 0; i -= LETTER_BYTES) {                                                \
+        if (memcmp(&s[i], BLANK_LETTER, LETTER_BYTES) != 0)                                                            \
             break;                                                                                                     \
         s[i] = 0;                                                                                                      \
-        s[i + 1] = 0;                                                                                                  \
+        s[i + LETTER_BYTES - 1] = 0;                                                                                   \
     }
 
 void NameEntry_UpdateFinish(NameEntry *entry)
@@ -1488,7 +1517,7 @@ bool NameEntry_UpdateCursor(NameEntry *entry)
         if (MenuInput_IsCirclePressed(-1)) {
             if (entry->column == 0) {
                 int tab = entry->tab;
-                if (tab >= 0 && tab < 3) {
+                if (tab >= 0 && tab < BY_LANGUAGE(3, 0)) {
                     entry->tableMode = tab;
                     Vec2WA offset;
                     offset.x = 0.0f;
@@ -1683,7 +1712,13 @@ void NameEntry_DrawTable(NameEntry *entry, bool unusedOpen, void *unusedOffset)
             for (int row = 0; row < 5; row++) {
                 color2.rgba[3] = alpha;
                 SetRgb(color2, 255, 255, 255);
+#ifdef CCC_PORT
+                // English letters stand in the cells one by one, as they are narrower.
+                const bool isChosen = selected == index;
+                if (isChosen || Language_Get() == LANGUAGE_ENGLISH) {
+#else
                 if (selected == index) {
+#endif
                     const char *text = StringList_Find(entry->strings, index++);
                     if (text) {
                         int letterIndex = (entry->column - 1) % 5;
@@ -1691,7 +1726,11 @@ void NameEntry_DrawTable(NameEntry *entry, bool unusedOpen, void *unusedOffset)
                         char letter2[4];
                         ClearCharacter(letter2);
                         for (int k = 0; 5 > k; k++) {
+#ifdef CCC_PORT
+                            if (isChosen && k == letterIndex)
+#else
                             if (k == letterIndex)
+#endif
                                 SetRgb(color2, 13, 48, 72);
                             else
                                 SetRgb(color2, 255, 255, 255);

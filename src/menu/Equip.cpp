@@ -1,3 +1,4 @@
+#include "game/by_language.h"
 #include "game/unsized.h"
 #include "game/actor_funcs.h"
 #include "game/actor_kinds.h"
@@ -357,6 +358,9 @@ void Equip_GetSkillTexts(EquipParam *equip, const char **name, const void *line1
     ((S4 *)line2)->text = text2;
 }
 
+// Digits have the full width of a Japanese letter.
+#define DIGIT_BYTES BY_LANGUAGE(2, 1)
+
 void Equip_FormatEffectText(EquipParam *equipParam, char **number, const char **line1, const char **line2)
 {
     if (equipParam) {
@@ -370,8 +374,8 @@ void Equip_FormatEffectText(EquipParam *equipParam, char **number, const char **
             g_EquipEffectDigits[1] -= '0';
             const short *digit0 = &g_FullWidthDigits[g_EquipEffectDigits[0]];
             const short *digit1 = &g_FullWidthDigits[g_EquipEffectDigits[1]];
-            memmove(g_EquipEffectWideDigits, digit0, 2);
-            memmove(g_EquipEffectWideDigits + 2, digit1, 2);
+            memmove(g_EquipEffectWideDigits, digit0, DIGIT_BYTES);
+            memmove(g_EquipEffectWideDigits + DIGIT_BYTES, digit1, DIGIT_BYTES);
         } else {
             sprintf(g_EquipEffectDigits, s_fmt_03d, maxMp);
             g_EquipEffectDigits[0] -= '0';
@@ -380,11 +384,12 @@ void Equip_FormatEffectText(EquipParam *equipParam, char **number, const char **
             const short *digit0 = &g_FullWidthDigits[g_EquipEffectDigits[0]];
             const short *digit1 = &g_FullWidthDigits[g_EquipEffectDigits[1]];
             const short *digit2 = &g_FullWidthDigits[g_EquipEffectDigits[2]];
-            memmove(g_EquipEffectWideDigits, digit0, 2);
-            memmove(g_EquipEffectWideDigits + 2, digit1, 2);
-            memmove(g_EquipEffectWideDigits + 4, digit2, 2);
+            memmove(g_EquipEffectWideDigits, digit0, DIGIT_BYTES);
+            memmove(g_EquipEffectWideDigits + DIGIT_BYTES, digit1, DIGIT_BYTES);
+            memmove(g_EquipEffectWideDigits + 2 * DIGIT_BYTES, digit2, DIGIT_BYTES);
         }
-        sprintf(g_EquipEffectText, s_master_mp_up_fmt, g_EquipEffectWideDigits);
+        sprintf(
+            g_EquipEffectText, BY_LANGUAGE(s_master_mp_up_fmt, English_GetText(0x08A29B70)), g_EquipEffectWideDigits);
         *number = g_EquipEffectText;
         *line1 = ChaData_Text3(equipParam->skill2);
         *line2 = ChaData_Text4(equipParam->skill2);
