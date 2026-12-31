@@ -67,6 +67,8 @@ typedef struct Setup {
     int stencilActions[3];
     int depthTest, writesDepth;
     int hasBlend, sourceFactor, targetFactor, equation;
+    int hasSimpleBlend;
+    int canHideEarly;
     int fixedSource[3], fixedTarget[3];
     int hasDither;
     int hasLogic;
@@ -156,8 +158,9 @@ static uint32_t Sample(const Setup *s, float u, float v, int level, int isLinear
     const Level *t = &s->levels[level];
     int x, y, nextX, nextY, shareX, shareY;
     if (level) {
-        u = ldexpf(u, -level);
-        v = ldexpf(v, -level);
+        float share = 1.0f / (1 << level);
+        u *= share;
+        v *= share;
     }
     if (!isLinear)
         return s->fetch(t, Wrap(Floor(u), t->width, s->clampU), Wrap(Floor(v), t->height, s->clampV));
@@ -215,6 +218,12 @@ static int ReadsFrame(void)
     return 0;
 }
 
+// Whether a blend factor is the same for red, green and blue.
+static int IsSameForAll(int factor)
+{
+    return factor >= 2 && factor < 10;
+}
+
 static void Begin(void)
 {
     s_Next.frame = Ge_GetPointer(VRAM_BASE | (g_Ge.regs[GE_FRAME_ADDRESS] & 0x1FFFF0));
@@ -260,6 +269,9 @@ static void Begin(void)
     s_Next.sourceFactor = Ge_Bits(GE_BLEND, 0, 4);
     s_Next.targetFactor = Ge_Bits(GE_BLEND, 4, 4);
     s_Next.equation = Ge_Bits(GE_BLEND, 8, 3);
+    s_Next.hasSimpleBlend = (s_Next.equation == 0 || s_Next.equation > 5) && IsSameForAll(s_Next.sourceFactor) && s_Next.targetFactor >= 2;
+    // Hidden pixels change nothing without a stencil.
+    s_Next.canHideEarly = !s_Next.isClear && !s_Next.hasStencil && s_Next.depthTest != FUNCTION_ALWAYS;
     Split(GE_BLEND_FIXED_SOURCE, s_Next.fixedSource);
     Split(GE_BLEND_FIXED_TARGET, s_Next.fixedTarget);
     s_Next.hasDither = Ge_Bits(GE_DITHER_ON, 0, 1) && s_Next.format != GE_FORMAT_8888;
@@ -378,6 +390,20 @@ static int GetFactor(int factor, int other, int sourceAlpha, int targetAlpha, in
     }
 }
 
+static inline void BlendPixel(const Setup *s, int color[4], uint32_t old)
+{
+    int alpha = color[3];
+    int from = s->sourceFactor == 2 ? alpha : GetFactor(s->sourceFactor, 0, alpha, old >> 24, 0);
+    int to = s->targetFactor == 3 ? 255 - alpha : GetFactor(s->targetFactor, 0, alpha, old >> 24, 0);
+    int hasFixedTarget = s->targetFactor >= 10;
+    int i;
+    for (i = 0; i < 3; i++) {
+        int target = old >> i * 8 & 0xFF;
+        int share = hasFixedTarget ? s->fixedTarget[i] : to;
+        color[i] = Clamp(((color[i] * 2 + 1) * (from * 2 + 1) + (target * 2 + 1) * (share * 2 + 1)) >> 10);
+    }
+}
+
 static int Blend(const Setup *s, int source, int target, int sourceAlpha, int targetAlpha, int i)
 {
     int a, b;
@@ -486,9 +512,6 @@ static inline void DrawPixel(const Setup *s, int x, int y, int z, int color[4], 
     int i;
     if (z < s->minDepth || z > s->maxDepth)
         return;
-    // Hidden pixels change nothing without a stencil, so they can leave early.
-    if (!s->hasStencil && s->depthTest != FUNCTION_ALWAYS && !Compare(s->depthTest, z, *depth))
-        return;
     for (i = 0; i < 3; i++) {
         if (specular)
             color[i] = Clamp(color[i] + specular[i]);
@@ -516,7 +539,9 @@ static inline void DrawPixel(const Setup *s, int x, int y, int z, int color[4], 
     }
     if (s->writesDepth)
         *depth = z;
-    if (s->hasBlend) {
+    if (s->hasBlend && s->hasSimpleBlend) {
+        BlendPixel(s, color, old);
+    } else if (s->hasBlend) {
         int source[3] = {color[0], color[1], color[2]};
         for (i = 0; i < 3; i++)
             color[i] = Blend(s, source[i], old >> i * 8 & 0xFF, color[3], old >> 24, i);
@@ -593,12 +618,15 @@ static int PickLevel(const Setup *s, const float *value, const float *stepX, con
 static void DrawSpan(const Setup *s, int y, int from, int to, float *value, const float *step, int level, int isLinear)
 {
     int hasSpecular = s->hasSpecular;
-    int count = hasSpecular ? PLANE_COUNT : PLANE_SPECULAR;
+    int canHideEarly = s->canHideEarly;
+    const uint16_t *depth = &s->depth[y * s->depthStride];
     int x;
     int i;
     for (x = from; x < to; x++) {
         int color[4];
         int specular[3];
+        if (canHideEarly && !Compare(s->depthTest, (int)value[PLANE_Z], depth[x]))
+            goto next;
         for (i = 0; i < 4; i++)
             color[i] = Clamp((int)(value[PLANE_COLOR + i] + 0.5f));
         for (i = 0; hasSpecular && i < 3; i++)
@@ -612,7 +640,10 @@ static void DrawSpan(const Setup *s, int y, int from, int to, float *value, cons
             }
             DrawPixel(s, x, y, (int)value[PLANE_Z], color, hasSpecular ? specular : 0, Clamp((int)value[PLANE_FOG]));
         }
-        for (i = 0; i < count; i++)
+    next:
+        for (i = 0; i < PLANE_SPECULAR; i++)
+            value[i] += step[i];
+        for (; hasSpecular && i < PLANE_COUNT; i++)
             value[i] += step[i];
     }
 }

@@ -39,6 +39,9 @@ Still to do:
 - [ ] Renderer behind a small interface, with a simple one for old graphics chips and today's software renderer always as a fallback.
       Shaders in one source for all.
 - [ ] Budgets for memory and processor time, measured now and then, for small machines; settings for texture size and effects to reach them
+  - Measured on 2026-12-31, one core of an i7-12650H, for one of the game's 30 pictures per second: the game itself takes 0.7 to 0.9 ms and
+    30 to 35 MB of memory. The software renderer takes 28 to 36 ms more in a full scene at the PSP's size (9 ms for the title), which its
+    threads share. It is what has to become faster for machines without a usable graphics chip.
 - [x] Folders where each system expects them, names in UTF-8 and in the exact case, and a portable mode with everything next to the program
 - [x] Every action possible with a gamepad alone and with the keyboard alone
 - [ ] Every action possible with touch, once there is a system that needs it
