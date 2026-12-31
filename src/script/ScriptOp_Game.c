@@ -60,12 +60,12 @@ int MyRoom_Close();
 int MyRoom_IsClosed();
 int MyRoom_IsReady();
 void *MyRoom_Get(void);
-int MyRoom_GetResult();
-bool MyRoom_IsChanged();
-int MyRoom_ClearChanged();
+int MyRoom_GetResult(void *room);
+bool MyRoom_IsChanged(void *room);
+int MyRoom_ClearChanged(void *room);
 void MyRoom_SetIconVisible(void *o, unsigned char a);
 void MyRoom_PlayMotion(void *o, int a, unsigned char b, unsigned char c);
-bool MyRoom_CheckMotionStop();
+bool MyRoom_CheckMotionStop(void *room);
 
 FORCE_INLINE void SetResult(Script *script, int value)
 {

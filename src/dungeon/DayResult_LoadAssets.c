@@ -11,7 +11,7 @@
 #include "game/tex_bank_funcs.h"
 #include "game/day_result_globals.h"
 
-int LayoutScript_SetLayer();
+int LayoutScript_SetLayer(void *mob, int layer);
 
 void DayResult_LoadAssets(void)
 
@@ -28,7 +28,7 @@ void DayResult_LoadAssets(void)
     LayoutRes_Load("interface/dayresult/dayresult.dat", 0x36, 0x1);
     ResTable_Add("interface/dayresult/0000.mob", 0x17);
     iVar1 = LayoutRes_Get(0x36, 1);
-    Mob_MoveRootParts(iVar1, local_20);
+    Mob_MoveRootParts(iVar1, (void *)local_20);
     pvVar2 = LayoutRes_Get(0x36, 1);
     Mob_SetFrame(pvVar2, 0x11b);
     pvVar2 = LayoutRes_Get(0x36, 1);
@@ -43,7 +43,7 @@ void DayResult_LoadAssets(void)
     }
     g_DayResult = pvVar2;
     DayResult_SetupMob((Addr)pvVar2);
-    Task_SetEnabled(g_DayResult, '\0');
+    Task_SetEnabled((void *)g_DayResult, '\0');
     iVar1 = Day_GetRound();
     if (iVar1 != -1) {
         LoadScreen_SetMode(0);

@@ -5,5 +5,5 @@ extern GuState D_08AF2C84;
 #define gu (G.ctx)
 static inline void sendCommandi(int cmd, int argument){ *(gu->current++) = (cmd << 24) | argument; }
 static inline void sendCommandf(int cmd, float argument){ union { float f; unsigned int i; } t; t.f = argument; sendCommandi(cmd, t.i >> 8); }
-void sceGupClear();
+void sceGupClear(GuCtx *c, int flags);
 void sceGuClear(int a){ sceGupClear(gu, a); }

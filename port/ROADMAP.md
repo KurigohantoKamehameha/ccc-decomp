@@ -43,6 +43,15 @@ Still to do:
       can hold a pointer and stays an `int` on the PSP.
   - [x] Casts, arguments, results and variables
   - [ ] Pointers stored in structures, in tables of the executable and in the numbers of scripts
+    - The game's memory is a fixed block inside the program, so everything the game points at (that memory, tables, texts, functions) is less
+      than 2 GB away from one place in it. A stored pointer is the 4-byte distance from there, on 64-bit systems only. Structures keep the
+      sizes of the PSP, and with them the game's files and every size that is written out in the code.
+    - Fields of structures become `REF(T) name`, which is `T *name` on the PSP and on 32-bit systems, and otherwise a small class that turns
+      into a real pointer when it is read. In calculations and arguments pointers have 8 bytes as usual.
+    - For that the 64-bit version compiles the C files as C++.
+    - [x] All 721 C files of the game are valid as 64-bit C++
+    - [ ] Fields in the headers (about 550), then those in the sources, folder by folder, each tested with the 32-bit version
+    - [ ] Addresses kept in `int` fields and globals (about 180), tables of the executable, scripts
 - [ ] Renderer behind a small interface, with a simple one for old graphics chips and today's software renderer always as a fallback.
       Shaders in one source for all.
 - [ ] Budgets for memory and processor time, measured now and then, for small machines; settings for texture size and effects to reach them

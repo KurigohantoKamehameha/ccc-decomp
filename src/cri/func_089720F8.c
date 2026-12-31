@@ -66,7 +66,7 @@ N *func_089720F8(N *s, R *q)
         goto ret;
     }
     case 3: {
-        unsigned len = 0; x = 0;
+        unsigned len; len = 0; x = 0;
         if (q->fC != 0) return 0;
         if (s->f28 != 0) { len = strlen(s->f28); if (len >= 0x100) return 0; }
         p[len] = 0;

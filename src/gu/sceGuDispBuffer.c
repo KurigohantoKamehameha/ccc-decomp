@@ -6,7 +6,7 @@ extern GuState D_08AF2C84;
 #define sendCommandi(cmd, argument) (*(gu->current++) = ((cmd) << 24) | (argument))
 static inline void sendCommandf(int cmd, float argument){ union { float f; unsigned int i; } t; t.f = argument; sendCommandi(cmd, t.i >> 8); }
 #define sc(c, cmd, a) (*((c)->current++) = ((cmd) << 24) | (a))
-void func_08996128();
+void func_08996128(int psm, int width, int height, int disp, int dispbw);
 void sceGuDispBuffer(int a, int b, int c, int d){
  int i;
  func_08996128(G.psm, a, b, c, d);

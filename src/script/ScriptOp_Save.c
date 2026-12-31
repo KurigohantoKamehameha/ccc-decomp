@@ -16,6 +16,7 @@
 #include "game/save.h"
 #include "game/save_funcs.h"
 #include "game/script.h"
+#include "game/script_funcs.h"
 #include "game/script_strings.h"
 #include "game/script_task.h"
 #include "game/script_task_funcs.h"
@@ -23,7 +24,7 @@
 #include "game/force_inline.h"
 #include "game/field_obj.h"
 
-int Day_RequestReload();
+int Day_RequestReload(int value);
 
 FORCE_INLINE void SetResult(Script *script, int value)
 {
@@ -67,7 +68,7 @@ FORCE_INLINE void StartField(Script *script)
 
 FORCE_INLINE void MakePartner(Script *script)
 {
-    Actor_MakePartner(script->pc + 1);
+    Actor_MakePartner((const char *)(script->pc + 1));
     int *pc = script->pc;
     int size = strlen((const char *)(pc + 1)) + 1;
     script->pc = AFTER_STRING(pc, size, 1);

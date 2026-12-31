@@ -5,5 +5,5 @@ extern GuState D_08AF2C84;
 #define gu (G.ctx)
 static inline void sendCommandi(int cmd, int argument){ *(gu->current++) = (cmd << 24) | argument; }
 static inline void sendCommandf(int cmd, float argument){ union { float f; unsigned int i; } t; t.f = argument; sendCommandi(cmd, t.i >> 8); }
-void sceGupDrawSprite(); int guCheckStall(void);
+void sceGupDrawSprite(GuCtx *gu_, int x, int y, int z, int u, int v, int flip, int rotate); int guCheckStall(void);
 void sceGuDrawSprite(int a, int b, int c, int d, int e, int f, int g){ sceGupDrawSprite(gu, a, b, c, d, e, f, g); guCheckStall(); }
