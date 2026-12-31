@@ -190,8 +190,8 @@ Features these need, besides the ones under Input and Picture:
   - [x] The touchpad works as a mouse, and turns the free camera
   - [x] Turning the controller turns the free camera (off by default)
   - [x] Triggers push back at the point where they count as pressed
-  - [ ] Real haptic feedback instead of plain vibration. It is played like sound and only works over a cable; without one it stays ordinary
-        vibration.
+  - [x] Real haptic feedback instead of plain vibration, made from the sound effects and the shakes of the camera. It is played like sound
+        and only works over a cable; without one it stays ordinary vibration.
   - All of it is only tested with a simulated controller so far, not with a real one.
 - [x] A free camera on the right stick or the mouse, in dungeons and wherever else the game lets L and R turn it. Rooms with a fixed view,
       scenes and battles keep theirs. The mouse turns it directly, the stick has a curve and starts and stops softly. It turns all the way

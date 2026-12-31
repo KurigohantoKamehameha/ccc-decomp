@@ -493,8 +493,9 @@ int Platform_ReadText(char text[PLATFORM_TEXT_SIZE])
     return 1;
 }
 
-void Platform_WriteAudio(const int16_t *samples, int frames)
+void Platform_WriteAudio(const int16_t *samples, const int16_t *effects, int frames)
 {
+    (void)effects;
     if (s_Sound)
         fwrite(samples, 4, frames, s_Sound);
 }

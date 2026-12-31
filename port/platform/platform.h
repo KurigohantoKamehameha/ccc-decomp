@@ -128,7 +128,8 @@ void Platform_SetTyping(PlatformTyping typing, int x, int y);
 int Platform_ReadText(char text[PLATFORM_TEXT_SIZE]);
 
 // Sound: signed 16-bit stereo at 44100 Hz. Must not wait; it is called with what the last frame needs.
-void Platform_WriteAudio(const int16_t *samples, int frames);
+// The effects are the part of it that a gamepad may let the hands feel.
+void Platform_WriteAudio(const int16_t *samples, const int16_t *effects, int frames);
 
 typedef struct PlatformFile PlatformFile;
 PlatformFile *Platform_Open(PlatformFolder folder, const char *path, int forWriting);

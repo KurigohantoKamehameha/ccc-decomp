@@ -1,6 +1,7 @@
 // Desktop computers: window, keyboard, gamepad and clock through SDL3.
 #include "../platform.h"
 #include "gamepad_extras.h"
+#include "haptics.h"
 #include "input.h"
 #include "input_method.h"
 #include "graphics_sdl.h"
@@ -187,6 +188,7 @@ void Platform_Shutdown(void)
 {
     InputMethod_Stop();
     GraphicsSdl_Close();
+    Haptics_Close();
     GamepadExtras_Close();
     SDL_Quit();
     if (s_StartsAgain)
@@ -657,6 +659,7 @@ int Platform_PumpEvents(void)
             break;
         case SDL_EVENT_GAMEPAD_REMOVED:
             if (s_Gamepad && SDL_GetGamepadID(s_Gamepad) == event.gdevice.which) {
+                Haptics_Update(0);
                 SDL_CloseGamepad(s_Gamepad);
                 s_Gamepad = 0;
                 GamepadExtras_Open(0);
@@ -670,6 +673,7 @@ int Platform_PumpEvents(void)
     }
     Input_NoteGamepad(s_Gamepad);
     GamepadExtras_Update();
+    Haptics_Update(s_Gamepad);
     MovePointer();
     CatchMouse();
     if (SmallPicture_IsWanted())
@@ -832,6 +836,8 @@ void Platform_ReadLook(PlatformLook *look)
 
 void Platform_Vibrate(float strength, int milliseconds)
 {
+    if (Haptics_Shake(strength, milliseconds))
+        return;
     strength *= Settings_Get(SETTING_VIBRATION) / 10.0f;
     if (s_Gamepad && strength > 0 && s_Device == PLATFORM_DEVICE_GAMEPAD)
         SDL_RumbleGamepad(s_Gamepad, (Uint16)(strength * 0xFFFF), (Uint16)(strength * strength * 0xFFFF), milliseconds);
@@ -858,10 +864,16 @@ int Platform_WantsFast(void)
     return (!s_Typing && SDL_GetKeyboardFocus() == s_Window && Input_IsKeyHeld(INPUT_FAST)) || Input_IsGamepadHeld(s_Gamepad, INPUT_FAST);
 }
 
-void Platform_WriteAudio(const int16_t *samples, int frames)
+static float GetVibration(void)
+{
+    return s_Device == PLATFORM_DEVICE_GAMEPAD && SDL_GetKeyboardFocus() == s_Window ? Settings_Get(SETTING_VIBRATION) / 10.0f : 0;
+}
+
+void Platform_WriteAudio(const int16_t *samples, const int16_t *effects, int frames)
 {
     int queued;
     float speed;
+    Haptics_Write(effects, frames, GetVibration());
     if (!s_Audio)
         return;
     queued = SDL_GetAudioStreamQueued(s_Audio) / SOUND_FRAME;

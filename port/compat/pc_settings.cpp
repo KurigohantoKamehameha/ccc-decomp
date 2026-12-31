@@ -147,6 +147,7 @@ enum PageId {
     PAGE_CONTROLS,
     PAGE_KEYS,
     PAGE_BUTTONS,
+    PAGE_GAMEPAD,
     PAGE_COUNT,
     PAGE_NONE = -1
 };
@@ -261,14 +262,18 @@ static const Row s_CameraRows[] = {
     {KIND_CHOICE, SETTING_CALMS_SHAKES, {{"画面の揺れを軽減", "Less shaking"}}, {{"画面の揺れを小さくします", "Of the screen."}}, s_OffOn, COUNT(s_OffOn)},
     {KIND_CHOICE, SETTING_CALMS_FLASHES, {{"画面の点滅を軽減", "Less flashing"}}, {{"強い光を暗くします", "Darker bright lights."}}, s_OffOn, COUNT(s_OffOn)},
 };
+static const Row s_GamepadRows[] = {
+    {KIND_CHOICE, SETTING_HAPTICS, {{"ハプティック", "Haptic feedback"}}, {{"ＰＳ５用、ＵＳＢ接続のみです", "PS5 controller with a cable."}}, s_OffOn, COUNT(s_OffOn)},
+    {KIND_CHOICE, SETTING_LIGHT, {{"ライトバー", "Light bar"}}, {{"サーヴァントの色で光ります", "The colour of the Servant."}}, s_OffOn, COUNT(s_OffOn)},
+    {KIND_CHOICE, SETTING_TOUCHPAD, {{"タッチパッド", "Touchpad"}}, {{"マウスのように使います", "Works like a mouse."}}, s_OffOn, COUNT(s_OffOn)},
+    {KIND_CHOICE, SETTING_TRIGGERS, {{"トリガーの抵抗", "Trigger resistance"}}, {{"ＰＳ５のコントローラーだけです", "Only for PS5 controllers."}}, s_OffOn, COUNT(s_OffOn)},
+};
 static const Row s_ControlRows[] = {
     {KIND_PAGE, PAGE_KEYS, {{"キーの割り当て", "Keyboard keys"}}, {{"キーの割り当てを変更します", "What each key does."}}},
     {KIND_PAGE, PAGE_BUTTONS, {{"ボタンの割り当て", "Controller buttons"}}, {{"ボタンの割り当てを変更します", "What each button does."}}},
     {KIND_BAR, SETTING_VIBRATION, {{"振動の強さ", "Vibration"}}, {{"コントローラーの振動の強さです", "Of the controller."}}, 0, BAR_STEPS},
     {KIND_BAR, SETTING_DEAD_ZONE, {{"スティックの遊び", "Dead zone"}}, {{"勝手に動くときは大きくします", "Larger for worn sticks."}}, 0, 50},
-    {KIND_CHOICE, SETTING_LIGHT, {{"ライトバー", "Light bar"}}, {{"サーヴァントの色で光ります", "The colour of the Servant."}}, s_OffOn, COUNT(s_OffOn)},
-    {KIND_CHOICE, SETTING_TOUCHPAD, {{"タッチパッド", "Touchpad"}}, {{"マウスのように使います", "Works like a mouse."}}, s_OffOn, COUNT(s_OffOn)},
-    {KIND_CHOICE, SETTING_TRIGGERS, {{"トリガーの抵抗", "Trigger resistance"}}, {{"ＰＳ５のコントローラーだけです", "Only for PS5 controllers."}}, s_OffOn, COUNT(s_OffOn)},
+    {KIND_PAGE, PAGE_GAMEPAD, {{"ＰＳコントローラー", "PlayStation controller"}}, {{"専用機能の設定を変更します", "What only those can do."}}},
 };
 #define KEY_HELP {{"決定のあと新しいキーを押します", "Confirm, then press a key."}}
 #define BUTTON_HELP {{"決定のあと新しいボタンを押します", "Confirm, then press a button."}}
@@ -331,6 +336,7 @@ static const Page s_Pages[PAGE_COUNT] = {
     PAGE("操作", "Controls", s_ControlRows),
     PAGE("キーの割り当て", "Keyboard keys", s_KeyRows),
     PAGE("ボタンの割り当て", "Controller buttons", s_ButtonRows),
+    PAGE("ＰＳコントローラー", "PlayStation controller", s_GamepadRows),
 };
 static const char *const s_OneLanguage[LANGUAGE_COUNT] = {
     "英語版のディスクイメージをプログラムにドロップすると選べます", "Drop the other disc image on the program first"};
@@ -428,7 +434,7 @@ static bool HasValue(const Row &row)
 
 static int GetParent(int page)
 {
-    return page == PAGE_MAIN ? PAGE_NONE : page == PAGE_KEYS || page == PAGE_BUTTONS ? PAGE_CONTROLS : PAGE_MAIN;
+    return page == PAGE_MAIN ? PAGE_NONE : page >= PAGE_KEYS && page <= PAGE_GAMEPAD ? PAGE_CONTROLS : PAGE_MAIN;
 }
 
 static PlatformDevice GetDevice(const Row &row)

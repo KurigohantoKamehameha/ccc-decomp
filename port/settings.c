@@ -46,6 +46,7 @@ static const Setting s_Settings[SETTING_COUNT] = {
     [SETTING_LIGHT] = {"light", 1, 0, 1},
     [SETTING_TOUCHPAD] = {"touchpad", 1, 0, 1},
     [SETTING_TRIGGERS] = {"triggers push back", 1, 0, 1},
+    [SETTING_HAPTICS] = {"haptic feedback", 1, 0, 1},
     [SETTING_MOTION] = {"camera follows gamepad", 0, 0, 1},
     [SETTING_WAITS_BEHIND] = {"waits in background", 0, 0, 1},
     [SETTING_READS_ALONE] = {"auto mode", 0, 0, 1},

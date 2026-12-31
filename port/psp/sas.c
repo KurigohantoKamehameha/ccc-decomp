@@ -57,6 +57,10 @@ typedef struct Voice {
     uint32_t envelope2;
 } Voice;
 
+// The buffers of the game, which it fills in turn
+#define KEPT_BUFFERS 4
+static const void *s_Buffers[KEPT_BUFFERS];
+static unsigned s_NextBuffer;
 static Voice s_Voices[VOICES];
 static int s_Grain;
 static int s_OutputMode;
@@ -362,12 +366,23 @@ static int Limit(int value)
     return value < -32768 ? -32768 : value > 32767 ? 32767 : value;
 }
 
+int Sas_HasFilled(const void *buffer)
+{
+    int i;
+    for (i = 0; i < KEPT_BUFFERS; i++) {
+        if (buffer && s_Buffers[i] == buffer)
+            return 1;
+    }
+    return 0;
+}
+
 int __sceSasCore(void *core, int16_t *out)
 {
     static int mix[0x800 * 2];
     static int echo[0x800 * 2];
     int i;
     (void)core;
+    s_Buffers[s_NextBuffer++ % KEPT_BUFFERS] = out;
     memset(mix, 0, s_Grain * 2 * sizeof(mix[0]));
     memset(echo, 0, s_Grain * 2 * sizeof(echo[0]));
     for (i = 0; i < VOICES; i++)

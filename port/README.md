@@ -128,7 +128,8 @@ The controllers of the PlayStation 4 and 5 can do more: the light has the colour
 camera" the camera follows the hands. The triggers of the PlayStation 5's push back where they count as pressed. The page "Controller" of the PC
 Settings switches each of these off.
 
-A gamepad vibrates whenever the camera of the game shakes, such as with every heavy hit.
+A gamepad vibrates whenever the camera of the game shakes, such as with every heavy hit. The one of the PlayStation 5 also lets the hands feel
+how sound effects begin, on their own side, when it is connected with a cable (`platform/common/haptic_mix.c`).
 
 Names are typed. The game's table of characters only appears for a gamepad. In Japanese the port turns on the Japanese input method of Windows, if
 it is installed, and gives back the keyboard in use before. Only characters the game itself offers can be part of a name.

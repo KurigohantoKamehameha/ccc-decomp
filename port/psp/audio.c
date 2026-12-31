@@ -1,6 +1,7 @@
 // Sound channels. Each buffer gets its place on a common timeline; what lies in the past goes to the platform.
 #include "../platform/platform.h"
 #include "kernel.h"
+#include "sas.h"
 
 #include <string.h>
 
@@ -26,6 +27,8 @@ typedef struct Channel {
 
 static Channel s_Channels[CHANNELS];
 static int s_Mix[TIMELINE][2];
+// Only the sound effects in it, for gamepads that let hands feel them
+static int16_t s_Effects[TIMELINE][2];
 static int64_t s_Played;
 
 static int64_t GetNow(void)
@@ -45,23 +48,26 @@ static int16_t Limit(int value)
 
 void Audio_Play(void)
 {
-    static int16_t samples[TIMELINE][2];
+    static int16_t samples[TIMELINE][2], effects[TIMELINE][2];
     static int volume = FADE;
     const int speed = Kernel_GetSpeed();
     int64_t end = GetNow() - DELAY;
     int count = 0;
     while (s_Played < end && count < TIMELINE) {
-        int *mix = s_Mix[s_Played++ & (TIMELINE - 1)];
+        const int at = (int)(s_Played++ & (TIMELINE - 1));
+        int *mix = s_Mix[at];
         volume = speed > 1 ? (volume ? volume - 1 : 0) : volume < FADE ? volume + 1 : FADE;
         samples[count][0] = Limit(mix[0]) * volume / FADE;
         samples[count][1] = Limit(mix[1]) * volume / FADE;
-        mix[0] = mix[1] = 0;
+        effects[count][0] = (int16_t)(s_Effects[at][0] * volume / FADE);
+        effects[count][1] = (int16_t)(s_Effects[at][1] * volume / FADE);
+        mix[0] = mix[1] = s_Effects[at][0] = s_Effects[at][1] = 0;
         count++;
     }
     // Fast-forward is silent, and there is only time for a part of the silence.
     count /= speed;
     if (count)
-        Platform_WriteAudio(samples[0], count);
+        Platform_WriteAudio(samples[0], effects[0], count);
 }
 
 int sceAudioChReserve(int channel, int samples, int format)
@@ -105,7 +111,8 @@ int sceAudioGetChannelRestLength(int channel)
 
 static void AddToTimeline(const Channel *channel, int left, int right, const int16_t *data)
 {
-    int isMono = channel->format == FORMAT_MONO;
+    const int isMono = channel->format == FORMAT_MONO;
+    const int isEffects = Sas_HasFilled(data);
     int i;
     for (i = 0; i < channel->samples; i++) {
         int64_t position = channel->start + i;
@@ -114,6 +121,11 @@ static void AddToTimeline(const Channel *channel, int left, int right, const int
             continue;
         mix[0] += data[isMono ? i : i * 2] * left / VOLUME_ONE;
         mix[1] += data[isMono ? i : i * 2 + 1] * right / VOLUME_ONE;
+        if (isEffects) {
+            int16_t *effect = s_Effects[position & (TIMELINE - 1)];
+            effect[0] = Limit(data[i * 2] * left / VOLUME_ONE);
+            effect[1] = Limit(data[i * 2 + 1] * right / VOLUME_ONE);
+        }
     }
 }
 
