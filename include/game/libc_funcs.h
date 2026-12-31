@@ -6,7 +6,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-int abs(Addr);
+int abs(int);
 float acosf(float x);
 float asinf(float x);
 float atanf(float);
