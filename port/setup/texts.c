@@ -32,6 +32,10 @@ static const char *const s_Texts[][2] = {
     {"Disc image", "ディスクイメージ"},
     {"Japanese game", "日本語版"},
     {"English game", "英語版"},
+    {"This disc image has only English. To switch between both languages in the game, choose the original Japanese disc image here and then the ZIP file "
+     "of the English patch. You can also add Japanese later: drop the Japanese disc image on the program.",
+        "このディスクイメージには英語版しか入っていません。ゲーム内で日本語にも切り替えるには、ここで元の日本語版のイメージを選び、次に英語パッチのZIPファイルを"
+        "追加してください。後から日本語版のイメージをプログラムにドロップして追加することもできます。"},
     // Languages
     {"This is the Japanese game. For English, add the ZIP file of the English patch. You can then change the language in the game.",
         "日本語版です。英語でも遊ぶには、英語パッチのZIPファイルを追加してください。ゲーム内で言語を変更できるようになります。"},

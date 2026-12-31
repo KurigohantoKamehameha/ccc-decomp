@@ -378,6 +378,10 @@ static void DrawDisc(void)
               "You can also drop the file on this window. About 1 GB is copied. After that the image is not needed any more.");
     if (AddRow(140, "Disc image", GetImageName(), hasImage))
         AskForFile("Disc image", PLATFORM_FILE_IMAGE);
+    if (s_Choice.imageKind == INSTALL_FILE_ENGLISH)
+        DrawNote(140 + ROW_STEP + 12, GREY, "This disc image has only English. To switch between both languages in the game, choose the original Japanese "
+                                            "disc image here and then the ZIP file of the English patch. You can also add Japanese later: drop the "
+                                            "Japanese disc image on the program.");
     if (hasImage && AddButton(LEFT + WIDE - BUTTON_WIDTH, BUTTON_TOP, BUTTON_WIDTH, "Next")) {
         GoTo(NeedsLanguages() ? PAGE_LANGUAGES : PAGE_EXTRAS);
         return;
