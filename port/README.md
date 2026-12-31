@@ -72,6 +72,8 @@ port/tools/build_basis.sh basis windows-x86 basis-windows       # or linux-x86
 cmake --preset windows-x86 -DBASIS_DIR=/path/to/basis-windows
 ```
 
+The option to redraw movies uses two networks of [Anime4K](https://github.com/bloc97/Anime4K) (MIT license), which are part of the shaders here.
+
 ## Installing the game's data
 
 At its first start the program asks for your own disc image (`.iso`) and copies the three files the game reads, about 1 GB, into `data/` next

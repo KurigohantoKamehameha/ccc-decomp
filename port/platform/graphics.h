@@ -138,6 +138,9 @@ typedef struct GraphicsDevice {
     void (*show)(int image, int width, int height);
     // How many times the PSP's points the player wants now, for a picture of so many points. May be missing.
     int (*getScale)(int width, int height);
+    // Redraws the upper left part of an image, filled just now, into a target of twice its size before the next picture is
+    // played. For movies; may be missing.
+    void (*enlarge)(int from, int to, int width, int height);
 } GraphicsDevice;
 
 typedef struct GraphicsOptions {

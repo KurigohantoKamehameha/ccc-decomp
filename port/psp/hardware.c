@@ -86,6 +86,8 @@ typedef struct Texture {
     int isChecked, isOpaque, isPlain;
     // The picture comes from a texture pack.
     int isReplaced;
+    // For a movie: its picture redrawn with twice the points
+    int enlarged;
     int checkedParts[4];
 } Texture;
 
@@ -318,7 +320,7 @@ static int CopyToScratch(const Picture *picture)
 
 // The step before may still be drawn with what the image holds now, so new contents wait for their own step. Takes the pixels
 // or the picture of a texture pack.
-static void FillImage(int image, uint32_t *pixels, PackPicture *picture)
+static ImageFill *FillImage(int image, uint32_t *pixels, PackPicture *picture)
 {
     ImageFill *fill;
     s_Step->fills = Motion_Grow(s_Step->fills, s_Step->fillCount, &s_Step->fillRoom, sizeof(*s_Step->fills));
@@ -326,6 +328,8 @@ static void FillImage(int image, uint32_t *pixels, PackPicture *picture)
     fill->image = image;
     fill->pixels = pixels;
     fill->picture = picture;
+    fill->enlarged = 0;
+    return fill;
 }
 
 static uint32_t *NewPixels(int width, int height)
@@ -347,15 +351,36 @@ static uint32_t *Decode(const Level *level, Fetch fetch)
     return pixels;
 }
 
+static void ForgetEnlarged(Texture *texture)
+{
+    if (texture->enlarged)
+        ForgetImage(texture->enlarged);
+    texture->enlarged = 0;
+}
+
+static int IsMovie(const Texture *texture, const Level *level)
+{
+    return s_Thing.place == LABEL_MOVIE && !texture->isReplaced && level->width >= SCREEN_WIDTH && level->height >= SCREEN_HEIGHT;
+}
+
+static void EnlargeMovie(Texture *texture, ImageFill *fill)
+{
+    if (!texture->enlarged)
+        texture->enlarged = s_Device->newImage(GRAPHICS_TARGET, texture->width * 2, texture->height * 2);
+    fill->enlarged = texture->enlarged;
+}
+
 // Returns 0 when the graphics card has no room.
 static int FillTexture(Texture *texture, const Level *level, Fetch fetch)
 {
     int width = level->width;
     int height = level->height;
     PackPicture *picture = Pack_IsOpen() ? Pack_Find(level, &width, &height) : 0;
+    ImageFill *fill;
     if (texture->image && (texture->width != width || texture->height != height)) {
         ForgetImage(texture->image);
         texture->image = 0;
+        ForgetEnlarged(texture);
     }
     if (!texture->image)
         texture->image = s_Device->newImage(GRAPHICS_IMAGE, width, height);
@@ -367,7 +392,11 @@ static int FillTexture(Texture *texture, const Level *level, Fetch fetch)
     texture->width = width;
     texture->height = height;
     texture->isReplaced = picture != 0;
-    FillImage(texture->image, picture ? 0 : Decode(level, fetch), picture);
+    fill = FillImage(texture->image, picture ? 0 : Decode(level, fetch), picture);
+    if (s_Device->enlarge && s_Scale > 1 && Settings_Get(SETTING_REDRAWS_MOVIES) && IsMovie(texture, level))
+        EnlargeMovie(texture, fill);
+    else
+        ForgetEnlarged(texture);
     return 1;
 }
 
@@ -378,6 +407,7 @@ static void FreeTexture(Texture *texture)
         link = &(*link)->next;
     *link = texture->next;
     ForgetImage(texture->image);
+    ForgetEnlarged(texture);
     memset(texture, 0, sizeof(*texture));
 }
 
@@ -423,7 +453,7 @@ static int GetTexture(const Level *level, Fetch fetch)
         texture = texture->next;
     if (texture && texture->usedAt == s_Now) {
         s_Texture = texture;
-        return texture->image;
+        return texture->enlarged ? texture->enlarged : texture->image;
     }
     if (!IsReadable(address, bytes))
         return 0;
@@ -448,7 +478,7 @@ static int GetTexture(const Level *level, Fetch fetch)
     texture->mark = mark;
     texture->usedAt = s_Now;
     s_Texture = texture;
-    return texture->image;
+    return texture->enlarged ? texture->enlarged : texture->image;
 }
 
 static void UsePictureEdges(const Picture *picture)
@@ -496,7 +526,8 @@ static void SetUpTexture(void)
         s_Fetch = fetch;
         s_Next.shade.texelU = 1.0f / levels[0].width;
         s_Next.shade.texelV = 1.0f / levels[0].height;
-        s_Next.shade.sharpens = s_Scale > 1 && Ge_Bits(GE_VERTEX_TYPE, 23, 1) && !s_Texture->isReplaced && Settings_Get(SETTING_SHARPENS);
+        s_Next.shade.sharpens = s_Scale > 1 && Ge_Bits(GE_VERTEX_TYPE, 23, 1) && !s_Texture->isReplaced && !s_Texture->enlarged &&
+            Settings_Get(SETTING_SHARPENS);
         s_Next.clampsU = Ge_Bits(GE_TEXTURE_WRAP, 0, 1);
         s_Next.clampsV = Ge_Bits(GE_TEXTURE_WRAP, 8, 1);
     }
@@ -1259,6 +1290,8 @@ static void Prepare(Step *step)
         if (fill->picture)
             fill->pixels = Pack_Finish(fill->picture);
         s_Device->fill(fill->image, fill->pixels);
+        if (fill->enlarged)
+            s_Device->enlarge(fill->image, fill->enlarged, SCREEN_WIDTH, SCREEN_HEIGHT);
         free(fill->pixels);
     }
     step->fillCount = 0;

@@ -1,8 +1,10 @@
 // Vulkan, Direct3D 12 and Metal through SDL's GPU functions.
 #include "graphics_backend.h"
+#include "movie.h"
 #include "../../settings.h"
 
 #include "../../shaders/game_shaders.h"
+#include "../../shaders/movie_shaders.h"
 #include "../platform.h"
 
 #include <stddef.h>
@@ -11,6 +13,7 @@
 #define MAX_IMAGES 16384
 #define COLOR_FORMAT SDL_GPU_TEXTUREFORMAT_R8G8B8A8_UNORM
 #define DEPTH_FORMAT SDL_GPU_TEXTUREFORMAT_D16_UNORM
+#define MOVIE_FORMAT SDL_GPU_TEXTUREFORMAT_R16G16B16A16_FLOAT
 // Linear, clamped across, clamped down, and with the smaller pictures for the distance
 #define SAMPLER_COUNT 16
 #define SAMPLER_DISTANCE 8
@@ -54,6 +57,12 @@ static Uint32 s_WaitingUsed;
 static Fill *s_Fills;
 static int s_FillCount;
 static int s_FillRoom;
+// A movie that waits to be redrawn, and the images between the steps
+static int s_MovieFrom, s_MovieTo;
+static int s_MovieWidth, s_MovieHeight;
+static SDL_GPUTexture *s_MovieImages[MOVIE_IMAGE_COUNT];
+// The second one is for the finished picture.
+static SDL_GPUGraphicsPipeline *s_MoviePipelines[2];
 static int s_Shown;
 static int s_ShownWidth, s_ShownHeight;
 static int s_IsShownNew;
@@ -102,7 +111,6 @@ static int NewImage(GraphicsKind kind, int width, int height)
     image->width = width;
     image->height = height;
     image->levels = levels;
-    if (!image->texture) SDL_Log("TMP kind %d %dx%d levels %d usage %x", kind, width, height, levels, info.usage);
     Check(image->texture != 0, "new image");
     return image->texture ? s_LastImage : 0;
 }
@@ -159,6 +167,88 @@ static void FillImage(int image, const uint32_t *pixels)
     s_Fills[s_FillCount].image = image;
     s_Fills[s_FillCount++].offset = s_WaitingUsed;
     s_WaitingUsed += size;
+}
+
+static SDL_GPUShader *MakeShader(SDL_GPUShaderStage stage, int isForMovie);
+
+static int MakeMoviePipelines(void)
+{
+    SDL_GPUShader *const vertexShader = MakeShader(SDL_GPU_SHADERSTAGE_VERTEX, 1);
+    SDL_GPUShader *const pixelShader = MakeShader(SDL_GPU_SHADERSTAGE_FRAGMENT, 1);
+    int i;
+    for (i = 0; i < 2 && vertexShader && pixelShader; i++) {
+        const SDL_GPUColorTargetDescription color = {i ? COLOR_FORMAT : MOVIE_FORMAT, {0}};
+        SDL_GPUGraphicsPipelineCreateInfo info = {0};
+        info.vertex_shader = vertexShader;
+        info.fragment_shader = pixelShader;
+        info.primitive_type = SDL_GPU_PRIMITIVETYPE_TRIANGLELIST;
+        info.target_info.color_target_descriptions = &color;
+        info.target_info.num_color_targets = 1;
+        s_MoviePipelines[i] = SDL_CreateGPUGraphicsPipeline(s_Device, &info);
+    }
+    SDL_ReleaseGPUShader(s_Device, vertexShader);
+    SDL_ReleaseGPUShader(s_Device, pixelShader);
+    return s_MoviePipelines[0] && s_MoviePipelines[1];
+}
+
+static int MakeMovieImages(int width, int height)
+{
+    SDL_GPUTextureCreateInfo info = {0};
+    int i;
+    if (s_MovieImages[MOVIE_FIRST] && s_MovieWidth == width && s_MovieHeight == height)
+        return 1;
+    info.format = MOVIE_FORMAT;
+    info.usage = SDL_GPU_TEXTUREUSAGE_COLOR_TARGET | SDL_GPU_TEXTUREUSAGE_SAMPLER;
+    info.width = width;
+    info.height = height;
+    info.layer_count_or_depth = 1;
+    info.num_levels = 1;
+    for (i = MOVIE_FIRST; i <= MOVIE_CLEAN; i++) {
+        SDL_ReleaseGPUTexture(s_Device, s_MovieImages[i]);
+        s_MovieImages[i] = SDL_CreateGPUTexture(s_Device, &info);
+        if (!s_MovieImages[i])
+            return 0;
+    }
+    s_MovieWidth = width;
+    s_MovieHeight = height;
+    return 1;
+}
+
+static void EnlargeImage(int from, int to, int width, int height)
+{
+    if ((!s_MoviePipelines[0] && !MakeMoviePipelines()) || !MakeMovieImages(width, height)) {
+        Check(0, "movie");
+        return;
+    }
+    s_MovieFrom = from;
+    s_MovieTo = to;
+}
+
+static void RedrawMovie(SDL_GPUCommandBuffer *commands)
+{
+    int i;
+    s_MovieImages[MOVIE_SOURCE] = s_Images[s_MovieFrom].texture;
+    s_MovieImages[MOVIE_FINISHED] = s_Images[s_MovieTo].texture;
+    for (i = 0; i < MOVIE_STEP_COUNT && s_MovieImages[MOVIE_SOURCE] && s_MovieImages[MOVIE_FINISHED]; i++) {
+        const MovieStep *step = &g_MovieSteps[i];
+        const SDL_GPUTextureSamplerBinding textures[2] = {
+            {s_MovieImages[step->values], s_Samplers[0]}, {s_MovieImages[step->picture], s_Samplers[0]}};
+        SDL_GPUColorTargetInfo target = {0};
+        SDL_GPURenderPass *pass;
+        MovieLayer layer;
+        Movie_GetLayer(i, s_MovieWidth, s_MovieHeight, s_Images[s_MovieFrom].width, s_Images[s_MovieFrom].height, &layer);
+        target.texture = s_MovieImages[step->target];
+        target.load_op = SDL_GPU_LOADOP_DONT_CARE;
+        target.store_op = SDL_GPU_STOREOP_STORE;
+        target.cycle = true;
+        pass = SDL_BeginGPURenderPass(commands, &target, 1, 0);
+        SDL_BindGPUGraphicsPipeline(pass, s_MoviePipelines[step->target == MOVIE_FINISHED]);
+        SDL_BindGPUFragmentSamplers(pass, 0, textures, 2);
+        SDL_PushGPUFragmentUniformData(commands, 0, &layer, sizeof(layer));
+        SDL_DrawGPUPrimitives(pass, 3, 1, 0, 0);
+        SDL_EndGPURenderPass(pass);
+    }
+    s_MovieTo = 0;
 }
 
 static void MakeRoom(Uint32 vertexSize)
@@ -223,6 +313,8 @@ static void Upload(SDL_GPUCommandBuffer *commands, const GraphicsVertex *vertice
     }
     s_FillCount = 0;
     s_WaitingUsed = 0;
+    if (s_MovieTo)
+        RedrawMovie(commands);
 }
 
 static SDL_GPUGraphicsPipeline *MakePipeline(const GraphicsDraw *draw, int hasDepth)
@@ -512,23 +604,40 @@ static void Update(int isWindowOld)
     s_IsShownNew = 0;
 }
 
-static SDL_GPUShader *MakeShader(SDL_GPUShaderStage stage)
+static SDL_GPUShader *MakeShader(SDL_GPUShaderStage stage, int isForMovie)
 {
+#define SET_CODE(name) \
+    do { \
+        info.code = name; \
+        info.code_size = sizeof(name); \
+    } while (0)
     const int isVertex = stage == SDL_GPU_SHADERSTAGE_VERTEX;
     SDL_GPUShaderCreateInfo info = {0};
     if (SDL_GetGPUShaderFormats(s_Device) & SDL_GPU_SHADERFORMAT_SPIRV) {
         info.format = SDL_GPU_SHADERFORMAT_SPIRV;
-        info.code = isVertex ? s_VertexSpirv : s_PixelSpirv;
-        info.code_size = isVertex ? sizeof(s_VertexSpirv) : sizeof(s_PixelSpirv);
+        if (isForMovie && isVertex)
+            SET_CODE(s_MovieVertexSpirv);
+        else if (isForMovie)
+            SET_CODE(s_MoviePixelSpirv);
+        else if (isVertex)
+            SET_CODE(s_VertexSpirv);
+        else
+            SET_CODE(s_PixelSpirv);
     } else {
         info.format = SDL_GPU_SHADERFORMAT_DXIL;
-        info.code = isVertex ? s_VertexDxil : s_PixelDxil;
-        info.code_size = isVertex ? sizeof(s_VertexDxil) : sizeof(s_PixelDxil);
+        if (isForMovie && isVertex)
+            SET_CODE(s_MovieVertexDxil);
+        else if (isForMovie)
+            SET_CODE(s_MoviePixelDxil);
+        else if (isVertex)
+            SET_CODE(s_VertexDxil);
+        else
+            SET_CODE(s_PixelDxil);
     }
     info.entrypoint = isVertex ? "MainVertex" : "MainPixel";
     info.stage = stage;
-    info.num_samplers = !isVertex;
-    info.num_uniform_buffers = 1;
+    info.num_samplers = isVertex ? 0 : isForMovie ? 2 : 1;
+    info.num_uniform_buffers = !isVertex || !isForMovie;
     return SDL_CreateGPUShader(s_Device, &info);
 }
 
@@ -584,7 +693,7 @@ static void Close(void);
 
 static const GraphicsDevice *Open(SDL_Window **windowToUse, const char *driver, int savesPower, int *mostScale)
 {
-    static GraphicsDevice device = {0, NewImage, FreeImage, FillImage, Play, Show, GraphicsSdl_GetScale};
+    static GraphicsDevice device = {0, NewImage, FreeImage, FillImage, Play, Show, GraphicsSdl_GetScale, 0};
     SDL_Window *window = windowToUse ? *windowToUse : 0;
     (void)mostScale;
     s_HasAnisotropy = 1;
@@ -595,10 +704,13 @@ static const GraphicsDevice *Open(SDL_Window **windowToUse, const char *driver, 
     }
     if (s_Device && (!window || SDL_ClaimWindowForGPUDevice(s_Device, window))) {
         s_Window = window;
-        s_VertexShader = MakeShader(SDL_GPU_SHADERSTAGE_VERTEX);
-        s_PixelShader = MakeShader(SDL_GPU_SHADERSTAGE_FRAGMENT);
+        s_VertexShader = MakeShader(SDL_GPU_SHADERSTAGE_VERTEX, 0);
+        s_PixelShader = MakeShader(SDL_GPU_SHADERSTAGE_FRAGMENT, 0);
         if (s_VertexShader && s_PixelShader && MakeSamplers()) {
             device.name = SDL_GetGPUDeviceDriver(s_Device);
+            if (SDL_GPUTextureSupportsFormat(s_Device, MOVIE_FORMAT, SDL_GPU_TEXTURETYPE_2D,
+                    SDL_GPU_TEXTUREUSAGE_COLOR_TARGET | SDL_GPU_TEXTUREUSAGE_SAMPLER))
+                device.enlarge = EnlargeImage;
             SDL_Log("graphics card: %s, %s", device.name,
                 SDL_GetStringProperty(SDL_GetGPUDeviceProperties(s_Device), SDL_PROP_GPU_DEVICE_NAME_STRING, "no name"));
             return &device;
@@ -619,6 +731,10 @@ static void Close(void)
         SDL_ReleaseGPUTexture(s_Device, s_Images[i].texture);
     for (i = 0; i < PIPELINE_COUNT; i++)
         SDL_ReleaseGPUGraphicsPipeline(s_Device, s_Pipelines[i]);
+    for (i = MOVIE_FIRST; i <= MOVIE_CLEAN; i++)
+        SDL_ReleaseGPUTexture(s_Device, s_MovieImages[i]);
+    for (i = 0; i < 2; i++)
+        SDL_ReleaseGPUGraphicsPipeline(s_Device, s_MoviePipelines[i]);
     for (i = 0; i < SAMPLER_COUNT; i++)
         SDL_ReleaseGPUSampler(s_Device, s_Samplers[i]);
     SDL_ReleaseGPUShader(s_Device, s_VertexShader);

@@ -72,6 +72,8 @@ typedef struct ImageFill {
     uint32_t *pixels;
     // Instead of pixels: a picture of a texture pack that may still be in the works
     struct PackPicture *picture;
+    // Where the picture of a movie is redrawn with twice the points, or 0
+    int enlarged;
 } ImageFill;
 
 // Everything the game drew for one of its pictures.

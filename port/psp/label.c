@@ -37,7 +37,8 @@ void Label_Place(LabelPlace place)
     static LabelPlace last;
     int marginX, marginY;
     Hardware_GetMargins(&marginX, &marginY);
-    if (!marginX && !marginY)
+    // Movies are redrawn in every shape of the picture.
+    if (!marginX && !marginY && place != LABEL_MOVIE)
         place = LABEL_MIDDLE;
     if (place == LABEL_MIDDLE && last == LABEL_MIDDLE)
         return;

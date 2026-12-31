@@ -177,6 +177,7 @@ static const Row s_GraphicsRows[] = {
     {KIND_CHOICE, SETTING_SCALE, {{"３Ｄ解像度", "3D resolution"}}, {{"３Ｄの細かさを変更します", "How fine everything is drawn."}}, s_Scales, COUNT(s_Scales)},
     {KIND_CHOICE, SETTING_SMOOTHS_EDGES, {{"輪郭を滑らかに", "Smooth edges"}}, {{"高い性能が必要になります", "Needs a fast graphics card."}}, s_OffOn, COUNT(s_OffOn)},
     {KIND_CHOICE, SETTING_SHARPENS, {{"文字と２Ｄをくっきり", "Sharp text and 2D"}}, {{"拡大した文字と絵の輪郭を整えます", "Cleaner edges when enlarged."}}, s_OffOn, COUNT(s_OffOn)},
+    {KIND_CHOICE, SETTING_REDRAWS_MOVIES, {{"ムービーをきれいに", "Redrawn movies"}}, {{"Ａｎｉｍｅ４Ｋで描き直します", "Clean lines with Anime4K."}}, s_OffOn, COUNT(s_OffOn)},
     {KIND_CHOICE, SETTING_SMOOTHS_DISTANCE, {{"遠景を滑らかに", "Smooth distance"}}, {{"次の場所から有効になります", "From the next area on."}}, s_OffOn, COUNT(s_OffOn)},
     {KIND_CHOICE, SETTING_TEXTURE_PACK, {{"テクスチャパック", "Texture pack"}}, {{"次の起動から有効になります", "From the next start on."}}, s_OffOn, COUNT(s_OffOn)},
 };
@@ -318,6 +319,10 @@ static bool IsUsable(const Row &row)
     case SETTING_PRESET:
     case SETTING_SMOOTHS_EDGES:
     case SETTING_SMOOTHS_DISTANCE:
+    case SETTING_SHARPENS:
+    case SETTING_REDRAWS_MOVIES:
+    case SETTING_SHAPE:
+    case SETTING_PLAIN_FRAME:
     case SETTING_SCALE:
         return Hardware_IsOn();
     }

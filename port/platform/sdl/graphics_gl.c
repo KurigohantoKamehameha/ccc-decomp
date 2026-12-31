@@ -1,9 +1,11 @@
 // OpenGL 2.1, for cards that are too old for the newer libraries. It only allows drawing from one thread, but the game has
 // several, so everything it asks for waits in a list until the thread of the window comes by.
 #include "graphics_backend.h"
+#include "movie.h"
 #include "../../settings.h"
 
 #include "../../shaders/game_shaders_glsl.h"
+#include "../../shaders/movie_shaders_glsl.h"
 #include "../platform.h"
 
 #include <SDL3/SDL_opengl.h>
@@ -69,6 +71,7 @@
     X(void, TexImage2D, (GLenum, GLint, GLint, GLsizei, GLsizei, GLint, GLenum, GLenum, const void *)) \
     X(void, TexParameteri, (GLenum, GLenum, GLint)) \
     X(void, TexSubImage2D, (GLenum, GLint, GLint, GLint, GLsizei, GLsizei, GLenum, GLenum, const void *)) \
+    X(void, Uniform1i, (GLint, GLint)) \
     X(void, Uniform4fv, (GLint, GLsizei, const GLfloat *)) \
     X(void, UseProgram, (GLuint)) \
     X(void, VertexAttribPointer, (GLuint, GLint, GLenum, GLboolean, GLsizei, const void *)) \
@@ -81,6 +84,7 @@ typedef enum JobKind {
     JOB_NEW,
     JOB_FREE,
     JOB_FILL,
+    JOB_ENLARGE,
     JOB_PLAY
 } JobKind;
 
@@ -88,6 +92,8 @@ typedef enum JobKind {
 typedef struct Job {
     JobKind kind;
     int image;
+    // Where an enlarged picture goes
+    int target;
     GraphicsKind imageKind;
     int width, height;
     void *data;
@@ -119,6 +125,9 @@ static int s_JobRoom;
 static GLuint s_VertexBuffer;
 static GLint s_PlacePlace;
 static GLint s_ShadePlace;
+static GLuint s_Program;
+static GLuint s_MovieProgram;
+static Image s_MovieImages[MOVIE_IMAGE_COUNT];
 static int s_Shown;
 static int s_ShownWidth, s_ShownHeight;
 static int s_IsShownNew;
@@ -188,6 +197,14 @@ static void FillImage(int image, const uint32_t *pixels)
     job->width = width;
     job->height = height;
     job->data = CopyData(pixels, (size_t)width * height * 4);
+}
+
+static void EnlargeImage(int from, int to, int width, int height)
+{
+    Job *job = AddJob(JOB_ENLARGE, from);
+    job->target = to;
+    job->width = width;
+    job->height = height;
 }
 
 static void Play(const GraphicsVertex *vertices, int vertexCount, const GraphicsCommand *commands, int commandCount)
@@ -373,6 +390,93 @@ static void MakeLevels(Image *image)
     image->reading = -1;
 }
 
+static GLuint MakeShader(GLenum stage, const char *text);
+static int LinkProgram(GLuint program);
+
+static int MakeMovieProgram(void)
+{
+    // The first attribute holds the corners of one triangle over the whole picture.
+    static const char vertexText[] = "attribute vec3 in_var_TEXCOORD0;\nvoid main() { gl_Position = vec4(in_var_TEXCOORD0, 1.0); }\n";
+    const GLuint vertexShader = MakeShader(GL_VERTEX_SHADER, vertexText);
+    const GLuint pixelShader = MakeShader(GL_FRAGMENT_SHADER, s_MoviePixelGlsl);
+    const GLuint program = glCreateProgram_();
+    if (!vertexShader || !pixelShader)
+        return 0;
+    glAttachShader_(program, vertexShader);
+    glAttachShader_(program, pixelShader);
+    glBindAttribLocation_(program, 0, "in_var_TEXCOORD0");
+    if (!LinkProgram(program))
+        return 0;
+    glUseProgram_(program);
+    glUniform1i_(glGetUniformLocation_(program, "u_Values"), 0);
+    glUniform1i_(glGetUniformLocation_(program, "u_Picture"), 1);
+    s_MovieProgram = program;
+    return 1;
+}
+
+static int MakeMovieImages(int width, int height)
+{
+    int i;
+    if (s_MovieImages[MOVIE_FIRST].width == width && s_MovieImages[MOVIE_FIRST].height == height)
+        return 1;
+    for (i = MOVIE_FIRST; i <= MOVIE_CLEAN; i++) {
+        Image *image = &s_MovieImages[i];
+        DeleteImage(image);
+        glGenTextures_(1, &image->texture);
+        glBindTexture_(GL_TEXTURE_2D, image->texture);
+        glTexImage2D_(GL_TEXTURE_2D, 0, GL_RGBA16F, width, height, 0, GL_RGBA, GL_FLOAT, 0);
+        glTexParameteri_(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+        glTexParameteri_(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+        glGenFramebuffers_(1, &image->framebuffer);
+        glBindFramebuffer_(GL_FRAMEBUFFER, image->framebuffer);
+        glFramebufferTexture2D_(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, image->texture, 0);
+        if (glCheckFramebufferStatus_(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE)
+            return 0;
+        image->width = width;
+        image->height = height;
+    }
+    return 1;
+}
+
+static void RedrawMovie(const Job *job)
+{
+    static const GraphicsVertex corners[3] = {{.x = -1, .y = -1}, {.x = 3, .y = -1}, {.x = -1, .y = 3}};
+    const Image *const source = &s_Images[job->image];
+    GLint place;
+    int i;
+    if ((!s_MovieProgram && !MakeMovieProgram()) || !MakeMovieImages(job->width, job->height)) {
+        SDL_Log("movie: %s", SDL_GetError());
+        glUseProgram_(s_Program);
+        return;
+    }
+    UseTexture(job->image, 0, 1, 1);
+    s_MovieImages[MOVIE_SOURCE] = *source;
+    s_MovieImages[MOVIE_FINISHED] = s_Images[job->target];
+    UseVertices(corners, 3);
+    glUseProgram_(s_MovieProgram);
+    place = glGetUniformLocation_(s_MovieProgram, "u_Layer");
+    glDisable_(GL_SCISSOR_TEST);
+    glDisable_(GL_DEPTH_TEST);
+    glDisable_(GL_BLEND);
+    glColorMask_(1, 1, 1, 1);
+    for (i = 0; i < MOVIE_STEP_COUNT; i++) {
+        const MovieStep *step = &g_MovieSteps[i];
+        const Image *target = &s_MovieImages[step->target];
+        const int scale = step->target == MOVIE_FINISHED ? 2 : 1;
+        MovieLayer layer;
+        Movie_GetLayer(i, job->width, job->height, source->width, source->height, &layer);
+        glBindFramebuffer_(GL_FRAMEBUFFER, target->framebuffer);
+        glViewport_(0, 0, job->width * scale, job->height * scale);
+        glActiveTexture_(GL_TEXTURE1);
+        glBindTexture_(GL_TEXTURE_2D, s_MovieImages[step->picture].texture);
+        glActiveTexture_(GL_TEXTURE0);
+        glBindTexture_(GL_TEXTURE_2D, s_MovieImages[step->values].texture);
+        glUniform4fv_(place, sizeof(layer) / (4 * sizeof(float)), &layer.isEnlarging);
+        glDrawArrays_(GL_TRIANGLES, 0, 3);
+    }
+    glUseProgram_(s_Program);
+}
+
 static void DoJobs(void)
 {
     int i;
@@ -389,6 +493,9 @@ static void DoJobs(void)
             glBindTexture_(GL_TEXTURE_2D, s_Images[job->image].texture);
             glTexSubImage2D_(GL_TEXTURE_2D, 0, 0, 0, job->width, job->height, GL_RGBA, GL_UNSIGNED_BYTE, job->data);
             MakeLevels(&s_Images[job->image]);
+            break;
+        case JOB_ENLARGE:
+            RedrawMovie(job);
             break;
         default:
             PlayCommands(job);
@@ -536,6 +643,19 @@ static GLuint MakeShader(GLenum stage, const char *text)
     return isFine ? shader : 0;
 }
 
+static int LinkProgram(GLuint program)
+{
+    GLint isFine = 0;
+    glLinkProgram_(program);
+    glGetProgramiv_(program, GL_LINK_STATUS, &isFine);
+    if (!isFine) {
+        char log[512] = "";
+        glGetProgramInfoLog_(program, sizeof(log), 0, log);
+        SDL_SetError("shaders: %s", log);
+    }
+    return isFine;
+}
+
 static int MakeProgram(void)
 {
     static const struct {
@@ -552,7 +672,6 @@ static int MakeProgram(void)
     const GLuint vertexShader = MakeShader(GL_VERTEX_SHADER, s_VertexGlsl);
     const GLuint pixelShader = MakeShader(GL_FRAGMENT_SHADER, s_PixelGlsl);
     const GLuint program = glCreateProgram_();
-    GLint isFine = 0;
     int i;
     if (!vertexShader || !pixelShader)
         return 0;
@@ -563,15 +682,10 @@ static int MakeProgram(void)
         SDL_snprintf(name, sizeof(name), "in_var_TEXCOORD%d", i);
         glBindAttribLocation_(program, i, name);
     }
-    glLinkProgram_(program);
-    glGetProgramiv_(program, GL_LINK_STATUS, &isFine);
-    if (!isFine) {
-        char log[512] = "";
-        glGetProgramInfoLog_(program, sizeof(log), 0, log);
-        SDL_SetError("shaders: %s", log);
+    if (!LinkProgram(program))
         return 0;
-    }
     glUseProgram_(program);
+    s_Program = program;
     s_PlacePlace = glGetUniformLocation_(program, "u_Place");
     s_ShadePlace = glGetUniformLocation_(program, "u_Shade");
     glGenBuffers_(1, &s_VertexBuffer);
@@ -614,7 +728,7 @@ static SDL_Window *ReplaceWindow(SDL_Window *old)
 
 static const GraphicsDevice *Open(SDL_Window **window, const char *driver, int savesPower, int *mostScale)
 {
-    static const GraphicsDevice device = {"opengl", NewImage, FreeImage, FillImage, Play, Show, GraphicsSdl_GetScale};
+    static GraphicsDevice device = {"opengl", NewImage, FreeImage, FillImage, Play, Show, GraphicsSdl_GetScale, 0};
     GLint most = 0;
     (void)driver;
     (void)savesPower;
@@ -635,6 +749,8 @@ static const GraphicsDevice *Open(SDL_Window **window, const char *driver, int s
     *mostScale = SDL_clamp(*mostScale, 1, SDL_max(most / SCREEN_STRIDE, 1));
     if (SDL_GL_ExtensionSupported("GL_EXT_texture_filter_anisotropic"))
         glGetIntegerv_(GL_MAX_TEXTURE_MAX_ANISOTROPY_EXT, &s_MostAnisotropy);
+    if (SDL_GL_ExtensionSupported("GL_ARB_texture_float"))
+        device.enlarge = EnlargeImage;
     SDL_GL_SetSwapInterval(1);
     if (s_IsTest)
         SDL_GL_MakeCurrent(s_Window, 0);

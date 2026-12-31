@@ -86,7 +86,8 @@ Parts of 3 to 6 can be done side by side. PC Settings gets each option when the 
   - All pieces of a large drawing are replaced together or not at all, and the pieces keep an edge so that no lines show between them.
   - [ ] They can be chosen in the installer.
   - [x] Packs with PNG pictures, also in compressed ZIP files.
-- [ ] Anime4K for movies, and a font drawn larger if the filter is not enough for the letters.
+- [x] Anime4K for movies ("Redrawn movies", off by default): one of its networks cleans the picture and another one doubles its points.
+- [ ] A font drawn larger if the filter is not enough for the letters.
 - [x] Any resolution. It follows the monitor by itself and can be changed.
 - [x] Any aspect ratio: 16:9, 16:10, 4:3, 3:2, ultrawide and others. 16:9 is the original, comes first in the list, is the recommended one
       and the default; "Automatic" follows the window. Black bars fill the rest where picture and monitor differ. When the monitor is not
@@ -151,7 +152,7 @@ An entry "PC Settings" in the game's own Options menu, drawn by the game itself,
 - [ ] It works with controller, keyboard and mouse. Left click confirms, right click goes back, and the prompts on the screen match the
       device in use.
 
-Done so far: window, monitor, resolution, aspect ratio, frame, VSync, brightness; renderer, power-saving card, 3D resolution, smooth edges and distance, texture pack;
+Done so far: window, monitor, resolution, aspect ratio, frame, VSync, brightness; renderer, power-saving card, 3D resolution, smooth edges and distance, sharp text and 2D, redrawn movies, texture pack;
 presets, frame rate, frame counter; free camera with speeds, less shaking, less flashing; volume, volume of movies, output device, mute in the background; swapped confirm, vibration, dead zone, every key and button; auto mode, autosave, pause in the background, both folders. The pages are tables in `compat/pc_settings.cpp`,
 the values live in `settings.c`.
 
@@ -160,7 +161,7 @@ Options asked for:
 | Category | Options |
 |---|---|
 | Display | monitor; resolution; aspect ratio; windowed, borderless or full screen; VSync; brightness |
-| Graphics | renderer (Vulkan, OpenGL, ...); graphics card; 3D resolution; enlarging of 2D pictures; smooth edges (anti-aliasing); sharper textures at a distance; reduce flashing and screen shake (off by default); colour-blind help for battle symbols (off by default) |
+| Graphics | renderer (Vulkan, OpenGL, ...); graphics card; 3D resolution; enlarging of 2D pictures; smooth edges (anti-aliasing); sharper textures at a distance; reduce flashing and screen shake (off by default) |
 | Performance | 30, 60 or 120 frames per second; frame counter; presets Low, Medium, High and Ultra |
 | Audio | output device; separate volume for music, voices, effects and movies, where the game has none of its own; mute while the window is in the background |
 | Controls | button symbols: automatic, PlayStation, Xbox, keyboard and mouse; swap confirm and back; vibration; dead zone and sensitivity of the sticks; camera on the right stick or the mouse |
@@ -169,6 +170,9 @@ Options asked for:
 
 Blur and glow need no switch: of the 197 settings for places only two have the glow on, and there it is fully transparent. The blur behind
 narration belongs to the text.
+
+Colour-blind help is not needed either: the battle shows every command in black and white, as a symbol of its own shape and as a word, and names
+the result of each exchange.
 
 Features these need, besides the ones under Input and Picture:
 
