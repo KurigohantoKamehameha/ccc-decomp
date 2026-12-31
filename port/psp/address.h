@@ -5,8 +5,21 @@
 
 #include <stdint.h>
 
+#ifdef CCC_CHECK_ADDRESSES
+#ifdef __cplusplus
+extern "C"
+#endif
+void Address_DoesNotFit(void);
+#endif
+
 static inline uint32_t Address_Of(const void *pointer)
 {
+#ifdef CCC_CHECK_ADDRESSES
+    // Small negative numbers mean "none" in some places of the game.
+    const uint64_t address = (uintptr_t)pointer;
+    if (address > UINT32_MAX && address < (uint64_t)INT32_MIN)
+        Address_DoesNotFit();
+#endif
     return (uint32_t)(uintptr_t)pointer;
 }
 

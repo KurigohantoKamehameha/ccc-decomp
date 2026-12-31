@@ -85,6 +85,13 @@ static uint64_t s_GameMark;
 static uint64_t s_RealMark;
 static int s_Speed = 1;
 
+#ifdef CCC_CHECK_ADDRESSES
+void Address_DoesNotFit(void)
+{
+    Platform_Fatal("an address does not fit into 4 bytes");
+}
+#endif
+
 void Kernel_Log(const char *format, ...)
 {
     char text[512];

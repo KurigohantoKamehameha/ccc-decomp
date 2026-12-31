@@ -15,7 +15,6 @@
 #include "game/tex_ref.h"
 #include "game/texture.h"
 
-#include <stdlib.h>
 #include <string.h>
 
 // Where the patch puts its part in the PSP's memory, how long it is, and where its texts start
@@ -37,9 +36,9 @@ static unsigned char *ReadPatch()
     PlatformFile *file = Platform_Open(PLATFORM_FOLDER_DATA, ENGLISH_FOLDER "/pack/PRELOAD.pak/" PATCH_NAME, 0);
     if (!file)
         return (unsigned char *)File_Load(PATCH_NAME, 0, 0, -1, 0, 0);
-    unsigned char *patch = (unsigned char *)malloc(PATCH_SIZE);
+    unsigned char *patch = (unsigned char *)Platform_NewLowMemory(PATCH_SIZE);
     if (patch && Platform_ReadAt(file, 0, patch, PATCH_SIZE) != PATCH_SIZE) {
-        free(patch);
+        Platform_DeleteLowMemory(patch, PATCH_SIZE);
         patch = 0;
     }
     Platform_Close(file);

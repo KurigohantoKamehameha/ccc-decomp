@@ -8,6 +8,11 @@ option(CCC_SANITIZE "Build the port's own code with the address and undefined be
 option(CCC_SANITIZE_GAME "With CCC_SANITIZE: look for memory errors in the game's code too" OFF)
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 
+if(CCC_PLATFORM STREQUAL null AND CMAKE_SIZEOF_VOID_P GREATER 4)
+    # The test programs stop where an address of 64 bits is about to be kept in 4 bytes.
+    add_compile_definitions(CCC_CHECK_ADDRESSES)
+endif()
+
 set(GEN ${CMAKE_CURRENT_BINARY_DIR}/generated)
 file(MAKE_DIRECTORY ${GEN})
 

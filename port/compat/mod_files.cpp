@@ -7,7 +7,6 @@
 #include "game/file_globals.h"
 #include "game/libc_funcs.h"
 
-#include <stdlib.h>
 
 extern "C" {
 int func_08972DA0(Addr binder, Addr path, Addr size);
@@ -43,7 +42,8 @@ static void BuildPack(int binder, const char *name)
     bool isFromMod = Mods_Open(name, &file, &memory, &size) != 0;
     if (!isFromMod && func_08972DA0(binder, (int)name, (int)&size))
         return;
-    data = (uint8_t *)malloc((size_t)size + 1);
+    // The game's loader keeps the address in 4 bytes.
+    data = (uint8_t *)Platform_NewLowMemory((size_t)size + 1);
     if (memory) {
         isLoaded = data != 0;
         if (isLoaded)
@@ -56,7 +56,7 @@ static void BuildPack(int binder, const char *name)
     }
     if (isLoaded)
         Mods_BuildPack(name, data, (int)size);
-    free(data);
+    Platform_DeleteLowMemory(data, (size_t)size + 1);
 }
 
 long long ModFiles_GetSize(int binder, const char *name)

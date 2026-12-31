@@ -381,7 +381,7 @@ void Shadow_DrawOnGround(Shadow *shadow, CollisionMesh *collisionMesh, int *seen
                         color = BgField_GetLight()->shadowColor;
 #ifdef CCC_PORT
                         // The same piece of the ground with the same shadow on it
-                        Label_Shapes((const void *)((unsigned long)shadow * 31 + triIndex * 16), 0);
+                        Label_Shapes((const void *)(UAddr)((unsigned int)(UAddr)shadow * 31 + triIndex * 16), 0);
 #endif
                         Shadow_DrawTriangle((Vec4 *)v, -1,
                             ((int)(alpha * 255.0f) & 0xFF) << 24 | (color >> 16 & 0xFF) << 16 |
