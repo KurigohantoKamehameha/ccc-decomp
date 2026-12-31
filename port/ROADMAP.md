@@ -241,8 +241,11 @@ Features these need, besides the ones under Input and Picture:
       code and constants of `dialog/save_cipher.c`, the only ones of the PSP here (decided by the owner on 2026-12-31).
 - [ ] "Report a problem" in PC Settings, System: writes one file with the log, the graphics card, the version and the settings, and opens the folder
       and the page for reports. It holds nothing of the game and nothing personal, such as names in paths. Nothing is sent by itself.
+      The installer offers it too when an installation fails.
 - [ ] A notice when a newer version is out. It can be switched off, a missing connection is no error and causes no wait, and the program
-      only asks for the number of the newest version. It downloads and installs nothing by itself.
+      only asks for the number of the newest version. It downloads and installs nothing by itself. It is on by default; the first installation has a
+      line for it, where it can be switched off, and so do the PC settings.
+- [ ] One file for Windows instead of a ZIP: SDL, the short guide and the licences are inside the program, which writes the texts into its folder.
 
 The original menu is in `src/menu/OptionMenu.cpp` and `src/menu/OptionConfig.cpp`. The language has its hooks in `language.h`.
 
