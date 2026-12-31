@@ -515,9 +515,17 @@ typedef struct PictureArea {
     int x, y, width, height;
 } PictureArea;
 
-// Television colours (BT.601), as the movies were made.
+typedef struct ColourRule {
+    int black, light;
+    int blueToBlue, blueToGreen, redToGreen, redToRed;
+} ColourRule;
+
+// Television colours (BT.601): brightness from 16 to 235 as in the original movies, or from 0 to 255 as in the English ones.
+static const ColourRule s_ColourRules[2] = {{16, 298, 516, 100, 208, 409}, {0, 256, 454, 88, 183, 359}};
+
 int sceMpegAvcCsc(void *mpeg, const uint8_t *from, const PictureArea *area, int stride, uint32_t *to)
 {
+    const ColourRule *rule = &s_ColourRules[s_Last.isFullRange != 0];
     const int width = s_Last.width;
     const uint8_t *blues = from + width * s_Last.height;
     const uint8_t *reds = blues + width * s_Last.height / 4;
@@ -529,11 +537,12 @@ int sceMpegAvcCsc(void *mpeg, const uint8_t *from, const PictureArea *area, int 
         const uint8_t *row = from + (area->y + y) * width;
         const int half = (area->y + y) / 2 * (width / 2);
         for (x = 0; x < area->width; x++) {
-            const int light = (row[area->x + x] - 16) * 298;
+            const int light = (row[area->x + x] - rule->black) * rule->light;
             const int blue = blues[half + (area->x + x) / 2] - 128;
             const int red = reds[half + (area->x + x) / 2] - 128;
-            to[y * stride + x] = 0xFF000000 | ToByte(light + 516 * blue) << 16 |
-                                 ToByte(light - 100 * blue - 208 * red) << 8 | ToByte(light + 409 * red);
+            to[y * stride + x] = 0xFF000000 | ToByte(light + rule->blueToBlue * blue) << 16 |
+                                 ToByte(light - rule->blueToGreen * blue - rule->redToGreen * red) << 8 |
+                                 ToByte(light + rule->redToRed * red);
         }
     }
     return 0;

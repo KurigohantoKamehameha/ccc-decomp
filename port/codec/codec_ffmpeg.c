@@ -96,7 +96,10 @@ int VideoCodec_Decode(VideoCodec *codec, const uint8_t *data, int size, CodecPic
     codec->packet->data = (uint8_t *)data;
     codec->packet->size = size;
     avcodec_send_packet(codec->context, size ? codec->packet : 0);
-    if (avcodec_receive_frame(codec->context, frame) < 0 || frame->format != AV_PIX_FMT_YUV420P)
+    if (avcodec_receive_frame(codec->context, frame) < 0)
+        return 0;
+    // The movies of the English patch use the full range of brightness, which has a format of its own.
+    if (frame->format != AV_PIX_FMT_YUV420P && frame->format != AV_PIX_FMT_YUVJ420P)
         return 0;
     for (i = 0; i < 3; i++) {
         picture->planes[i] = frame->data[i];
@@ -104,6 +107,7 @@ int VideoCodec_Decode(VideoCodec *codec, const uint8_t *data, int size, CodecPic
     }
     picture->width = frame->width;
     picture->height = frame->height;
+    picture->isFullRange = frame->format == AV_PIX_FMT_YUVJ420P;
     return 1;
 }
 

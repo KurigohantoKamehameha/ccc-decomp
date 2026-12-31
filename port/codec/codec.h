@@ -26,6 +26,7 @@ typedef struct CodecPicture {
     const uint8_t *planes[3];
     int strides[3];
     int width, height;
+    int isFullRange;
 } CodecPicture;
 
 typedef struct VideoCodec VideoCodec;
