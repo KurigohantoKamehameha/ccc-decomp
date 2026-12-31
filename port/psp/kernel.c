@@ -19,6 +19,8 @@
 #define FAST_PICTURE_TIME 33333
 // Compilers for other machines use more stack than the PSP's.
 #define EXTRA_STACK 0x40000
+// In millionths of a second
+#define PAUSE_STEP 15000
 #define CLOSE_TIMEOUT 3000000
 // The PSP needs about this long to put a thread to sleep and wake it. Loops in the game wait for 1 microsecond at a time.
 #define SHORTEST_DELAY 200
@@ -175,6 +177,18 @@ static uint64_t GetNextEvent(void)
     return next;
 }
 
+// The clock of the game stands still as well.
+static void Pause(void)
+{
+    const uint64_t time = Kernel_GetTime();
+    while (Platform_WantsPause() && Platform_PumpEvents()) {
+        Platform_UpdatePicture();
+        Platform_Sleep(PAUSE_STEP);
+    }
+    s_GameMark = time;
+    s_RealMark = Platform_GetMicroseconds();
+}
+
 static void HandleVblank(void)
 {
     int i;
@@ -185,6 +199,8 @@ static void HandleVblank(void)
     }
     Kernel_Wake(&s_VblankCount);
     Audio_Play();
+    if (Platform_WantsPause())
+        Pause();
     if (Platform_PumpEvents()) {
         const int speed = Platform_WantsFast() ? FAST_SPEED : 1;
         if (speed != s_Speed)

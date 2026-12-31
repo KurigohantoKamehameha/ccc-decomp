@@ -13,6 +13,15 @@ extern "C" {
 // The program itself. The platform calls it from its own main, because some systems start programs in another way.
 int Port_Main(int argc, char **argv);
 
+// Files. Paths use '/' and are relative to the installed game data or the save folder. NONE is for paths the player gives.
+typedef enum PlatformFolder {
+    PLATFORM_FOLDER_DATA,
+    PLATFORM_FOLDER_SAVE,
+    PLATFORM_FOLDER_MODS,
+    PLATFORM_FOLDER_PICTURES,
+    PLATFORM_FOLDER_NONE
+} PlatformFolder;
+
 // Start and end. Platform_Init returns 0 when the game cannot run here.
 int Platform_Init(int argc, char **argv);
 void Platform_Shutdown(void);
@@ -28,6 +37,12 @@ void Platform_GetDrawableSize(int *width, int *height);
 // Returns 0 when nobody will see the picture being drawn, so that it can be skipped.
 int Platform_WantsPicture(void);
 void Platform_Present(const uint32_t *pixels, int width, int height);
+
+// What the player can choose in the PC Settings on this machine, such as its monitors. The setting is a SettingId of settings.h.
+// Returns 0 when there is no choice with this number.
+int Platform_GetChoice(int setting, int index, int *value, char *name, int size);
+// Shows the player's own files of a folder in the file manager.
+void Platform_ShowFolder(PlatformFolder folder);
 
 // Before the game runs, for installing its data. AskForFile shows the text, lets the player choose a file and returns 0 when
 // they do not want to. ShowProgress returns 0 when they cancel.
@@ -52,6 +67,8 @@ typedef struct PlatformPointer {
 void Platform_GetPointer(PlatformPointer *pointer);
 // Whether the player holds the button for fast-forward.
 int Platform_WantsFast(void);
+// Whether the game should stand still, because the player is busy with another window.
+int Platform_WantsPause(void);
 
 // What the player used last.
 typedef enum PlatformDevice {
@@ -76,13 +93,6 @@ int Platform_ReadText(char text[PLATFORM_TEXT_SIZE]);
 // Sound: signed 16-bit stereo at 44100 Hz. Must not wait; it is called with what the last frame needs.
 void Platform_WriteAudio(const int16_t *samples, int frames);
 
-// Files. Paths use '/' and are relative to the installed game data or the save folder. NONE is for paths the player gives.
-typedef enum PlatformFolder {
-    PLATFORM_FOLDER_DATA,
-    PLATFORM_FOLDER_SAVE,
-    PLATFORM_FOLDER_MODS,
-    PLATFORM_FOLDER_NONE
-} PlatformFolder;
 typedef struct PlatformFile PlatformFile;
 PlatformFile *Platform_Open(PlatformFolder folder, const char *path, int forWriting);
 int64_t Platform_GetSize(PlatformFile *file);

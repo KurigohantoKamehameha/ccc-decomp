@@ -78,6 +78,9 @@ At its first start the program asks for your own disc image (`.iso`) and copies 
 to itself. The image is not needed after that. Dropping an image on the program or `ccc --install game.iso` installs it again. The
 environment variables `CCC_DATA_FOLDER` and `CCC_SAVE_FOLDER` choose other folders.
 
+The options of the game have a row for the settings of the PC version: window, renderer, frame rate, sound, controller and more. They are kept in
+`save/settings.ini`; without the file everything has its default. Start options such as `--renderer` count for one run only.
+
 Each save is one file in `save/`, named after its place in the list (`NPJH50505DATA00.sav`). The three
 saves before it are in `save/backup/`; when a save is damaged, the newest good one of them is used. For the bonus of a finished Fate/Extra, copy its
 save folder from the PSP (`NPJH50247DATA00`) into `save/`.
@@ -93,7 +96,7 @@ save folder from the PSP (`NPJH50247DATA00`) into `save/`.
 | Q, E | L, R |
 | hold Ctrl, or the right trigger of a gamepad | runs the game up to four times faster, without sound |
 | Enter, Backspace or Tab | Start, Select |
-| F11 or Alt+Enter, F12 | full screen, save a picture |
+| F11 or Alt+Enter, F12 | full screen, save a picture into `pictures/` |
 
 A gamepad vibrates whenever the camera of the game shakes, such as with every heavy hit.
 

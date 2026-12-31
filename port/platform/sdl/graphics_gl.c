@@ -1,6 +1,7 @@
 // OpenGL 2.1, for cards that are too old for the newer libraries. It only allows drawing from one thread, but the game has
 // several, so everything it asks for waits in a list until the thread of the window comes by.
 #include "graphics_backend.h"
+#include "../../settings.h"
 
 #include "../../shaders/game_shaders_glsl.h"
 #include "../platform.h"
@@ -465,9 +466,12 @@ static void DrawIntoWindow(void)
 
 static void Update(int isWindowOld)
 {
+    static int isSynced = 1;
     DoJobs();
     if (!s_Shown || (!s_IsShownNew && !isWindowOld))
         return;
+    if (isSynced != Settings_Get(SETTING_VSYNC))
+        SDL_GL_SetSwapInterval(isSynced = Settings_Get(SETTING_VSYNC));
     DrawIntoWindow();
     SDL_GL_SwapWindow(s_Window);
     s_IsShownNew = 0;

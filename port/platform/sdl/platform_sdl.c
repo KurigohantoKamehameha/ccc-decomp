@@ -2,6 +2,9 @@
 #include "../platform.h"
 #include "input_method.h"
 #include "graphics_sdl.h"
+#include "system_sdl.h"
+#include "window.h"
+#include "../../settings.h"
 
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
@@ -10,7 +13,6 @@
 
 #define PICTURE_WIDTH 480
 #define PICTURE_HEIGHT 272
-#define START_SCALE 2
 // The game looks at the buttons every second frame, so a quick tap has to last a little longer than it did.
 #define TAP_FRAMES 3
 // The game looks at the buttons every second frame and has to see one released before it is pressed again.
@@ -22,6 +24,7 @@
 #define TYPING_HEIGHT 18
 #define STICK_MOVED 16000
 #define TRIGGER_PULLED 16000
+#define STICK_WAY 32767
 #define SAMPLE_RATE 44100
 #define SOUND_FRAME 4
 // Sound that waits is sound that comes late, but the next piece only arrives with the next frame. In sample pairs.
@@ -163,8 +166,8 @@ int Platform_Init(int argc, char **argv)
         Platform_Log(SDL_GetError());
         return 0;
     }
-    GraphicsSdl_ReadArguments(argc, argv, "automatic");
-    s_Window = SDL_CreateWindow("Fate/Extra CCC", PICTURE_WIDTH * START_SCALE, PICTURE_HEIGHT * START_SCALE, SDL_WINDOW_RESIZABLE);
+    GraphicsSdl_ReadArguments(argc, argv);
+    s_Window = SDL_CreateWindow("Fate/Extra CCC", WINDOW_START_WIDTH, WINDOW_START_HEIGHT, SDL_WINDOW_RESIZABLE);
     if (!s_Window) {
         Platform_Log(SDL_GetError());
         return 0;
@@ -263,18 +266,16 @@ int Platform_ShowProgress(const char *text, int percent)
     return 1;
 }
 
-static void SavePicture(int number)
+static void SavePicture(const char *path)
 {
-    char name[32];
     SDL_Surface *surface;
     int width = PICTURE_WIDTH;
     int height = PICTURE_HEIGHT;
     uint32_t *shown = s_Graphics ? GraphicsSdl_ReadShown(&width, &height) : 0;
     if (s_Graphics && !shown)
         return;
-    SDL_snprintf(name, sizeof(name), "picture-%05d.png", number);
     surface = SDL_CreateSurfaceFrom(width, height, SDL_PIXELFORMAT_XBGR8888, shown ? shown : s_Picture, width * 4);
-    if (!SDL_SavePNG(surface, name))
+    if (!SDL_SavePNG(surface, path))
         Platform_Log(SDL_GetError());
     SDL_DestroySurface(surface);
     SDL_free(shown);
@@ -284,11 +285,14 @@ static void SavePicture(int number)
 static void SaveNewPicture(void)
 {
     char name[32];
+    char path[1024];
     int number = 0;
-    do
+    do {
         SDL_snprintf(name, sizeof(name), "picture-%05d.png", ++number);
-    while (SDL_GetPathInfo(name, 0));
-    SavePicture(number);
+        System_GetPath(path, sizeof(path), PLATFORM_FOLDER_PICTURES, name);
+    } while (SDL_GetPathInfo(path, 0));
+    System_MakeParentFolder(path);
+    SavePicture(path);
 }
 
 static void Tap(uint32_t button)
@@ -407,9 +411,26 @@ static void HandleKey(const SDL_KeyboardEvent *key)
             Tap(s_Keys[i].button);
     }
     if (key->scancode == SDL_SCANCODE_F11 || (key->scancode == SDL_SCANCODE_RETURN && key->mod & SDL_KMOD_ALT))
-        SDL_SetWindowFullscreen(s_Window, !(SDL_GetWindowFlags(s_Window) & SDL_WINDOW_FULLSCREEN));
+        Window_Toggle();
     else if (key->scancode == SDL_SCANCODE_F12)
         SaveNewPicture();
+}
+
+static void UpdateVolume(void)
+{
+    static float now = 1;
+    const float part = Settings_Get(SETTING_VOLUME) / 10.0f;
+    const int isQuiet = Settings_Get(SETTING_IS_QUIET_BEHIND) && SDL_GetKeyboardFocus() != s_Window;
+    // Ears hear steps of the square as even ones.
+    const float wanted = isQuiet ? 0 : part * part;
+    if (s_Audio && wanted != now)
+        SDL_SetAudioStreamGain(s_Audio, wanted);
+    now = wanted;
+}
+
+int Platform_WantsPause(void)
+{
+    return Settings_Get(SETTING_WAITS_BEHIND) && SDL_GetKeyboardFocus() != s_Window;
 }
 
 int Platform_PumpEvents(void)
@@ -419,6 +440,8 @@ int Platform_PumpEvents(void)
         s_Tapped = s_IsClicked = 0;
     UpdateTyping();
     UpdateWheel();
+    Window_Update(s_Window);
+    UpdateVolume();
     while (SDL_PollEvent(&event)) {
         switch (event.type) {
         case SDL_EVENT_QUIT:
@@ -505,8 +528,11 @@ void Platform_Present(const uint32_t *pixels, int width, int height)
 {
     memcpy(s_Picture, pixels, width * height * sizeof(*pixels));
     s_IsPictureNew = 1;
-    if (s_PictureStep && s_PictureCount % s_PictureStep == 0)
-        SavePicture(s_PictureCount);
+    if (s_PictureStep && s_PictureCount % s_PictureStep == 0) {
+        char name[32];
+        SDL_snprintf(name, sizeof(name), "picture-%05d.png", s_PictureCount);
+        SavePicture(name);
+    }
     s_PictureCount++;
 }
 
@@ -519,6 +545,33 @@ static uint8_t ToStick(int value)
 {
     value = (value >> 8) + 128;
     return value < 0 ? 0 : value > 255 ? 255 : value;
+}
+
+// Worn sticks do not come back to the middle. What is left of the way still reaches from nothing to everything.
+static void CutDeadZone(int *x, int *y)
+{
+    const float zone = Settings_Get(SETTING_DEAD_ZONE) / 100.0f * STICK_WAY;
+    const float length = SDL_sqrtf((float)*x * *x + (float)*y * *y);
+    const float part = length > zone ? (length - zone) / (STICK_WAY - zone) / length * STICK_WAY : 0;
+    *x = (int)(*x * part);
+    *y = (int)(*y * part);
+}
+
+static uint32_t GetGamepadButtons(void)
+{
+    uint32_t buttons = 0;
+    unsigned int i;
+    for (i = 0; i < SDL_arraysize(s_Buttons); i++) {
+        if (SDL_GetGamepadButton(s_Gamepad, s_Buttons[i].from))
+            buttons |= s_Buttons[i].button;
+    }
+    if (Settings_Get(SETTING_SWAPS_CONFIRM)) {
+        const uint32_t both = PAD_CIRCLE | PAD_CROSS;
+        const uint32_t held = buttons & both;
+        if (held && held != both)
+            buttons ^= both;
+    }
+    return buttons;
 }
 
 void Platform_ReadPad(PlatformPad *pad)
@@ -540,13 +593,11 @@ void Platform_ReadPad(PlatformPad *pad)
             pad->buttons |= GetMouseButton(i);
     }
     if (s_Gamepad) {
-        for (i = 0; i < SDL_arraysize(s_Buttons); i++) {
-            if (SDL_GetGamepadButton(s_Gamepad, s_Buttons[i].from))
-                pad->buttons |= s_Buttons[i].button;
-        }
+        pad->buttons |= GetGamepadButtons();
         if (!x && !y) {
             x = SDL_GetGamepadAxis(s_Gamepad, SDL_GAMEPAD_AXIS_LEFTX);
             y = SDL_GetGamepadAxis(s_Gamepad, SDL_GAMEPAD_AXIS_LEFTY);
+            CutDeadZone(&x, &y);
         }
     }
     pad->stickX = ToStick(x);
@@ -555,7 +606,8 @@ void Platform_ReadPad(PlatformPad *pad)
 
 void Platform_Vibrate(float strength, int milliseconds)
 {
-    if (s_Gamepad && s_Device == PLATFORM_DEVICE_GAMEPAD)
+    strength *= Settings_Get(SETTING_VIBRATION) / 10.0f;
+    if (s_Gamepad && strength > 0 && s_Device == PLATFORM_DEVICE_GAMEPAD)
         SDL_RumbleGamepad(s_Gamepad, (Uint16)(strength * 0xFFFF), (Uint16)(strength * strength * 0xFFFF), milliseconds);
 }
 

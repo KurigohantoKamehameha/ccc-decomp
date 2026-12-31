@@ -137,8 +137,6 @@ typedef struct GraphicsDevice {
 typedef struct GraphicsOptions {
     // So many times the PSP's points in both directions
     int scale;
-    // Pictures per second, 30 or a multiple of 60. The game always makes 30; the others lie between two of those.
-    int rate;
     // Shows all of them at once, for test runs that do not follow a clock.
     int isTest;
 } GraphicsOptions;

@@ -7,6 +7,7 @@
 #include "motion.h"
 #include "pack.h"
 #include "texture.h"
+#include "../settings.h"
 
 #include <stdlib.h>
 #include <string.h>
@@ -55,6 +56,7 @@ typedef struct Texture {
 
 static const GraphicsDevice *s_Device;
 static int s_Scale = 1;
+static int s_IsOn;
 static int s_Now = 1;
 static Picture s_Pictures[MAX_PICTURES];
 static Picture *s_Target;
@@ -75,7 +77,6 @@ static Step *s_Done = &s_Steps[1];
 static Step *s_Before = &s_Steps[2];
 // Pictures of the screen for each step of the game, and how many of the last step's have been shown
 static int s_PicturesPerStep = 1;
-static int s_WantedPictures;
 static int s_ShownPictures;
 static int s_IsMixed;
 static int s_IsTest;
@@ -811,6 +812,18 @@ static void ShowNext(void)
         s_Device->show(s_Done->shown, s_Done->width, s_Done->height);
 }
 
+// Pictures per second are 30 or a multiple of 60. The game always makes 30; the others lie between two of those.
+static int ReadRate(void)
+{
+    static int now;
+    const int rate = Settings_Get(SETTING_RATE);
+    const int pictures = rate < 2 * STEPS_PER_SECOND ? 1 : rate / (2 * STEPS_PER_SECOND) * 2;
+    if (pictures != now)
+        Kernel_SetPictureRate(pictures * STEPS_PER_SECOND);
+    now = pictures;
+    return Kernel_GetSpeed() > 1 ? 1 : pictures;
+}
+
 static void Show(const void *frame, int stride, int format)
 {
     Picture *picture = format == GE_FORMAT_5551 ? FindPicture(Address_Of(frame), stride) : 0;
@@ -840,10 +853,15 @@ static void Show(const void *frame, int stride, int format)
             ShowNext();
         while (s_ShownPictures < s_PicturesPerStep);
     }
-    s_PicturesPerStep = Kernel_GetSpeed() > 1 ? 1 : s_WantedPictures;
+    s_PicturesPerStep = ReadRate();
 }
 
 static const Renderer s_Renderer = {Begin, End, Keep, Flush, DrawTriangle, DrawSprite, DrawLine, DrawPoint, Copy, Show, ShowNext};
+
+int Hardware_IsOn(void)
+{
+    return s_IsOn;
+}
 
 int Hardware_Start(const GraphicsDevice *device, const GraphicsOptions *options)
 {
@@ -852,8 +870,8 @@ int Hardware_Start(const GraphicsDevice *device, const GraphicsOptions *options)
         return 0;
     s_Device = device;
     s_Scale = options->scale < 1 ? 1 : options->scale;
-    s_WantedPictures = options->rate <= STEPS_PER_SECOND ? 1 : options->rate / STEPS_PER_SECOND;
-    s_PicturesPerStep = s_WantedPictures;
+    s_IsOn = 1;
+    s_PicturesPerStep = 1;
     s_IsTest = options->isTest;
     s_White = device->newImage(GRAPHICS_IMAGE, 1, 1);
     s_Depth = device->newImage(GRAPHICS_DEPTH, SCREEN_STRIDE * s_Scale, SCREEN_HEIGHT * s_Scale);

@@ -1,5 +1,6 @@
 // A platform without window, sound or input, for tests and as the template for a new one.
 // Its clock only moves when the game waits, so a run is the same every time and as fast as the machine allows.
+#include "../../settings.h"
 #include "../platform.h"
 #include "../graphics.h"
 #include "checker.h"
@@ -57,8 +58,10 @@ int Platform_Init(int argc, char **argv)
 {
     int i;
     Jump_ReadArguments(argc, argv);
+    Settings_Override(SETTING_RATE, 30);
 #ifdef _WIN32
-    GraphicsSdl_ReadArguments(argc, argv, "software");
+    Settings_Override(SETTING_RENDERER, RENDERER_SOFTWARE);
+    GraphicsSdl_ReadArguments(argc, argv);
 #endif
     for (i = 1; i < argc; i++)
         s_IsSkipping |= !strcmp(argv[i], "--skip");
@@ -99,7 +102,7 @@ const GraphicsDevice *Platform_GetGraphics(GraphicsOptions *options)
 {
     if (s_CheckedRate) {
         options->scale = 1;
-        options->rate = s_CheckedRate;
+        Settings_Override(SETTING_RATE, s_CheckedRate);
         options->isTest = 1;
         return Checker_Open();
     }
@@ -163,6 +166,33 @@ void Platform_GetPointer(PlatformPointer *pointer)
         next += strcspn(next, ",");
         next += *next == ',';
     }
+}
+
+int Platform_WantsPause(void)
+{
+    return 0;
+}
+
+// Made-up machines are as good as any for looking at the menu.
+int Platform_GetChoice(int setting, int index, int *value, char *name, int size)
+{
+    static const int sizes[] = {3840 << 16 | 2160, 2560 << 16 | 1440, 1920 << 16 | 1080, 1280 << 16 | 720};
+    if (setting == SETTING_MONITOR && index < 2) {
+        *value = index;
+        snprintf(name, size, "%d: Test %d", index + 1, index + 1);
+        return 1;
+    }
+    if (setting == SETTING_SIZE && index < 4) {
+        *value = sizes[index];
+        snprintf(name, size, "%d×%d", sizes[index] >> 16, sizes[index] & 0xFFFF);
+        return 1;
+    }
+    if (setting == SETTING_RENDERER && index < 2) {
+        *value = index ? RENDERER_OPENGL : RENDERER_VULKAN;
+        snprintf(name, size, index ? "OpenGL" : "Vulkan");
+        return 1;
+    }
+    return 0;
 }
 
 int Platform_WantsFast(void)

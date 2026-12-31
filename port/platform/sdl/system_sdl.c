@@ -1,5 +1,5 @@
 // Files and threads through SDL3.
-#include "../platform.h"
+#include "system_sdl.h"
 
 #include <SDL3/SDL.h>
 
@@ -7,11 +7,11 @@ struct PlatformFile {
     SDL_IOStream *stream;
 };
 
-// Both folders lie next to the program, wherever it is started from.
-static void GetPath(char *out, size_t size, PlatformFolder folder, const char *path)
+// The folders lie next to the program, wherever it is started from.
+void System_GetPath(char *out, size_t size, PlatformFolder folder, const char *path)
 {
-    static const char *const names[] = {"data", "save", "mods"};
-    static const char *const variables[] = {"CCC_DATA_FOLDER", "CCC_SAVE_FOLDER", "CCC_MODS_FOLDER"};
+    static const char *const names[] = {"data", "save", "mods", "pictures"};
+    static const char *const variables[] = {"CCC_DATA_FOLDER", "CCC_SAVE_FOLDER", "CCC_MODS_FOLDER", "CCC_PICTURES_FOLDER"};
     const char *root = folder == PLATFORM_FOLDER_NONE ? 0 : SDL_getenv(variables[folder]);
     const char *base = SDL_GetBasePath();
     if (folder == PLATFORM_FOLDER_NONE)
@@ -22,7 +22,7 @@ static void GetPath(char *out, size_t size, PlatformFolder folder, const char *p
         SDL_snprintf(out, size, "%s%s/%s", base ? base : "", names[folder], path);
 }
 
-static void MakeParentFolder(const char *path)
+void System_MakeParentFolder(const char *path)
 {
     char parent[1024];
     char *slash;
@@ -40,9 +40,9 @@ PlatformFile *Platform_Open(PlatformFolder folder, const char *path, int forWrit
     SDL_PathInfo info;
     SDL_IOStream *stream;
     PlatformFile *file;
-    GetPath(full, sizeof(full), folder, path);
+    System_GetPath(full, sizeof(full), folder, path);
     if (forWriting)
-        MakeParentFolder(full);
+        System_MakeParentFolder(full);
     else if (!SDL_GetPathInfo(full, &info) || info.type != SDL_PATHTYPE_FILE)
         return 0;
     stream = SDL_IOFromFile(full, forWriting ? "wb" : "rb");
@@ -88,15 +88,26 @@ int Platform_Rename(PlatformFolder folder, const char *from, const char *to)
 {
     char fullFrom[1024];
     char fullTo[1024];
-    GetPath(fullFrom, sizeof(fullFrom), folder, from);
-    GetPath(fullTo, sizeof(fullTo), folder, to);
+    System_GetPath(fullFrom, sizeof(fullFrom), folder, from);
+    System_GetPath(fullTo, sizeof(fullTo), folder, to);
     return SDL_RenamePath(fullFrom, fullTo);
+}
+
+void Platform_ShowFolder(PlatformFolder folder)
+{
+    char full[1024];
+    char address[1100];
+    System_GetPath(full, sizeof(full), folder, "");
+    SDL_CreateDirectory(full);
+    SDL_snprintf(address, sizeof(address), "file:///%s", full[0] == '/' ? full + 1 : full);
+    if (!SDL_OpenURL(address))
+        Platform_Log(SDL_GetError());
 }
 
 int Platform_Remove(PlatformFolder folder, const char *path)
 {
     char full[1024];
-    GetPath(full, sizeof(full), folder, path);
+    System_GetPath(full, sizeof(full), folder, path);
     return SDL_RemovePath(full);
 }
 

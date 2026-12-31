@@ -1,5 +1,6 @@
 // Vulkan, Direct3D 12 and Metal through SDL's GPU functions.
 #include "graphics_backend.h"
+#include "../../settings.h"
 
 #include "../../shaders/game_shaders.h"
 #include "../platform.h"
@@ -436,6 +437,21 @@ static void Show(int image, int width, int height)
     }
 }
 
+// Without waiting for the monitor, the newest picture replaces one that is not shown yet.
+static void UpdateSync(void)
+{
+    static int isSynced = 1;
+    SDL_GPUPresentMode mode = SDL_GPU_PRESENTMODE_VSYNC;
+    if (isSynced == Settings_Get(SETTING_VSYNC))
+        return;
+    isSynced = Settings_Get(SETTING_VSYNC);
+    if (!isSynced && SDL_WindowSupportsGPUPresentMode(s_Device, s_Window, SDL_GPU_PRESENTMODE_MAILBOX))
+        mode = SDL_GPU_PRESENTMODE_MAILBOX;
+    else if (!isSynced && SDL_WindowSupportsGPUPresentMode(s_Device, s_Window, SDL_GPU_PRESENTMODE_IMMEDIATE))
+        mode = SDL_GPU_PRESENTMODE_IMMEDIATE;
+    SDL_SetGPUSwapchainParameters(s_Device, s_Window, SDL_GPU_SWAPCHAINCOMPOSITION_SDR, mode);
+}
+
 static void Update(int isWindowOld)
 {
     SDL_GPUCommandBuffer *commands;
@@ -445,6 +461,7 @@ static void Update(int isWindowOld)
     float scale;
     if (!s_Shown || (!s_IsShownNew && !isWindowOld))
         return;
+    UpdateSync();
     commands = SDL_AcquireGPUCommandBuffer(s_Device);
     if (!commands)
         return;

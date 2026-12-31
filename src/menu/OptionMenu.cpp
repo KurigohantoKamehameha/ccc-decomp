@@ -48,6 +48,7 @@
 #include "game/vfpu_funcs.h"
 #ifdef CCC_PORT
 #include "menu_pointer.h"
+#include "pc_settings.h"
 #endif
 
 extern "C" {
@@ -290,7 +291,9 @@ void OptionMenu_SetStageParts(OptionMenu *optionMenu)
     Layout_SetPartNamed(&optionMenu->layout, s_opt_stg_03, optionMenu->config.voiceEnabled ? 0x13B0012 : 0x13B0013);
     Layout_SetPartNamed(&optionMenu->layout, s_opt_stg_05, optionMenu->config.cameraReversed ? 0x13B0014 : 0x13B0015);
     Layout_SetPartNamed(&optionMenu->layout, s_opt_stg_06, g_OptionDifficultyImages[optionMenu->config.difficulty]);
+#ifndef CCC_PORT
     Layout_SetPartNamed(&optionMenu->layout, s_opt_stg_07, optionMenu->config.useSavedData ? 0x13B0012 : 0x13B0013);
+#endif
 }
 
 void OptionMenu_ApplyVolume(OptionMenu *optionMenu, SaveConfig *saveConfig)
@@ -326,6 +329,9 @@ void OptionMenu_UpdateOpen(OptionMenu *menu)
             s_opt_csr_l, g_OptionMenuOptCsr01Part, g_OptionMenuOptCsr02Part};
         for (unsigned int i = 0; i < 8; i++)
             Layout_ShowPartImageNamed(layout, hide[i], 0);
+#ifdef CCC_PORT
+        PcSettings_Start(menu);
+#endif
         for (int i = 0; i < 10; i++) {
             SetupSurface(&menu->surfaces110[i], 0x13B000C, 13);
             SetupSurface(&menu->surfaces430[i], 0x13B000C, 13);
@@ -489,7 +495,11 @@ extern void OptionMenu_Update(OptionMenu *optionMenu)
     Layout_GetPartPos((Layout *)l, Layout_FindPart((Layout *)l, s_opt_csr_l), (Vec2 *)&g);
     g.y += row * 21.0f;
     Layout_SetAllPartOffsets((Layout *)&optionMenu->layoutB0, (const Vec2 *)&g);
+#ifdef CCC_PORT
+    if (optionMenu->cursor >= PC_SETTINGS_ROW && !PcSettings_IsOpen())
+#else
     if (optionMenu->cursor >= 7)
+#endif
         Layout_SetFlags(&optionMenu->layoutB0, g_LayoutHidden);
     else
         Layout_ClearFlags(&optionMenu->layoutB0, g_LayoutHidden);
@@ -565,6 +575,13 @@ inline void PickLeftRight(OptionMenu *optionMenu, int *value, int last)
 
 void OptionMenu_UpdateMain(OptionMenu *optionMenu)
 {
+#ifdef CCC_PORT
+    if (PcSettings_Update(optionMenu)) {
+        if (!PcSettings_IsOpen())
+            OptionMenu_SetStageParts(optionMenu);
+        return;
+    }
+#endif
     if (MenuInput_IsCrossPressed(1)) {
         OptionMenu_SetState(&optionMenu->state, OptionMenu_UpdateClose_method, 0);
         OptionMenu_ApplyVolume(optionMenu, &optionMenu->current);
@@ -580,7 +597,7 @@ void OptionMenu_UpdateMain(OptionMenu *optionMenu)
         }
     } else {
 #ifdef CCC_PORT
-        if (optionMenu->cursor != 7)
+        if (optionMenu->cursor < PC_SETTINGS_ROW)
             MenuPointer_ReportSides(240.0f, 352.0f);
 #endif
         int old = optionMenu->cursor;
@@ -645,7 +662,12 @@ void OptionMenu_UpdateMain(OptionMenu *optionMenu)
             PickLeftRight(optionMenu, &optionMenu->config.difficulty, 2);
             break;
         case 6:
+#ifdef CCC_PORT
+            if (MenuInput_IsCirclePressed(-1))
+                PcSettings_Open(optionMenu);
+#else
             Toggle(optionMenu, optionMenu->config.useSavedData);
+#endif
             break;
         case 7:
             if (MenuInput_IsCirclePressed(-1)) {
@@ -730,6 +752,10 @@ inline void Dark(LayoutColor &c)
 static inline void DrawOptionHelp(OptionMenu *optionMenu, int color, int doneColor, Pos2W &pos, Pos2W &size)
 {
     const char *text = (const char *)Chunk_Find(&optionMenu->text, optionMenu->cursor);
+#ifdef CCC_PORT
+    if (optionMenu->cursor == PC_SETTINGS_ROW)
+        text = PcSettings_GetRowHelp();
+#endif
     Layout_ReadPartPos((Layout *)&optionMenu->layout, s_font_00_5, pos);
     pos.x -= 8.0f;
     Layout_DrawWrappedText((Layout *)&optionMenu->layout, (const Vec2 *)&pos, (const Vec2 *)&size, text, color,
@@ -828,6 +854,10 @@ static inline void SetNumberColor(OptionMenu *optionMenu, int row, LayoutColor &
 
 void OptionMenu_Draw(OptionMenu *optionMenu)
 {
+#ifdef CCC_PORT
+    if (PcSettings_Draw(optionMenu))
+        return;
+#endif
     if (OptionMenu_IsState(&optionMenu->state, OptionMenu_UpdateOpen_method) ||
         OptionMenu_IsState(&optionMenu->state, OptionMenu_UpdateMain_method) ||
         OptionMenu_IsState(&optionMenu->state, OptionMenu_UpdateClose_method)) {
@@ -880,6 +910,9 @@ void OptionMenu_Draw(OptionMenu *optionMenu)
     }
     }
     DrawLayoutsAndSurfaces(optionMenu);
+#ifdef CCC_PORT
+    PcSettings_DrawRow(optionMenu);
+#endif
 }
 
 #undef DRAW_VOLUME

@@ -56,8 +56,8 @@ add_custom_command(OUTPUT ${GEN}/data.s
     DEPENDS ${CCC_EXECUTABLE} ${CCC_ROOT}/symbols/symbol_addrs.txt ${CCC_ROOT}/symbols/matches.tsv tools/gen_data.py
             ${NAMING_SOURCES} VERBATIM)
 
-add_library(ccc_game OBJECT ${GAME_SOURCES} ${GEN}/data.s compat/gu_matrix.c compat/libc.c compat/menu_pointer.cpp
-    compat/name_typing.cpp compat/vector.cpp compat/vibration.cpp)
+add_library(ccc_game OBJECT ${GAME_SOURCES} ${GEN}/data.s compat/game_text.cpp compat/gu_matrix.c compat/libc.c compat/menu_pointer.cpp
+    compat/name_typing.cpp compat/pc_settings.cpp compat/vector.cpp compat/vibration.cpp)
 target_include_directories(ccc_game PRIVATE ${CCC_ROOT}/include compat)
 set_target_properties(ccc_game PROPERTIES C_STANDARD 11 CXX_STANDARD 98 CXX_EXTENSIONS ON C_EXTENSIONS ON
     POSITION_INDEPENDENT_CODE OFF)
@@ -128,7 +128,7 @@ if(CCC_LINK)
     endif()
     add_library(ccc_platform OBJECT)
     add_subdirectory(platform/${CCC_PLATFORM})
-    add_executable(ccc main.c language.c install/install.c install/disc.c $<TARGET_OBJECTS:ccc_game> $<TARGET_OBJECTS:ccc_missing> $<TARGET_OBJECTS:ccc_psp>)
+    add_executable(ccc main.c language.c settings.c install/install.c install/disc.c $<TARGET_OBJECTS:ccc_game> $<TARGET_OBJECTS:ccc_missing> $<TARGET_OBJECTS:ccc_psp>)
     target_link_libraries(ccc PRIVATE ccc_platform ${CODEC_LIBRARIES})
     set_target_properties(ccc PROPERTIES LINKER_LANGUAGE CXX)
     if(WIN32 AND TARGET SDL3::SDL3-shared)

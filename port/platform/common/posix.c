@@ -17,8 +17,8 @@ struct PlatformFile {
 
 static void GetPath(char *out, size_t size, PlatformFolder folder, const char *path)
 {
-    static const char *const names[] = {"data", "save", "mods"};
-    static const char *const variables[] = {"CCC_DATA_FOLDER", "CCC_SAVE_FOLDER", "CCC_MODS_FOLDER"};
+    static const char *const names[] = {"data", "save", "mods", "pictures"};
+    static const char *const variables[] = {"CCC_DATA_FOLDER", "CCC_SAVE_FOLDER", "CCC_MODS_FOLDER", "CCC_PICTURES_FOLDER"};
     const char *root = folder == PLATFORM_FOLDER_NONE ? 0 : getenv(variables[folder]);
     if (folder == PLATFORM_FOLDER_NONE)
         snprintf(out, size, "%s", path);
@@ -87,6 +87,13 @@ int Platform_Rename(PlatformFolder folder, const char *from, const char *to)
     GetPath(fullFrom, sizeof(fullFrom), folder, from);
     GetPath(fullTo, sizeof(fullTo), folder, to);
     return !rename(fullFrom, fullTo);
+}
+
+void Platform_ShowFolder(PlatformFolder folder)
+{
+    char full[1024];
+    GetPath(full, sizeof(full), folder, "");
+    Platform_Log(full);
 }
 
 int Platform_Remove(PlatformFolder folder, const char *path)

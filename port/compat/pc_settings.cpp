@@ -1,0 +1,617 @@
+#include "pc_settings.h"
+
+#include "game_text.h"
+#include "menu_pointer.h"
+
+#include "game/layout_funcs.h"
+#include "game/menu_indicator_funcs.h"
+#include "game/menu_input_funcs.h"
+#include "game/option_menu.h"
+#include "game/se_funcs.h"
+#include "game/se_ids.h"
+#include "game/vec.h"
+
+#include "../language.h"
+#include "../platform/platform.h"
+#include "../psp/hardware.h"
+#include "../settings.h"
+
+#include <stdio.h>
+#include <string.h>
+
+extern "C" {
+extern const char *g_OptionBgParts[8];
+extern int g_LayoutHidden;
+}
+
+static const int ROWS = 7;
+static const int BACK_ROW = 7;
+static const int TEXT_SIZE = 16;
+static const int TITLE_SIZE = 20;
+static const int MAX_TEXT = 160;
+static const float LABEL_LEFT = 42.0f;
+static const float VALUE_MIDDLE = 352.0f;
+static const float VALUE_LEFT = 240.0f;
+static const float VALUE_WIDTH = 150.0f;
+static const float BAR_LEFT = 288.0f;
+static const float BAR_STEP = 11.0f;
+static const float NUMBER_MIDDLE = 416.0f;
+static const float TITLE_LEFT = 180.0f;
+static const float TITLE_TOP = 26.0f;
+static const float HELP_LEFT = 25.0f;
+static const float HELP_TOP = 256.0f;
+// To the middle of the text
+static const float TEXT_BELOW_ROW = 10.0f;
+static const float BAR_BELOW_ROW = 9.0f;
+static const int TEXT_PRIORITY = 9;
+static const int BAR_STEPS = 10;
+static const int SE_MORE = 9;
+static const int SE_LESS = 10;
+static const unsigned int COLOR_WHITE = 0xFFFFFF;
+static const unsigned int COLOR_VALUE = 0x71F7FF;
+static const unsigned int COLOR_CHOSEN = 0x48300D;
+static const unsigned int COLOR_OFF = 0x808080;
+
+struct Text {
+    const char *in[LANGUAGE_COUNT];
+};
+
+struct Option {
+    int value;
+    Text name;
+};
+
+enum Kind {
+    KIND_PAGE,
+    // One of the options, or of those the machine has
+    KIND_CHOICE,
+    // From 0 to the largest value, shown as a bar
+    KIND_BAR,
+    KIND_FOLDER
+};
+
+struct Row {
+    Kind kind;
+    // The page, setting or folder
+    int target;
+    Text name;
+    Text help;
+    const Option *options;
+    int optionCount;
+};
+
+struct Page {
+    Text name;
+    const Row *rows;
+    int rowCount;
+};
+
+enum PageId {
+    PAGE_MAIN,
+    PAGE_DISPLAY,
+    PAGE_GRAPHICS,
+    PAGE_PERFORMANCE,
+    PAGE_AUDIO,
+    PAGE_CONTROLS,
+    PAGE_SYSTEM,
+    PAGE_COUNT,
+    PAGE_NONE = -1
+};
+
+#define COUNT(list) ((int)(sizeof(list) / sizeof((list)[0])))
+
+static const Option s_OffOn[] = {{0, {{"OFF", "OFF"}}}, {1, {{"ON", "ON"}}}};
+static const Option s_Windows[] = {
+    {WINDOW_NORMAL, {{"ウィンドウ", "Window"}}},
+    {WINDOW_BORDERLESS, {{"ボーダーレス", "Borderless"}}},
+    {WINDOW_FULL_SCREEN, {{"フルスクリーン", "Full screen"}}},
+};
+static const Option s_Sizes[] = {{0, {{"自動", "Automatic"}}}};
+static const Option s_Renderers[] = {{RENDERER_AUTOMATIC, {{"自動", "Automatic"}}}};
+static const Option s_Cards[] = {{0, {{"自動", "Automatic"}}}, {1, {{"省電力", "Power saving"}}}};
+static const Option s_Scales[] = {
+    {0, {{"自動", "Automatic"}}},
+    {1, {{"480×272", "480×272"}}},
+    {2, {{"960×544", "960×544"}}},
+    {3, {{"1440×816", "1440×816"}}},
+    {4, {{"1920×1088", "1920×1088"}}},
+    {6, {{"2880×1632", "2880×1632"}}},
+    {8, {{"3840×2176", "3840×2176"}}},
+};
+static const Option s_Rates[] = {{30, {{"30", "30"}}}, {60, {{"60", "60"}}}, {120, {{"120", "120"}}}};
+
+static const Row s_MainRows[] = {
+    {KIND_PAGE, PAGE_DISPLAY, {{"ディスプレイ", "Display"}}, {{"ウィンドウや解像度を変更します", "The window and its size."}}},
+    {KIND_PAGE, PAGE_GRAPHICS, {{"グラフィック", "Graphics"}}, {{"描画の方法や細かさを変更します", "How the picture is drawn."}}},
+    {KIND_PAGE, PAGE_PERFORMANCE, {{"パフォーマンス", "Performance"}}, {{"フレームレートを変更します", "Pictures per second."}}},
+    {KIND_PAGE, PAGE_AUDIO, {{"オーディオ", "Audio"}}, {{"全体の音量などを変更します", "The volume of everything."}}},
+    {KIND_PAGE, PAGE_CONTROLS, {{"コントローラー", "Controller"}}, {{"ボタンや振動を変更します", "Buttons and vibration."}}},
+    {KIND_PAGE, PAGE_SYSTEM, {{"システム", "System"}}, {{"そのほかの設定を変更します", "Everything else."}}},
+};
+static const Row s_DisplayRows[] = {
+    {KIND_CHOICE, SETTING_WINDOW, {{"表示モード", "Window"}}, {{"画面の表示方法を変更します", "Window or full screen."}}, s_Windows, COUNT(s_Windows)},
+    {KIND_CHOICE, SETTING_MONITOR, {{"モニター", "Monitor"}}, {{"表示するモニターを変更します", "Where the game is shown."}}},
+    {KIND_CHOICE, SETTING_SIZE, {{"解像度", "Resolution"}}, {{"画面の大きさを変更します", "The size of window or screen."}}, s_Sizes, COUNT(s_Sizes)},
+    {KIND_CHOICE, SETTING_VSYNC, {{"垂直同期", "VSync"}}, {{"画面のちらつきを防ぎます", "Prevents tearing."}}, s_OffOn, COUNT(s_OffOn)},
+};
+static const Row s_GraphicsRows[] = {
+    {KIND_CHOICE, SETTING_RENDERER, {{"レンダラー", "Renderer"}}, {{"次の起動から有効になります", "From the next start on."}}, s_Renderers, COUNT(s_Renderers)},
+    {KIND_CHOICE, SETTING_SAVES_POWER, {{"グラフィックカード", "Graphics card"}}, {{"次の起動から有効になります", "From the next start on."}}, s_Cards, COUNT(s_Cards)},
+    {KIND_CHOICE, SETTING_SCALE, {{"３Ｄ解像度", "3D resolution"}}, {{"次の起動から有効になります", "From the next start on."}}, s_Scales, COUNT(s_Scales)},
+    {KIND_CHOICE, SETTING_TEXTURE_PACK, {{"テクスチャパック", "Texture pack"}}, {{"次の起動から有効になります", "From the next start on."}}, s_OffOn, COUNT(s_OffOn)},
+};
+static const Row s_PerformanceRows[] = {
+    {KIND_CHOICE, SETTING_RATE, {{"フレームレート", "Frame rate"}}, {{"１秒間に表示する枚数です", "Pictures per second."}}, s_Rates, COUNT(s_Rates)},
+};
+static const Row s_AudioRows[] = {
+    {KIND_BAR, SETTING_VOLUME, {{"全体の音量", "Volume"}}, {{"すべての音の大きさを変更します", "The volume of everything."}}, 0, BAR_STEPS},
+    {KIND_CHOICE, SETTING_IS_QUIET_BEHIND, {{"背面でミュート", "Mute behind"}}, {{"ほかのウィンドウを使う間は消音します", "Silent behind other windows."}}, s_OffOn, COUNT(s_OffOn)},
+};
+static const Row s_ControlRows[] = {
+    {KIND_CHOICE, SETTING_SWAPS_CONFIRM, {{"○×ボタンの入替", "Swap ○ and ×"}}, {{"コントローラーの○と×を入れ替えます", "Of the controller."}}, s_OffOn, COUNT(s_OffOn)},
+    {KIND_BAR, SETTING_VIBRATION, {{"振動の強さ", "Vibration"}}, {{"コントローラーの振動の強さです", "Of the controller."}}, 0, BAR_STEPS},
+    {KIND_BAR, SETTING_DEAD_ZONE, {{"スティックの遊び", "Dead zone"}}, {{"勝手に動くときは大きくします", "Larger for worn sticks."}}, 0, 50},
+};
+static const Row s_SystemRows[] = {
+    {KIND_CHOICE, SETTING_WAITS_BEHIND, {{"背面で一時停止", "Pause behind"}}, {{"ほかのウィンドウを使う間は止まります", "Waits behind other windows."}}, s_OffOn, COUNT(s_OffOn)},
+    {KIND_FOLDER, PLATFORM_FOLDER_SAVE, {{"セーブフォルダー", "Folder of saves"}}, {{"セーブデータのフォルダーを開きます", "Opens the folder."}}},
+    {KIND_FOLDER, PLATFORM_FOLDER_PICTURES, {{"画像フォルダー", "Folder of pictures"}}, {{"Ｆ１２で保存した画像のフォルダーです", "Pictures saved with F12."}}},
+};
+
+#define PAGE(japanese, english, rows) {{{japanese, english}}, rows, COUNT(rows)}
+static const Page s_Pages[PAGE_COUNT] = {
+    PAGE("ＰＣ設定", "PC Settings", s_MainRows),
+    PAGE("ディスプレイ", "Display", s_DisplayRows),
+    PAGE("グラフィック", "Graphics", s_GraphicsRows),
+    PAGE("パフォーマンス", "Performance", s_PerformanceRows),
+    PAGE("オーディオ", "Audio", s_AudioRows),
+    PAGE("コントローラー", "Controller", s_ControlRows),
+    PAGE("システム", "System", s_SystemRows),
+};
+static const Text s_BackText = {{"戻る", "Back"}};
+
+// Pictures the options show and the pages do not
+static const char *const s_OwnParts[] = {"opt_cgr_00", "opt_cgr_01", "opt_cgr_02", "opt_cgr_03", "opt_cgr_04", "opt_cgr_05",
+    "opt_cgr_06", "opt_cgr_07", "opt_stg_00", "opt_stg_03", "opt_stg_05", "opt_stg_06", "opt_stg_07", "opt_bg_01", "opt_bg_02"};
+static const char *const s_HelpParts[] = {"opt_help_00", "opt_help_01"};
+
+static int s_Page = PAGE_NONE;
+static int s_NextPage = PAGE_NONE;
+static bool s_IsChanging;
+static bool s_IsOpening;
+static int s_Index;
+static int s_Top;
+// Where the cursor was on the first page
+static int s_MainIndex;
+
+static const char *Get(const Text &text)
+{
+    return text.in[Language_Get()];
+}
+
+static const Page &GetPage()
+{
+    return s_Pages[s_Page];
+}
+
+static bool IsUsable(const Row &row)
+{
+    if (row.kind != KIND_CHOICE)
+        return true;
+    switch (row.target) {
+    case SETTING_SIZE:
+        return Settings_Get(SETTING_WINDOW) != WINDOW_BORDERLESS;
+    case SETTING_VSYNC:
+    case SETTING_RATE:
+        return Hardware_IsOn();
+    }
+    return true;
+}
+
+static bool HasValue(const Row &row)
+{
+    return row.kind == KIND_CHOICE || row.kind == KIND_BAR;
+}
+
+// First the options every machine has, then those of this one.
+static bool GetOption(const Row &row, int index, int *value, char *name, int size)
+{
+    if (index < row.optionCount) {
+        *value = row.options[index].value;
+        snprintf(name, size, "%s", Get(row.options[index].name));
+        return true;
+    }
+    return Platform_GetChoice(row.target, index - row.optionCount, value, name, size);
+}
+
+static int FindOption(const Row &row, char *name, int size, int *count)
+{
+    const int now = Settings_Get((SettingId)row.target);
+    int found = -1;
+    int i, value;
+    char text[MAX_TEXT];
+    for (i = 0; GetOption(row, i, &value, text, sizeof(text)); i++) {
+        if (value == now) {
+            found = i;
+            if (name)
+                snprintf(name, size, "%s", text);
+        }
+    }
+    *count = i;
+    // Written into the file by hand, or a monitor that is not there today
+    if (found < 0 && name)
+        snprintf(name, size, "%d", now);
+    return found;
+}
+
+// The name of the row and its value
+static const char *const s_InstallParts[] = {"opt_cgr_07", "opt_stg_07"};
+
+static void ShowParts(OptionMenu *menu, const char *const *names, int count, bool isShown)
+{
+    for (int i = 0; i < count; i++)
+        Layout_ShowPartImageNamed(&menu->layout, names[i], isShown);
+}
+
+// The pictures of the page before leave, and those of the next one come with the same movement.
+static void ShowPage(OptionMenu *menu)
+{
+    const bool isOwn = s_Page == PAGE_NONE;
+    ShowParts(menu, s_OwnParts, COUNT(s_OwnParts), isOwn);
+    ShowParts(menu, s_InstallParts, COUNT(s_InstallParts), false);
+    ShowParts(menu, s_HelpParts, COUNT(s_HelpParts), isOwn || s_Page != PAGE_MAIN);
+    for (int i = 0; i < ROWS; i++)
+        Layout_ShowPartImageNamed(&menu->layout, g_OptionBgParts[i], isOwn || i < GetPage().rowCount);
+    menu->helpChars = 0;
+}
+
+static void GoTo(OptionMenu *menu, int page)
+{
+    s_NextPage = page;
+    s_IsChanging = true;
+    s_IsOpening = false;
+    Layout_PlayMotion(&menu->layout, 1, 1, 0);
+}
+
+static void PlaceCursor(OptionMenu *menu)
+{
+    const int count = GetPage().rowCount;
+    if (s_Index < s_Top)
+        s_Top = s_Index;
+    if (s_Index < count && s_Index >= s_Top + ROWS)
+        s_Top = s_Index - ROWS + 1;
+    menu->cursor = s_Index == count ? BACK_ROW : s_Index - s_Top;
+}
+
+static void Change(OptionMenu *menu)
+{
+    if (!Layout_IsMotionStop(&menu->layout))
+        return;
+    if (s_IsOpening) {
+        s_IsChanging = false;
+        return;
+    }
+    if (s_Page == PAGE_MAIN)
+        s_MainIndex = s_Index;
+    s_Index = s_NextPage == PAGE_MAIN && s_Page != PAGE_NONE ? s_MainIndex : 0;
+    s_Top = 0;
+    s_Page = s_NextPage;
+    if (s_Page == PAGE_NONE)
+        menu->cursor = PC_SETTINGS_ROW;
+    else
+        PlaceCursor(menu);
+    ShowPage(menu);
+    Layout_PlayMotion(&menu->layout, 0, 1, 0);
+    s_IsOpening = true;
+}
+
+void PcSettings_Start(OptionMenu *menu)
+{
+    s_Page = PAGE_NONE;
+    s_IsChanging = false;
+    s_MainIndex = 0;
+    ShowParts(menu, s_InstallParts, COUNT(s_InstallParts), false);
+}
+
+void PcSettings_Open(OptionMenu *menu)
+{
+    Se_Play(SE_CONFIRM);
+    GoTo(menu, PAGE_MAIN);
+}
+
+static void Leave(OptionMenu *menu)
+{
+    Settings_Save();
+    GoTo(menu, s_Page == PAGE_MAIN ? PAGE_NONE : PAGE_MAIN);
+}
+
+static void Move(OptionMenu *menu)
+{
+    const int count = GetPage().rowCount + 1;
+    const int shown = count - 1 > ROWS ? ROWS + 1 : count;
+    const int old = s_Index;
+    int moved;
+    MenuPointer_ReportList(&s_Pages[s_Page], s_Index, count, s_Index == count - 1 ? shown - 1 : s_Index - s_Top, shown);
+    if (s_Index < count - 1 && HasValue(GetPage().rows[s_Index]))
+        MenuPointer_ReportSides(VALUE_LEFT, VALUE_MIDDLE);
+    if (MenuInput_IsDownPressed(false))
+        s_Index = (s_Index + 1) % count;
+    else if (MenuInput_IsUpPressed(false))
+        s_Index = (s_Index + count - 1) % count;
+    else if (MenuInput_IsDownRepeat(false) && s_Index < count - 1)
+        s_Index++;
+    else if (MenuInput_IsUpRepeat(false) && s_Index > 0)
+        s_Index--;
+    moved = old != s_Index;
+    if (moved) {
+        Se_Play(SE_CURSOR);
+        menu->helpChars = 0;
+    }
+    PlaceCursor(menu);
+}
+
+static void ChangeChoice(OptionMenu *menu, const Row &row, int way)
+{
+    char name[MAX_TEXT];
+    int count, value;
+    int index = FindOption(row, 0, 0, &count);
+    index = index < 0 ? 0 : (index + way + count) % count;
+    if (count < 2 || !GetOption(row, index, &value, name, sizeof(name))) {
+        Se_Play(SE_REFUSED);
+        return;
+    }
+    Settings_Set((SettingId)row.target, value);
+    Se_Play(SE_CURSOR);
+}
+
+static void ChangeBar(const Row &row, int way)
+{
+    const int old = Settings_Get((SettingId)row.target);
+    const int step = row.optionCount / BAR_STEPS;
+    int value = old + way * step;
+    value = value < 0 ? 0 : value > row.optionCount ? row.optionCount : value;
+    if (value == old)
+        return;
+    Settings_Set((SettingId)row.target, value);
+    Se_Play(way < 0 ? SE_LESS : SE_MORE);
+    if (row.target == SETTING_VIBRATION)
+        Platform_Vibrate(1.0f, 200);
+}
+
+static void ChangeValue(OptionMenu *menu, const Row &row)
+{
+    const bool isBar = row.kind == KIND_BAR;
+    const bool isLeft = MenuInput_IsLeftPressed(false) || (isBar && MenuInput_IsLeftRepeat(false));
+    const bool isRight = !isLeft && (MenuInput_IsRightPressed(false) || (isBar && MenuInput_IsRightRepeat(false)));
+    const int way = isLeft ? -1 : isRight ? 1 : 0;
+    if (!way)
+        return;
+    if (!IsUsable(row)) {
+        Se_Play(SE_REFUSED);
+        return;
+    }
+    Layout_PlayMotion(&menu->layoutB0, isLeft ? 0 : 1, 1, 0);
+    if (isBar)
+        ChangeBar(row, way);
+    else
+        ChangeChoice(menu, row, way);
+}
+
+static void Reset()
+{
+    const Page &page = GetPage();
+    for (int i = 0; i < page.rowCount; i++) {
+        const Row &row = page.rows[i];
+        if (HasValue(row))
+            Settings_Set((SettingId)row.target, Settings_GetDefault((SettingId)row.target));
+    }
+    Se_Play(SE_CONFIRM);
+}
+
+static void Confirm(OptionMenu *menu, const Row &row)
+{
+    if (row.kind == KIND_PAGE) {
+        Se_Play(SE_CONFIRM);
+        GoTo(menu, row.target);
+    } else if (row.kind == KIND_FOLDER) {
+        Se_Play(SE_CONFIRM);
+        Platform_ShowFolder((PlatformFolder)row.target);
+    }
+}
+
+bool PcSettings_Update(OptionMenu *menu)
+{
+    if (s_IsChanging) {
+        Change(menu);
+        return true;
+    }
+    if (s_Page == PAGE_NONE)
+        return false;
+    Move(menu);
+    if (MenuInput_IsCrossPressed(true)) {
+        Leave(menu);
+    } else if (s_Index == GetPage().rowCount) {
+        if (MenuInput_IsCirclePressed(SE_CONFIRM))
+            Leave(menu);
+    } else if (MenuInput_IsCirclePressed(-1)) {
+        Confirm(menu, GetPage().rows[s_Index]);
+    } else if (s_Page != PAGE_MAIN && MenuInput_IsSquarePressed(false)) {
+        Reset();
+    } else if (HasValue(GetPage().rows[s_Index])) {
+        ChangeValue(menu, GetPage().rows[s_Index]);
+    }
+    return true;
+}
+
+// Texts fade in and out with the row they stand on.
+static unsigned int GetColor(unsigned int color, const LayoutColor &like)
+{
+    return color | (unsigned int)like.rgba[3] << 24;
+}
+
+// The font has all characters as wide as kanji. Latin letters and digits look better closer together.
+static int GetAdvance(const char *text, int size)
+{
+    return (unsigned char)*text < 0x80 ? size * 5 / 8 : size;
+}
+
+static const char *GetNext(const char *text)
+{
+    do
+        text++;
+    while ((*text & 0xC0) == 0x80);
+    return text;
+}
+
+static int GetWidth(const char *text, int size)
+{
+    int width = 0;
+    for (; *text; text = GetNext(text))
+        width += GetAdvance(text, size);
+    return width;
+}
+
+static void Write(OptionMenu *menu, float x, float y, int size, unsigned int color, const char *text, bool isCentred)
+{
+    const int width = GetWidth(text, size);
+    float part = 1.0f;
+    if (isCentred && width > VALUE_WIDTH)
+        part = VALUE_WIDTH / width;
+    if (isCentred)
+        x -= width * part / 2;
+    if (!(color >> 24))
+        return;
+    while (*text) {
+        const int advance = GetAdvance(text, size);
+        const char *end = text;
+        char piece[MAX_TEXT], converted[MAX_TEXT];
+        Vec2 place, scale;
+        int count = 0;
+        while (*end && GetAdvance(end, size) == advance) {
+            end = GetNext(end);
+            count++;
+        }
+        snprintf(piece, sizeof(piece), "%.*s", (int)(end - text), text);
+        GameText_Convert(piece, converted, sizeof(converted));
+        place.x = x;
+        place.y = y;
+        scale.x = (int)(advance * part);
+        scale.y = size;
+        Layout_DrawText(&menu->layout, &place, &scale, converted, color, 0, TEXT_PRIORITY);
+        x += count * (int)(advance * part);
+        text = end;
+    }
+}
+
+static void DrawBar(OptionMenu *menu, float y, unsigned int color, int filled)
+{
+    for (int i = 0; i < filled; i++) {
+        Surface *piece = &menu->surfaces430[i];
+        piece->flags &= ~SURFACE_HIDDEN;
+        piece->color = color;
+        piece->pos.x = BAR_LEFT + i * BAR_STEP;
+        piece->pos.y = y + BAR_BELOW_ROW;
+        piece->Draw();
+        piece->flags |= SURFACE_HIDDEN;
+    }
+}
+
+static void DrawValue(OptionMenu *menu, const Row &row, float y, unsigned int color)
+{
+    char text[MAX_TEXT];
+    int count;
+    if (row.kind == KIND_BAR) {
+        const int value = Settings_Get((SettingId)row.target);
+        DrawBar(menu, y, color, value * BAR_STEPS / row.optionCount);
+        snprintf(text, sizeof(text), "%d", value * BAR_STEPS / row.optionCount);
+        Write(menu, NUMBER_MIDDLE, y + TEXT_BELOW_ROW, TEXT_SIZE, color, text, true);
+        return;
+    }
+    FindOption(row, text, sizeof(text), &count);
+    Write(menu, VALUE_MIDDLE, y + TEXT_BELOW_ROW, TEXT_SIZE, color, text, true);
+}
+
+static void GetRowPlace(OptionMenu *menu, int row, Vec2 *place, LayoutColor *color)
+{
+    const int part = Layout_FindPart(&menu->layout, g_OptionBgParts[row]);
+    Layout_GetPartPos(&menu->layout, part, place);
+    *color = Layout_GetPartColor(&menu->layout, part);
+}
+
+static void DrawHelp(OptionMenu *menu, const char *help, const LayoutColor &like)
+{
+    char shown[MAX_TEXT];
+    char *end = shown;
+    // One more character with every step, as in the options.
+    snprintf(shown, sizeof(shown), "%s", help);
+    for (int i = 0; *end && i <= menu->helpChars; i++)
+        end = (char *)GetNext(end);
+    *end = 0;
+    menu->helpChars++;
+    Write(menu, HELP_LEFT, HELP_TOP, TEXT_SIZE, GetColor(COLOR_WHITE, like), shown, false);
+}
+
+const char *PcSettings_GetRowHelp(void)
+{
+    static const Text help = {{"ＰＣ版の設定を変更します", "Settings of the PC version."}};
+    static char converted[MAX_TEXT];
+    GameText_Convert(Get(help), converted, sizeof(converted));
+    return converted;
+}
+
+bool PcSettings_IsOpen(void)
+{
+    return s_Page != PAGE_NONE;
+}
+
+void PcSettings_DrawRow(OptionMenu *menu)
+{
+    const bool isChosen = menu->cursor == PC_SETTINGS_ROW;
+    LayoutColor like;
+    Vec2 place;
+    if (s_Page != PAGE_NONE)
+        return;
+    GetRowPlace(menu, PC_SETTINGS_ROW, &place, &like);
+    Write(menu, place.x + LABEL_LEFT, place.y + TEXT_BELOW_ROW, TEXT_SIZE, GetColor(isChosen ? COLOR_CHOSEN : COLOR_WHITE, like),
+        Get(s_Pages[PAGE_MAIN].name), false);
+}
+
+static void DrawRows(OptionMenu *menu)
+{
+    const Page &page = GetPage();
+    for (int i = 0; i < ROWS && s_Top + i < page.rowCount; i++) {
+        const Row &row = page.rows[s_Top + i];
+        const bool isChosen = menu->cursor == i;
+        const bool isUsable = IsUsable(row);
+        LayoutColor like;
+        Vec2 place;
+        unsigned int color, valueColor;
+        GetRowPlace(menu, i, &place, &like);
+        color = GetColor(isChosen ? COLOR_CHOSEN : isUsable ? COLOR_WHITE : COLOR_OFF, like);
+        valueColor = GetColor(isChosen ? COLOR_CHOSEN : isUsable ? COLOR_VALUE : COLOR_OFF, like);
+        Write(menu, place.x + LABEL_LEFT, place.y + TEXT_BELOW_ROW, TEXT_SIZE, color, Get(row.name), false);
+        if (HasValue(row))
+            DrawValue(menu, row, place.y, valueColor);
+    }
+}
+
+bool PcSettings_Draw(OptionMenu *menu)
+{
+    LayoutColor like;
+    Vec2 place;
+    if (s_Page == PAGE_NONE)
+        return false;
+    GetRowPlace(menu, BACK_ROW, &place, &like);
+    if (menu->cursor == BACK_ROW || !HasValue(GetPage().rows[s_Index]))
+        Layout_SetFlags(&menu->layoutB0, g_LayoutHidden);
+    Layout_Draw(&menu->layout);
+    Layout_Draw(&menu->layoutB0);
+    MenuIndicator_Draw(&menu->indicator);
+    DrawRows(menu);
+    Write(menu, place.x + LABEL_LEFT, place.y + TEXT_BELOW_ROW, TEXT_SIZE,
+        GetColor(menu->cursor == BACK_ROW ? COLOR_CHOSEN : COLOR_WHITE, like), Get(s_BackText), false);
+    Write(menu, TITLE_LEFT, TITLE_TOP, TITLE_SIZE, GetColor(COLOR_WHITE, like), Get(GetPage().name), false);
+    if (menu->cursor != BACK_ROW)
+        DrawHelp(menu, Get(GetPage().rows[s_Index].help), like);
+    return true;
+}
