@@ -1,4 +1,5 @@
 #include "quick_save.h"
+#include "turn.h"
 
 #include "game/actor_funcs.h"
 #include "game/chara_pack_entry_globals.h"
@@ -89,6 +90,7 @@ static void Prepare(const char *slot)
 
 static void Write()
 {
+    Turn_Save(s_Buffer);
     const bool isDone = SaveFile_Write(SAVE_GAME, s_Pending, &s_Info, s_Buffer, sizeof(s_Buffer), SmallPicture_Get()) != 0;
     const bool isAuto = strcmp(s_Pending, SAVE_SLOT_AUTO) == 0;
     Notice_Show(!isDone ? s_Failed : isAuto ? s_Autosaved : s_Saved);
@@ -109,6 +111,7 @@ static void StartLoading(void)
 
 static void UseBuffer()
 {
+    Turn_Save(s_Buffer);
     // Not memcpy, because the type of g_Save only covers its known first part.
     sceVfpuMemcpy((unsigned int *)&g_Save, (const unsigned int *)s_Buffer + HEAD_SIZE / 4, SAVE_SIZE);
     Save_ApplyLoaded();
@@ -180,6 +183,7 @@ bool QuickSave_SaveForRestart(void)
     if (!CanSaveHere())
         return false;
     TakeMoment();
+    Turn_Save(s_Buffer);
     return SaveFile_Write(SAVE_GAME, SAVE_SLOT_LANGUAGE, &s_Info, s_Buffer, sizeof(s_Buffer), 0) != 0;
 }
 

@@ -3,6 +3,7 @@
 #include "game/save_data_params.h"
 #include "game/utility_status.h"
 
+#include "../compat/turn.h"
 #include "../language.h"
 #include "../platform/buttons.h"
 #include "../psp/kernel.h"
@@ -334,11 +335,15 @@ static void RunSave(void)
     snprintf(s_Save->saveName, sizeof(s_Save->saveName), "%s", slot->name);
     if (s_Save->mode == SAVE_DATA_LIST_SAVE) {
         SaveInfo info;
+        int isWritten;
         memcpy(info.title, s_Save->saveTitle, sizeof(info.title));
         memcpy(info.detail, s_Save->detail, sizeof(info.detail));
         Platform_GetLocalDate(&info.date);
-        if (SaveFile_Write(s_Save->gameName, slot->name, &info, REF_GET(s_Save->dataBuf), s_Save->dataSize,
-                strcmp(slot->name, "SYSTEM") ? SmallPicture_Get() : 0))
+        Turn_Save(REF_GET(s_Save->dataBuf));
+        isWritten = SaveFile_Write(s_Save->gameName, slot->name, &info, REF_GET(s_Save->dataBuf), s_Save->dataSize,
+            strcmp(slot->name, "SYSTEM") ? SmallPicture_Get() : 0);
+        Turn_Save(REF_GET(s_Save->dataBuf));
+        if (isWritten)
             Tell(TEXT_SAVED, RESULT_DONE);
         else
             Tell(TEXT_SAVE_FAILED, RESULT_SAVE_FAILED);
@@ -349,6 +354,8 @@ static void RunSave(void)
             Tell(TEXT_DELETE_FAILED, RESULT_DELETE_FAILED);
     } else if (!s_Save->dataBuf || SaveFile_Read(s_Save->gameName, slot->name, REF_GET(s_Save->dataBuf), s_Save->dataBufSize)) {
         // Without a buffer the game only asks whether there is a save.
+        if (s_Save->dataBuf)
+            Turn_Save(REF_GET(s_Save->dataBuf));
         CloseSave(RESULT_DONE);
     } else {
         Tell(TEXT_LOAD_FAILED, RESULT_LOAD_FAILED);
