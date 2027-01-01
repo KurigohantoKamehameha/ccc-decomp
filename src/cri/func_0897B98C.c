@@ -9,7 +9,7 @@ extern void func_089848EC(int, const char *);
 extern void func_08984A78(int, const char *, int);
 extern int func_089769D0(int, int);
 extern void func_0897BFD8(struct Loader *, int);
-extern int func_0897C71C(Addr, int, int, int, int, int, int, int, const char *, int, long long, int, void *, int, long long);
+extern int func_0897C71C(Addr, int, int, int, int, int, int, int, int, int, long long, int, int, int, long long);
 extern int func_0897C6C4(Addr);
 extern int func_0897C704(Addr);
 extern void func_0897F2D0(void *, int, void (*)(struct Loader *), struct Loader *);
@@ -76,7 +76,7 @@ int func_0897B98C(struct Loader *loader, long long offset, int size, void *buffe
             }
         D_08AF14F0(D_08AF14F4, loader->task, kind, loader->id, loader->path, offset, size, loader->openPath, loader->offset + loader->position, loader->binder, loader->device);
     }
-    result = func_0897C71C(loader->stream, loader->fBC, loader->handle, isHint, canStream, loader->user, needsExtract, work, loader->openPath, loader->fCE, loader->offset + loader->position, size, buffer, bufferSize, loader->extractSize);
+    result = func_0897C71C(loader->stream, loader->fBC, loader->handle, isHint, canStream, loader->user, needsExtract, work, (int)(Addr)loader->openPath, loader->fCE, loader->offset + loader->position, size, (int)(Addr)buffer, bufferSize, loader->extractSize);
     if (result != 0) {
         func_0897BFD8(loader, 3);
         return result;

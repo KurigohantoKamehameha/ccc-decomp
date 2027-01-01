@@ -856,7 +856,9 @@ void Platform_PeekLook(PlatformLook *look)
     GetCounted(look);
     if (!s_IsMouseCaught || Input_IsSilent(s_Gamepad))
         return;
-    SDL_PumpEvents();
+    // The game's thread asks too, and macOS hands out events only to the first one.
+    if (SDL_IsMainThread())
+        SDL_PumpEvents();
     count = SDL_PeepEvents(events, SDL_arraysize(events), SDL_PEEKEVENT, SDL_EVENT_MOUSE_MOTION, SDL_EVENT_MOUSE_MOTION);
     for (i = 0; i < count; i++) {
         look->mouseX += events[i].motion.xrel;

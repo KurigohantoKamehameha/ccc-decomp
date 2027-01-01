@@ -99,7 +99,12 @@ extern REF(const char) g_InfoMatrixMtxWiseup12Part;
 bool InfoMatrix_IsState(void *, ScreenStateFunc);
 int InfoMatrix_CheckRule(void *, int, Addr);
 void InfoMatrix_DrawEntry(S *, char *, char *, const char *, const char *, const char *, const Pos2 &, const Pos2 &,
+#ifdef CCC_PORT
+    // The size of the function's own argument, which matters on Apple's processors.
+    const Pos2 &, int, Surf *, bool, bool);
+#else
     const Pos2 &, int, Surf *, int, bool);
+#endif
 void InfoMatrix_DrawHeader(S *, char *, char *, const char *, const char *);
 int InfoMatrix_GetEntryState(S *, int);
 #ifndef CCC_PORT

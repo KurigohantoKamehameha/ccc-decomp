@@ -225,6 +225,8 @@ can be used.
   changing declarations. What it still lists is harmless.
 - `python3 port/tools/check_portable.py build/port/linux-x86-test` compiles the port's own code for 64 bit. It has to report 0 places.
   With `--game` it counts the places in the game's own code instead, by folder.
+- `python3 port/tools/check_stack_calls.py build/port/linux-arm64-test` finds calls that go wrong on Apple's processors, where a declaration
+  with other sizes than the function's own is not forgiven. It has to report 0 problems. Any 64-bit build with Clang will do.
 - The 64-bit test programs stop with a message where a pointer that needs 8 bytes is about to be kept in 4.
 - `python3 port/tests/names.py build/port/linux-x86-clang` finds private classes with the same name but another body, which other compilers than GCC
   mix up. It has to report 0.

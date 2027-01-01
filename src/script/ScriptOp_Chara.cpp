@@ -78,7 +78,13 @@ void CharaPack_SaveTransformById(int);
 void CharaPack_UnloadByCharaId(int);
 void CharaPack_ReloadByName(const void *);
 
+#ifdef CCC_PORT
+// Apple's processors pack arguments on the stack, so the sizes have to be those of the function.
+void CharaPack_Spawn(
+    int, int, int, int, int, Addr, bool, void *, int, int, int, int, int, bool, bool, bool, bool, bool, bool);
+#else
 void CharaPack_Spawn(int, int, int, int, int, Addr, int, void *, int, int, int, int, int, int, int, int, int, int, int);
+#endif
 }
 
 FORCE_INLINE void SkipName(Script *script)
