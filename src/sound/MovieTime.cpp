@@ -106,14 +106,14 @@ inline int GetRange(int diff)
 int MovieTime_CompareAv(MovieTime *movieTime)
 {
     int audioTime, videoTime, result;
-    if (!((void *)movieTime->audio))
+    if (!((void *)AS_POINTER(movieTime->audio)))
         result = MOVIE_VIDEO_IN_SYNC;
-    else if (!MovieAudio_GetCount((MovieAudio *)movieTime->audio) ||
-             !MovieVideo_GetCount((MovieVideo *)movieTime->video))
+    else if (!MovieAudio_GetCount((MovieAudio *)AS_POINTER(movieTime->audio)) ||
+             !MovieVideo_GetCount((MovieVideo *)AS_POINTER(movieTime->video)))
         result = MOVIE_VIDEO_IN_SYNC;
     else {
-        MovieAudio_GetTime((MovieAudio *)movieTime->audio, &audioTime);
-        MovieVideo_GetTime((MovieVideo *)movieTime->video, &videoTime);
+        MovieAudio_GetTime((MovieAudio *)AS_POINTER(movieTime->audio), &audioTime);
+        MovieVideo_GetTime((MovieVideo *)AS_POINTER(movieTime->video), &videoTime);
         result = GetRange(audioTime - videoTime);
     }
     return result;

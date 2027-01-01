@@ -1059,6 +1059,6 @@ void *Model_GetPosition(Model *model, void *out)
 {
     int new_var;
     new_var = 0x40;
-    sceVfpuMemcpy((unsigned int *)out, (const unsigned int *)(((char *)model->flags + new_var) + 0x30), 12);
+    sceVfpuMemcpy((unsigned int *)out, (const unsigned int *)(((char *)AS_POINTER(model->flags) + new_var) + 0x30), 12);
     return out;
 }

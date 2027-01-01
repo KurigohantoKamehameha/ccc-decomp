@@ -87,11 +87,11 @@ void LayoutRes_FreeSlot(int slot)
             entry->partNames = 0;
         }
         if (entry->vars) {
-            Mem_FreeHeap3((void *)entry->vars);
+            Mem_FreeHeap3((void *)AS_POINTER(entry->vars));
             entry->vars = 0;
         }
-        Mem_FreeHeap3((void *)entry->used);
-        __vec_delete((void *)entry->scripts, -1, 0xE0, Script_Dtor, 1, 0);
+        Mem_FreeHeap3((void *)AS_POINTER(entry->used));
+        __vec_delete((void *)AS_POINTER(entry->scripts), -1, 0xE0, Script_Dtor, 1, 0);
         entry->used = 0;
         entry->scripts = 0;
         entry->id = -1;
@@ -185,13 +185,15 @@ int LayoutRes_CreateVars(LayoutRes *res)
     int i;
     if (res->vars)
         return 1;
-    ((LayoutResEntry *)res)->vars = (Addr)Mem_NewArray(((E *)((LayoutResEntry *)res)->scripts)->taskCount * 4);
+    ((LayoutResEntry *)res)->vars =
+        (Addr)Mem_NewArray(((E *)AS_POINTER(((LayoutResEntry *)res)->scripts))->taskCount * 4);
     if (((LayoutResEntry *)res)->vars == 0)
         return 0;
-    memset((void *)((LayoutResEntry *)res)->vars, 0, res->scripts->taskCount * 4);
-    ((E *)((LayoutResEntry *)res)->scripts)->varBase = (void *)((LayoutResEntry *)res)->vars;
+    memset((void *)AS_POINTER(((LayoutResEntry *)res)->vars), 0, res->scripts->taskCount * 4);
+    ((E *)AS_POINTER(((LayoutResEntry *)res)->scripts))->varBase = (void *)AS_POINTER(((LayoutResEntry *)res)->vars);
     for (i = 1; i < res->count; i++) {
-        ((E *)((LayoutResEntry *)res)->scripts)[i].varBase = ((E *)((LayoutResEntry *)res)->scripts)[0].varBase;
+        ((E *)AS_POINTER(((LayoutResEntry *)res)->scripts))[i].varBase =
+            ((E *)AS_POINTER(((LayoutResEntry *)res)->scripts))[0].varBase;
     }
     return 1;
 }

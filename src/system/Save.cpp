@@ -211,7 +211,7 @@ struct S2 {
 
 void Save_LoadFromDialog(void)
 {
-    memcpy(&g_Save, (const void *)(((S1 *)g_SystemDialog)->saveDialog->info + 8), 0x67410);
+    memcpy(&g_Save, (const void *)AS_POINTER(((S1 *)g_SystemDialog)->saveDialog->info + 8), 0x67410);
     Save_ApplyLoaded();
 #ifdef CCC_PORT
     QuickSave_NoteLoaded();

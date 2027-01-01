@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/ref.h"
 #include "game/unsized.h"
 #include "game/types.h"
@@ -177,7 +178,7 @@ extern "C" int ModelClip_Draw(ModelTransform *model)
         for (int j = 0; j < mesh->count; ++j) {
             MeshGroup *group = &mesh->groups[j];
             if (group->material != -1 && material != group->material) {
-                sceGuCallList((void *)model->updates[group->material].id);
+                sceGuCallList((void *)AS_POINTER(model->updates[group->material].id));
                 material = group->material;
             }
             for (int k = 0; k < group->count; ++k) {

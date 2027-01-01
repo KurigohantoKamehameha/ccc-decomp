@@ -14,8 +14,8 @@ struct File
   int f38;
   int isClosed;
 };
-typedef int (*DecryptOpen)(int, const char *);
-typedef int (*AuthOpen)(int, const char *, int, int);
+typedef int (*DecryptOpen)(Addr, const char *);
+typedef int (*AuthOpen)(Addr, const char *, Addr, Addr);
 extern struct File *func_0897871C(int);
 extern unsigned func_08978BF8(void) __attribute__((const));
 extern void func_08978C10(const char *, int *);

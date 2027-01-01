@@ -136,7 +136,7 @@ Effect *EffectSystem_Create(Addr id, int tagged)
     return effect;
 }
 
-typedef int code(...);
+typedef int code(void *);
 
 void *EffectSystem_CreateWithCallback(unsigned int id, int tagged, unsigned char *callback)
 {

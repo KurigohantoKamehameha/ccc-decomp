@@ -15,7 +15,7 @@ int FileRef_Load(Addr name, FileRef *fileRef, Addr outSize)
 
 int FileRef_Free(FileRef *ref)
 {
-    int result = File_Free((void *)(*(int *)&ref->data));
+    int result = File_Free((void *)AS_POINTER(*(int *)&ref->data));
     (*(int *)&ref->data) = 0;
     return result;
 }

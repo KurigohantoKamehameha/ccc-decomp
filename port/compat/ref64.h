@@ -4,8 +4,35 @@
 
 #include "../psp/address.h"
 
+#if CCC_ADDRESS_START
+#include "addr64.h"
 
-template <class T> class Ref {
+// Callbacks often get an address as an int. It has to be whole again when the other function takes a pointer.
+template <class T> struct WideArgument {
+    typedef T Type;
+};
+template <> struct WideArgument<int> {
+    typedef Addr Type;
+};
+template <> struct WideArgument<unsigned int> {
+    typedef Addr Type;
+};
+
+template <class T> class Ref;
+template <class T> struct Callable {};
+template <class Result, class... Arguments> struct Callable<Result(Arguments...)> {
+    Result operator()(Arguments... arguments) const
+    {
+        Result (*const function)(Arguments...) = *(const Ref<Result(Arguments...)> *)this;
+        return ((Result(*)(typename WideArgument<Arguments>::Type...))function)(arguments...);
+    }
+};
+#define CALLABLE(type) : public Callable<type>
+#else
+#define CALLABLE(type)
+#endif
+
+template <class T> class Ref CALLABLE(T) {
 public:
     Ref() = default;
     Ref(const Ref &) = default;

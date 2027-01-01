@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/layout_res.h"
 #include "game/layout_res_globals.h"
 
@@ -16,15 +17,15 @@ void *LayoutRes_Get(int id, int mode)
     if (i == 0x100)
         return 0;
     if (mode == 1)
-        return entry->scripts;
+        return AS_POINTER(entry->scripts);
     {
         int j = 0;
         if (j < entry->count) {
-            int *used = entry->used;
+            int *used = AS_POINTER(entry->used);
             do {
                 if (*used == 0) {
                     *used = 1;
-                    return entry->scripts + j * 0xE0;
+                    return AS_POINTER(entry->scripts + j * 0xE0);
                 }
                 j++;
                 used++;

@@ -260,7 +260,8 @@ new platform until something in `psp/` calls them.
 ## Known limits
 
 - **Low addresses.** The 64-bit version needs its own data at places that fit into 4 bytes. macOS on ARM processors does not allow that; there
-  `psp/address.h` will have to count from another start.
+  the addresses count from 4 GB (`CCC_ADDRESS_START` in `psp/address.h`). `linux-x64-high-test` is built the same way, so what forgets it
+  crashes in a test. In the game's code `AS_POINTER(number)` makes a pointer of a number, and `Addr` is the number that holds a whole one.
 - **Little-endian only**, like the game's files. In the port's own code two places still depend on it: `psp/vertex.c`, `raster.c` and
   `ge.c` read numbers straight from game memory, and the data in a save is the game's memory as it is.
 - **GCC or Clang.** Other compilers have no `-fcheck-new` and no way to keep private names apart.

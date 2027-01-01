@@ -158,7 +158,7 @@ int MovieVideo_GetCount(MovieVideo *movieVideo)
 int MovieVideo_IsEnd(MovieVideo *movieVideo)
 {
     int flags;
-    MovieSync_GetFlags((MovieSync *)movieVideo->sync, &flags);
+    MovieSync_GetFlags((MovieSync *)AS_POINTER(movieVideo->sync), &flags);
     if ((flags & MOVIE_FLAG_STREAM_END) == 0) {
         return 0;
     }
@@ -225,8 +225,8 @@ int MovieVideo_IsPaused(MovieVideo *movieVideo)
 int MovieVideo_ThreadMain(unsigned int argc, REF(MovieTime) * argv)
 {
     MovieTime *movieTime = *argv;
-    MovieVideo *movieVideo = (MovieVideo *)movieTime->video;
-    MovieSync_WaitVideoStart((MovieSync *)movieVideo->sync);
+    MovieVideo *movieVideo = (MovieVideo *)AS_POINTER(movieTime->video);
+    MovieSync_WaitVideoStart((MovieSync *)AS_POINTER(movieVideo->sync));
     sceGuDisplay(1);
     for (;;) {
         if (MovieVideo_IsEnd(movieVideo) && !MovieVideo_GetCount(movieVideo))
@@ -247,11 +247,11 @@ int MovieVideo_ThreadMain(unsigned int argc, REF(MovieTime) * argv)
         } else {
             g_MovieMissedFrames++;
         }
-        MovieSync_WaitVblank((void *)movieVideo->sync);
+        MovieSync_WaitVblank((void *)AS_POINTER(movieVideo->sync));
     }
-    MovieSync_WaitVblank((void *)movieVideo->sync);
+    MovieSync_WaitVblank((void *)AS_POINTER(movieVideo->sync));
     Gfx_SwapBuffers();
-    MovieSync_SetFlag((MovieSync *)movieVideo->sync, MOVIE_FLAG_VIDEO_END);
+    MovieSync_SetFlag((MovieSync *)AS_POINTER(movieVideo->sync), MOVIE_FLAG_VIDEO_END);
     sceKernelExitThread(0);
     return 0;
 }
@@ -260,10 +260,10 @@ int MovieVideo_ShowFrame(MovieVideo *movieVideo)
 {
     if (MovieVideo_GetMode(movieVideo) == MOVIE_VIDEO_IN_SYNC ||
         MovieVideo_GetMode(movieVideo) == MOVIE_VIDEO_DRAINING) {
-        Movie_ConvertFrame(movieVideo, (void *)(((int *)movieVideo->frames)[movieVideo->readIndex]));
+        Movie_ConvertFrame(movieVideo, (void *)AS_POINTER(((int *)movieVideo->frames)[movieVideo->readIndex]));
         sceGuSync(0, 0);
         movieVideo->readIndex = (movieVideo->readIndex + 1) % movieVideo->frameCount;
-        MovieSync_WaitVblank((void *)movieVideo->sync);
+        MovieSync_WaitVblank((void *)AS_POINTER(movieVideo->sync));
         Gfx_SwapBuffers();
     } else {
         movieVideo->readIndex = (movieVideo->readIndex + 1) % movieVideo->frameCount;

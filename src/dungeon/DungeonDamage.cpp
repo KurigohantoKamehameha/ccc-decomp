@@ -56,7 +56,7 @@ void DungeonDamage_Close(void)
     if (g_DungeonDamage) {
         LayoutRes_Unload(0x3F);
         for (int i = 0; i < 5; i++)
-            Mob_Delete((Mob *)((C *)g_DungeonDamage)->e[i].mob);
+            Mob_Delete((Mob *)AS_POINTER(((C *)g_DungeonDamage)->e[i].mob));
         TexBank_Free(0x3F);
         delete ((C *)g_DungeonDamage);
         g_DungeonDamage = 0;

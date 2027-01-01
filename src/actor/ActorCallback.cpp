@@ -41,7 +41,7 @@ void ActorCallback_Clear(ActorCallback *callback)
 void ActorCallback_Call(ActorCallback *callback, int arg1, int arg2, int arg3, int arg4)
 {
     if (!(callback->handler == 0)) {
-        ((int (*)(Addr, Addr, Addr, Addr, Addr, Addr, Addr, Addr))(callback->handler))(
+        ((int (*)(Addr, Addr, Addr, Addr, Addr, Addr, Addr, Addr))AS_POINTER(callback->handler))(
             callback->owner, arg1, arg2, arg3, arg4, callback->handler, arg3, arg4);
     }
 }

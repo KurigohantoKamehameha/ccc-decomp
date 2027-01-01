@@ -25,7 +25,7 @@ typedef struct SelectScreen {
 static inline void BindPart(SelectScreen *s, const int *ids, int slot, int index)
 {
     Addr id = ids[index];
-    Addr a = Layout_FindPart((Layout *)s->layout, (const char *)ids[slot]);
+    Addr a = Layout_FindPart((Layout *)s->layout, (const char *)AS_POINTER(ids[slot]));
     Addr b = Layout_FindPart((Layout *)s->layout, (const char *)id);
     Layout_BindSwapX((Layout *)s->layout, a, b);
 }

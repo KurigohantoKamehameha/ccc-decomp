@@ -95,7 +95,7 @@ FORCE_INLINE void ShareTasks(Script *script, int *&a, int *&b)
     script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
     // The original shares only an empty list; the same case for variables tests for not zero.
     if (*a == 0) {
-        script->owner->tasks = (RenderTask *)*a;
+        script->owner->tasks = (RenderTask *)AS_POINTER(*a);
         script->owner->taskCount = *b;
         script->flags |= SCRIPT_KEEP_TASKS;
         SetResult(script, 1);

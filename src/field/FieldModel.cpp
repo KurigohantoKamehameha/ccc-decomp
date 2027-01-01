@@ -27,7 +27,7 @@ void FieldModel_PlayAnim(int *fieldModel, int modelIndex, int motionIndex)
 {
     unsigned int *model;
 
-    model = (unsigned int *)(*fieldModel + modelIndex * 0x240);
+    model = (unsigned int *)AS_POINTER(*fieldModel + modelIndex * 0x240);
     Model_AddMotion((Model *)model, (Motion *)((Addr)((FieldModel *)fieldModel)->motions + motionIndex * 8));
     Model_PlayMotion((Model *)model, 0, 0, 1, '\0', 0.0);
 }

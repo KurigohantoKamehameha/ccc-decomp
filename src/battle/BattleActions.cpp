@@ -963,7 +963,7 @@ FORCE_INLINE unsigned char FindBlockedCmds(Battle *battle, bool (&done)[2], unsi
         BattleUnit *unit = battle->unitArray.At(i);
         if (!unit)
             continue;
-        void *cmd = (void *)battle->side[i].cmd[battle->actionIdx];
+        void *cmd = (void *)AS_POINTER(battle->side[i].cmd[battle->actionIdx]);
         CheckBlockedCmd(battle, done, i, unit, cmd);
         if (done[i]) {
             any = 1;
@@ -1020,7 +1020,7 @@ void Battle_ResolveAction(Battle *battle)
                         id = battle->side[i].action;
                     } else {
                         REF(void) cmds[2];
-                        cmds[i] = (void *)battle->side[i].cmd[battle->actionIdx];
+                        cmds[i] = (void *)AS_POINTER(battle->side[i].cmd[battle->actionIdx]);
                         cmds[other] = 0;
                         unsigned char clash = 0;
                         int result = Battle_JudgeSkills(battle, (int *)cmds, battle->actionIdx - 1, &clash);
@@ -1084,8 +1084,8 @@ void Battle_ResolveAction(Battle *battle)
         if (bothUp) {
             if (result == -1) {
                 REF(void) cmds[2];
-                cmds[0] = (void *)battle->side[0].cmd[battle->actionIdx];
-                cmds[1] = (void *)battle->side[1].cmd[battle->actionIdx];
+                cmds[0] = (void *)AS_POINTER(battle->side[0].cmd[battle->actionIdx]);
+                cmds[1] = (void *)AS_POINTER(battle->side[1].cmd[battle->actionIdx]);
                 unsigned char clash = 0;
                 result = Battle_JudgeSkills(battle, (int *)cmds, battle->actionIdx - 1, &clash);
                 if (result == -1)
@@ -1174,7 +1174,7 @@ void Battle_ResolveAction(Battle *battle)
                 units.u[1]->condFlags |= UNIT_COND_ACTION_LANDS;
             }
             battle->helpKinds[0] = Battle_GetActionTime(
-                battle->side[1].action, (const unsigned int *)(RawUnit(battle->unitArray.u, 1)->actionTimes));
+                battle->side[1].action, (const unsigned int *)AS_POINTER(RawUnit(battle->unitArray.u, 1)->actionTimes));
         } else if (result == 8) {
             battle->unitFlags[1] |= UNIT_ACTION_DELAYED;
             {
@@ -1182,7 +1182,7 @@ void Battle_ResolveAction(Battle *battle)
                 units.u[0]->condFlags |= UNIT_COND_ACTION_LANDS;
             }
             battle->helpKinds[1] = Battle_GetActionTime(
-                battle->side[0].action, (const unsigned int *)(RawUnit(battle->unitArray.u, 0)->actionTimes));
+                battle->side[0].action, (const unsigned int *)AS_POINTER(RawUnit(battle->unitArray.u, 0)->actionTimes));
         } else if (result == 9) {
             battle->unitFlags[0] |= UNIT_ACTION_DELAYED;
             {
@@ -1336,7 +1336,7 @@ int Battle_StartUnitAction(Battle *battle, int side, int keepGuard)
                 int other = side == 0;
                 int action = battle->side[other].action;
                 target = At(battle->units, other);
-                int actionTime = Battle_GetActionTime(action, (const unsigned int *)target->actionTimes);
+                int actionTime = Battle_GetActionTime(action, (const unsigned int *)AS_POINTER(target->actionTimes));
                 switch ((battle->side[side].chainPos - 1) % 3) {
                 case 1:
                     battle->unitFlags[side] |= UNIT_ACTION_GUARDS;
@@ -1840,7 +1840,7 @@ struct R {
 inline void ReadSkillHit(const BattleUnit *unit, R *hit)
 {
     hit->frame = unit->skillHitFrame;
-    hit->source = (BattleUnit *)unit->skillHitSource;
+    hit->source = (BattleUnit *)AS_POINTER(unit->skillHitSource);
     hit->sound = unit->skillHitSound;
     hit->bone = unit->skillHitBone;
     hit->effect = unit->skillHitEffect;
@@ -2569,10 +2569,10 @@ bool Battle_CanUseHougu(int i)
             case CHARA_GILGAMESH: {
                 bool usable = idle;
                 if (enemy->kind != 0x97) {
-                    int low =
-                        (turn > 4 && ((int *)unit->foe) && Chara_GetHpPercent((Actor *)(*((int *)unit->foe))) < 30.0f)
-                            ? 1
-                            : 0;
+                    int low = (turn > 4 && ((int *)unit->foe) &&
+                                  Chara_GetHpPercent((Actor *)AS_POINTER(*((int *)unit->foe))) < 30.0f)
+                                  ? 1
+                                  : 0;
                     usable = low & !busy & (idle != 0);
                 }
                 canUse = usable;

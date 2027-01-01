@@ -992,7 +992,7 @@ void EventRes_ReleaseAll(EventRes *eventRes, unsigned char keepsMotion)
         g_Camera->camAnim = 0;
         for (int i = 0; i < 10; i++) {
             if (eventRes->camBanks[i].handle) {
-                CamBank_Delete((CamBank *)eventRes->camBanks[i].handle);
+                CamBank_Delete((CamBank *)AS_POINTER(eventRes->camBanks[i].handle));
                 eventRes->camBanks[i].handle = 0;
             }
         }
@@ -1077,7 +1077,7 @@ void EventRes_ReleaseAll(EventRes *eventRes, unsigned char keepsMotion)
     ReleaseAllActors(eventRes);
     for (int i = 0; i < 15; i++) {
         if (eventRes->paks[i].handle) {
-            File_Free((void *)eventRes->paks[i].handle);
+            File_Free((void *)AS_POINTER(eventRes->paks[i].handle));
             eventRes->paks[i].handle = 0;
             eventRes->paks[i].id = -1;
         }
@@ -1114,7 +1114,7 @@ void EventRes_ReleaseById(EventRes *eventRes, int id, unsigned char keepsMotion)
         g_Camera->camAnim = 0;
         for (int i = 0; i < 10; i++) {
             if (eventRes->camBanks[i].handle && eventRes->camBanks[i].id == id) {
-                CamBank_Delete((CamBank *)eventRes->camBanks[i].handle);
+                CamBank_Delete((CamBank *)AS_POINTER(eventRes->camBanks[i].handle));
                 eventRes->camBanks[i].handle = 0;
                 eventRes->camBankCount--;
             }
@@ -1199,7 +1199,7 @@ void EventRes_ReleaseById(EventRes *eventRes, int id, unsigned char keepsMotion)
     ReleaseActorsById(eventRes, id);
     for (int i = 0; i < 15; i++) {
         if (eventRes->paks[i].handle && eventRes->paks[i].id == id) {
-            File_Free((void *)eventRes->paks[i].handle);
+            File_Free((void *)AS_POINTER(eventRes->paks[i].handle));
             eventRes->paks[i].handle = 0;
             eventRes->paks[i].id = -1;
             eventRes->pakCount--;

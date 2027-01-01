@@ -2673,7 +2673,8 @@ FORCE_INLINE void LoadLayoutsAndTextures(BattleHud *hud)
     Layout_PlayMotion(&hud->supportLayout, 6, 1, 0);
     Layout_Update(&hud->supportLayout);
     for (int xi = 0; xi < 5; xi++)
-        g_BattleHudCmdParts[xi] = Layout_FindPartIndex(&hud->cmdLayout, (const char *)g_BattleHudCmdPartNames[xi]);
+        g_BattleHudCmdParts[xi] =
+            Layout_FindPartIndex(&hud->cmdLayout, (const char *)AS_POINTER(g_BattleHudCmdPartNames[xi]));
 }
 
 void BattleHud_LoadFiles(BattleHud *hud)
@@ -3402,8 +3403,8 @@ static inline void FindSkillSlotOfRow(BattleHud *hud, int rows, unsigned int &of
 
 static inline void MoveSupportCursor(BattleHud *hud, const int &old)
 {
-    BattleHud_UpdateListCursor(
-        (void *)hud->supportKind, &hud->supportCursor[hud->supportKind], &hud->supportRow[hud->supportKind]);
+    BattleHud_UpdateListCursor((void *)AS_POINTER(hud->supportKind), &hud->supportCursor[hud->supportKind],
+        &hud->supportRow[hud->supportKind]);
     if (hud->supportKind == 0) {
         int rows = ClampInt(Battle_CountUnitSkills(0), 0, 6);
         unsigned int offset = 0;
@@ -3411,7 +3412,7 @@ static inline void MoveSupportCursor(BattleHud *hud, const int &old)
         Battle *battle = Battle_Get();
         if (battle)
             unit = RawUnit(battle->units, 0);
-        const Addr act = unit ? (Addr)unit->actor : 0;
+        const Addr act = unit ? (Addr)unit->actor : (Addr)0;
         FindSkillSlotOfRow(hud, rows, offset, act);
     }
     int last = BattleHud_CountSupport(hud->supportKind) - 1;

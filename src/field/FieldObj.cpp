@@ -83,7 +83,7 @@ int FieldObj_InitLists(void)
     index = 0;
     listPtr = (int *)&g_FieldObjLists;
     do {
-        list = (Addr)FixedPool_Take((void *)g_FieldObjPool);
+        list = (Addr)FixedPool_Take((void *)AS_POINTER(g_FieldObjPool));
         *listPtr = list;
         DList_Init((DListNode *)&((FieldObjList *)list)->head);
         index += 1;
@@ -194,7 +194,7 @@ FieldObj *FieldObj_FindByFlags(unsigned int mask, int id)
     return 0;
 }
 
-#define HEAD(l) ((struct FieldObjNode *)(*(l) + 0x230))
+#define HEAD(l) ((struct FieldObjNode *)AS_POINTER(*(l) + 0x230))
 
 void FieldObj_SetRadiusByName(const char *name, float radius)
 {
@@ -1156,7 +1156,7 @@ void FieldObj_Delete(FieldObj *fieldObj)
     if (!(fieldObj->flags & FIELD_OBJ_UNLISTED)) {
         DList_Remove(&fieldObj->node);
     }
-    FixedPool_Return((char *)g_FieldObjPool, (FileTask *)fieldObj);
+    FixedPool_Return((char *)AS_POINTER(g_FieldObjPool), (FileTask *)fieldObj);
 }
 
 int FieldObj_Update(FieldObj *fieldObj)
@@ -1521,7 +1521,7 @@ void FieldObj_UpdateSinking(FieldObj *fieldObj)
                     for (int i = 0; i < boneCount; i++) {
                         Effect *effect = EffectSystem_Create(effectId, 1);
                         if (effect) {
-                            Model_GetBoneWorldMatrix((Model *)mdl, (void *)boneIds[i], &m);
+                            Model_GetBoneWorldMatrix((Model *)mdl, (void *)AS_POINTER(boneIds[i]), &m);
                             a.x = m.m[3][0];
                             a.y = fieldObj->position.y;
                             a.z = m.m[3][2];
@@ -1537,7 +1537,7 @@ void FieldObj_UpdateSinking(FieldObj *fieldObj)
                 for (int i = 0; i < boneCount; i++) {
                     Effect *effect = EffectSystem_Create(effectId, 1);
                     if (effect) {
-                        Model_GetBoneWorldMatrix((Model *)mdl, (void *)boneIds[i], &m);
+                        Model_GetBoneWorldMatrix((Model *)mdl, (void *)AS_POINTER(boneIds[i]), &m);
                         b.x = m.m[3][0];
                         b.y = fieldObj->position.y;
                         b.z = m.m[3][2];
@@ -1553,7 +1553,7 @@ void FieldObj_UpdateSinking(FieldObj *fieldObj)
 FieldObj *FieldObj_New(FieldObjList *list, int scriptId, int kind, const Vec3WA *position, const Vec3WA *scale,
     const Vec3WA *rotation, int flags, Model *model)
 {
-    FieldObj *fieldObj = (FieldObj *)FixedPool_Take((void *)g_FieldObjPool);
+    FieldObj *fieldObj = (FieldObj *)FixedPool_Take((void *)AS_POINTER(g_FieldObjPool));
     Script *subs;
     int i;
     if (fieldObj) {

@@ -125,8 +125,8 @@ void FileTask_Update(void)
                 break;
             task->state = FILE_TASK_READ;
         case FILE_TASK_READ:
-            if (Binder_LoadFile(
-                    (void *)g_FileTaskLoader, (Addr)path, D_089BE708, task->size, (Addr)task->data, task->size))
+            if (Binder_LoadFile((void *)AS_POINTER(g_FileTaskLoader), (Addr)path, D_089BE708, task->size,
+                    (Addr)task->data, task->size))
                 break;
             task->state = FILE_TASK_READING;
         case FILE_TASK_READING:

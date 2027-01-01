@@ -2386,7 +2386,7 @@ void MyRoom_DrawPage10(MyRoom *myRoom)
                 GREY_OUT(color);
             } else if (i == selected) {
                 HIGHLIGHT(color);
-                MyRoom_HighlightPart(myRoom, (const char *)g_MyRoomPickerColorParts[i], false);
+                MyRoom_HighlightPart(myRoom, (const char *)AS_POINTER(g_MyRoomPickerColorParts[i]), false);
             }
             if (i == selected) {
                 DRAW_HELP((int *)&myRoom->file, i + 1110);

@@ -114,7 +114,7 @@ void Atrac_CloseFile(Atrac *atrac)
     if (!atrac->file.data) {
         R<Atrac> r(atrac);
         File_WaitClose(r.p->binder);
-        func_0897AC98((void *)r.p->binder);
+        func_0897AC98((void *)AS_POINTER(r.p->binder));
     }
 }
 

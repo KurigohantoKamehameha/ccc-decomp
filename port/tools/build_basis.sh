@@ -12,6 +12,7 @@ case $2 in
 linux-x86) tools="" && flags="$flags $x86 -m32 -fno-pic" ;;
 windows-x86) tools=i686-w64-mingw32- && flags="$flags $x86 -mno-ms-bitfields" ;;
 linux-x64) tools="" && flags="$flags -fno-pic" ;;
+linux-x64-high) tools="" && flags="$flags -fPIE" ;;
 windows-x64) tools=x86_64-w64-mingw32- && flags="$flags -mno-ms-bitfields" ;;
 *) echo "unknown preset $2" && exit 1 ;;
 esac

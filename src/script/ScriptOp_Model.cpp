@@ -21,25 +21,25 @@ inline void SetF9(Model *model, bool on)
 FORCE_INLINE void DeleteModel(Script *script, int *&a)
 {
     script->pc = Script_ReadOpOperand(script, script->pc, &a);
-    Model_Dtor((Model *)*a, 3);
+    Model_Dtor((Model *)AS_POINTER(*a), 3);
 }
 
 FORCE_INLINE void UpdateModel(Script *script, int *&a)
 {
     script->pc = Script_ReadOpOperand(script, script->pc, &a);
-    Model_Update((Model *)*a);
+    Model_Update((Model *)AS_POINTER(*a));
 }
 
 FORCE_INLINE void DrawModel(Script *script, int *&a)
 {
     script->pc = Script_ReadOpOperand(script, script->pc, &a);
-    Model_DrawLists((Model *)*a);
+    Model_DrawLists((Model *)AS_POINTER(*a));
 }
 
 FORCE_INLINE void SetModelF9(Script *script, int *&a, int *&b)
 {
     script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-    SetF9((Model *)*a, *b != 0);
+    SetF9((Model *)AS_POINTER(*a), *b != 0);
 }
 
 FORCE_INLINE void StartBoneTween(Script *script, int *&a, Vec3A &from, Vec3A &to, Vec3A &step)
@@ -97,38 +97,38 @@ FORCE_INLINE void StartColorTween(Script *script, int *&a)
 FORCE_INLINE void PauseMotion(Script *script, int *&a, int *&b)
 {
     script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-    SetMotionPaused((Model *)*a, *b != 0);
+    SetMotionPaused((Model *)AS_POINTER(*a), *b != 0);
 }
 
 FORCE_INLINE void PauseUv(Script *script, int *&a, int *&b)
 {
     script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-    SetUvPaused((Model *)*a, *b != 0);
+    SetUvPaused((Model *)AS_POINTER(*a), *b != 0);
 }
 
 FORCE_INLINE void PauseColor(Script *script, int *&a, int *&b)
 {
     script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-    SetColorPaused((Model *)*a, *b != 0);
+    SetColorPaused((Model *)AS_POINTER(*a), *b != 0);
 }
 
 FORCE_INLINE void PauseMaterial(Script *script, int *&a, int *&b)
 {
     script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-    SetMaterialPaused((Model *)*a, *b != 0);
+    SetMaterialPaused((Model *)AS_POINTER(*a), *b != 0);
 }
 
 FORCE_INLINE void SetModelLoop(Script *script, int *&a, int *&b)
 {
     script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-    Model *model = (Model *)*a;
+    Model *model = (Model *)AS_POINTER(*a);
     model->loop = *b != 0;
 }
 
 FORCE_INLINE void ShowMesh(Script *script, int *&a, int *&b)
 {
     script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-    Model_ShowMesh((Model *)*a, (const char *)script->pc, *b != 0);
+    Model_ShowMesh((Model *)AS_POINTER(*a), (const char *)script->pc, *b != 0);
     SkipStringReread(script);
 }
 
@@ -142,7 +142,7 @@ FORCE_INLINE void EnableMaterialTween(Script *script, int *&a)
 {
     script->pc = Script_ReadOpOperand(script, script->pc, &a);
     int *name = script->pc;
-    Model_EnableMaterialTween((Model *)*a, (const char *)name);
+    Model_EnableMaterialTween((Model *)AS_POINTER(*a), (const char *)name);
     int *pc = script->pc;
     int size = strlen((const char *)name) + 1;
     script->pc = pc + STRING_WORDS(size);
@@ -198,7 +198,7 @@ int *ScriptOp_Model(Script *script)
         break;
     case 14: {
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        Model *model = (Model *)*a;
+        Model *model = (Model *)AS_POINTER(*a);
         float frame = (float)*b;
         if (frame < Motion_GetLength((Motion *)model->motion))
             model->frame = frame;

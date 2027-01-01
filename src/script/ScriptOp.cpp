@@ -540,17 +540,17 @@ int *ScriptOp_Collision(Script *script)
     }
     case 1:
         script->pc = Script_ReadOpOperands2(script, pc, &a, &b);
-        File_Free((void *)(g_FieldObjScripts[g_ScriptContext.object->scriptId].vars[*a]));
+        File_Free((void *)AS_POINTER(g_FieldObjScripts[g_ScriptContext.object->scriptId].vars[*a]));
         pc = script->pc;
         break;
     case 0x14:
         script->pc = Script_ReadOpOperand(script, pc, &a);
-        Collision_Delete((Collision *)*a);
+        Collision_Delete((Collision *)AS_POINTER(*a));
         pc = script->pc;
         break;
     case 0x15:
         script->pc = Script_ReadOpOperands2(script, pc, &a, &b);
-        Collision_SetEnabled((Collision *)*a, *b != 0);
+        Collision_SetEnabled((Collision *)AS_POINTER(*a), *b != 0);
         pc = script->pc;
         break;
     }

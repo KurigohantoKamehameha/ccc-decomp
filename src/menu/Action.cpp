@@ -75,7 +75,7 @@ unsigned char Action_Apply(Actor *source, Actor *target, Action *action, int *mo
         case 14:
         case 34: {
             unsigned char drain = *mode == 34;
-            result = Damage_CalcItem((void *)*mode, value, source, target, action, drain);
+            result = Damage_CalcItem((void *)AS_POINTER(*mode), value, source, target, action, drain);
             break;
         }
         case RECOVERY_HP:

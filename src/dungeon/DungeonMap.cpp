@@ -70,7 +70,7 @@ int DungeonMap_IsBetween(DungeonMap *dungeonMap, Vec3 *position, Vec3 *from, Vec
 {
     if (!(((int)g_GameState.flags) & GAME_DUNGEON))
         return 0;
-    Grid *grid = (Grid *)(dungeonMap->flags);
+    Grid *grid = (Grid *)AS_POINTER(dungeonMap->flags);
     if (!grid)
         return 0;
     CollisionMesh *map = grid->map;

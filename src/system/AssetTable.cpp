@@ -71,13 +71,13 @@ void AssetTable_Clear(void)
     if (i < g_AssetModelCount) {
         offset = 0;
         do {
-            if ((*((REF(void) *)((*(int *)&g_AssetCollisions) + offset))) != (void *)0x0) {
-                File_Free((void *)(Addr)(*((REF(void) *)((*(int *)&g_AssetCollisions) + offset))));
-                *((unsigned int *)((*(int *)&g_AssetCollisions) + offset)) = 0;
+            if ((*((REF(void) *)AS_POINTER((*(int *)&g_AssetCollisions) + offset))) != (void *)0x0) {
+                File_Free((void *)(Addr)(*((REF(void) *)AS_POINTER((*(int *)&g_AssetCollisions) + offset))));
+                *((unsigned int *)AS_POINTER((*(int *)&g_AssetCollisions) + offset)) = 0;
             }
-            if ((*((REF(int) *)((*(int *)&g_AssetModels) + offset))) != (int *)0x0) {
-                FieldModel_Delete((FieldModel *)(*((REF(int) *)((*(int *)&g_AssetModels) + offset))));
-                *((unsigned int *)((*(int *)&g_AssetModels) + offset)) = 0;
+            if ((*((REF(int) *)AS_POINTER((*(int *)&g_AssetModels) + offset))) != (int *)0x0) {
+                FieldModel_Delete((FieldModel *)(*((REF(int) *)AS_POINTER((*(int *)&g_AssetModels) + offset))));
+                *((unsigned int *)AS_POINTER((*(int *)&g_AssetModels) + offset)) = 0;
             }
             i = i + 1;
             offset = offset + 4;

@@ -1,8 +1,9 @@
+#include "game/addr.h"
 #include "game/ref.h"
 
 struct File { int fd; int f04; int device; REF(const char) path; int flags; int mode; long long size; long long requested; long long received; int pad30[2]; int isBroken; int isClosed; };
-typedef int (*DecryptOpen)(int, const char *);
-typedef int (*AuthOpen)(int, const char *, int, int);
+typedef int (*DecryptOpen)(Addr, const char *);
+typedef int (*AuthOpen)(Addr, const char *, Addr, Addr);
 extern void func_089848EC(int, const char *);
 extern DecryptOpen func_0897A0E8(void);
 extern int func_0897A0F4(const char *);

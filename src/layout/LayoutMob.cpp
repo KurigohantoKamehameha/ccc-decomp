@@ -130,5 +130,5 @@ void LayoutMob_SetLayer(Mob *mob, int layer)
     if (mob == 0) {
         return;
     }
-    LayoutScript_SetLayer((void *)(*(int *)&mob->layout), layer, (*(int *)&mob->layout));
+    LayoutScript_SetLayer((void *)AS_POINTER(*(int *)&mob->layout), layer, (*(int *)&mob->layout));
 }

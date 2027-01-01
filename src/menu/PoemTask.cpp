@@ -120,7 +120,7 @@ void PoemTask_Unload(PoemTask *poemTask)
         EffectSystem_Close();
     if (poemTask->effectPack) {
         EffectSystem_RemovePack(poemTask->effectPack);
-        File_Free((void *)poemTask->effectPack);
+        File_Free((void *)AS_POINTER(poemTask->effectPack));
         poemTask->effectPack = 0;
     }
     TexBank_Free(0x18F);

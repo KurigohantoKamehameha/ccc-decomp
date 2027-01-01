@@ -76,7 +76,7 @@ struct S1 {
 void Select_Close(void)
 {
     if (!((g_Select) == 0)) {
-        Mob_Delete((Mob *)((S1 *)g_Select)->mob);
+        Mob_Delete((Mob *)AS_POINTER(((S1 *)g_Select)->mob));
         MenuIndicator_Release((Layout *)((char *)((S1 *)g_Select) + 80));
         ((S1 *)g_Select)->done = 0x1;
         g_Select = 0;
@@ -344,18 +344,18 @@ void Select_UpdateItemColors(Select *select)
         LayoutColor color;
         LayoutColor partColor;
         color.word = col[j];
-        partColor = LayoutMob_GetPartColorNamed(select->mob, (const char *)g_SelectNameParts[j]);
+        partColor = LayoutMob_GetPartColorNamed(select->mob, (const char *)AS_POINTER(g_SelectNameParts[j]));
         color.rgba[3] = partColor.rgba[3];
         if (color.rgba[0] == 0xFF && color.rgba[1] == 0xFF && color.rgba[2] == 0xFF) {
             color.rgba[0] = partColor.rgba[0];
             color.rgba[1] = partColor.rgba[1];
             color.rgba[2] = partColor.rgba[2];
         }
-        LayoutMob_SetPartColorNamed(select->mob, (const char *)g_SelectNameParts[j], color);
+        LayoutMob_SetPartColorNamed(select->mob, (const char *)AS_POINTER(g_SelectNameParts[j]), color);
     }
     Mob_Draw(select->mob->layout, 0, 0.0f, 0.0f);
     for (k = 0; k < 5; k++)
-        Select_DrawTextAtPart(select, select->mob, 0, 0, (const char *)g_SelectFontParts[k],
-            (const char *)(Addr)StringList_Get((StringList *)g_SelectText, k), col[k]);
+        Select_DrawTextAtPart(select, select->mob, 0, 0, (const char *)AS_POINTER(g_SelectFontParts[k]),
+            (const char *)(Addr)StringList_Get((StringList *)AS_POINTER(g_SelectText), k), col[k]);
     MenuIndicator_Draw((Layout *)select->indicator);
 }

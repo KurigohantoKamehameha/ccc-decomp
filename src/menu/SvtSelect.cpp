@@ -189,7 +189,7 @@ void SvtSelect_UpdateOpen(SvtSelect *svtSelect)
         unsigned int i = 0;
         Pair *entry = g_SvtSelectParts;
         do {
-            Layout_SetPartNamed(layout, (const char *)entry->a, entry->b);
+            Layout_SetPartNamed(layout, (const char *)AS_POINTER(entry->a), entry->b);
             ++i;
             ++entry;
         } while (i < 7);

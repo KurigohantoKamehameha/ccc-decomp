@@ -46,7 +46,7 @@ void EffectSlots_Clear(void)
     for (j = 0; j < g_LoadedEffectPackCount; j++) {
         if (g_LoadedEffectPacks[j]) {
             EffectSystem_RemovePack(g_LoadedEffectPacks[j]);
-            File_Free((void *)g_LoadedEffectPacks[j]);
+            File_Free((void *)AS_POINTER(g_LoadedEffectPacks[j]));
             g_LoadedEffectPacks[j] = 0;
         }
     }

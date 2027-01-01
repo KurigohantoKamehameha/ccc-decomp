@@ -178,7 +178,7 @@ void Title_Close(void)
         EffectSystem_Close();
     if (g_TitleEffectPack) {
         EffectSystem_RemovePack(g_TitleEffectPack);
-        File_Free((void *)g_TitleEffectPack);
+        File_Free((void *)AS_POINTER(g_TitleEffectPack));
         g_TitleEffectPack = 0;
     }
     FileRef_Free((FileRef *)&g_TitleText);

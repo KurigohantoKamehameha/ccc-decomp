@@ -288,7 +288,7 @@ FORCE_INLINE void PlayPropMotion(Script *script, BattleUnit *unit)
 {
     int motion = script->pc[1];
     int once = script->pc[2];
-    BattleProp *prop = (BattleProp *)unit->prop;
+    BattleProp *prop = (BattleProp *)AS_POINTER(unit->prop);
     if (prop)
         BattleProp_PlayMotion(prop, motion, once == 0);
     script->pc += 3;
@@ -296,7 +296,7 @@ FORCE_INLINE void PlayPropMotion(Script *script, BattleUnit *unit)
 
 FORCE_INLINE void SetPropMotionFlag(Script *script, BattleUnit *unit)
 {
-    BattleProp *prop = (BattleProp *)unit->prop;
+    BattleProp *prop = (BattleProp *)AS_POINTER(unit->prop);
     int paused = script->pc[1];
     if (prop)
         BattleProp_SetMotionFlag(prop, paused != 0);
@@ -307,7 +307,7 @@ FORCE_INLINE void IsPropMotionDone(Script *script, BattleUnit *unit)
 {
     int done = 0;
     if (unit->prop)
-        done = BattleProp_IsMotionDone((BattleProp *)unit->prop);
+        done = BattleProp_IsMotionDone((BattleProp *)AS_POINTER(unit->prop));
     script->res2 = script->res = done != 0;
     script->pc += 1;
 }
@@ -315,7 +315,7 @@ FORCE_INLINE void IsPropMotionDone(Script *script, BattleUnit *unit)
 FORCE_INLINE void SetPropVisible(Script *script, BattleUnit *unit)
 {
     int visible = script->pc[1];
-    BattleProp *prop = (BattleProp *)unit->prop;
+    BattleProp *prop = (BattleProp *)AS_POINTER(unit->prop);
     if (prop)
         BattleProp_SetVisible(prop, visible != 0);
     script->pc += 2;

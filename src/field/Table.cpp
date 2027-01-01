@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/ref.h"
 #include "game/mem_funcs.h"
 #include "game/table_funcs.h"
@@ -24,8 +25,8 @@ unsigned int Table_NewRowOrFail(int *table, unsigned int index, int count)
         ((row = Mem_NewArray(count << 2), row == (void *)0x0))) {
         return 0;
     }
-    *((REF(void) *)((*table) + (index * 8))) = row;
+    *((REF(void) *)AS_POINTER((*table) + (index * 8))) = row;
     offset = index * 8;
-    *((int *)(((*table) + offset) + 4)) = count;
+    *((int *)AS_POINTER(((*table) + offset) + 4)) = count;
     return 1;
 }

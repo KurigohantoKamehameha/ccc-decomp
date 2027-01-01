@@ -258,22 +258,22 @@ void Binder_UpdateSwitch(void)
         break;
     case BINDER_SWITCH_REOPEN:
         if (binder->switching != BINDER_SAVED_DATA)
-            func_08970EB4((void *)binder->bindId, 2);
+            func_08970EB4((void *)AS_POINTER(binder->bindId), 2);
         else
-            func_08970BF0((void *)binder->bindId);
+            func_08970BF0((void *)AS_POINTER(binder->bindId));
         binder->errorShown = 0;
         binder->switchState = BINDER_SWITCH_WAIT;
         break;
     case BINDER_SWITCH_WAIT:
         if (binder->bindState == BINDER_NONE) {
             int status;
-            func_089717E4((Addr)((void *)binder->bindId), &status);
+            func_089717E4((Addr)((void *)AS_POINTER(binder->bindId)), &status);
             if (status == CRI_BINDER_COMPLETE) {
                 if (binder->switching == BINDER_DISC) {
                     binder->bindState = BINDER_DISC;
                 } else if (binder->switching == BINDER_SAVED_DATA) {
                     int tmp;
-                    func_08973B44((Addr)((void *)binder->bindId), &tmp);
+                    func_08973B44((Addr)((void *)AS_POINTER(binder->bindId)), &tmp);
                     binder->bindState = BINDER_SAVED_DATA;
                     binder->switchState = BINDER_SWITCH_IDLE;
                 }

@@ -38,7 +38,7 @@ inline void ParamsNormalize(Vec3Copy &o, const Vec3Copy &v)
 
 inline bool IsCamAnimDone()
 {
-    CamAnim *camAnim = (CamAnim *)g_Camera->camAnim;
+    CamAnim *camAnim = (CamAnim *)AS_POINTER(g_Camera->camAnim);
     if (camAnim)
         return (float)camAnim->length <= g_Camera->camAnimTime;
     return true;
@@ -112,7 +112,7 @@ FORCE_INLINE void SetEyeOffset(Script *script, Vec3WA &offset)
 FORCE_INLINE void TestModelInView(Script *script, int *&model)
 {
     script->pc = Script_ReadOpOperand(script, script->pc, &model);
-    SetResult(script, GameCamera_TestModel((char *)g_Camera, (void *)*model));
+    SetResult(script, GameCamera_TestModel((char *)g_Camera, (void *)AS_POINTER(*model)));
 }
 
 FORCE_INLINE void SetYawRange(Script *script)

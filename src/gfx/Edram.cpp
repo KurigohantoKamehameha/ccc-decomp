@@ -4,9 +4,13 @@
 #include "game/heap_funcs.h"
 #include "game/psp_funcs.h"
 
+#ifdef CCC_PORT
+#define D_EC000 0xEC000
+#else
 extern "C" {
 extern char D_EC000[];
 }
+#endif
 
 void Edram_Init(void)
 {

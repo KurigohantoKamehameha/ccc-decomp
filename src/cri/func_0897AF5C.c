@@ -1,8 +1,9 @@
+#include "game/addr.h"
 #include "game/ref.h"
 
 typedef struct S S;
 struct S;
-typedef void (*F)(int, struct S *);
+typedef void (*F)(Addr, struct S *);
 struct S
 {
   char p[0xD2];

@@ -153,7 +153,7 @@ void ModeSelect_Draw(ModeSelect *select)
         }
         if (parts) {
             for (i = 0; i < count; i++) {
-                int part = Mob_FindPart(select->mob->layout, (const char *)parts[i]);
+                int part = Mob_FindPart(select->mob->layout, (const char *)AS_POINTER(parts[i]));
                 if (part != -1) {
                     color = LayoutColor(Mob_GetPartColor(select->mob->layout, part));
                     color.rgba[0] = 0xD;

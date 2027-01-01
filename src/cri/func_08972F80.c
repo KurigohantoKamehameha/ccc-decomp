@@ -7,7 +7,7 @@ extern struct Settings D_08AF0D64;
 extern const char D_08A22108[];
 extern void criCs_Enter(void *);
 extern void criCs_Leave(void *);
-extern void func_089845E4(char *, int, const char *, const char *);
+extern void func_089845E4(char *, int, const char *, ...);
 
 int func_08972F80(const char *path, const char *path2)
 {

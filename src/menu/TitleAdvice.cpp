@@ -70,7 +70,7 @@ struct B {
 void TitleAdvice_Draw(TitleAdvice *advice)
 {
     if (advice->state == 10)
-        Mob_Draw((Script *)(((struct B *)advice->mob)->p), 0.0f, 0.0f, 0);
+        Mob_Draw((Script *)(((struct B *)AS_POINTER(advice->mob))->p), 0.0f, 0.0f, 0);
 }
 
 struct Animation {
@@ -94,28 +94,28 @@ void TitleAdvice_Update(TitleAdvice *advice)
     case 10:
         switch (advice->step) {
         case 10:
-            Mob_Play((Mob *)((Animation *)advice->mob), -1, 0, 0);
+            Mob_Play((Mob *)((Animation *)AS_POINTER(advice->mob)), -1, 0, 0);
             advice->step = 11;
             break;
         case 11:
-            if (((Animation *)advice->mob)->flags & MOB_ENDED)
+            if (((Animation *)AS_POINTER(advice->mob))->flags & MOB_ENDED)
                 advice->step = 12;
             break;
         case 12:
             ++advice->stepFrames;
             if (IsCirclePressed() || advice->stepFrames == 90) {
-                Mob_Play((Mob *)((Animation *)advice->mob), -1, 1, 0);
+                Mob_Play((Mob *)((Animation *)AS_POINTER(advice->mob)), -1, 1, 0);
                 advice->step = 13;
             }
             break;
         case 13:
-            if (((Animation *)advice->mob)->flags & MOB_ENDED) {
-                Mob_Play((Mob *)((Animation *)advice->mob), -1, 2, 0);
+            if (((Animation *)AS_POINTER(advice->mob))->flags & MOB_ENDED) {
+                Mob_Play((Mob *)((Animation *)AS_POINTER(advice->mob)), -1, 2, 0);
                 advice->step = 14;
             }
             break;
         case 14:
-            if (((Animation *)advice->mob)->flags & MOB_ENDED) {
+            if (((Animation *)AS_POINTER(advice->mob))->flags & MOB_ENDED) {
                 advice->step = 15;
                 advice->stepFrames = 0;
             }
@@ -123,20 +123,20 @@ void TitleAdvice_Update(TitleAdvice *advice)
         case 15:
             ++advice->stepFrames;
             if (IsCirclePressed() || advice->stepFrames == 90) {
-                Mob_Play((Mob *)((Animation *)advice->mob), -1, 3, 0);
+                Mob_Play((Mob *)((Animation *)AS_POINTER(advice->mob)), -1, 3, 0);
                 advice->step = 16;
             }
             break;
         case 16:
-            if (((Animation *)advice->mob)->flags & MOB_ENDED) {
+            if (((Animation *)AS_POINTER(advice->mob))->flags & MOB_ENDED) {
                 advice->done = 1;
                 advice->state = 20;
                 return;
             }
             break;
         }
-        Mob_Update((Mob *)((Animation *)advice->mob));
-        Mob_UpdateParts((MobLayout *)(((Animation *)advice->mob)->layout), 0, 0, 0);
+        Mob_Update((Mob *)((Animation *)AS_POINTER(advice->mob)));
+        Mob_UpdateParts((MobLayout *)(((Animation *)AS_POINTER(advice->mob))->layout), 0, 0, 0);
         break;
     }
 }

@@ -4,5 +4,5 @@ typedef struct GuCtx { REF(unsigned int) start; REF(unsigned int) stall; REF(uns
 #define gu D_08AF2CCC
 static inline void sendCommandi(int cmd, int argument){ *(gu->current++) = (cmd << 24) | argument; }
 static inline void sendCommandf(int cmd, float argument){ union { float f; unsigned int i; } t; t.f = argument; sendCommandi(cmd, t.i >> 8); }
-void func_089983A0(GuCtx*, ...);
+void func_089983A0(GuCtx*, int, int, int, int);
 void sceGuTexMode(int a, int b, int c, int d){ func_089983A0(gu, a, b, c, d); }

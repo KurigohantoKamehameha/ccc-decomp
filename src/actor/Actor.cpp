@@ -634,7 +634,8 @@ void Actor_PlayFootstep(Actor *actor, int stepped)
     } else {
         if ((g_GameState.flags & GAME_DUNGEON) && Chara_GetKind(actor) == 2)
             return;
-        Footstep_PlaySe((void *)actor->flags, 0, actor->groundAttr, (const Vec3WA *)((Vec3 *)&actor->position));
+        Footstep_PlaySe(
+            (void *)AS_POINTER(actor->flags), 0, actor->groundAttr, (const Vec3WA *)((Vec3 *)&actor->position));
     }
 }
 

@@ -170,7 +170,8 @@ typedef struct B B;
 void Battle_RunSubScript(Battle *battle, int index)
 {
     int *entries;
-    Script_PrepareSub((Script *)battle->script, (entries = (int *)((Script *)battle->script)->base + 2)[index]);
+    Script_PrepareSub((Script *)AS_POINTER(battle->script),
+        (entries = (int *)((Script *)AS_POINTER(battle->script))->base + 2)[index]);
 }
 
 extern "C" {
@@ -873,7 +874,7 @@ void Battle_Cleanup(Battle *battle)
         }
     }
     if (battle->script) {
-        Script_Dtor((Script *)battle->script, 3);
+        Script_Dtor((Script *)AS_POINTER(battle->script), 3);
         battle->script = 0;
     }
     File_Free(battle->camera);
@@ -1430,7 +1431,7 @@ FORCE_INLINE void FreezeAndStopUnits(Battle *battle, const BattleCameraView &vie
 
 FORCE_INLINE void UpdateRunningBattle(Battle *battle, Addr fieldSlot)
 {
-    Script_Update((Script *)battle->script, 1);
+    Script_Update((Script *)AS_POINTER(battle->script), 1);
     if (fieldSlot != 3) {
         Addr field = BattleEffect_GetField(fieldSlot);
         if (field)
@@ -2051,7 +2052,7 @@ void BattleEvent_UpdateDisplay(BattleUnit *unit, bool submit)
             enabled = 0;
         if (enabled) {
             BattleUnit_ShowEffects(unit, 0x100, 1);
-            BattleProp_Draw((BattleProp *)unit->prop);
+            BattleProp_Draw((BattleProp *)AS_POINTER(unit->prop));
         } else {
             BattleUnit_ShowEffects(unit, 0x100, 0);
         }
@@ -2062,12 +2063,12 @@ void BattleField_ShowShape(int index, const char *name, unsigned char show)
 {
     FieldMap *field = (FieldMap *)BattleEffect_GetField(0);
     if (field)
-        Model_ShowMesh((Model *)(*(int *)field + index * 0x6C0 + 0x10), name, show);
+        Model_ShowMesh((Model *)AS_POINTER(*(int *)field + index * 0x6C0 + 0x10), name, show);
 }
 
 void HouguField_ShowShape(int index, const char *name, unsigned char show)
 {
     FieldMap *field = (FieldMap *)BattleEffect_GetField(1);
     if (field)
-        Model_ShowMesh((Model *)(*(int *)field + index * 0x6C0 + 0x10), name, show);
+        Model_ShowMesh((Model *)AS_POINTER(*(int *)field + index * 0x6C0 + 0x10), name, show);
 }

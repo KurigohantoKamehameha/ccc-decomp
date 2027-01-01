@@ -1,5 +1,6 @@
 // Memory at the addresses the game expects.
 #define _GNU_SOURCE
+#include "../../psp/address.h"
 #include "../platform.h"
 
 #include <stdlib.h>
@@ -47,9 +48,9 @@ extern char g_GameMemoryEnd[];
 
 void *Platform_ReserveMemory(uint32_t address, uint32_t size)
 {
-    void *wanted = (void *)(uintptr_t)address;
+    char *wanted = Address_Get(address);
     void *got;
-    if (address >= (uintptr_t)g_GameMemory && address + size <= (uintptr_t)g_GameMemoryEnd)
+    if (wanted >= g_GameMemory && wanted + size <= g_GameMemoryEnd)
         return wanted;
     got = mmap(wanted, size, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED_NOREPLACE, -1, 0);
     return got == wanted ? got : 0;
@@ -152,10 +153,10 @@ void Platform_DeleteLowMemory(void *memory, size_t size)
 
 void *Platform_NewLowMemory(size_t size)
 {
-    uintptr_t at;
+    uint32_t at;
     for (at = LOW_START; at + size <= LOW_END; at += LOW_STEP) {
-        void *got = mmap((void *)at, size, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED_NOREPLACE, -1, 0);
-        if (got == (void *)at)
+        void *got = mmap(Address_Get(at), size, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED_NOREPLACE, -1, 0);
+        if (got == Address_Get(at))
             return got;
         if (got != MAP_FAILED)
             munmap(got, size);

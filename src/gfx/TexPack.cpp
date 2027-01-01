@@ -162,11 +162,11 @@ void TexData_Relocate(void *texData)
     int i;
     TexDataView *header;
     R(((Obj *)texData)->hdr);
-    header = (TexDataView *)((Obj *)texData)->hdr;
+    header = (TexDataView *)AS_POINTER(((Obj *)texData)->hdr);
     if (header->imageCount) {
         R(header->images);
         {
-            ImageView *a = (ImageView *)header->images;
+            ImageView *a = (ImageView *)AS_POINTER(header->images);
             for (i = 0; i < header->imageCount; i++)
                 R(a[i].rel);
         }
@@ -174,7 +174,7 @@ void TexData_Relocate(void *texData)
     if (header->paletteCount) {
         {
             header->palettes = header->palettes ? header->palettes + (Addr)&header->palettes : 0;
-            b = (PaletteView *)header->palettes;
+            b = (PaletteView *)AS_POINTER(header->palettes);
             for (i = 0; i < header->paletteCount; i++) {
                 R(b[i].rel);
                 Palette_ClearKeyColor((Palette *)&b[i], 0, 0xFF, 0);

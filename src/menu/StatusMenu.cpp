@@ -389,7 +389,8 @@ void StatusMenu_UpdateOpen(StatusMenu *menu)
         Layout *layout = &menu->layout;
         Layout_Setup(layout, 0x407, 0x407, 0x136, 1, 1);
         for (unsigned int i = 0; i < 18; i++)
-            Layout_SetPartNamed(layout, (const char *)g_StatusMenuPartImages[i].part, g_StatusMenuPartImages[i].flag);
+            Layout_SetPartNamed(
+                layout, (const char *)AS_POINTER(g_StatusMenuPartImages[i].part), g_StatusMenuPartImages[i].flag);
         for (unsigned int i = 0; i < 24; i++)
             Layout_ShowPartNamed(layout, g_StatusMenuParts[i], 0);
         StatusMenu_SetupSurfaces((StatusMenu *)&menu->player);

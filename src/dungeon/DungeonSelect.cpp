@@ -245,7 +245,7 @@ void DungeonSelect_Unload(DungeonSelect *dungeonSelect)
 void DungeonSelect_ReleasePack(int screen)
 {
     Pak_Release((Addr)("pack/dungeon_select.pak"));
-    DungeonSelect_SetState((ScreenState *)(screen + 272), DungeonSelect_CommitSelection_method, 0);
+    DungeonSelect_SetState((ScreenState *)AS_POINTER(screen + 272), DungeonSelect_CommitSelection_method, 0);
 }
 
 struct V {

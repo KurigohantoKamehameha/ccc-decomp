@@ -19,7 +19,7 @@ static inline short Get(struct EffectTrack *track, struct EmitterEntry *entry)
 void EffectTrack_CreateEmitters(EffectTrack *effectTrack, Addr data)
 {
     int i = 0;
-    EmitterEntry *entry = ((struct EmitterEntry *)effectTrack->data);
+    EmitterEntry *entry = ((struct EmitterEntry *)AS_POINTER(effectTrack->data));
     if (entry) {
         while (entry->startTime < KEY_FRAME_END) {
             if (entry) {

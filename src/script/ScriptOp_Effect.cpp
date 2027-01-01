@@ -600,7 +600,7 @@ int *ScriptOp_Effect(Script *script)
     case 12:
         script->pc = Script_ReadOpOperand(script, pc, &a);
         if (*a)
-            Effect_Delete((Effect *)*a);
+            Effect_Delete((Effect *)AS_POINTER(*a));
         break;
     case 13:
         SpawnEffectWithTimeScale(script, a, b, pc);

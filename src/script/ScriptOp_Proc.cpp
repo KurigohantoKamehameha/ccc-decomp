@@ -300,7 +300,7 @@ FORCE_INLINE void OpenNearbyTreasure(Script *script, int &opened)
 FORCE_INLINE void RunAiScript(Script *script)
 {
     if (SELF) {
-        Actor_RunAiScript(SELF, (int *)SELF->floorScript, 0);
+        Actor_RunAiScript(SELF, (int *)AS_POINTER(SELF->floorScript), 0);
         Actor_TickCooldown(SELF);
     }
     script->pc += 1;
@@ -475,7 +475,7 @@ int *ScriptOp_Proc(Script *script)
         break;
     case 28:
         if (SELF)
-            Player_UseSkill((void *)SELF->usedSkill, SELF->skillCost);
+            Player_UseSkill((void *)AS_POINTER(SELF->usedSkill), SELF->skillCost);
         script->pc += 1;
         break;
     case 29:

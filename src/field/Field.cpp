@@ -321,7 +321,7 @@ void Field_ReleaseLists(void)
         g_FieldFileList = 0;
     }
     if (!(g_FieldDirList == 0)) {
-        File_Free((void *)g_FieldDirList);
+        File_Free((void *)AS_POINTER(g_FieldDirList));
         g_FieldDirList = 0;
     }
 }
@@ -522,7 +522,7 @@ void Field_ReleaseParamList(void)
     if (g_FieldParamTable == 0) {
         return;
     }
-    File_Free((void *)g_FieldParamTable);
+    File_Free((void *)AS_POINTER(g_FieldParamTable));
     g_FieldParamTable = 0;
 }
 

@@ -151,7 +151,7 @@ int BattleUnit_StartShot(BattleUnit *unit, int id, int priority, int cond, int p
                 Pos3 dir;
                 Pos3 pos(0.0f, 0.0f, 1.0f);
                 GameCamera *camera = g_Camera;
-                Addr camAnim = (Addr)CamBank_Find((CamBank *)unit->camBank, id);
+                Addr camAnim = (Addr)CamBank_Find((CamBank *)AS_POINTER(unit->camBank), id);
                 BattleUnit_GetForward(unit, (Vec3 *)&dir);
                 Set(camera, camAnim, false, *(Vec3W *)&unit->position, Vec3_YawDiff(&pos, &dir));
                 if (unit->side >= 2)

@@ -470,7 +470,8 @@ void DayResult_Draw(DayResult *dayResult)
         LayoutMob_GetPartPosNamed(dayResult->mob, g_DayResultCharaPart, (Vec4 *)&pos);
         pos.x -= 136.0f;
         (*(Vec2W *)&dayResult->surface) = pos;
-        LayoutColor partColor = LayoutMob_GetPartColorNamed(dayResult->mob, (const char *)g_DayResultCharaPart);
+        LayoutColor partColor =
+            LayoutMob_GetPartColorNamed(dayResult->mob, (const char *)AS_POINTER(g_DayResultCharaPart));
         int oldColor = dayResult->surface.color;
         dayResult->surface.color = ((((int)partColor.word >> 24) & 0xFF) << 24) | (((oldColor >> 16) & 0xFF) << 16) |
                                    (((oldColor >> 8) & 0xFF) << 8) | (oldColor & 0xFF);

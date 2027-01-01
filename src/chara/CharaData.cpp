@@ -67,7 +67,7 @@ void CharaData_Free(CharacterData *data)
         }
         if (data->effectPack) {
             EffectSystem_RemovePack(data->effectPack);
-            File_Free((void *)data->effectPack);
+            File_Free((void *)AS_POINTER(data->effectPack));
         }
     }
     if (data->flags & CHARA_DATA_PORTRAIT_LOADED)

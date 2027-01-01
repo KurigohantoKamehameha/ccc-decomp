@@ -136,7 +136,7 @@ void EffectRender_End(void)
     view = (UAddr)EffectCamera_GetView((unsigned int *)viewBuf);
     sceGuSetMatrix(GU_MATRIX_VIEW, (const void *)view);
     g_EffectSystem = g_EffectSystem & ~EFFECT_SYSTEM_RENDERING;
-    sceGuSetAllStatus((void *)g_EffectSavedGuState);
+    sceGuSetAllStatus((void *)AS_POINTER(g_EffectSavedGuState));
 }
 
 void EffectRender_SetDepthTest(Particle *particle, unsigned int depthTest)

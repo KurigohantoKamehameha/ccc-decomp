@@ -215,8 +215,8 @@ void GameCamera_Update(GameCamera *cam)
     case CAMERA_MODE_ANIM: {
         if (cam->camAnim && !cam->camAnimPaused) {
             cam->camAnimTime += cam->moveScale;
-            CamAnim_Apply((void *)cam->camAnim, (char *)&cam->camera, &cam->camAnimTime, (char *)&cam->moveTarget,
-                cam->moveYaw, cam->camAnimLoop);
+            CamAnim_Apply((void *)AS_POINTER(cam->camAnim), (char *)&cam->camera, &cam->camAnimTime,
+                (char *)&cam->moveTarget, cam->moveYaw, cam->camAnimLoop);
         }
         SetEye(g_Camera, t, &cam->camera.eye);
         SetAt(g_Camera, t, &cam->camera.target);

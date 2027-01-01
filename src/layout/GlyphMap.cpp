@@ -23,14 +23,14 @@ void GlyphMap_Dtor(GlyphMap *glyphMap, int flag)
 void GlyphMap_Unload(GlyphMap *glyphMap)
 {
     if (glyphMap->cellHeight) {
-        File_Free((void *)glyphMap->cellHeight);
+        File_Free((void *)AS_POINTER(glyphMap->cellHeight));
         glyphMap->cellHeight = 0;
     }
 }
 
 void *GlyphMap_GetTable(GlyphMap *glyphMap)
 {
-    return ((void *)glyphMap->cellHeight);
+    return ((void *)AS_POINTER(glyphMap->cellHeight));
 }
 
 struct E {

@@ -56,7 +56,7 @@ FORCE_INLINE void SetTaskTypeAndParam(Script *script, int &type, int &param)
     type = Script_Arg(script, script->pc[2]);
     param = Script_Arg(script, script->pc[3]);
     script->owner->tasks[i].type = type;
-    script->owner->tasks[i].param = (void *)param;
+    script->owner->tasks[i].param = (void *)AS_POINTER(param);
     script->pc += 4;
 }
 
@@ -67,7 +67,7 @@ FORCE_INLINE void SetTaskTypeAndParams(Script *script, int &type, int &param)
     param = Script_Arg(script, script->pc[3]);
     int param2 = Script_Arg(script, script->pc[4]);
     script->owner->tasks[i].type = type;
-    script->owner->tasks[i].param = (void *)param;
+    script->owner->tasks[i].param = (void *)AS_POINTER(param);
     script->owner->tasks[i].param2 = param2;
     script->pc += 5;
 }
@@ -76,7 +76,7 @@ FORCE_INLINE void SetTaskParam(Script *script, int &param)
 {
     int i = Script_Arg(script, script->pc[1]);
     param = Script_Arg(script, script->pc[2]);
-    script->owner->tasks[i].param = (void *)param;
+    script->owner->tasks[i].param = (void *)AS_POINTER(param);
     script->pc += 3;
 }
 

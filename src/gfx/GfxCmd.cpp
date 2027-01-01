@@ -411,8 +411,8 @@ int GfxCmd_RunTriangle(GfxPolyCmd *gfxPolyCmd)
     if (!(gfxPolyCmd->texture != GFX_TEXTURE_SCREEN)) {
         sceGuTexFunc(GU_MODULATE, GU_RGB);
     }
-    sceGuDrawArray(
-        GU_TRIANGLE_STRIP, (void *)GU_VERTEX_TEXTURED_SCREEN, 0x3, 0, (const void *)(*(int *)&gfxPolyCmd->vertices));
+    sceGuDrawArray(GU_TRIANGLE_STRIP, (void *)GU_VERTEX_TEXTURED_SCREEN, 0x3, 0,
+        (const void *)AS_POINTER(*(int *)&gfxPolyCmd->vertices));
     if (!(gfxPolyCmd->texture != GFX_TEXTURE_SCREEN)) {
         sceGuTexFunc(GU_MODULATE, GU_RGBA);
     }

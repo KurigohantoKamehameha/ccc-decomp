@@ -482,7 +482,7 @@ inline Actor *Foe(Actor *actor)
 #define SAY_LINE_TEXT(lines, index)                                                                                    \
     {                                                                                                                  \
         int voice = (lines + AI_LINE_VOICE)[index];                                                                    \
-        int *voiceId = (int *)((int)actor->script.base + voice);                                                       \
+        int *voiceId = (int *)AS_POINTER((int)actor->script.base + voice);                                             \
         DungeonHud_PushLog((lines + AI_LINE_SPEAKER)[index], actor->script.base + (lines + AI_LINE_TEXT)[index],       \
             *voiceId, (lines + AI_LINE_TIME)[index], 0);                                                               \
     }
@@ -1204,7 +1204,7 @@ void Actor_InitAiScript(Actor *actor)
     }
     if (!found) {
         *script = actor->script;
-        actor->aiStates = (Addr)(actor->script2.base + *(int *)actor->aiStates);
+        actor->aiStates = (Addr)(actor->script2.base + *(int *)AS_POINTER(actor->aiStates));
     }
     actor->script2.exitCode = 0;
     actor->script2.owner = script;
@@ -1229,7 +1229,7 @@ void Actor_UpdateAiStub(Actor *actor)
 
 void Actor_SetAiState(Actor *actor, int aiState)
 {
-    Script_PrepareSub(&actor->script2, ((int *)actor->aiStates)[aiState]);
+    Script_PrepareSub(&actor->script2, ((int *)AS_POINTER(actor->aiStates))[aiState]);
     actor->aiFlags = actor->aiFlags & ~1;
     actor->aiState = aiState;
     actor->aiSubState = 0;
@@ -1242,7 +1242,7 @@ void Actor_SetAiSubState(Actor *actor, int aiSubState)
 {
     actor->aiSubState = aiSubState;
     actor->aiFlags = actor->aiFlags & ~1;
-    Script_PrepareSub(&actor->script2, ((int *)actor->aiStates)[actor->aiState]);
+    Script_PrepareSub(&actor->script2, ((int *)AS_POINTER(actor->aiStates))[actor->aiState]);
     Actor_ResetAiDash(actor);
     Actor_ResetAiPause(actor);
     return Actor_RestartAiCycle(actor);
@@ -1351,7 +1351,7 @@ void Actor_UpdateAi(Actor *actor)
         return;
     ScriptContext_SetActor(actor);
     Actor_UpdateAiStub(actor);
-    Actor_RunAiScript(actor, (int *)actor->aiScript, 1);
+    Actor_RunAiScript(actor, (int *)AS_POINTER(actor->aiScript), 1);
     if (Event_IsActive())
         return;
     if (actor->options & 0x8080)

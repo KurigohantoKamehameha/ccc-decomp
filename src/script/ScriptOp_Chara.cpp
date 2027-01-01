@@ -135,7 +135,7 @@ FORCE_INLINE void FindActorByKind(Script *script, int *pc, int *&operand)
 FORCE_INLINE void SetFoundActorFlags(Script *script, int *pc, int *&address, int *&flags)
 {
     script->pc = Script_ReadOpOperands2(script, pc, &address, &flags);
-    Actor *actor = (Actor *)*address;
+    Actor *actor = (Actor *)AS_POINTER(*address);
     if (actor)
         actor->flags |= *flags;
 }
@@ -143,7 +143,7 @@ FORCE_INLINE void SetFoundActorFlags(Script *script, int *pc, int *&address, int
 FORCE_INLINE void SetFoundActorPosition(Script *script, int *pc, int *&address)
 {
     script->pc = Script_ReadOpOperand(script, pc, &address);
-    Actor *actor = (Actor *)*address;
+    Actor *actor = (Actor *)AS_POINTER(*address);
     if (actor) {
         const Pos3W *source = (Pos3W *)script->pc;
         Pos3W position;
@@ -159,7 +159,7 @@ FORCE_INLINE void SetFoundActorPosition(Script *script, int *pc, int *&address)
 FORCE_INLINE void SetFoundActorYaw(Script *script, int *pc, int *&address)
 {
     script->pc = Script_ReadOpOperand(script, pc, &address);
-    Actor *actor = (Actor *)*address;
+    Actor *actor = (Actor *)AS_POINTER(*address);
     Pos3W rotation;
     rotation.x = 0.0f;
     rotation.y = *(float *)script->pc * 0.017453292f;
@@ -354,8 +354,8 @@ FORCE_INLINE void GetDistanceToArea(Script *script, int *pc, int *&group, int *&
         if (area) {
             Pos3W position;
             Actor_GetPos(actor, &position);
-            int distance = NavGrid_GetDistance(
-                               (NavGrid *)BgField_GetNavigation(), &position, (const void *)(*(int *)&area->shape)) -
+            int distance = NavGrid_GetDistance((NavGrid *)BgField_GetNavigation(), &position,
+                               (const void *)AS_POINTER(*(int *)&area->shape)) -
                            *radius;
             SetResult(script, distance);
         } else {

@@ -119,7 +119,8 @@ void NameEntry_UpdateListScroll(NameEntry *entry)
             int r[2];
             r[0] = 0;
             r[1] = 0;
-            if (NameEntry_FindKanjiRow((NameEntry *)entry, (const char *)entry->kanjiKey, (unsigned int *)r) == 1) {
+            if (NameEntry_FindKanjiRow(
+                    (NameEntry *)entry, (const char *)AS_POINTER(entry->kanjiKey), (unsigned int *)r) == 1) {
                 char *bar = entry->bar;
                 ScrollBar_ScrollDown((ScrollBar *)bar, 1);
                 entry->cur.col++;

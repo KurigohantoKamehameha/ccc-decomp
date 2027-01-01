@@ -121,7 +121,7 @@ unsigned char Particle_CheckVisibleScreen(Particle *particle, Emitter *emitter, 
     if (emitter->flags2 & EMITTER_LIT)
         Particle_CheckVisibleStub(particle, (unsigned char *)ParticlePool_GetColor(particle->node), matrix->pos.x,
             matrix->pos.y, matrix->pos.z);
-    if (PositionKeys_GetAttachKind(((char *)emitter->positionKeys)) == ATTACH_PROJECTED) {
+    if (PositionKeys_GetAttachKind(((char *)AS_POINTER(emitter->positionKeys))) == ATTACH_PROJECTED) {
         Vec3 projected, pos;
         float x = matrix->pos.x, y = matrix->pos.y, z = matrix->pos.z;
         Vfpu_Vec3Set(&pos, x, y, z);
@@ -457,7 +457,7 @@ void Particle_DrawBlur(Particle *particle, Emitter *emitter, Addr arg2)
     if (!emitter || !particle) {
         return;
     }
-    int mode = ColorKeys_GetBlend((void *)(*(int *)&emitter->colorKeys));
+    int mode = ColorKeys_GetBlend((void *)AS_POINTER(*(int *)&emitter->colorKeys));
     if (mode == EFFECT_BLEND_ALPHA) {
         sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_ONE_MINUS_SRC_ALPHA, 0, 0);
     } else if (mode == EFFECT_BLEND_ADD) {
@@ -824,7 +824,8 @@ FORCE_INLINE void PauseModel(Particle *particle)
 
 FORCE_INLINE void AddBonePos(Effect *effect, Vec3 &pos, Vec4A &t)
 {
-    Bone_LoadPositionOrZero((Vec4 *)&t, (REF(Model) *)effect->skeleton, g_EffectRenderContext.kind - ATTACH_BONE_FIRST);
+    Bone_LoadPositionOrZero(
+        (Vec4 *)&t, (REF(Model) *)AS_POINTER(effect->skeleton), g_EffectRenderContext.kind - ATTACH_BONE_FIRST);
     Vfpu_Vec3Add(&pos, (Vec3 *)&t, &pos);
 }
 
@@ -854,14 +855,14 @@ FORCE_INLINE void ScaleMatrix(Mat44A &m, Vec3 &scl)
 
 FORCE_INLINE void AddModelPosXz(Effect *effect, Vec3 &pos, Vec4A &t)
 {
-    Model_GetPosition((Model *)effect->skeleton, &t);
+    Model_GetPosition((Model *)AS_POINTER(effect->skeleton), &t);
     pos.x += t.x;
     pos.z += t.z;
 }
 
 FORCE_INLINE void AddModelPos(Effect *effect, Vec3 &pos, Vec4A &t)
 {
-    Model_GetPosition((Model *)effect->skeleton, &t);
+    Model_GetPosition((Model *)AS_POINTER(effect->skeleton), &t);
     Vfpu_Vec3Add(&pos, (Vec3 *)&t, &pos);
 }
 
@@ -955,14 +956,15 @@ FORCE_INLINE Mat44A *TurnByCamera(Vec3 &pos, Mat44A *a, Mat44A &t)
 
 FORCE_INLINE Mat44A *TurnByModel(Effect *effect, Vec3 &pos, Mat44A *a, Mat44A &t)
 {
-    Model_GetRotation((REF(char) *)effect->skeleton, &t);
+    Model_GetRotation((REF(char) *)AS_POINTER(effect->skeleton), &t);
     Mat4_TransformPoint((float *)&pos, (float *)&pos, (float *)&t);
     return UseMatrix(a, &t);
 }
 
 FORCE_INLINE Mat44A *TurnByBone(Effect *effect, Vec3 &pos, Mat44A *a, Mat44A &t)
 {
-    Bone_LoadRotation((float *)&t, (REF(Model) *)effect->skeleton, g_EffectRenderContext.kind - ATTACH_BONE_FIRST);
+    Bone_LoadRotation(
+        (float *)&t, (REF(Model) *)AS_POINTER(effect->skeleton), g_EffectRenderContext.kind - ATTACH_BONE_FIRST);
     Mat4_TransformPoint((float *)&pos, (float *)&pos, (float *)&t);
     return UseMatrix(a, &t);
 }
@@ -1081,7 +1083,7 @@ float Particle_BuildMatrix(Particle *particle, Mat44A *out, int arg2)
                         AddModelPosXz(effect, pos, t);
                     } else if (g_EffectRenderContext.follow == FOLLOW_ROTATION) {
                         Mat44A t;
-                        Model_GetRotation((REF(char) *)effect->skeleton, &t);
+                        Model_GetRotation((REF(char) *)AS_POINTER(effect->skeleton), &t);
                         Vfpu_Mat4Copy(&a, &t);
                         par = &a;
                         a.m[3][1] = 0.0f;
@@ -1360,7 +1362,7 @@ void Particle_Update(void *particle, Emitter *emitter)
             !((Particle *)particle)->alpha)
             ((Particle *)particle)->state &= ~PARTICLE_ENDLESS;
         if (emitter->flags2 & EMITTER_FOLLOW_MASK &&
-            PositionKeys_GetAttachKind((char *)emitter->positionKeys) == ATTACH_PARENT_PARTICLE) {
+            PositionKeys_GetAttachKind((char *)AS_POINTER(emitter->positionKeys)) == ATTACH_PARENT_PARTICLE) {
             void *parentEmitter = (void *)EmitterPool_Get(emitter->parentEmitter);
             if (!parentEmitter || !Emitter_HasParticle((Addr)parentEmitter, ((Particle *)particle)->parent)) {
                 ((Particle *)particle)->state &= ~PARTICLE_ENDLESS;
@@ -1822,7 +1824,7 @@ void Particle_GetAttachPos(Particle *particle, Vec3 *out, Emitter *emitter, Addr
     }
     effect = (Effect *)EffectContext_GetEffect();
     pos = usePrevious ? particle->previousPosition : particle->position;
-    attachKind = PositionKeys_GetAttachKind((char *)emitter->positionKeys);
+    attachKind = PositionKeys_GetAttachKind((char *)AS_POINTER(emitter->positionKeys));
     switch (attachKind) {
     case ATTACH_PARENT_PARTICLE: {
         Particle *parent = (Particle *)ParticlePool_Get(particle->parent);

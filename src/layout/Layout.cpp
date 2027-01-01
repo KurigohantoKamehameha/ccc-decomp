@@ -1060,7 +1060,7 @@ void Layout_Update(Layout *layout)
         return;
     Mob_Update(layout->mob);
     void *data = layout->mob->layout;
-    data = (void *)((Script *)data)->regs[0];
+    data = (void *)AS_POINTER(((Script *)data)->regs[0]);
     if (data) {
         MobKey *key = (MobKey *)data;
         for (i = 0; i < layout->partCount; i++, key++) {

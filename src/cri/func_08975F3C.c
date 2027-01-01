@@ -14,7 +14,7 @@ extern void *func_08975F3C(S1 *p0)
   char *new_var;
   if (p0->f150 != 0)
   {
-    return (void *) p0->f150;
+    return (void *)AS_POINTER( p0->f150);
   }
   new_var = ((char *) p0) + 336;
   if (p0->f4 == 0)
@@ -26,5 +26,5 @@ extern void *func_08975F3C(S1 *p0)
   {
     return 0;
   }
-  return (void *) p0->f150;
+  return (void *)AS_POINTER( p0->f150);
 }

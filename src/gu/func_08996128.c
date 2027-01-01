@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/ref.h"
 
 typedef struct GuCtx { REF(unsigned int) start; REF(unsigned int) stall; REF(unsigned int) current; char pad0[4]; int f10; char pad1[136]; int f9C; int fA0; int fA4; int scissor_enable; int sx0; int sy0; int sx1; int sy1; int fBC; int fC0; int fC4; int fC8; int fCC; int fD0; int fD4; int near_plane; int far_plane; int depth_offset; int fragment_2x; int tfx; int tcc; int proj; int mapmode; char pad2[4]; } GuCtx;
@@ -15,4 +16,4 @@ void func_08996128(int psm, int width, int height, int disp, int dispbw){
  if (!G.frame_width) G.frame_width = dispbw;
  G.frame_width = dispbw;
  sceDisplaySetMode(0, G.f3C, G.f40);
- if (G.display_on == 1) sceDisplaySetFrameBuf((void*)(G.edram + G.disp_buffer), dispbw, psm, 1); }
+ if (G.display_on == 1) sceDisplaySetFrameBuf((void*)AS_POINTER(G.edram + G.disp_buffer), dispbw, psm, 1); }

@@ -386,7 +386,7 @@ void Battle_OpenEffects(Addr a)
 void Battle_CloseEffects(Battle *battle)
 {
     if (!(battle->effect == 0)) {
-        Effect_Delete((Effect *)battle->effect);
+        Effect_Delete((Effect *)AS_POINTER(battle->effect));
         battle->effect = 0;
     }
     EffectSystem_CloseBattle();

@@ -119,7 +119,7 @@ int MovieAudio_GetCount(MovieAudio *movieAudio)
 int MovieAudio_IsEnd(MovieAudio *movieAudio)
 {
     int flags;
-    MovieSync_GetFlags((MovieSync *)movieAudio->sync, &flags);
+    MovieSync_GetFlags((MovieSync *)AS_POINTER(movieAudio->sync), &flags);
     if ((flags & MOVIE_FLAG_STREAM_END) == 0) {
         return 0;
     }
@@ -129,9 +129,9 @@ int MovieAudio_IsEnd(MovieAudio *movieAudio)
 int MovieAudio_ThreadMain(unsigned int argc, void *argpArg)
 {
     REF(MovieTime) *argp = (REF(MovieTime) *)argpArg;
-    MovieAudio *movieAudio = (MovieAudio *)(*argp)->audio;
-    MovieSync_WaitAudioStart((MovieSync *)movieAudio->sync);
-    MovieSync_WaitVblank((void *)movieAudio->sync);
+    MovieAudio *movieAudio = (MovieAudio *)AS_POINTER((*argp)->audio);
+    MovieSync_WaitAudioStart((MovieSync *)AS_POINTER(movieAudio->sync));
+    MovieSync_WaitVblank((void *)AS_POINTER(movieAudio->sync));
     for (;;) {
         if (MovieAudio_IsEnd(movieAudio) && !MovieAudio_GetCount(movieAudio))
             break;
@@ -148,7 +148,7 @@ int MovieAudio_ThreadMain(unsigned int argc, void *argpArg)
     }
     while (func_0899A090(0))
         sceKernelDelayThread(1000);
-    MovieSync_SetFlag((MovieSync *)movieAudio->sync, MOVIE_FLAG_AUDIO_END);
+    MovieSync_SetFlag((MovieSync *)AS_POINTER(movieAudio->sync), MOVIE_FLAG_AUDIO_END);
     sceKernelExitThread(0);
     return 0;
 }

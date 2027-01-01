@@ -205,7 +205,7 @@ void FieldMap_FadeBack(unsigned int *map, unsigned int duration)
         }
         map[0x19] = 0x1a * 0;
         map[0x18] = duration;
-        color = (map[0x1a] = ((Sub *)((*map) + 0x10))[0].v);
+        color = (map[0x1a] = ((Sub *)AS_POINTER((*map) + 0x10))[0].v);
         map[0x1b] = map[0x15];
         map[0x1c] = map[0x1a];
     }

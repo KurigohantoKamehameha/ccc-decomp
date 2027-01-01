@@ -5,7 +5,7 @@ typedef struct { int f0; REF(void) f4; REF(void) f8; int fC, f10, f14, f18, f1C,
 
 extern void *memset(void *, int, UAddr);
 extern void func_08976B34(void);
-extern int func_089845E4(void *, int, const char *, const char *, int);
+extern int func_089845E4(void *, int, const char *, ...);
 extern int func_08976F28(void *, Cfg *);
 extern int func_08976AB0(void *, int);
 extern int func_08976ADC(void *, int);

@@ -243,7 +243,7 @@ unsigned int *FieldScene_GetPoint(Addr fieldScene, int index, unsigned int *out)
     unsigned int *entry;
     unsigned int offset;
     int *table;
-    table = (int *)((FieldScene *)fieldScene)->pointTable;
+    table = (int *)AS_POINTER(((FieldScene *)fieldScene)->pointTable);
     if (!table || *table <= index) {
         return 0;
     }
@@ -799,7 +799,7 @@ unsigned int FieldScene_RunScript(FieldScene *scene, int scriptId)
 {
     if (scene->scriptTable && scene->script.owner) {
         Script *script = &scene->script;
-        int *offset = &((int *)scene->scriptTable)[scriptId];
+        int *offset = &((int *)AS_POINTER(scene->scriptTable))[scriptId];
         Script_RunAt(script, (int *)(scene->script.base + *offset));
     }
     return 1;

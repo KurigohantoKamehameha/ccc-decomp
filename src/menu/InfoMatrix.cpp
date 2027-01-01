@@ -612,9 +612,9 @@ void InfoMatrix_SetTabImages(InfoMatrix *matrix)
 {
     if (!(matrix->tab < 0)) {
         if (!((matrix->tab < 4) == 0)) {
-            Layout_SetPartNamed(
-                &matrix->tabLayout, (const char *)g_InfoMatrixMtxTab00Part, g_InfoMatrixTabImages.images[matrix->tab]);
-            Layout_SetPartNamed(&matrix->tabLayout, (const char *)g_InfoMatrixMtxCgr00Part,
+            Layout_SetPartNamed(&matrix->tabLayout, (const char *)AS_POINTER(g_InfoMatrixMtxTab00Part),
+                g_InfoMatrixTabImages.images[matrix->tab]);
+            Layout_SetPartNamed(&matrix->tabLayout, (const char *)AS_POINTER(g_InfoMatrixMtxCgr00Part),
                 g_InfoMatrixCategoryImages.images[matrix->tab]);
         }
     }
@@ -1512,7 +1512,7 @@ void InfoMatrix_UpdateOpen(InfoMatrix *matrix)
         matrix->openStep = 2;
         InfoMatrixParams params = matrix->params;
         if (InfoMatPop_IndexToId(matrix->startChara) != -1) {
-            InfoMatrix_SelectChara(matrix, (void *)matrix->startChara);
+            InfoMatrix_SelectChara(matrix, (void *)AS_POINTER(matrix->startChara));
             params.chara = matrix->startChara;
         } else
             InfoMatrix_SelectChara(matrix, 0);

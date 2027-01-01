@@ -16,14 +16,15 @@ void EffectContext_SetEffect(Addr effect)
 
 void EffectContext_UpdateInverse(void)
 {
-    Vfpu_Mat4InverseRigid((Mat4A *)&g_EffectContext.inverse, (Mat4A *)&((Effect *)g_EffectContext.effect)->world);
+    Vfpu_Mat4InverseRigid(
+        (Mat4A *)&g_EffectContext.inverse, (Mat4A *)&((Effect *)AS_POINTER(g_EffectContext.effect))->world);
 }
 
 void EffectContext_UpdateWorldView(void)
 {
     char buf[0x40];
     void *view = EffectCamera_GetView(buf);
-    Vfpu_Mat4Mul(&g_EffectContext.worldView, view, &((Effect *)g_EffectContext.effect)->world);
+    Vfpu_Mat4Mul(&g_EffectContext.worldView, view, &((Effect *)AS_POINTER(g_EffectContext.effect))->world);
 }
 
 void EffectContext_BeginUpdateStub(void)

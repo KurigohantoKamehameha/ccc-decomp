@@ -167,7 +167,7 @@ int BattleUnit_UpdateHouguLoad(BattleUnit *unit)
         Addr motionPak = (Addr)MotionPak_Load(path, 0);
         MotionSet_SetPak(unit->actor->motionSet, 3, motionPak);
         sprintf(path, s_effect_battle_eb_sp_s_efp, Chara_GetName(charaId));
-        void *effectPack = (void *)(unit->houguPack = (Addr)ObjFile_FindDataByName(path, 0, 0));
+        void *effectPack = (void *)AS_POINTER(unit->houguPack = (Addr)ObjFile_FindDataByName(path, 0, 0));
         if (effectPack)
             EffectSystem_AddPack((Addr)effectPack, 0, 0);
         if (unit->kind == CHARA_ARCHER || unit->kind == CHARA_ARCHER_3) {
@@ -198,7 +198,7 @@ void BattleUnit_ReleaseHougu(BattleUnit *unit)
     if (unit->houguPack) {
         BattleUnit_DeleteEffects(unit, 1);
         EffectSystem_RemovePack((int)unit->houguPack);
-        File_Free((void *)unit->houguPack);
+        File_Free((void *)AS_POINTER(unit->houguPack));
         unit->houguPack = 0;
     }
     if (unit->kind == CHARA_ARCHER || unit->kind == CHARA_ARCHER_3) {
@@ -272,11 +272,11 @@ int BattleUnit_LoadPropPair(BattleUnit *unit, Addr modelFile, Addr motionFile)
     unit->prop = (Addr)(new X);
     if (!unit->prop)
         return 0;
-    if (!BattleProp_LoadModel((BattleProp *)(unit->prop), modelFile, 0.01f)) {
+    if (!BattleProp_LoadModel((BattleProp *)AS_POINTER(unit->prop), modelFile, 0.01f)) {
         BattleUnit_DeleteProp(unit);
         return 0;
     }
-    if (!BattleProp_LoadMotions((BattleProp *)(unit->prop), (const char *)motionFile)) {
+    if (!BattleProp_LoadMotions((BattleProp *)AS_POINTER(unit->prop), (const char *)motionFile)) {
         BattleUnit_DeleteProp(unit);
         return 0;
     }
@@ -315,7 +315,7 @@ int BattleUnit_LoadProp(BattleUnit *unit, Addr modelFile, Addr motionFile, float
         BattleUnit_DeleteProp(unit);
         return 0;
     }
-    if (motionFile && !BattleProp_LoadMotions((BattleProp *)(unit->prop), (const char *)motionFile)) {
+    if (motionFile && !BattleProp_LoadMotions((BattleProp *)AS_POINTER(unit->prop), (const char *)motionFile)) {
         BattleUnit_DeleteProp(unit);
         return 0;
     }
@@ -327,9 +327,9 @@ void BattleUnit_DeleteProp(BattleUnit *unit)
     if (unit->prop == 0) {
         return;
     }
-    BattleProp_FreeMotions((BattleProp *)unit->prop);
-    BattleProp_FreeModel((BattleProp *)unit->prop);
-    BattleProp_Dtor((void *)unit->prop, 3);
+    BattleProp_FreeMotions((BattleProp *)AS_POINTER(unit->prop));
+    BattleProp_FreeModel((BattleProp *)AS_POINTER(unit->prop));
+    BattleProp_Dtor((void *)AS_POINTER(unit->prop), 3);
     unit->prop = 0;
 }
 
@@ -583,7 +583,7 @@ void BattleUnit_RefreshIdle(BattleUnit *unit)
 
 void BattleUnit_StartMotionCamera(BattleUnit *unit, int motion)
 {
-    Addr camAnim = (Addr)CamBank_Find((CamBank *)unit->camBank, motion);
+    Addr camAnim = (Addr)CamBank_Find((CamBank *)AS_POINTER(unit->camBank), motion);
     if (camAnim) {
         Vec3W from, to;
         float zero = 0, one = 1;
@@ -854,22 +854,22 @@ unsigned int BattleUnit_IsAtNextCmdFrame(BattleUnit *unit)
     int frame = 0;
     switch (unit->state) {
     case 9:
-        frame = ((int *)unit->actionTimes)[11];
+        frame = ((int *)AS_POINTER(unit->actionTimes))[11];
         break;
     case 10:
-        frame = ((int *)unit->actionTimes)[12];
+        frame = ((int *)AS_POINTER(unit->actionTimes))[12];
         break;
     case 12:
-        frame = ((int *)unit->actionTimes)[14];
+        frame = ((int *)AS_POINTER(unit->actionTimes))[14];
         break;
     case 13:
-        frame = ((int *)unit->actionTimes)[15];
+        frame = ((int *)AS_POINTER(unit->actionTimes))[15];
         break;
     case 15:
-        frame = ((int *)unit->actionTimes)[17];
+        frame = ((int *)AS_POINTER(unit->actionTimes))[17];
         break;
     case 16:
-        frame = ((int *)unit->actionTimes)[18];
+        frame = ((int *)AS_POINTER(unit->actionTimes))[18];
         break;
     }
     frame--;
@@ -1014,7 +1014,7 @@ struct TintedModel : Model {
 void BattleUnit_ApplyFieldTint(BattleUnit *unit)
 {
     if (unit->actor && unit->fieldLink) {
-        Tint *tint = &((FieldLink *)unit->fieldLink)->tint;
+        Tint *tint = &((FieldLink *)AS_POINTER(unit->fieldLink))->tint;
         if (tint) {
             int color = tint->color;
             ((TintedModel *)&unit->actor->model)->Blend(color);
@@ -1077,7 +1077,7 @@ void BattleUnit_Reset(BattleUnit *unit, int side)
 void BattleUnit_FreeCamBank(BattleUnit *unit)
 {
     g_Camera->camAnim = 0;
-    CamBank_Delete((CamBank *)unit->camBank);
+    CamBank_Delete((CamBank *)AS_POINTER(unit->camBank));
 }
 
 void BattleUnit_UpdateTransform(BattleUnit *unit)
@@ -2207,7 +2207,7 @@ BattleUnit *BattleUnit_Ctor(BattleUnit *unit, int arg)
     unit->hitAction = -1;
     unit->hitSound = unit->hitBone = unit->hitEffect = -1;
     unit->hitCmdKind = 0;
-    unit->script = (Script *)(unit->hitExtra = 0);
+    unit->script = (Script *)AS_POINTER(unit->hitExtra = 0);
     unit->houguCond1 = unit->houguJoin1 = unit->houguCond2 = unit->houguJoin2 = unit->houguCond3 = unit->houguValue1 =
         unit->houguValue2 = unit->houguValue3 = 0;
     InitList(&unit->patterns);
@@ -2371,7 +2371,7 @@ void BattleUnit_Update(BattleUnit *unit)
             BattleUnit_Show(unit, 1, 0, 0);
     }
     if (unit->prop) {
-        BattleProp_Update((BattleProp *)unit->prop);
+        BattleProp_Update((BattleProp *)AS_POINTER(unit->prop));
         if (unit->kind == CHARA_KIARA) {
             Mat4A m;
             Model_GetWorldMatrixById(&unit->actor->model, 0x3E7, &m);
@@ -2480,7 +2480,7 @@ void BattleUnit_Release(BattleUnit *unit)
     }
     BattleUnit_DeleteProp(unit);
     if (unit->prop) {
-        BattleProp_Dtor((void *)unit->prop, 3);
+        BattleProp_Dtor((void *)AS_POINTER(unit->prop), 3);
         unit->prop = 0;
     }
     Chara_ReleaseMotion(unit->actor);
@@ -2689,8 +2689,8 @@ void BattleUnit_Load(BattleUnit *unit, int id, int charaId, int params, int mode
         if (unit->kind == CHARA_KIARA) {
             unit->propVisible = 1;
             BattleUnit_LoadProp(unit, (Addr)s_chr_kia_kia_skull_psp_Im, (Addr)s_chr_kia_kia_skull_mob, 0.1f);
-            BattleProp_LoadUvAnim((BattleProp *)unit->prop, (Addr)s_chr_kia_kia_skull_Imta);
-            BattleProp_PlayMotion((BattleProp *)unit->prop, 0, 1);
+            BattleProp_LoadUvAnim((BattleProp *)AS_POINTER(unit->prop), (Addr)s_chr_kia_kia_skull_Imta);
+            BattleProp_PlayMotion((BattleProp *)AS_POINTER(unit->prop), 0, 1);
             BattleUnit_CreateEffect(unit, 0x335200F, 999, -1, 4, 0x100);
         }
         if (variant == 2 && unit->kind == CHARA_ROBIN)

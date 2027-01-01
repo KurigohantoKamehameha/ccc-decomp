@@ -235,7 +235,7 @@ void Chara_ReleaseMotion(Actor *actor)
         CharaId_FreeSoundBank(characterData->id);
     {
         int *slot = &((struct R *)actor->motionSet)->f8->f4;
-        MotionPak_Release((MotionPak *)*slot);
+        MotionPak_Release((MotionPak *)AS_POINTER(*slot));
     }
     {
         int *slot = &((struct R *)actor->motionSet)->f8->f4;
@@ -535,8 +535,8 @@ Actor *Chara_LoadModel(int side, int kind, int id, int slot, Addr charaId, bool 
     SetFloorScripts(actor);
     actor->f1BA4 = (Addr)actor->script.base + ((int *)actor->script.base)[14];
     if (player) {
-        Actor_ResetAiScript(actor, (const int *)actor->floorScript);
-        Actor_ResetAiScript(actor, (const int *)actor->aiScript);
+        Actor_ResetAiScript(actor, (const int *)AS_POINTER(actor->floorScript));
+        Actor_ResetAiScript(actor, (const int *)AS_POINTER(actor->aiScript));
     }
     actor->respawnTime = 0;
     actor->respawnEvent = -1;
@@ -720,7 +720,7 @@ void Chara_ReleaseResources(Actor *actor, unsigned char full)
     ActorTextures_Release(&actor->mouthTextures);
     ActorTextures_Release(&actor->eyeTextures);
     if (actor->file) {
-        File_Free((void *)actor->file);
+        File_Free((void *)AS_POINTER(actor->file));
         actor->file = 0;
     }
     if ((actor->flags & ACTOR_OWNS_DATA) && actor->data) {
@@ -1861,7 +1861,7 @@ inline void SetMasterParams(Actor *actor, int id, void *data, int ownsData)
             data = actor->data;
         } else
             actor->data = data;
-        MasterParam_Copy((MasterParam *)data, (Addr)((void *)actor->charaId));
+        MasterParam_Copy((MasterParam *)data, (Addr)((void *)AS_POINTER(actor->charaId)));
     }
 }
 
@@ -1878,7 +1878,8 @@ inline void SetServantParams(Actor *actor, int id, void *data, int ownsData)
             actor->flags |= ACTOR_OWNS_DATA;
         } else
             actor->data = data;
-        ServantParam_Copy((ServantParam *)actor->data, (UAddr)((void *)actor->charaId), g_Save.servantLevel);
+        ServantParam_Copy(
+            (ServantParam *)actor->data, (UAddr)((void *)AS_POINTER(actor->charaId)), g_Save.servantLevel);
     }
 }
 
@@ -1899,7 +1900,7 @@ inline void SetEnemyParams(Actor *actor, int level, void *data, int ownsData)
             actor->flags |= ACTOR_OWNS_DATA;
         } else
             actor->data = data;
-        EnemyParam_Copy((EnemyParam *)actor->data, (Addr)((void *)actor->charaId), level);
+        EnemyParam_Copy((EnemyParam *)actor->data, (Addr)((void *)AS_POINTER(actor->charaId)), level);
     }
 }
 

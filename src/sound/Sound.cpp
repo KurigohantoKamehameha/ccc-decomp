@@ -741,7 +741,7 @@ int SoundBank_FindByName(Addr name)
     index = 0;
     filePtr = (int *)&g_SoundBankFiles;
 loop_1:
-    if (strcmp((const char *)*filePtr, (const char *)name) != 0) {
+    if (strcmp((const char *)AS_POINTER(*filePtr), (const char *)name) != 0) {
         index += 1;
         filePtr += 1;
         if (index >= SOUND_BANK_COUNT) {

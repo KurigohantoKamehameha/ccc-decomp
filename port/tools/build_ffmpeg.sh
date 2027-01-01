@@ -1,6 +1,7 @@
 #!/bin/sh
 # build_ffmpeg.sh SOURCE PRESET OUTPUT: builds the few FFmpeg decoders the port needs (sound and movies) as static libraries.
-# SOURCE is a checkout of FFmpeg 7.1 (https://github.com/FFmpeg/FFmpeg, tag n7.1), PRESET linux-x86, windows-x86, linux-x64 or windows-x64.
+# SOURCE is a checkout of FFmpeg 7.1 (https://github.com/FFmpeg/FFmpeg, tag n7.1), PRESET linux-x86, windows-x86, linux-x64, linux-x64-high
+# or windows-x64.
 # The compiler flags are those of port/cmake/, because they change the layout of structures.
 set -e
 source=$(cd "$1" && pwd)
@@ -11,6 +12,7 @@ case $2 in
 linux-x86) set -- --cc="gcc -m32" --arch=x86 --target-os=linux --enable-cross-compile --extra-cflags="$flags -fno-pic" ;;
 windows-x86) set -- --cross-prefix=i686-w64-mingw32- --arch=x86 --target-os=mingw32 --extra-cflags="$flags -mno-ms-bitfields" ;;
 linux-x64) set -- --arch=x86_64 --target-os=linux --extra-cflags="-fno-pic" --extra-ldflags="-no-pie" ;;
+linux-x64-high) set -- --arch=x86_64 --target-os=linux --enable-pic ;;
 windows-x64) set -- --cross-prefix=x86_64-w64-mingw32- --arch=x86_64 --target-os=mingw32 --extra-cflags="-mno-ms-bitfields" ;;
 *) echo "unknown preset $2" && exit 1 ;;
 esac

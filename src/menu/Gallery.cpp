@@ -112,7 +112,7 @@ void Gallery_Update(GalleryScreen *screen)
     position[0] = cursorX;
     position[1] = cursorY;
 
-    Layout_SetPartOffsetNamed(layout, (const char *)g_GallerySelectPart, (const Vec2 *)position);
+    Layout_SetPartOffsetNamed(layout, (const char *)AS_POINTER(g_GallerySelectPart), (const Vec2 *)position);
     if (data->variant == 1)
         Gallery_Close();
 }
@@ -246,7 +246,7 @@ void Gallery_UpdateOpen(GalleryScreen *gallery)
         unsigned int i = 0;
         Pair *entry = g_GalleryParts;
         do {
-            Layout_SetPartNamed(&gallery->layout, (const char *)entry->a, entry->b);
+            Layout_SetPartNamed(&gallery->layout, (const char *)AS_POINTER(entry->a), entry->b);
             i++;
             ++entry;
         } while (i < 5);
@@ -472,7 +472,7 @@ void Gallery_SetPage(GalleryScreen *gallery, int page)
         return;
     Layout *layout = &gallery->layout;
     int pageBase = 0x1340017;
-    Layout_SetPartNamed(layout, (const char *)g_GalleryPage01Part, page + pageBase);
+    Layout_SetPartNamed(layout, (const char *)AS_POINTER(g_GalleryPage01Part), page + pageBase);
     int i;
     for (i = 0; i < count; ++i) {
         GalleryPart *part = &parts[i];

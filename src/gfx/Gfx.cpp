@@ -316,7 +316,7 @@ void *Gfx_UseTexture(unsigned int id)
 {
     void *texRef;
     if (id == g_CurrentTextureId)
-        return (void *)g_CurrentTexture;
+        return (void *)AS_POINTER(g_CurrentTexture);
     texRef = TexBank_GetImage(id);
     if (!texRef)
         return 0;

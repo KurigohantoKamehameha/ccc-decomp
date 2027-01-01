@@ -20,7 +20,7 @@ int sceKernelDelayThread(unsigned int);
 static bool LoadOriginal(int binder, const char *name, void *to, long long size)
 {
     int state = CRI_LOADER_STOPPED;
-    void *loader = (void *)g_FileLoader;
+    void *loader = (void *)AS_POINTER(g_FileLoader);
     if (func_0897AF9C(loader, binder, (int)name, 0, size, (int)to, size))
         return false;
     while (state != CRI_LOADER_COMPLETE && state != CRI_LOADER_ERROR) {

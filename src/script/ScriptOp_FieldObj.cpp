@@ -187,7 +187,7 @@ FORCE_INLINE void SpawnByName(
 FORCE_INLINE void SetDrawDistance(Script *script, int *&address, float *&distance)
 {
     script->pc = Script_ReadOpOperands2(script, script->pc, &address, (int **)&distance);
-    FieldObj *fieldObj = (FieldObj *)*address;
+    FieldObj *fieldObj = (FieldObj *)AS_POINTER(*address);
     if (fieldObj)
         fieldObj->drawDistance = *distance;
 }
@@ -225,7 +225,7 @@ FORCE_INLINE void SpawnProp(Script *script, int *&list, int *&propId, Vec3WA &po
 FORCE_INLINE void SetObjectFlags(Script *script, int *&address, int *&flags)
 {
     script->pc = Script_ReadOpOperands2(script, script->pc, &address, &flags);
-    FieldObj *fieldObj = (FieldObj *)*address;
+    FieldObj *fieldObj = (FieldObj *)AS_POINTER(*address);
     if (fieldObj)
         fieldObj->flags |= *flags;
 }
@@ -233,7 +233,7 @@ FORCE_INLINE void SetObjectFlags(Script *script, int *&address, int *&flags)
 FORCE_INLINE void SetObjectId(Script *script, int *&address, int *&id)
 {
     script->pc = Script_ReadOpOperands2(script, script->pc, &address, &id);
-    FieldObj *fieldObj = (FieldObj *)*address;
+    FieldObj *fieldObj = (FieldObj *)AS_POINTER(*address);
     if (fieldObj)
         fieldObj->id = *id;
 }
@@ -258,7 +258,7 @@ FORCE_INLINE void AcquireModelInstance(Script *script, int *&slot)
 FORCE_INLINE void ShowModel(Script *script, int *&address)
 {
     script->pc = Script_ReadOpOperand(script, script->pc, &address);
-    Model *model = (Model *)*address;
+    Model *model = (Model *)AS_POINTER(*address);
     SetPos(model, &SELF->position);
     SetRot(model, &SELF->rotation.x);
     Model_SetScale(model, SELF->scale.x * 0.1f);
@@ -278,7 +278,7 @@ FORCE_INLINE void SetShape(Script *script)
 FORCE_INLINE void UpdateModel(Script *script, int *&address, Mat4A &turn)
 {
     script->pc = Script_ReadOpOperand(script, script->pc, &address);
-    Model *model = (Model *)*address;
+    Model *model = (Model *)AS_POINTER(*address);
     Model_UpdateAnims(model);
     Model_UpdateTweens(model);
     if (SELF->flags & FIELD_OBJ_FACES_CAMERA) {
@@ -390,7 +390,7 @@ FORCE_INLINE void StartTrail(Script *script, int *&color, int *&edgeColor, float
 FORCE_INLINE void DeleteTask(Script *script, int *&address)
 {
     script->pc = Script_ReadOpOperand(script, script->pc, &address);
-    Deletable *task = (Deletable *)*address;
+    Deletable *task = (Deletable *)AS_POINTER(*address);
     delete task;
 }
 
@@ -518,7 +518,7 @@ FORCE_INLINE void IsModelLoaded(Script *script, int *&modelId)
 FORCE_INLINE void SetScriptModel(Script *script, int *&slot, int *&model)
 {
     script->pc = Script_ReadOpOperands2(script, script->pc, &slot, &model);
-    ((REF(void) *)g_FieldObjScripts[SELF->scriptId].vars)[*slot] = (void *)*model;
+    ((REF(void) *)g_FieldObjScripts[SELF->scriptId].vars)[*slot] = (void *)AS_POINTER(*model);
     int value = *model;
     script->res = value;
     script->res2 = value;
@@ -639,7 +639,7 @@ FORCE_INLINE void SetSecondName(Script *script, int *&address)
 {
     script->pc = Script_ReadOpOperand(script, script->pc, &address);
     char *name = (char *)script->pc;
-    FieldObj *fieldObj = (FieldObj *)*address;
+    FieldObj *fieldObj = (FieldObj *)AS_POINTER(*address);
     if (fieldObj) {
         unsigned int length = strlen(name);
         if (length >= 0x20)
@@ -785,7 +785,8 @@ int *ScriptOp_FieldObj(Script *script)
         break;
     case 13:
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
-        FieldModel_ReleaseInstance(((REF(FieldModel) *)g_FieldObjScripts[SELF->scriptId].vars)[*a], (Model *)*b);
+        FieldModel_ReleaseInstance(
+            ((REF(FieldModel) *)g_FieldObjScripts[SELF->scriptId].vars)[*a], (Model *)AS_POINTER(*b));
         break;
     case 14:
         ShowModel(script, a);
@@ -800,7 +801,7 @@ int *ScriptOp_FieldObj(Script *script)
         script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
         script->pc = Script_ReadOperand(script, script->pc, &c);
         void *actor = Actor_FindByKind(g_Camera->actorKind);
-        Model *model = (Model *)*a;
+        Model *model = (Model *)AS_POINTER(*a);
         if (actor) {
             Actor_GetPos((Actor *)actor, &cameraPos);
         } else {
@@ -852,7 +853,7 @@ int *ScriptOp_FieldObj(Script *script)
     }
     case 19:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
-        Model_BuildMatrix((Model *)*a);
+        Model_BuildMatrix((Model *)AS_POINTER(*a));
         break;
     case 20: {
         Vec3 position;
@@ -948,17 +949,17 @@ int *ScriptOp_FieldObj(Script *script)
     case 30:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
         if (*a)
-            PaletteAnim_Update(&((FieldModel *)*a)->paletteAnim);
+            PaletteAnim_Update(&((FieldModel *)AS_POINTER(*a))->paletteAnim);
         break;
     case 31:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
         if (*a)
-            PaletteAnim_Apply(&((FieldModel *)*a)->paletteAnim);
+            PaletteAnim_Apply(&((FieldModel *)AS_POINTER(*a))->paletteAnim);
         break;
     case 32:
         script->pc = Script_ReadOpOperand(script, script->pc, &a);
         if (*a)
-            PaletteAnim_Restore(&((FieldModel *)*a)->paletteAnim);
+            PaletteAnim_Restore(&((FieldModel *)AS_POINTER(*a))->paletteAnim);
         break;
     case 33:
         FieldObj_UpdateAll();

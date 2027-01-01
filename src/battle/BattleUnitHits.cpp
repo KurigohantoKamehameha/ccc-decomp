@@ -428,12 +428,12 @@ void BattleUnit_RelocateModels(BattleUnit *unit)
             MotionPak_Relocate((MotionPak *)(((RelocateModelsUnit *)unit->actor)->holder->record->resource));
     }
     if (unit->camBank)
-        CamBank_Relocate((CamBank *)unit->camBank);
+        CamBank_Relocate((CamBank *)AS_POINTER(unit->camBank));
     if (unit->prop) {
-        Model_Relocate((Model *)(*(REF(void) *)((Record *)unit->prop)->model));
+        Model_Relocate((Model *)(*(REF(void) *)((Record *)AS_POINTER(unit->prop))->model));
         if (unit->kind == CHARA_KIARA)
-            UvAnimData_Relocate((UvAnimData *)((char *)((Record *)unit->prop)->model + 0x24));
-        Record *record = (Record *)unit->prop;
+            UvAnimData_Relocate((UvAnimData *)((char *)((Record *)AS_POINTER(unit->prop))->model + 0x24));
+        Record *record = (Record *)AS_POINTER(unit->prop);
         if (*(unsigned int *)((char *)record + 4))
             MotionPak_Relocate((MotionPak *)record->resource);
     }
@@ -1517,7 +1517,7 @@ void BattleUnit_PrepareHit(BattleUnit *unit, int unused, bool flag, int slot, in
     int action = 4;
     if (flag)
         action = -1;
-    Tab *times = ((Tab *)unit->actionTimes);
+    Tab *times = ((Tab *)AS_POINTER(unit->actionTimes));
     if (isCrit) {
         unit->condFlags |= UNIT_COND_CRITICAL_PENDING;
         result.sound = entry.sounds[1];

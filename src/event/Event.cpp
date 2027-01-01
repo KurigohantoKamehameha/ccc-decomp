@@ -542,7 +542,7 @@ void Event_PlayCamera(Event *event, int index)
 {
     if (EventRes_GetCount(event->res, 6) < index)
         return;
-    void *camBank = (void *)EventRes_GetCamBank(event->res, index)->handle;
+    void *camBank = (void *)AS_POINTER(EventRes_GetCamBank(event->res, index)->handle);
     if (!camBank)
         return;
     Addr anim = (Addr)CamBank_Find((CamBank *)camBank, 0);
@@ -567,7 +567,7 @@ void Event_PlayCameraAt(Event *event, int index, Vec3W *pos, float yaw)
 {
     if (EventRes_GetCount(event->res, 6) < index)
         return;
-    void *camBank = (void *)EventRes_GetCamBank(event->res, index)->handle;
+    void *camBank = (void *)AS_POINTER(EventRes_GetCamBank(event->res, index)->handle);
     if (!camBank)
         return;
     Addr anim = (Addr)CamBank_Find((CamBank *)camBank, 0);

@@ -9,7 +9,7 @@ extern void func_0897BFD8(struct Loader *, int);
 extern void func_089733A8(void *, const char *, struct Info *, int, int, int *);
 extern int func_08973674(void *, int, struct Info *, int *);
 extern void func_089730A8(void *, struct Status *);
-extern void func_08984910(int, const char *, ...);
+extern void func_08984910(int, const char *, Addr);
 extern void func_089848EC(int, const char *);
 extern int func_08973E54(int);
 extern int strncmp(const char *, const char *, unsigned);

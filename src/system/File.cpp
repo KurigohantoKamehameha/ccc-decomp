@@ -130,9 +130,9 @@ void *File_LoadDirect(const char *path, int flags, int *outSize, int heap, void 
     else
         buffer = Heap_NewOrFail(
             Heap_Get(heap), (unsigned int)size, 3, 0x10, "p:/Game2/Fate/Fate/IePSPlib/System/ielib_objf.cpp", 0x107);
-    Binder_LoadFile((void *)g_FileLoader, (Addr)buf, 0, size, (Addr)buffer, size);
+    Binder_LoadFile((void *)AS_POINTER(g_FileLoader), (Addr)buf, 0, size, (Addr)buffer, size);
     for (;;) {
-        func_0897C300((void *)g_FileLoader, &state);
+        func_0897C300((void *)AS_POINTER(g_FileLoader), &state);
         if (state == CRI_LOADER_COMPLETE)
             break;
         if (state == CRI_LOADER_ERROR) {
@@ -286,7 +286,7 @@ unsigned int MemFile_Read(int data, unsigned int fileSize, unsigned char *dst, i
     if (data == 0) {
         return 0;
     }
-    src = (void *)(data + offset);
+    src = (void *)AS_POINTER(data + offset);
     if (fileSize < (offset + size)) {
         new_var = fileSize;
         size = size - ((offset + size) - new_var);

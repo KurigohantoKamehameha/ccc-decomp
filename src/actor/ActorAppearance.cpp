@@ -369,12 +369,12 @@ void Actor_ShowWeapon(Actor *actor, int weapon, int show)
 
 template <int *names> inline void ShowOnly(Model *model, int shape)
 {
-    if (Model_FindMesh((Addr)model, (char *)names[shape])) {
+    if (Model_FindMesh((Addr)model, (char *)AS_POINTER(names[shape]))) {
         for (int i = 0; i < 4; i++) {
             if (i != shape)
-                Model_ShowMesh(model, (const char *)names[i], 0);
+                Model_ShowMesh(model, (const char *)AS_POINTER(names[i]), 0);
         }
-        Model_ShowMesh(model, (const char *)names[shape], 1);
+        Model_ShowMesh(model, (const char *)AS_POINTER(names[shape]), 1);
     }
 }
 
@@ -1112,7 +1112,7 @@ int Actor_ApplyGlassColor(int id, Actor *actor)
         return 0;
     int index = id - 1;
     pair = (const ColorPair *)((unsigned int)(index * 8) + (UAddr)g_GlassColors);
-    Actor_SetGlassColor(actor, (const Rgba *)pair->from, pair->to);
+    Actor_SetGlassColor(actor, (const Rgba *)AS_POINTER(pair->from), pair->to);
     Actor_SetColorIds(actor, id, Actor_GetLegColorId(actor));
     return 1;
 }
@@ -1164,17 +1164,17 @@ int Actor_HasOtherCostume(Actor *actor)
     {                                                                                                                  \
         int from, to;                                                                                                  \
         if (bareLegs) {                                                                                                \
-            Actor_SetLegColor(actor, (const Rgba *)legs[legFrom].from, legs[color].to);                                \
+            Actor_SetLegColor(actor, (const Rgba *)AS_POINTER(legs[legFrom].from), legs[color].to);                    \
             from = pants[pantsFrom].from;                                                                              \
             to = pants[color].to;                                                                                      \
         } else {                                                                                                       \
-            Actor_SetLegColor(actor, (const Rgba *)altLegs[legFrom].from, altLegs[color].to);                          \
+            Actor_SetLegColor(actor, (const Rgba *)AS_POINTER(altLegs[legFrom].from), altLegs[color].to);              \
             from = pants[pantsFrom].from;                                                                              \
             to = pants[color].to;                                                                                      \
         }                                                                                                              \
-        Actor_SetPantsColor(actor, (const Rgba *)from, to);                                                            \
+        Actor_SetPantsColor(actor, (const Rgba *)AS_POINTER(from), to);                                                \
     }
-#define PAINT_HAND(hand) Actor_SetHandColor(actor, (const Rgba *)hand[color].from, hand[color].to);
+#define PAINT_HAND(hand) Actor_SetHandColor(actor, (const Rgba *)AS_POINTER(hand[color].from), hand[color].to);
 
 unsigned char Actor_ApplyLegColor(int id, Actor *actor)
 {
@@ -1205,8 +1205,8 @@ unsigned char Actor_ApplyLegColor(int id, Actor *actor)
                 case 1:
                     PAINT_LEGS(g_FemaleLegColors1, g_FemaleLegAltColors1, g_FemalePantsColors1) break;
                 case 2:
-                    Actor_SetPantsColor(
-                        actor, (const Rgba *)g_FemalePantsColors2[pantsFrom].from, g_FemalePantsColors2[color].to);
+                    Actor_SetPantsColor(actor, (const Rgba *)AS_POINTER(g_FemalePantsColors2[pantsFrom].from),
+                        g_FemalePantsColors2[color].to);
                     break;
                 case 3:
                     PAINT_LEGS(g_FemaleLegColors3, g_FemaleLegAltColors3, g_FemalePantsColors3) break;

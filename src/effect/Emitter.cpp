@@ -291,7 +291,7 @@ void Emitter_Draw(Emitter *emitter, Addr pack)
         EffectRender_Begin2D();
     else
         EffectRender_Begin3D();
-    if (PositionKeys_GetAttachKind((char *)emitter->positionKeys) == ATTACH_CAMERA_ON_TOP)
+    if (PositionKeys_GetAttachKind((char *)AS_POINTER(emitter->positionKeys)) == ATTACH_CAMERA_ON_TOP)
         sceGuSetStatus(GU_DEPTH_TEST, 0);
     if (emitter->kind) {
         void *particle;
@@ -358,10 +358,10 @@ FORCE_INLINE void SetSpawnOrigin(Vec3 *out, Vec3 *outOrigin, Vec3 *basePos)
 FORCE_INLINE void AttachToBone(Effect *effect, Emitter *emitter, Vec3 *out, Vec3 *basePos, unsigned attachKind)
 {
     if (attachKind >= ATTACH_BONE_FIRST && attachKind < ATTACH_BONE_END) {
-        if (BoneRef_IsValid((REF(Model) *)effect->skeleton) && !(emitter->flags2 & EMITTER_FOLLOW_MASK)) {
+        if (BoneRef_IsValid((REF(Model) *)AS_POINTER(effect->skeleton)) && !(emitter->flags2 & EMITTER_FOLLOW_MASK)) {
             Vec3 tmp;
             Bone_LoadPositionOrZero(
-                (Vec4 *)&tmp, (REF(Model) *)((void *)effect->skeleton), attachKind - ATTACH_BONE_FIRST);
+                (Vec4 *)&tmp, (REF(Model) *)((void *)AS_POINTER(effect->skeleton)), attachKind - ATTACH_BONE_FIRST);
             Vfpu_Vec3Add(out, &tmp, basePos);
         } else {
             *out = *basePos;
@@ -377,7 +377,7 @@ FORCE_INLINE void AttachToModelXz(Effect *effect, Emitter *emitter, Vec3 *out, V
 {
     if (effect->skeleton && !(emitter->flags2 & EMITTER_FOLLOW_MASK)) {
         Vec3 tmp;
-        Model_GetPosition((Model *)effect->skeleton, &tmp);
+        Model_GetPosition((Model *)AS_POINTER(effect->skeleton), &tmp);
         out->x = basePos->x + tmp.x;
         out->y = basePos->y;
         out->z = basePos->z + tmp.z;
@@ -390,7 +390,7 @@ FORCE_INLINE void AttachToModel(Effect *effect, Emitter *emitter, Vec3 *out, Vec
 {
     if (effect->skeleton && !(emitter->flags2 & EMITTER_FOLLOW_MASK)) {
         Vec3 tmp;
-        Model_GetPosition((Model *)effect->skeleton, &tmp);
+        Model_GetPosition((Model *)AS_POINTER(effect->skeleton), &tmp);
         Vfpu_Vec3Add(out, &tmp, basePos);
     } else {
         *out = *basePos;
@@ -442,7 +442,7 @@ FORCE_INLINE void AttachToCameraXz(Vec3 *out, Vec3 *basePos)
 void Emitter_GetSpawnBase(Emitter *emitter, Vec3 *out, Vec3 *outOrigin, Particle *particle, Vec3 *basePos)
 {
     Effect *effect = (Effect *)EffectContext_GetEffect();
-    unsigned attachKind = PositionKeys_GetAttachKind((char *)emitter->positionKeys);
+    unsigned attachKind = PositionKeys_GetAttachKind((char *)AS_POINTER(emitter->positionKeys));
     switch (attachKind) {
     case ATTACH_WORLD:
     case ATTACH_PROJECTED:
@@ -492,7 +492,7 @@ void Emitter_GetSpawnOffset(Emitter *emitter, Mat4A *out, Particle *particle, Ve
 {
     Effect *effect = (Effect *)EffectContext_GetEffect();
     int attachKind;
-    switch (ShapeKeys_GetShape((char *)emitter->shapeKeys)) {
+    switch (ShapeKeys_GetShape((char *)AS_POINTER(emitter->shapeKeys))) {
     case EMITTER_SHAPE_BALL:
         Random_VecOnSphere(out, Random_Float01() * *((float *)size));
         break;
@@ -509,8 +509,8 @@ void Emitter_GetSpawnOffset(Emitter *emitter, Mat4A *out, Particle *particle, Ve
         Random_VecInSphere((Vec3 *)out, (float *)size);
         break;
     }
-    if (ShapeKeys_IsAttachRotated((char *)emitter->shapeKeys)) {
-        attachKind = PositionKeys_GetAttachKind((char *)emitter->positionKeys);
+    if (ShapeKeys_IsAttachRotated((char *)AS_POINTER(emitter->shapeKeys))) {
+        attachKind = PositionKeys_GetAttachKind((char *)AS_POINTER(emitter->positionKeys));
         switch (attachKind) {
         case ATTACH_PARENT_PARTICLE:
             if (particle) {
@@ -528,7 +528,7 @@ void Emitter_GetSpawnOffset(Emitter *emitter, Mat4A *out, Particle *particle, Ve
                 effect->skeleton) {
                 Mat4A t;
                 Bone_LoadRotation(
-                    (float *)&t, (REF(Model) *)((void *)effect->skeleton), attachKind - ATTACH_BONE_FIRST);
+                    (float *)&t, (REF(Model) *)((void *)AS_POINTER(effect->skeleton)), attachKind - ATTACH_BONE_FIRST);
                 Mat4_TransformDir((float *)out, (const float *)out, (const float *)&t);
             }
             break;
@@ -543,8 +543,8 @@ void Emitter_GetSpawnDirection(Emitter *emitter, Vec3 *out, Mat4A *rotation, Vec
 {
     Mat4A t;
     Effect *effect = (Effect *)EffectContext_GetEffect();
-    int kind = DirectionKeys_GetAttachKind((char *)emitter->directionKeys);
-    int mode = DirectionKeys_GetMode((char *)emitter->directionKeys);
+    int kind = DirectionKeys_GetAttachKind((char *)AS_POINTER(emitter->directionKeys));
+    int mode = DirectionKeys_GetMode((char *)AS_POINTER(emitter->directionKeys));
     Vfpu_Mat4Identity(&t);
     switch (kind) {
     case ATTACH_WORLD:
@@ -561,7 +561,7 @@ void Emitter_GetSpawnDirection(Emitter *emitter, Vec3 *out, Mat4A *rotation, Vec
         break;
     case ATTACH_MODEL:
     case ATTACH_MODEL_XZ: {
-        void *skeleton = (void *)effect->skeleton;
+        void *skeleton = (void *)AS_POINTER(effect->skeleton);
         if (skeleton && (emitter->flags2 & EMITTER_FOLLOW_MASK) != EMITTER_FOLLOWS_ROTATION) {
             Mat4A u;
             Model_GetRotation((REF(char) *)skeleton, &u);
@@ -581,7 +581,7 @@ void Emitter_GetSpawnDirection(Emitter *emitter, Vec3 *out, Mat4A *rotation, Vec
     }
     default:
         if ((unsigned int)kind >= ATTACH_BONE_FIRST && (unsigned int)kind < ATTACH_BONE_END) {
-            void *skeleton = (void *)effect->skeleton;
+            void *skeleton = (void *)AS_POINTER(effect->skeleton);
             if (skeleton && (emitter->flags2 & EMITTER_FOLLOW_MASK) != EMITTER_FOLLOWS_ROTATION) {
                 Mat4A u;
                 Bone_LoadRotation((float *)&u, (REF(Model) *)skeleton, kind - ATTACH_BONE_FIRST);
@@ -822,8 +822,8 @@ static __inline char *OffsetOrNull(char *b, int o)
 
 static __inline unsigned char IsAttachedToScreen(Emitter *emitter)
 {
-    return (unsigned)PositionKeys_GetAttachKind((char *)emitter->positionKeys) >= ATTACH_SCREEN_CENTER &&
-           (unsigned)PositionKeys_GetAttachKind((char *)emitter->positionKeys) < ATTACH_CAMERA_XZ;
+    return (unsigned)PositionKeys_GetAttachKind((char *)AS_POINTER(emitter->positionKeys)) >= ATTACH_SCREEN_CENTER &&
+           (unsigned)PositionKeys_GetAttachKind((char *)AS_POINTER(emitter->positionKeys)) < ATTACH_CAMERA_XZ;
 }
 
 int Emitter_Setup(Emitter *emitter, char *base, EmitterEntry *entry, short parentEmitter, unsigned char index, int flag)
@@ -886,7 +886,7 @@ int Emitter_Setup(Emitter *emitter, char *base, EmitterEntry *entry, short paren
                     emitter->textureWrap2 = ret;
                 }
             }
-            emitter->rotationOrder = ShapeKeys_GetRotationOrder((char *)emitter->shapeKeys);
+            emitter->rotationOrder = ShapeKeys_GetRotationOrder((char *)AS_POINTER(emitter->shapeKeys));
             EmitterPosAnim_Init(&emitter->position, emitter->positionKeys);
             EmitterShapeAnim_Init(&emitter->shape, emitter->shapeKeys);
             EmitterDirAnim_Init(&emitter->direction, emitter->directionKeys);
@@ -988,7 +988,7 @@ void Emitter_DrawFlares(Emitter *emitter, void *pack)
 {
     UAddr edram = (UAddr)sceGeEdramGetAddr();
     Addr v = (edram + (int)g_EffectWorkBuffer.screenY + (int)g_EffectWorkBuffer.screenX + 0x883C0) & 0xFFFF;
-    unsigned short *p = (unsigned short *)KeyAnim_GetKey((Addr)((void *)emitter->directionKeys), 0x1C, 0);
+    unsigned short *p = (unsigned short *)KeyAnim_GetKey((Addr)((void *)AS_POINTER(emitter->directionKeys)), 0x1C, 0);
     if (*p != 0 && v >= *p) {
         g_EffectWorkBuffer.flags &= ~EFFECT_WORK_FLARE_VISIBLE;
     }
@@ -1023,7 +1023,7 @@ void Emitter_DrawFlares(Emitter *emitter, void *pack)
         sceGuDisable(GU_DEPTH_TEST);
         for (i = 0; i < g_EffectWorkBuffer.count; i++) {
             short *q = (short *)KeyAnim_GetKey((Addr)emitter->textureKeys, 0xC, i);
-            EffectPack_BindTexture((EffectPack *)pack, q[4], 0, (Addr)((void *)emitter->textureWrap));
+            EffectPack_BindTexture((EffectPack *)pack, q[4], 0, (Addr)((void *)AS_POINTER(emitter->textureWrap)));
             sceGuColor(g_EffectWorkBuffer.colors[i]);
             sceGuDrawArray(GU_TRIANGLE_STRIP, (void *)vtype, 4, 0, &g_EffectWorkBuffer.quads[i]);
         }
@@ -1059,17 +1059,18 @@ void Emitter_PrepareDraw(Emitter *emitter, void *pack)
     effectRenderContext->emitter = emitter;
     effectRenderContext->pack = (EffectPack *)pack;
     effectRenderContext->mode = emitter->kind;
-    effectRenderContext->kind = PositionKeys_GetAttachKind((char *)emitter->positionKeys);
+    effectRenderContext->kind = PositionKeys_GetAttachKind((char *)AS_POINTER(emitter->positionKeys));
     if (emitter->kind == EMITTER_POINTS) {
         effectRenderContext->space = ROTATION_FREE;
     } else {
         effectRenderContext->space = RotationKeys_GetMode((char *)emitter->rotationKeys);
     }
     effectRenderContext->follow = ((unsigned int)emitter->flags2 & EMITTER_FOLLOW_MASK) >> 1;
-    effectRenderContext->noScale = (PositionKeys_GetAttachKind((char *)emitter->positionKeys) == ATTACH_CAMERA_XZ ||
-                                       PositionKeys_GetAttachKind((char *)emitter->positionKeys) == ATTACH_CAMERA)
-                                       ? 1
-                                       : 0;
+    effectRenderContext->noScale =
+        (PositionKeys_GetAttachKind((char *)AS_POINTER(emitter->positionKeys)) == ATTACH_CAMERA_XZ ||
+            PositionKeys_GetAttachKind((char *)AS_POINTER(emitter->positionKeys)) == ATTACH_CAMERA)
+            ? 1
+            : 0;
     effectRenderContext->onScreen = ((unsigned int)emitter->flags & EMITTER_ON_SCREEN) >> 4;
     if (emitter->offsetKeys) {
         effectRenderContext->ofsScale = OffsetKeys_IsScaled((char *)emitter->offsetKeys);

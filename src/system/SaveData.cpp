@@ -88,8 +88,8 @@ void SaveData_FormatSfo(int *dataPtr, Addr outParams)
     unsigned char unused[4];
 
     saveData = *dataPtr;
-    SaveData_FormatTitle((UAddr)unused, (char *)(outParams + 0x100), (void *)(saveData + 8));
-    SaveData_FormatDetail(unused, (char *)(outParams + 0x180), (Save *)(unsigned int *)(saveData + 8));
+    SaveData_FormatTitle((UAddr)unused, (char *)(outParams + 0x100), (void *)AS_POINTER(saveData + 8));
+    SaveData_FormatDetail(unused, (char *)(outParams + 0x180), (Save *)(unsigned int *)AS_POINTER(saveData + 8));
 }
 
 typedef unsigned long long u64;

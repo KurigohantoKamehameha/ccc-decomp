@@ -62,7 +62,7 @@ void Poem_LoadAssets(Poem *poem)
     Layout_Setup(&poem->title, 0x40E, 0x418, bank, 1, 1);
     Layout_SetLayer(&poem->title, 1);
     for (i = 0; i < 1; i++)
-        Layout_SetPartNamed(&poem->title, (const char *)g_PoemTitleParts[i].a, g_PoemTitleParts[i].b);
+        Layout_SetPartNamed(&poem->title, (const char *)AS_POINTER(g_PoemTitleParts[i].a), g_PoemTitleParts[i].b);
     Layout_SetFlags(&poem->title, g_LayoutHidden);
     Layout_Setup(&poem->poem, 0x40F, 0x419, bank, 1, 1);
     Layout_SetLayer(&poem->poem, 1);

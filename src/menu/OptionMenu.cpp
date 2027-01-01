@@ -263,16 +263,16 @@ void OptionMenu_UpdateClose(OptionMenu *menu)
 
 void OptionMenu_Unload(int menu)
 {
-    MenuIndicator_Release((Layout *)(menu + 0x7F0));
-    Layout_Release((Layout *)(void *)(menu + 0xB0));
-    Layout_Release((Layout *)(void *)(menu + 0x50));
+    MenuIndicator_Release((Layout *)AS_POINTER(menu + 0x7F0));
+    Layout_Release((Layout *)(void *)AS_POINTER(menu + 0xB0));
+    Layout_Release((Layout *)(void *)AS_POINTER(menu + 0x50));
     FileRef_Free((FileRef *)&g_OptionMenuText);
     TexBank_Free(0x13B);
     ResTable_Remove(0x416);
     ResTable_Remove(0x415);
     LayoutRes_Unload(0x416);
     LayoutRes_Unload(0x415);
-    OptionMenu_SetState((ScreenState *)(menu + 0x85C), OptionMenu_ReleasePack_method, 0);
+    OptionMenu_SetState((ScreenState *)AS_POINTER(menu + 0x85C), OptionMenu_ReleasePack_method, 0);
 }
 
 void OptionMenu_ReleasePack(OptionMenu *menu)

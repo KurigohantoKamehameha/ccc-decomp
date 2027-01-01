@@ -102,7 +102,7 @@ void RenderQueue_Run(int *cmd)
             cmd += 5;
             break;
         case QUEUE_TEX_IMAGE:
-            sceGuTexImage(cmd[1], cmd[2], cmd[3], cmd[4], (const void *)cmd[5]);
+            sceGuTexImage(cmd[1], cmd[2], cmd[3], cmd[4], (const void *)AS_POINTER(cmd[5]));
             cmd += 6;
             break;
         case QUEUE_TEX_MAP_MODE:
@@ -115,7 +115,8 @@ void RenderQueue_Run(int *cmd)
             cmd = (int *)RenderQueue_RunMatrix((MtxCmd *)cmd);
             break;
         case QUEUE_DRAW_ARRAY:
-            sceGuDrawArray(cmd[1], (void *)cmd[2], cmd[3], (const void *)cmd[4], (const void *)cmd[5]);
+            sceGuDrawArray(cmd[1], (void *)AS_POINTER(cmd[2]), cmd[3], (const void *)AS_POINTER(cmd[4]),
+                (const void *)AS_POINTER(cmd[5]));
             cmd += 6;
             break;
         case QUEUE_WORLD_MATRIX:
@@ -153,7 +154,7 @@ void RenderQueue_Run(int *cmd)
             cmd += 5;
             break;
         case QUEUE_CLUT_LOAD:
-            sceGuClutLoad(cmd[1], (void *)cmd[2]);
+            sceGuClutLoad(cmd[1], (void *)AS_POINTER(cmd[2]));
             cmd += 3;
             break;
         case QUEUE_BONE_MATRIX:
@@ -201,20 +202,20 @@ void RenderQueue_Run(int *cmd)
             cmd += 2;
             break;
         case QUEUE_CALLBACK:
-            ((void (*)(Addr))cmd[1])(cmd[2]);
+            ((void (*)(Addr))AS_POINTER(cmd[1]))(cmd[2]);
             cmd += 3;
             break;
         case QUEUE_AMBIENT:
-            sceGuAmbient((int *)cmd[1]);
+            sceGuAmbient((int *)AS_POINTER(cmd[1]));
             cmd += 2;
             break;
         case QUEUE_CALL_LIST:
             sceGuCallMode(0);
-            sceGuCallList((const void *)cmd[1]);
+            sceGuCallList((const void *)AS_POINTER(cmd[1]));
             cmd += 2;
             break;
         case QUEUE_CALLBACK_WITH_MATRIX:
-            ((void (*)(Addr, void *, float))cmd[1])(cmd[2], cmd + 4, ((float *)cmd)[8]);
+            ((void (*)(Addr, void *, float))AS_POINTER(cmd[1]))(cmd[2], cmd + 4, ((float *)cmd)[8]);
             cmd += 12;
             break;
         }

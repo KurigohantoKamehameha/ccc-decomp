@@ -183,7 +183,7 @@ extern "C" void Model_UpdateDrawLists(ModelTransform *model)
         unsigned *out = patch->commands;
         switch (patch->type) {
         case 0: {
-            BoneList *list = (BoneList *)listAddress;
+            BoneList *list = (BoneList *)AS_POINTER(listAddress);
             for (int j = 0; j < list->count; ++j) {
                 const Mat4 *matrix = &model->matrices[list->indices[j]];
                 out = WriteMatrix(out + 2, 0x2B000000, matrix);

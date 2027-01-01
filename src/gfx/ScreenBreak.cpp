@@ -261,7 +261,7 @@ void ScreenBreak_Start(int kind)
         sceGuEnable(GU_TEXTURE);
         sceGuColor(-1);
         sceGuDrawArrayN(GU_SPRITES, (void *)(GU_VERTEX_SCREEN | GU_VERTEX_UV16 | GU_VERTEX_POS16), 2, 8, 0, vertex);
-        sceGuDrawBufferList((void *)GU_FORMAT_5551, (int *)(g_FrameIndex & 1 ? VRAM_FRAME1 : 0), 0x200);
+        sceGuDrawBufferList((void *)GU_FORMAT_5551, (int *)AS_POINTER(g_FrameIndex & 1 ? VRAM_FRAME1 : 0), 0x200);
         sceGuScissor(0, 0, 480, 272);
         snap->data = g_EffectWorkBuffer.buffer;
         sceGuCopyImage(

@@ -15,7 +15,7 @@
 
 extern "C" {
 extern int __vec_new(int, int, int, void *);
-int TexPack_Load(...);
+int TexPack_Load(const char *, int *, int);
 extern int __vec_delete(void *, int, int, void *, int, int);
 }
 

@@ -161,13 +161,13 @@ FORCE_INLINE void LoadScript(Script *script)
 FORCE_INLINE void DeleteScript(Script *script, int *&a)
 {
     script->pc = Script_ReadOpOperand(script, script->pc, &a);
-    Script_Dtor((Script *)*a, 3);
+    Script_Dtor((Script *)AS_POINTER(*a), 3);
 }
 
 FORCE_INLINE void UpdateScript(Script *script, int *&a)
 {
     script->pc = Script_ReadOpOperand(script, script->pc, &a);
-    Script_Update((Script *)*a, 1);
+    Script_Update((Script *)AS_POINTER(*a), 1);
 }
 
 FORCE_INLINE void ShareVars(Script *script, int *&a, int *&b, int *&c)
@@ -175,7 +175,7 @@ FORCE_INLINE void ShareVars(Script *script, int *&a, int *&b, int *&c)
     script->pc = Script_ReadOpOperands2(script, script->pc, &a, &b);
     script->pc = Script_ReadOperand(script, script->pc, &c);
     if (*a) {
-        script->owner->vars = (int *)*a;
+        script->owner->vars = (int *)AS_POINTER(*a);
         script->owner->varCount = *b;
         // Original bug: Script_Release looks for this flag in the owner.
         script->flags |= SCRIPT_KEEP_VARS;

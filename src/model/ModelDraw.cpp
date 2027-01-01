@@ -1275,7 +1275,7 @@ int Model_BuildDrawLists(Model *model)
                         if (set->count == prim->format) {
                             int b;
                             for (b = 0; b < set->count; b++)
-                                if (set->bones[b] != ((int *)prim->parameter)[b])
+                                if (set->bones[b] != ((int *)AS_POINTER(prim->parameter))[b])
                                     break;
                             if (b == set->count) {
                                 CALL(cmd, ((ModelBoneCmds *)model->bones)[s].commands)

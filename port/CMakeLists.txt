@@ -13,6 +13,13 @@ if(CCC_PLATFORM STREQUAL null AND CMAKE_SIZEOF_VOID_P GREATER 4)
     add_compile_definitions(CCC_CHECK_ADDRESSES)
 endif()
 
+# Where the 4 GB start that the game's addresses count in (psp/address.h). A toolchain file sets it.
+set(FIXED_PLACE -fno-pic)
+if(CCC_ADDRESS_START)
+    add_compile_definitions(CCC_ADDRESS_START=${CCC_ADDRESS_START})
+    set(FIXED_PLACE -fPIE)
+endif()
+
 set(GEN ${CMAKE_CURRENT_BINARY_DIR}/generated)
 file(MAKE_DIRECTORY ${GEN})
 
@@ -94,7 +101,7 @@ set_target_properties(ccc_game PROPERTIES C_STANDARD 11 CXX_STANDARD ${GAME_CXX_
 target_compile_options(ccc_game PRIVATE
     $<$<COMPILE_LANGUAGE:C,CXX>:-include ${CMAKE_CURRENT_SOURCE_DIR}/compat/compat.h>
     # The original compilers accepted all of this. Overlapping views of one object and padding are part of the code.
-    $<$<COMPILE_LANGUAGE:C,CXX>:-fpermissive -w -fno-strict-aliasing -fwrapv -fno-pic -ffp-contract=off>
+    $<$<COMPILE_LANGUAGE:C,CXX>:-fpermissive -w -fno-strict-aliasing -fwrapv ${FIXED_PLACE} -ffp-contract=off>
     $<$<COMPILE_LANG_AND_ID:C,GNU>:-fno-aggressive-loop-optimizations>
     $<$<COMPILE_LANG_AND_ID:CXX,GNU>:-fno-aggressive-loop-optimizations>
     $<$<COMPILE_LANGUAGE:C,CXX>:-fno-delete-null-pointer-checks -fno-builtin -fsigned-char -fno-stack-protector>
@@ -140,7 +147,7 @@ if(CCC_LINK)
     endif()
     add_library(ccc_psp OBJECT ${PSP_SOURCES} codec/aes.c codec/deflate.c codec/inflate.c codec/png.c codec/vcdiff.c ${MODDING_SOURCES})
     target_include_directories(ccc_psp PRIVATE ${CCC_ROOT}/include)
-    target_compile_options(ccc_psp PRIVATE -fno-pic $<$<NOT:$<CONFIG:Debug>>:-O3>)
+    target_compile_options(ccc_psp PRIVATE ${FIXED_PLACE} $<$<NOT:$<CONFIG:Debug>>:-O3>)
     # Music, voices and movies need a small FFmpeg (tools/build_ffmpeg.sh). Without it the game runs, but leaves them out.
     find_library(AVCODEC_LIBRARY avcodec PATHS ${FFMPEG_DIR}/lib NO_DEFAULT_PATH)
     find_library(AVUTIL_LIBRARY avutil PATHS ${FFMPEG_DIR}/lib NO_DEFAULT_PATH)

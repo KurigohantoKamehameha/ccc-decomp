@@ -9,7 +9,7 @@ extern void func_08984A78(int, const char *, int);
 extern void func_089848EC(int, const char *);
 extern void func_08984910(int, const char *, int);
 extern void func_08984930(int, const char *, int, int);
-extern void func_089845E4(char *, int, const char *, const char *, ...);
+extern void func_089845E4(char *, int, const char *, ...);
 extern void crifsioutil_RegisterCallbacks(void);
 extern void crifsioutil_UnregisterCallbacks(void);
 extern void *func_08976CD8(struct Config *, Addr, int);

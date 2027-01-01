@@ -166,7 +166,7 @@ void StaffRoll_Unload(StaffRoll *roll)
     }
     if (g_StaffRollEffectPack) {
         EffectSystem_RemovePack(g_StaffRollEffectPack);
-        File_Free((void *)g_StaffRollEffectPack);
+        File_Free((void *)AS_POINTER(g_StaffRollEffectPack));
     }
     TexBank_Free(0x198);
     TexBank_Free(0x197);

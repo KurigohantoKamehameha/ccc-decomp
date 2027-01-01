@@ -71,8 +71,6 @@ def write_data(path, names, under):
             for n in sorted(labels.get(a, [])):
                 out += ['.globl %s%s' % (under, n), '%s%s:' % (under, n)]
             out.append('.space %d' % (b - a))
-    # The program itself starts video memory at this offset; the name is an address, not a variable.
-    out += ['.globl %sD_EC000' % under, '.set %sD_EC000, 0xEC000' % under]
     if '--elf' in sys.argv:
         out.append('.section .note.GNU-stack,"",%progbits')
     open(path, 'w').write('\n'.join(out) + '\n')

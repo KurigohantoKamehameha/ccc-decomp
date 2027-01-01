@@ -87,14 +87,15 @@ unsigned int MaterialAnim_GetValue(ModelTexture *anim, ModelTexture *name, UAddr
     int trackIndex;
     Addr key;
 
-    if ((*((int *)anim) != 0) && (*(int *)(*((int *)anim) + 0x10) != 0)) {
+    if ((*((int *)anim) != 0) && (*(int *)AS_POINTER(*((int *)anim) + 0x10) != 0)) {
         key = 0;
         trackIndex = MaterialAnim_FindTrack((int *)anim, (char *)name);
         // Original bug: compares with the number of textures instead of tracks.
-        if ((trackIndex != -1) && (trackIndex < *(int *)(*((int *)anim) + 4))) {
+        if ((trackIndex != -1) && (trackIndex < *(int *)AS_POINTER(*((int *)anim) + 4))) {
             MaterialAnim_FindKey((MaterialAnim *)((int *)anim), trackIndex, time, (MaterialKey **)&key);
             if (key != 0) {
-                *outValue = *(unsigned int *)(*(int *)(*((int *)anim) + 0x10) + *(short *)(key + 4) * 0x30 + 0x20);
+                *outValue = *(unsigned int *)AS_POINTER(
+                    *(int *)AS_POINTER(*((int *)anim) + 0x10) + *(short *)(key + 4) * 0x30 + 0x20);
                 return 1;
             }
         }
@@ -104,7 +105,7 @@ unsigned int MaterialAnim_GetValue(ModelTexture *anim, ModelTexture *name, UAddr
 
 int MaterialAnim_FindTrack(int *anim, char *name)
 {
-    MaterialAnimData *data = (MaterialAnimData *)*anim;
+    MaterialAnimData *data = (MaterialAnimData *)AS_POINTER(*anim);
     if (data == 0 || name == 0) {
         return -1;
     }
@@ -115,7 +116,7 @@ int MaterialAnim_FindTrack(int *anim, char *name)
             if (strcmp((char *)data->tracks + offset, name) == 0) {
                 return index;
             }
-            data = (MaterialAnimData *)*anim;
+            data = (MaterialAnimData *)AS_POINTER(*anim);
             index++;
             offset += sizeof(MaterialTrack);
         } while (index < data->trackCount);

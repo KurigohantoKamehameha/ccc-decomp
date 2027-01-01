@@ -73,7 +73,7 @@ int IfModel_IsMotionDone(void)
     if (g_IfModel->state != 0xA) {
         return 0;
     }
-    if ((((Mob *)g_IfModel->mob)->flags & MOB_ENDED) == 0) {
+    if ((((Mob *)AS_POINTER(g_IfModel->mob))->flags & MOB_ENDED) == 0) {
         return 0;
     }
     return 1;
@@ -167,8 +167,8 @@ void IfModel_LoadAssets(IfModel *model)
     model->mob = (Addr)mob;
     *mob->packs = 0x1C;
     if (sValue->loop != 0)
-        ((Mob *)model->mob)->flags |= MOB_LOOPS;
-    Mob_Play(((Mob *)model->mob), -1, 0, 0);
+        ((Mob *)AS_POINTER(model->mob))->flags |= MOB_LOOPS;
+    Mob_Play(((Mob *)AS_POINTER(model->mob)), -1, 0, 0);
 }
 
 void IfModel_Unload(IfModel *model)
@@ -178,7 +178,7 @@ void IfModel_Unload(IfModel *model)
     TexBank_Free(0x10C);
     ResTable_Remove(0x1C);
     if (model->mob)
-        Mob_Delete((Mob *)model->mob);
+        Mob_Delete((Mob *)AS_POINTER(model->mob));
     sprintf(buf, s_pack_s_pak, g_IfModelNames[model->modelId]);
     Pak_Release((Addr)buf);
 }
@@ -197,8 +197,8 @@ void IfModel_Update(void *modelArg)
             IfModel_LoadAssets(model);
             model->state = 0xA;
         case 10:
-            Mob_Update((Mob *)model->mob);
-            Mob_UpdateParts((MobLayout *)((Mob *)model->mob)->layout, 0, 0, 0);
+            Mob_Update((Mob *)AS_POINTER(model->mob));
+            Mob_UpdateParts((MobLayout *)((Mob *)AS_POINTER(model->mob))->layout, 0, 0, 0);
             IfModel_UpdateStub(model);
         }
         return;
@@ -208,7 +208,7 @@ void IfModel_Update(void *modelArg)
 void IfModel_Draw(IfModel *model)
 {
     if (model->state == 10)
-        Mob_Draw(((Mob *)model->mob)->layout, 0.0f, 0.0f, 0);
+        Mob_Draw(((Mob *)AS_POINTER(model->mob))->layout, 0.0f, 0.0f, 0);
 }
 
 struct IfModel2 {

@@ -187,7 +187,7 @@ void ScrollBar_DrawRect(ScrollBar *bar, float x, float y, float width, float hei
     vertices[2].y = top;
     vertices[3].color = tint;
     vertices[3].x = right;
-    void *texture = (void *)state->current.drawMode;
+    void *texture = (void *)AS_POINTER(state->current.drawMode);
     vertices[3].y = top;
     Gfx_DrawPoly(vertices, 0.0f, 0.0f, (Addr)texture, 0, -1, state->current.layer, state->current.priority);
 }

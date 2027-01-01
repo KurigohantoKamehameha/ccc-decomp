@@ -145,9 +145,9 @@ void Poem_Unload(Poem *poem)
 
 void Poem_Draw(int poem)
 {
-    FadeRect_Draw((FadeRect *)(poem + 272));
-    Layout_Draw((Layout *)(poem + 80));
-    Layout_Draw((Layout *)(poem + 176));
+    FadeRect_Draw((FadeRect *)AS_POINTER(poem + 272));
+    Layout_Draw((Layout *)AS_POINTER(poem + 80));
+    Layout_Draw((Layout *)AS_POINTER(poem + 176));
 }
 
 void Poem_GetPartPos(Vec2W *out, Poem *poem, Addr name)

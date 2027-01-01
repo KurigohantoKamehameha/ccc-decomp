@@ -1,0 +1,12 @@
+# 64-bit Linux with everything above 4 GB, as macOS wants it: what forgets that crashes here, with all the tests there are
+set(CMAKE_SYSTEM_NAME Linux)
+set(CMAKE_SYSTEM_PROCESSOR x86_64)
+set(CMAKE_C_COMPILER gcc)
+set(CMAKE_CXX_COMPILER g++)
+foreach(language C CXX)
+    set(CMAKE_${language}_FLAGS_INIT "-m64")
+endforeach()
+set(CMAKE_ASM_FLAGS_INIT "-m64")
+set(CCC_ADDRESS_START 0x100000000)
+set(CMAKE_EXE_LINKER_FLAGS_INIT "-pie -Wl,-no-pie,--no-relax -Wl,-Ttext-segment=0x105000000 -Wl,--section-start=.game=0x10B000000")
+set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)

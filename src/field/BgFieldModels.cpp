@@ -349,7 +349,7 @@ Addr BgField_GetModel(void *bgField, int index)
 
 int BgField_IsDungeon(BgField *bgField)
 {
-    return Area_IsDungeon((Addr)((void *)bgField->id));
+    return Area_IsDungeon((Addr)((void *)AS_POINTER(bgField->id)));
 }
 
 static inline void SetMotionPaused(BgFieldModel *model, unsigned char v)
@@ -817,7 +817,7 @@ void BgField_ClearParts(BgFieldView *bgField)
 
 int BgField_HasPart(BgField *bgField, void *part)
 {
-    if (((BgPartEntry *)bgField->partListEnd) - ((BgPartEntry *)bgField->partList)) {
+    if (((BgPartEntry *)AS_POINTER(bgField->partListEnd)) - ((BgPartEntry *)AS_POINTER(bgField->partList))) {
         BgPartEntry *end;
         for (BgPartEntry *it = (BgPartEntry *)BgField_PartsBegin(bgField),
                          *x = (end = (BgPartEntry *)BgField_PartsEnd(bgField), (BgPartEntry *)0);

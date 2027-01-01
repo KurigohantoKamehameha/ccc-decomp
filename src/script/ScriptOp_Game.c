@@ -199,7 +199,7 @@ FORCE_INLINE void PlayMyRoomMotion(Script *script)
 
 FORCE_INLINE void ShowSkillIcon(Script *script)
 {
-    void *icon = SkillIcon_Get();
+    void *icon = (void *)SkillIcon_Get();
     if (icon)
         SkillIcon_ScriptShow(icon);
     script->pc += 1;
@@ -207,7 +207,7 @@ FORCE_INLINE void ShowSkillIcon(Script *script)
 
 FORCE_INLINE void HideSkillIcon(Script *script)
 {
-    void *icon = SkillIcon_Get();
+    void *icon = (void *)SkillIcon_Get();
     if (icon)
         SkillIcon_ScriptHide(icon);
     script->pc += 1;
@@ -255,7 +255,7 @@ FORCE_INLINE void SetEventUIMotion(Script *script)
 {
     int motion = script->pc[1];
     int on = script->pc[2];
-    void *ui = EventUI_Get();
+    void *ui = (void *)EventUI_Get();
     if (ui)
         EventUI_SetMotion(ui, motion, (unsigned char)(on != 0));
     script->pc += 3;
@@ -264,7 +264,7 @@ FORCE_INLINE void SetEventUIMotion(Script *script)
 FORCE_INLINE void IsEventUIMotionDone(Script *script)
 {
     int done = 0;
-    void *ui = EventUI_Get();
+    void *ui = (void *)EventUI_Get();
     if (ui)
         done = EventUI_IsMotionDone(ui) != 0;
     SetResult(script, done);
@@ -1034,7 +1034,7 @@ int *ScriptOp_Game(Script *script)
         script->pc += 1;
         break;
     case 248:
-        Minimap_RevealAll(BgField_GetMap(), g_GameState.area);
+        Minimap_RevealAll((Minimap *)BgField_GetMap(), g_GameState.area);
         script->pc += 1;
         break;
     case 249:

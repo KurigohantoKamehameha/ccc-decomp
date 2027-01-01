@@ -1,3 +1,4 @@
+#include "game/addr.h"
 #include "game/ref.h"
 
 typedef struct GuCtx { REF(unsigned int) start; REF(unsigned int) stall; REF(unsigned int) current; char pad0[144]; int f9C; int fA0; int fA4; char pad1[20]; int fBC; int fC0; int fC4; int fC8; int fCC; int fD0; int fD4; char pad2[12]; int fragment_2x; int tfx; int tcc; int proj; int mapmode; char pad3[4]; } GuCtx;
@@ -12,5 +13,5 @@ void sceDisplaySetFrameBuf(void*, int, int, int);
 int sceGuDisplay(int state){
  int old;
  if (!state) sceDisplaySetFrameBuf(0, 0, G.psm, 1);
- else sceDisplaySetFrameBuf((void*)(G.edram + G.disp_buffer), G.frame_width, G.psm, 1);
+ else sceDisplaySetFrameBuf((void*)AS_POINTER(G.edram + G.disp_buffer), G.frame_width, G.psm, 1);
  old = G.display_on; G.display_on = state; return old; }

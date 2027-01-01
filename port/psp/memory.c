@@ -1,5 +1,6 @@
 // The PSP's memory. Graphics commands hold 28-bit addresses, so everything the game can draw from has to lie below 256 MB.
 #include "kernel.h"
+#include "address.h"
 
 #include "../platform/platform.h"
 
@@ -36,7 +37,7 @@ void Kernel_InitMemory(void)
 {
     if (!Platform_ReserveMemory(VIDEO_ADDRESS, VIDEO_SIZE_WITH_REST) || !Platform_ReserveMemory(MAIN_ADDRESS, MAIN_SIZE))
         Platform_Fatal("the memory the game needs is taken");
-    if ((uintptr_t)g_PortBss >= GRAPHICS_LIMIT)
+    if ((uintptr_t)g_PortBss - CCC_ADDRESS_START >= GRAPHICS_LIMIT)
         Platform_Fatal("the program was loaded above 256 MB, where graphics commands cannot reach its data");
 }
 

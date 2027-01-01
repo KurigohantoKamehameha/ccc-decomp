@@ -143,7 +143,7 @@ void Shadow_EndPass(void)
     sceGuClearColor(0);
     sceGuOffset(0x710, 0x778);
     Gfx_ResetState();
-    sceGuSetAllStatus((void *)g_ShadowSavedState);
+    sceGuSetAllStatus((void *)AS_POINTER(g_ShadowSavedState));
 }
 
 void Shadow_BeginDraw(void *arg)
@@ -171,7 +171,7 @@ void Shadow_EndDraw(void *arg)
 {
     sceGuDepthMask(0);
     sceGuTexMapMode(0, 0, 0);
-    sceGuSetAllStatus((void *)g_ShadowSavedState);
+    sceGuSetAllStatus((void *)AS_POINTER(g_ShadowSavedState));
 }
 
 inline void SetPos(TexColorVertex *vertex, float w, float h)

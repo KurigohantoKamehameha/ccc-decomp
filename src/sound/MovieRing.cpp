@@ -38,14 +38,14 @@ int MovieRing_SetState(MovieRing *movieRing, int state)
 int MovieRing_IsReadEnd(MovieRing *movieRing)
 {
     int flags;
-    MovieSync_GetFlags((MovieSync *)movieRing->sync, &flags);
+    MovieSync_GetFlags((MovieSync *)AS_POINTER(movieRing->sync), &flags);
     return ((flags & MOVIE_FLAG_READ_END) != 0);
 }
 
 int MovieRing_IsFull(MovieRing *movieRing)
 {
     int flags;
-    MovieSync_GetFlags((MovieSync *)movieRing->sync, &flags);
+    MovieSync_GetFlags((MovieSync *)AS_POINTER(movieRing->sync), &flags);
     int readEnd = MovieRing_IsReadEnd(movieRing);
     if (!(readEnd == 0)) {
         return 0x1;
@@ -56,20 +56,20 @@ int MovieRing_IsFull(MovieRing *movieRing)
 
 int MovieRing_ReportBadRead(MovieRing *movieRing)
 {
-    MovieSync_SetFlag((MovieSync *)movieRing->sync, MOVIE_FLAG_READ_FAILED);
+    MovieSync_SetFlag((MovieSync *)AS_POINTER(movieRing->sync), MOVIE_FLAG_READ_FAILED);
     return 0;
 }
 
 int MovieRing_SetReadEnd(MovieRing *movieRing)
 {
-    MovieSync_SetFlag((MovieSync *)movieRing->sync, MOVIE_FLAG_READ_END);
+    MovieSync_SetFlag((MovieSync *)AS_POINTER(movieRing->sync), MOVIE_FLAG_READ_END);
     return 0;
 }
 
 int MovieRing_UpdateState(MovieRing *movieRing)
 {
     int flags;
-    MovieSync_GetFlags((MovieSync *)movieRing->sync, &flags);
+    MovieSync_GetFlags((MovieSync *)AS_POINTER(movieRing->sync), &flags);
     if (!((flags & MOVIE_FLAG_STOP_ALL) != MOVIE_FLAG_STOP_ALL)) {
         MovieRing_SetState(movieRing, MOVIE_RING_DONE);
     }

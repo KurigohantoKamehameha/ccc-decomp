@@ -74,9 +74,9 @@ int sceMpegInitAu(void *, void *, void *);
 int sceMpegQueryAtracEsSize(void *, int *, int *);
 int sceKernelCreateThread(const char *, void *, int, int, int, void *);
 int sceKernelStartThread(int, int, void *);
-int sceMpegAtracDecode(...);
-int sceMpegGetAtracAu(...);
-int sceMpegAvcDecodeStopYCbCr(...);
+int sceMpegAtracDecode(UAddr, UAddr, UAddr, int);
+int sceMpegGetAtracAu(UAddr, UAddr, UAddr, void *);
+int sceMpegAvcDecodeStopYCbCr(UAddr, void *, volatile int *);
 extern const float D_08A1D348[];
 extern char g_MovieGeList[];
 extern const short D_08A1D354[];
@@ -93,7 +93,7 @@ int Movie_ReadSectors(void *buf, int sectors, void *arg2)
 {
     int size = 0x800;
 
-    int readSize = (int)func_0897EF9C((void *)g_MovieFile, sectors * size, buf, sectors * size);
+    int readSize = (int)func_0897EF9C((void *)AS_POINTER(g_MovieFile), sectors * size, buf, sectors * size);
     if (readSize < 0)
         return readSize;
     if (readSize % size)
@@ -223,8 +223,8 @@ int Movie_CheckBuffered(int *time, Addr ring, Addr sync)
 {
     int result;
     if (g_MovieHasAudio == 1) {
-        if ((!MovieVideo_GetFreeCount((MovieVideo *)time[0]) && !MovieAudio_GetFreeCount((MovieAudio *)time[1]) &&
-                MovieRing_IsFull((MovieRing *)ring)) ||
+        if ((!MovieVideo_GetFreeCount((MovieVideo *)AS_POINTER(time[0])) &&
+                !MovieAudio_GetFreeCount((MovieAudio *)AS_POINTER(time[1])) && MovieRing_IsFull((MovieRing *)ring)) ||
             Movie_CheckReadDone((void *)sync) == 1) {
             MovieSync_StartVideo((MovieSync *)sync);
             MovieSync_StartAudio((MovieSync *)sync);
@@ -233,7 +233,7 @@ int Movie_CheckBuffered(int *time, Addr ring, Addr sync)
             result = -1;
         }
     } else {
-        if ((!MovieVideo_GetFreeCount((MovieVideo *)time[0]) && MovieRing_IsFull((MovieRing *)ring)) ||
+        if ((!MovieVideo_GetFreeCount((MovieVideo *)AS_POINTER(time[0])) && MovieRing_IsFull((MovieRing *)ring)) ||
             Movie_CheckReadDone((void *)sync) == 1) {
             MovieSync_StartVideo((MovieSync *)sync);
             result = 1;
@@ -332,10 +332,10 @@ int Movie_QueryStream(void *mpeg, Addr p1, int *size, int *offset)
 {
     char buf[0x800];
     int result = 0;
-    if (func_0897EACC((void *)g_MovieFile, 0LL, 0) < 0LL)
+    if (func_0897EACC((void *)AS_POINTER(g_MovieFile), 0LL, 0) < 0LL)
         result = -1;
     if (result != -1) {
-        if ((int)func_0897EF9C((void *)g_MovieFile, 0x800, buf, 0x800) < 0x800)
+        if ((int)func_0897EF9C((void *)AS_POINTER(g_MovieFile), 0x800, buf, 0x800) < 0x800)
             result = -1;
     }
     if (result != -1) {
@@ -347,7 +347,7 @@ int Movie_QueryStream(void *mpeg, Addr p1, int *size, int *offset)
             result = -1;
     }
     if (result != -1) {
-        if (func_0897EACC((void *)g_MovieFile, 0LL, 0) < 0LL)
+        if (func_0897EACC((void *)AS_POINTER(g_MovieFile), 0LL, 0) < 0LL)
             result = -1;
     }
     return result;
@@ -531,7 +531,7 @@ int Movie_Init(const char *name)
     if (MovieTime_Init((MovieTime *)movieTime, (Addr)g_MovieVideo, (Addr)g_MovieAudio, 6) < 0)
         goto fail;
     CreateThreads();
-    if (func_0897EACC((void *)g_MovieFile, streamOffset, 0) < D_08A1D230)
+    if (func_0897EACC((void *)AS_POINTER(g_MovieFile), streamOffset, 0) < D_08A1D230)
         goto fail;
     if (g_MovieHasAudio == 1)
         MovieAudio_Reset((MovieAudio *)g_MovieAudio);
@@ -556,20 +556,20 @@ int Movie_DecodeAudio(UAddr mpeg, Addr stream, Addr time, int isFirst)
     unsigned char attr[4];
     unsigned int buffer;
 
-    result = MovieAudio_GetFreeCount((MovieAudio *)((MovieTime *)time)->audio);
+    result = MovieAudio_GetFreeCount((MovieAudio *)AS_POINTER(((MovieTime *)time)->audio));
     if (result == 0) {
         result = 1;
     } else {
         result = sceMpegGetAtracAu(
             mpeg, (UAddr)((MovieStreamPair *)stream)->audioStream, (UAddr)((MovieStreamPair *)stream)->audioAu, attr);
         if (result == 0) {
-            MovieAudio_GetWriteBuffer((void *)((MovieTime *)time)->audio, &buffer);
+            MovieAudio_GetWriteBuffer((void *)AS_POINTER(((MovieTime *)time)->audio), &buffer);
             result = sceMpegAtracDecode(mpeg, (UAddr)((MovieStreamPair *)stream)->audioAu, buffer, isFirst);
             if (result == 0) {
                 MovieAudio_SetTime(((MovieTime *)time)->audio, ((MovieStreamPair *)stream)->audioAu->pts);
                 result = 0;
                 if (isFirst == 0) {
-                    MovieAudio_Push((unsigned int *)((MovieTime *)time)->audio);
+                    MovieAudio_Push((unsigned int *)AS_POINTER(((MovieTime *)time)->audio));
                     result = 0;
                 }
             }
@@ -600,11 +600,11 @@ int Movie_DecodeVideo(void *mpeg, void *stream, MovieTime *movieTime)
     int attr;
     Detail detail;
     int result;
-    if (MovieVideo_GetFreeCount((MovieVideo *)movieTime->video) == 0) {
+    if (MovieVideo_GetFreeCount((MovieVideo *)AS_POINTER(movieTime->video)) == 0) {
         result = 1;
     } else if ((result = sceMpegGetAvcAu(mpeg, ((MovieStreamPair *)stream)->videoStream,
                     ((MovieStreamPair *)stream)->videoAu, &attr)) == 0) {
-        MovieVideo_GetWriteBuffer((void *)movieTime->video, (unsigned int *)&buf);
+        MovieVideo_GetWriteBuffer((void *)AS_POINTER(movieTime->video), (unsigned int *)&buf);
         g_MovieDecodeTarget = buf;
         result = sceMpegAvcDecodeYCbCr(mpeg, ((MovieStreamPair *)stream)->videoAu, &g_MovieDecodeTarget, &init);
         if (result == 0) {
@@ -613,13 +613,13 @@ int Movie_DecodeVideo(void *mpeg, void *stream, MovieTime *movieTime)
                 if (result != 0)
                     goto end;
             }
-            MovieVideo_SetFrameSize((MovieVideo *)movieTime->video, detail.w, detail.h);
+            MovieVideo_SetFrameSize((MovieVideo *)AS_POINTER(movieTime->video), detail.w, detail.h);
             MovieTime_Push(movieTime, ((MovieStreamPair *)stream)->videoAu->pts);
             result = 0;
             if (init == 1) {
                 MovieTime_Pop(movieTime, (unsigned int *)&time);
-                MovieVideo_SetTime((MovieVideo *)movieTime->video, time);
-                MovieVideo_Push((void *)movieTime->video);
+                MovieVideo_SetTime((MovieVideo *)AS_POINTER(movieTime->video), time);
+                MovieVideo_Push((void *)AS_POINTER(movieTime->video));
                 result = 0;
             }
         }
@@ -634,17 +634,17 @@ int Movie_StopVideo(UAddr mpeg, unsigned int *time)
     unsigned int buffer;
     unsigned int pts;
     volatile int count;
-    result = MovieVideo_GetFreeCount((MovieVideo *)*time);
+    result = MovieVideo_GetFreeCount((MovieVideo *)AS_POINTER(*time));
     if (!result) {
         result = 1;
     } else {
-        MovieVideo_GetWriteBuffer((void *)*time, &buffer);
+        MovieVideo_GetWriteBuffer((void *)AS_POINTER(*time), &buffer);
         g_MovieDecodeTarget = buffer;
         result = sceMpegAvcDecodeStopYCbCr(mpeg, &g_MovieDecodeTarget, &count);
         if ((result == 0) && ((result = 0, count > 0))) {
             MovieTime_Pop((MovieTime *)time, &pts);
-            MovieVideo_SetTime((MovieVideo *)*time, pts);
-            MovieVideo_Push((void *)*time);
+            MovieVideo_SetTime((MovieVideo *)AS_POINTER(*time), pts);
+            MovieVideo_Push((void *)AS_POINTER(*time));
             result = 0;
         }
     }

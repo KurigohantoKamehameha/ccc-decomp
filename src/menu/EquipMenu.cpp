@@ -264,9 +264,9 @@ int EquipMenu_IsSecondListSelected(EquipMenu *menu)
 void EquipMenu_UpdateTab(EquipMenu *menu)
 {
     if (menu->helpTab == 0)
-        Layout_SetPartNamed(&menu->layout, (const char *)g_EquipMenuEqpHelp02Part, 0x1320008);
+        Layout_SetPartNamed(&menu->layout, (const char *)AS_POINTER(g_EquipMenuEqpHelp02Part), 0x1320008);
     else if (menu->helpTab == 1)
-        Layout_SetPartNamed(&menu->layout, (const char *)g_EquipMenuEqpHelp02Part, 0x1320009);
+        Layout_SetPartNamed(&menu->layout, (const char *)AS_POINTER(g_EquipMenuEqpHelp02Part), 0x1320009);
 }
 
 inline void SetPriority(Surface *surface, int priority)
