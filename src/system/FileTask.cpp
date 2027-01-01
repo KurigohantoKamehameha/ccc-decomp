@@ -11,6 +11,9 @@
 #include "game/obj_file_funcs.h"
 #include "game/path_funcs.h"
 #include "game/save.h"
+#ifdef CCC_BIG_ENDIAN
+#include "turn.h"
+#endif
 
 extern "C" {
 extern void func_0897AA14(int *);
@@ -145,6 +148,9 @@ void FileTask_Update(void)
         case FILE_TASK_LOADED:
             if (!Binder_IsDiscReady())
                 break;
+#ifdef CCC_BIG_ENDIAN
+            Turn_File(path, task->data, (int)task->size);
+#endif
             task->state = FILE_TASK_REGISTER;
         case FILE_TASK_REGISTER: {
             if (task->flags & FILE_EXACT_NAME)

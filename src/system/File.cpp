@@ -16,6 +16,9 @@
 #include "game/obj_file_globals.h"
 #include "game/pack_file_funcs.h"
 #include "game/psp_funcs.h"
+#ifdef CCC_BIG_ENDIAN
+#include "turn.h"
+#endif
 
 extern "C" {
 extern REF(void) g_FileSysWork;
@@ -142,6 +145,9 @@ void *File_LoadDirect(const char *path, int flags, int *outSize, int heap, void 
         sceKernelDelayThread(10000);
         sceKernelCheckCallback();
     }
+#ifdef CCC_BIG_ENDIAN
+    Turn_File(path, buffer, (int)size);
+#endif
     if (outSize)
         *outSize = (int)size;
     return buffer;

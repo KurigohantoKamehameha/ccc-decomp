@@ -255,6 +255,9 @@ new platform until something in `psp/` calls them.
 - **Byte order of the tables.** On big-endian machines `psp/game_data.c` turns the numbers in them after loading. `psp/number_places.h` has
   their places and sizes; `tools/find_numbers.py` writes it from the debug information of a `linux-ppc-test` build. Run it again when the type
   of a table in `src/` changes.
+- **Byte order of the files.** On big-endian machines `psp/turn.c` and the `turn_*.c` next to it turn the numbers of every file once, right after
+  loading, so the code that reads them stays as it is. The extension says what is in a file, and packs are followed inside.
+  `tools/check_turn.c` lists what it does not know, on any machine.
 - **Vector unit.** `gen_vfpu.py` translates the instructions in `src/vfpu` to C at build time.
 - **Virtual functions and method pointers.** The game's tables have the layout of the original compiler.
   `include/game/dispatch.h` reads them by hand. New code must use its macros, never a bare `virtual` or `->*`.
