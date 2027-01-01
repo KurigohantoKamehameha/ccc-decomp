@@ -96,6 +96,10 @@ add_library(ccc_game OBJECT ${GAME_SOURCES} ${GEN}/data.s ${GEN}/pointed_functio
 target_include_directories(ccc_game PRIVATE ${CCC_ROOT}/include compat)
 file(GLOB OWN_SOURCES compat/*.cpp)
 set_source_files_properties(${OWN_SOURCES} PROPERTIES COMPILE_DEFINITIONS PORT_OWN_CODE)
+if(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+    # Their headers are those of the system, which need the real language.
+    set_source_files_properties(${OWN_SOURCES} PROPERTIES COMPILE_OPTIONS -fno-ms-compatibility)
+endif()
 set_target_properties(ccc_game PROPERTIES C_STANDARD 11 CXX_STANDARD ${GAME_CXX_STANDARD} CXX_EXTENSIONS ON C_EXTENSIONS ON
     POSITION_INDEPENDENT_CODE OFF)
 target_compile_options(ccc_game PRIVATE
@@ -117,7 +121,7 @@ target_compile_options(ccc_game PRIVATE
     $<$<COMPILE_LANG_AND_ID:CXX,GNU>:-fno-weak>
     # What Clang calls an error and the original compilers accepted. The Microsoft mode allows functions as `void *`.
     $<$<COMPILE_LANG_AND_ID:C,Clang,AppleClang>:-Wno-int-conversion -Wno-implicit-function-declaration -Wno-return-mismatch -Wno-return-type -Wno-parentheses>
-    $<$<COMPILE_LANG_AND_ID:CXX,Clang,AppleClang>:-fms-compatibility -fgnuc-version=4.2.1 -Wno-address-of-temporary -Wno-parentheses>
+    $<$<COMPILE_LANG_AND_ID:CXX,Clang,AppleClang>:-fms-compatibility -fgnuc-version=4.2.1 -Wno-return-mismatch -Wno-address-of-temporary -Wno-parentheses>
     $<$<COMPILE_LANGUAGE:CXX>:-fno-exceptions -fno-rtti -fno-threadsafe-statics>)
 
 # Compares the sizes of the game's structures and the places of their members with the PSP's (cmake --build ... -t layout).

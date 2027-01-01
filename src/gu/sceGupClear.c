@@ -91,7 +91,7 @@ inline static void slow(GuCtx *c, int a, int b, int d)
   int z = c->fD4;
   k = col(m, k, st);
   V *v;
-  v = mem(c, 24);
+  v = (V *)mem(c, 24);
   v[0].color = k;
   v[0].x = x;
   v[0].y = y;
@@ -120,7 +120,7 @@ void sceGupClear(GuCtx *c, int flags)
     if (c->f9C == 3)
     {
       n = 32;
-      v = mem(c, 32 * 12);
+      v = (V *)mem(c, 32 * 12);
       for (i = 0; i < 32; i++)
       {
         int q = i / 2;
@@ -133,7 +133,7 @@ void sceGupClear(GuCtx *c, int flags)
     }
     else
     {
-      v = mem(c, 16 * 12);
+      v = (V *)mem(c, 16 * 12);
       n = 16;
       for (i = 0; i < 16; i++)
       {

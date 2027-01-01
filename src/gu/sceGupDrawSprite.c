@@ -31,7 +31,7 @@ static inline void drawArray(GuCtx *gu, int prim, int type, int count, const voi
 void sceGupDrawSprite(GuCtx *gu, int x, int y, int z, int u, int v, int flip, int rotate)
 {
     int width = gu->spriteU, height = gu->spriteV, sizeX = gu->spriteX, sizeY = gu->spriteY;
-    struct SpriteVertex *vertices = reserve(gu, sizeof(struct SpriteVertex) * 2);
+    struct SpriteVertex *vertices = (struct SpriteVertex *)reserve(gu, sizeof(struct SpriteVertex) * 2);
     int flipU = flip & 1, flipV = (flip >> 1) & 1;
     vertices[0].u = u;
     vertices[0].v = v;

@@ -115,7 +115,7 @@ FORCE_INLINE void OpenBpt(Script *script, int **a)
     int *pc = Script_ReadOpOperand(script, script->pc, a);
     script->pc = pc;
     int offset = *pc;
-    Bpt_Open(script->base + offset, **a);
+    Bpt_Open((Addr)(script->base + offset), **a);
     script->pc += 1;
 }
 
@@ -135,7 +135,7 @@ FORCE_INLINE void AddBacklog(Script *script)
         flag = 1;
     int *pc = script->pc;
     int offset = pc[1];
-    Backlog_Add(script->base + offset, (int)script->owner->tasks[pc[2]].data, flag);
+    Backlog_Add((Addr)(script->base + offset), (int)script->owner->tasks[pc[2]].data, flag);
     script->pc += 4;
 }
 
@@ -201,7 +201,7 @@ FORCE_INLINE void ShowSkillIcon(Script *script)
 {
     void *icon = (void *)SkillIcon_Get();
     if (icon)
-        SkillIcon_ScriptShow(icon);
+        SkillIcon_ScriptShow((SkillIcon *)icon);
     script->pc += 1;
 }
 
@@ -209,7 +209,7 @@ FORCE_INLINE void HideSkillIcon(Script *script)
 {
     void *icon = (void *)SkillIcon_Get();
     if (icon)
-        SkillIcon_ScriptHide(icon);
+        SkillIcon_ScriptHide((SkillIcon *)icon);
     script->pc += 1;
 }
 
@@ -257,7 +257,7 @@ FORCE_INLINE void SetEventUIMotion(Script *script)
     int on = script->pc[2];
     void *ui = (void *)EventUI_Get();
     if (ui)
-        EventUI_SetMotion(ui, motion, (unsigned char)(on != 0));
+        EventUI_SetMotion((EventUI *)ui, motion, (unsigned char)(on != 0));
     script->pc += 3;
 }
 
@@ -266,7 +266,7 @@ FORCE_INLINE void IsEventUIMotionDone(Script *script)
     int done = 0;
     void *ui = (void *)EventUI_Get();
     if (ui)
-        done = EventUI_IsMotionDone(ui) != 0;
+        done = EventUI_IsMotionDone((EventUI *)ui) != 0;
     SetResult(script, done);
     script->pc += 1;
 }
@@ -372,7 +372,7 @@ int *ScriptOp_Game(Script *script)
         break;
     case 20: {
         int offset = script->pc[1];
-        Backlog_SetCurrentBuffer(script->base + offset);
+        Backlog_SetCurrentBuffer((Addr)(script->base + offset));
         script->pc += 2;
         break;
     }

@@ -45,9 +45,13 @@ public:
         return *this;
     }
 
+    template <class U> void operator=(const U &value) volatile { m_Address = From(value); }
+
     operator T *() const { return Get(); }
     operator T *() const volatile { return (T *)Address_Get(m_Address); }
     template <class U> explicit operator U() const { return (U)Get(); }
+    explicit operator int() const { return (int)m_Address; }
+    explicit operator unsigned int() const { return m_Address; }
     T *operator->() const { return Get(); }
 
     Ref &operator+=(long count) { return *this = Get() + count; }

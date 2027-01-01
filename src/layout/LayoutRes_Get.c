@@ -21,7 +21,7 @@ void *LayoutRes_Get(int id, int mode)
     {
         int j = 0;
         if (j < entry->count) {
-            int *used = AS_POINTER(entry->used);
+            int *used = (int *)AS_POINTER(entry->used);
             do {
                 if (*used == 0) {
                     *used = 1;

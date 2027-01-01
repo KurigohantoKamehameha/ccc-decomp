@@ -41,7 +41,7 @@ int criFsWriter_Create(REF(struct W) *out)
     func_089848EC(0, D_08A24444);
     return -1;
   }
-  s = func_08984DC8(D_08AF2548, 0);
+  s = (struct W *)func_08984DC8(D_08AF2548, 0);
   if (s == 0)
   {
     func_089848EC(0, D_08A24498);

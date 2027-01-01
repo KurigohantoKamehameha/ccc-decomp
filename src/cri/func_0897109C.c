@@ -12,7 +12,7 @@ void func_0897109C(int a, Item *item, int c, int *status)
         if (item->f0 == 0) { *status = 6; break; }
         if (func_08978794(c, &x, &y) != 0) { *status = 6; break; }
         func_089789F0(y, item->f0, &size);
-        if (item->f10 != 0) { clamp((void *)&item->f10, size - item->f8); item->f14 = item->f10; }
+        if (item->f10 != 0) { clamp((unsigned *)&item->f10, size - item->f8); item->f14 = item->f10; }
         else { item->f14 = size; item->f10 = size; }
         item->f18 = c;
         *status = 2;

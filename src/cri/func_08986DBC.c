@@ -29,7 +29,7 @@ struct Object *func_08986DBC(struct Heap *heap, int arg, int data, int size)
         return 0;
     }
     memset(memory, 0, 0x60);
-    object = func_08986D94(memory, 0x10);
+    object = (struct Object *)func_08986D94(memory, 0x10);
     count = func_089876B0(data, size);
     bytes = count * 0x28;
     columns = func_0898707C(heap, bytes, D_08A25980, 0x10, arg);

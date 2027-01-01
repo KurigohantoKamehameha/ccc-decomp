@@ -21,7 +21,7 @@ static bool LoadOriginal(int binder, const char *name, void *to, long long size)
 {
     int state = CRI_LOADER_STOPPED;
     void *loader = (void *)AS_POINTER(g_FileLoader);
-    if (func_0897AF9C(loader, binder, (int)name, 0, size, (int)to, size))
+    if (func_0897AF9C(loader, binder, (int)(Addr)name, 0, size, (int)(Addr)to, size))
         return false;
     while (state != CRI_LOADER_COMPLETE && state != CRI_LOADER_ERROR) {
         func_0896E640();
@@ -39,8 +39,8 @@ static void BuildPack(int binder, const char *name)
     uint8_t *data;
     bool isLoaded;
     // One mod can bring the whole pack and another one a file for it.
-    bool isFromMod = Mods_Open(name, &file, &memory, &size) != 0;
-    if (!isFromMod && func_08972DA0(binder, (int)name, (int)&size))
+    bool isFromMod = Mods_Open(name, &file, &memory, (int64_t *)&size) != 0;
+    if (!isFromMod && func_08972DA0(binder, (int)(Addr)name, (int)(Addr)&size))
         return;
     // The game's loader keeps the address in 4 bytes.
     data = (uint8_t *)Platform_NewLowMemory((size_t)size + 1);

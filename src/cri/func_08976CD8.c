@@ -27,7 +27,7 @@ struct Pool *func_08976CD8(struct Config *config, void *work, int size)
     }
     func_08984668(work, needed);
     func_08984B70(work, needed, heap);
-    pool = func_08984B80(heap, 0xFC, 8);
+    pool = (struct Pool *)func_08984B80(heap, 0xFC, 8);
     pool->f5C = func_0897729C(pool);
     if (pool->f5C == 0) {
         func_08977070(pool);

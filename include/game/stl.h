@@ -39,7 +39,7 @@ template<class T, class Tr> struct LIter : LIterBase {
     typedef LIter<T, NonConstTraits<T> > iterator;
     LIter(TNode<T> *x) : LIterBase(x) {}
     LIter() {}
-    LIter(const iterator &x) : LIterBase(x.node) {}
+    LIter(const iterator &x) : LIterBase((LNode *)x.node) {}
     typename Tr::reference operator*() const { return ((TNode<T> *)node)->data; }
     typename Tr::pointer operator->() const { return &((TNode<T> *)node)->data; }
     LIter &operator++() { incr(); return *this; }

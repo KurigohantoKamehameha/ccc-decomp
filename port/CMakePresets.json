@@ -40,6 +40,12 @@
             "toolchainFile": "${sourceDir}/cmake/linux-x64-high.cmake"
         },
         {
+            "name": "linux-arm64-test",
+            "inherits": "base",
+            "displayName": "Linux, 64-bit ARM with Clang, without window, for tests of what a Mac needs",
+            "toolchainFile": "${sourceDir}/cmake/linux-arm64.cmake"
+        },
+        {
             "name": "linux-x86",
             "inherits": "base",
             "displayName": "Linux, 32-bit",
@@ -80,6 +86,7 @@
         { "name": "linux-x86-clang", "configurePreset": "linux-x86-clang" },
         { "name": "linux-x64-test", "configurePreset": "linux-x64-test" },
         { "name": "linux-x64-high-test", "configurePreset": "linux-x64-high-test" },
+        { "name": "linux-arm64-test", "configurePreset": "linux-arm64-test" },
         { "name": "linux-x86", "configurePreset": "linux-x86" },
         { "name": "linux-x64", "configurePreset": "linux-x64" },
         {

@@ -46,7 +46,7 @@ int func_089738A0(int binder, int path, char *work, int size, int *needed)
         }
     }
     if (work == 0) {
-        work = func_08973BC0(0x338);
+        work = (char *)func_08973BC0(0x338);
         size = 0x338;
         if (work == 0)
             return -1;

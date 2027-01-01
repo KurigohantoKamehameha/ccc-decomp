@@ -27,7 +27,7 @@ struct Object *func_0897E058(struct Config *config, void *work, int size)
         return 0;
     }
     func_08984B70(work, needed, heap);
-    object = func_08984B80(heap, 0x4C, 8);
+    object = (struct Object *)func_08984B80(heap, 0x4C, 8);
     object->count = config->count;
     params = config->params;
     object->params[0] = params[0];
