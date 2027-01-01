@@ -4,6 +4,7 @@
 #include "../install/english_patch.h"
 #include "../install/install.h"
 #include "../language.h"
+#include "../machine.h"
 #include "../modding/unpack.h"
 #include "../platform/buttons.h"
 #include "../platform/platform.h"
@@ -578,8 +579,11 @@ static void DrawAdvanced(void)
 static void DrawReady(void)
 {
     DrawPage("Ready");
-    DrawNote(TEXT_TOP, GREY, "The game is installed. \"PC SETTINGS\" in the options of the game has everything for this version. To remove the game, "
-                             "delete its folder. Your saves are in it too, in \"save\".");
+    DrawNote(TEXT_TOP, GREY, MACHINE_TEXT("The game is installed. \"PC SETTINGS\" in the options of the game has everything for this version. To remove "
+                                          "the game, delete its folder. Your saves are in it too, in \"save\".",
+                                 "The game is installed. \"MAC SETTINGS\" in the options of the game has everything for this version. To remove the "
+                                 "game, delete the app and the folder \"Library/Application Support/Fate Extra CCC\" of your home folder. Your saves "
+                                 "are in it too, in \"save\"."));
     if (AddButton(PAINTER_WIDTH / 2 - 80, 150, 160, "Play"))
         GoTo(PAGE_CLOSED);
 }

@@ -2,6 +2,7 @@
 #include "install/english_patch.h"
 #include "install/install.h"
 #include "language.h"
+#include "machine.h"
 #include "modding/game_icon.h"
 #include "modding/unpack.h"
 #include "platform/platform.h"
@@ -38,8 +39,10 @@ static void AskForShape(void)
     // Some monitors that are sold as 16:9 miss it by a few points.
     if (width * 9 > height * 16 - height / 4 && width * 9 < height * 16 + height / 4)
         return;
-    answer = Setup_Ask("Your monitor", "Your monitor is not 16:9, the shape this game was made for. Do you want to fill the whole screen? 16:9 is "
+    answer = Setup_Ask("Your monitor", MACHINE_TEXT("Your monitor is not 16:9, the shape this game was made for. Do you want to fill the whole screen? 16:9 is "
                                        "recommended. You can change this later in the PC SETTINGS.",
+                            "Your monitor is not 16:9, the shape this game was made for. Do you want to fill the whole screen? 16:9 is "
+                            "recommended. You can change this later in the MAC SETTINGS."),
         "16:9", "Fill the screen");
     if (answer < 0)
         return;

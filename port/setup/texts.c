@@ -82,11 +82,21 @@ static const char *const s_Texts[][LANGUAGE_COUNT] = {
         "インストールが完了しました。PC版の設定は、ゲーム内オプションの「PC SETTINGS」で変更できます。"
         "削除するときはゲームのフォルダーを削除してください。セーブデータも同じ場所の「save」にあります。",
         "游戏已安装完成。PC版的设置在游戏选项的“ＰＣ设置”中。如需删除游戏，请删除它的文件夹。存档也在其中的“save”文件夹里。"},
+    {"The game is installed. \"MAC SETTINGS\" in the options of the game has everything for this version. To remove the game, delete the app and "
+     "the folder \"Library/Application Support/Fate Extra CCC\" of your home folder. Your saves are in it too, in \"save\".",
+        "インストールが完了しました。Mac版の設定は、ゲーム内オプションの「MAC SETTINGS」で変更できます。"
+        "削除するときはアプリと、ホームフォルダーの「Library/Application Support/Fate Extra CCC」を削除してください。セーブデータも同じ場所の「save」にあります。",
+        "游戏已安装完成。Mac版的设置在游戏选项的“Ｍａｃ设置”中。如需删除游戏，请删除应用和个人文件夹中的“Library/Application Support/Fate Extra CCC”。"
+        "存档也在其中的“save”文件夹里。"},
     {"The shortcut could not be made.", "ショートカットを作成できませんでした。", "无法创建快捷方式。"},
     {"Your monitor is not 16:9, the shape this game was made for. Do you want to fill the whole screen? 16:9 is recommended. You can change this "
      "later in the PC SETTINGS.",
         "お使いのモニターは16:9ではありません。画面全体に表示しますか？16:9がおすすめです。後から「PC SETTINGS」で変更できます。",
         "您的显示器不是本作原本的16:9。要让画面铺满整个屏幕吗？推荐使用16:9。以后可以在“ＰＣ设置”中更改。"},
+    {"Your monitor is not 16:9, the shape this game was made for. Do you want to fill the whole screen? 16:9 is recommended. You can change this "
+     "later in the MAC SETTINGS.",
+        "お使いのモニターは16:9ではありません。画面全体に表示しますか？16:9がおすすめです。後から「MAC SETTINGS」で変更できます。",
+        "您的显示器不是本作原本的16:9。要让画面铺满整个屏幕吗？推荐使用16:9。以后可以在“Ｍａｃ设置”中更改。"},
     {"Fill the screen", "画面全体", "铺满屏幕"},
     {"The web page could not be opened.", "ウェブページを開けませんでした。", "无法打开网页。"},
     // While it works

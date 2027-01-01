@@ -3,7 +3,7 @@
 
 struct Holder { int loader, f04; long long size; };
 extern int D_08AF2534;
-extern int func_0897E590(struct Holder **);
+extern int func_0897E590(REF(struct Holder) *);
 extern int func_0897AA30(struct Holder *);
 extern void func_0897C424(Addr, int);
 extern int func_0897B12C(Addr, int, int);
@@ -14,7 +14,7 @@ extern void func_0897E60C(struct Holder *);
 
 struct Holder *func_0897E6C8(int binder, int path)
 {
-    struct Holder *holder;
+    REF(struct Holder) holder;
     if (func_0897E590(&holder) != 0)
         return 0;
     if (func_0897AA30(holder) != 0)

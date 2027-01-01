@@ -24,6 +24,7 @@
 #include "../dialog/report.h"
 #include "../dialog/update_notice.h"
 #include "../language.h"
+#include "../machine.h"
 #include "../platform/platform.h"
 #include "../psp/game_data.h"
 #include "../psp/hardware.h"
@@ -348,7 +349,7 @@ static const Row s_ButtonRows[] = {
 
 #define PAGE(japanese, english, chinese, rows) {{{japanese, english, chinese}}, rows, COUNT(rows)}
 static const Page s_Pages[PAGE_COUNT] = {
-    PAGE("ＰＣ設定", "PC Settings", "ＰＣ设置", s_MainRows),
+    PAGE(MACHINE_TEXT("ＰＣ設定", "Ｍａｃ設定"), MACHINE_TEXT("PC Settings", "Mac Settings"), MACHINE_TEXT("ＰＣ设置", "Ｍａｃ设置"), s_MainRows),
     PAGE("システム", "System", "系统", s_SystemRows),
     PAGE("ディスプレイ", "Display", "显示", s_DisplayRows),
     PAGE("グラフィック", "Graphics", "图像", s_GraphicsRows),
@@ -1184,7 +1185,8 @@ static void DrawHelp(OptionMenu *menu, const char *help, const LayoutColor &like
 
 const char *PcSettings_GetRowHelp(void)
 {
-    static const Text help = {{"ＰＣ版の設定を変更します", "Settings of the PC version.", "更改ＰＣ版的设置"}};
+    static const Text help = {{MACHINE_TEXT("ＰＣ版の設定を変更します", "Ｍａｃ版の設定を変更します"),
+        MACHINE_TEXT("Settings of the PC version.", "Settings of the Mac version."), MACHINE_TEXT("更改ＰＣ版的设置", "更改Ｍａｃ版的设置")}};
     static char converted[MAX_TEXT];
     GameText_Convert(Get(help), converted, sizeof(converted));
     return converted;

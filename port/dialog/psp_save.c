@@ -5,6 +5,8 @@
 #include "save_file.h"
 #include "small_picture.h"
 
+#include "../machine.h"
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -67,11 +69,11 @@ static char s_Told[LANGUAGE_COUNT][160];
 static const char *const s_ToldTexts[LANGUAGE_COUNT] = {s_Told[0], s_Told[1], s_Told[2]};
 
 static const char s_Help[] =
-    "Put folders of PSP saves (NPJH50505DATA00 and so on) here, then choose \"Import\" in the PC Settings.\r\n"
+    "Put folders of PSP saves (NPJH50505DATA00 and so on) here, then choose \"Import\" in the " MACHINE_TEXT("PC", "Mac") " Settings.\r\n"
     "The saves of PPSSPP are in PSP/SAVEDATA, those of a PSP in the same folder of its memory stick.\r\n"
     "\r\n"
     "PSPのセーブフォルダー（NPJH50505DATA00など）をここに入れてください。\r\n"
-    "请把PSP存档文件夹（NPJH50505DATA00等）放到这里，然后在ＰＣ设置中选择“导入”。\r\n";
+    "请把PSP存档文件夹（NPJH50505DATA00等）放到这里，然后在" MACHINE_TEXT("ＰＣ", "Ｍａｃ") "设置中选择“导入”。\r\n";
 
 static void PutNumber(uint8_t *to, uint32_t value, int size)
 {

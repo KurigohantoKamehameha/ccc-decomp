@@ -6,7 +6,7 @@ struct File
   REF(void) writer;
   int state;
 };
-extern int func_0897E590(struct File **);
+extern int func_0897E590(REF(struct File) *);
 extern int criFsWriter_Create(REF(void) *);
 extern void func_0897FE1C(void *, int);
 extern int func_0897F5B4(void *, int, const char *);
@@ -16,7 +16,7 @@ extern int func_0897F63C(void *, int *);
 extern void func_0897E60C(struct File *);
 struct File *func_0897E888(int unused, const char *path)
 {
-    struct File *file;
+    REF(struct File) file;
     if (func_0897E590(&file) != 0)
         return 0;
     if (criFsWriter_Create(&file->writer) != 0)

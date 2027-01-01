@@ -21,7 +21,7 @@ You need your own disc image (.iso) of the Japanese game, or of the game with th
 {start}
 
 The Japanese disc needs nothing else. For English, choose the ZIP file of the English patch (version 1.0) too, as its team hands it out. It only
-fits the disc version, not the one of the PlayStation Store. For Chinese, add the disc image of the Chinese version. "PC SETTINGS" in the options
+fits the disc version, not the one of the PlayStation Store. For Chinese, add the disc image of the Chinese version. "{machine} SETTINGS" in the options
 of the game changes the language. A file you get later can be dropped on the program at any time.
 
 {update} Your saves and settings are in the folder {saves}.
@@ -61,7 +61,7 @@ def get_version():
 def get_files(system, is_64, libraries):
     """Names and contents, in a fixed order."""
     name = "Macs with Apple's processors" if system == "macOS" else f"{'64' if is_64 else '32'}-bit {system}"
-    guide = TEXT.format(system=name, version=get_version(), extra="" if system != "Linux" or is_64 else LINUX_32, **SYSTEMS[system])
+    guide = TEXT.format(system=name, machine="MAC" if system == "macOS" else "PC", version=get_version(), extra="" if system != "Linux" or is_64 else LINUX_32, **SYSTEMS[system])
     files = {GUIDE: guide, "LICENSE.txt": (PORT.parent / "LICENSE").read_text(encoding="utf-8")}
     for folder in [PORT, *libraries]:
         found = sorted((folder / "licenses").glob("*"))

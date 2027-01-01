@@ -10,7 +10,7 @@ extern const char D_08A21D90[UNSIZED], D_08A21D48[UNSIZED];
 extern struct Binder *func_08974404(Addr);
 extern void func_08984A78(int, const char *, int);
 extern void func_089848EC(int, const char *);
-extern int func_0897AA30(struct Loader **);
+extern int func_0897AA30(REF(struct Loader) *);
 extern int func_0896FAC4(struct Loader *, Addr, int *);
 extern void func_0896FA58(struct Loader *);
 extern void func_0897AC98(struct Loader *);
@@ -27,7 +27,7 @@ int func_08970BF0(int id)
   struct Item *item;
   struct Work *work;
   int result;
-  struct Loader *loader;
+  REF(struct Loader) loader;
   struct Binder *binder;
   binder = func_08974404(id);
   if (0 == binder)

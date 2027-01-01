@@ -9,13 +9,13 @@ struct Sound { REF(void) header; int size; };
 struct Program { unsigned count; char pad04[0xC]; int tones[1]; };
 struct Tone { char pad00[0x10]; unsigned keyLow, keyHigh; };
 extern REF(struct Sound) D_08AF4878[0x80];
-extern int func_0899C2AC(void *, int, struct Program **);
+extern int func_0899C2AC(void *, int, REF(struct Program) *);
 extern int _sceSsSdphd_getToneParam(void *, int, struct Tone **);
 extern int func_0899BADC(int, int, int, unsigned, int, int, int, Addr);
 
 unsigned sceSsNoteOn(int bank, int channel, int programIndex, unsigned key, int velocity, int pan, int group)
 {
-  struct Program *program;
+  REF(struct Program) program;
   struct Tone *tone;
   unsigned mask = 0;
   int voice;
