@@ -1,10 +1,18 @@
 # Fate/Extra CCC decompilation: guide for contributors and coding agents
 
-Byte-matching decompilation of Fate/Extra CCC (PSP, Japanese, NPJH50505), aiming at a PC port. Every
-function is rewritten in C/C++ that compiles to exactly the original instructions. This file is the
-short version; read docs/MATCHING.md (workflow, tools, the full list of compiler patterns) and
-docs/NOTES.md (findings per session) before the first function. The game code is fully matched; the current work is making it
-readable, described in docs/READABILITY.md.
+Byte-matching decompilation of Fate/Extra CCC (PSP, Japanese, NPJH50505) and a native port made from the same sources. Every function is
+C/C++ that compiles to exactly the original instructions.
+
+**Where it stands (January 2027):** the game's own code is fully matched and made readable. The port plays the whole game on Windows and Linux,
+32 and 64 bit, in Japanese, English and Chinese. A macOS version is being tested. Nearly all current work is in `port/`.
+
+**Read first**, depending on the work:
+
+| Work | Read |
+|---|---|
+| The port, a new platform | "How the port is built" and "Working on the port" below, then port/README.md and port/ROADMAP.md |
+| Making code readable | docs/READABILITY.md, docs/NAMING.md, docs/ENGINE.md |
+| Matching | docs/MATCHING.md (workflow, tools, compiler patterns), docs/NOTES.md (findings per session) |
 
 ## Rules
 - Comments in C/C++ code are short `//` lines that say why, not what: at most 100 characters and two lines in a row, no block
@@ -17,7 +25,8 @@ readable, described in docs/READABILITY.md.
   be copied into tools/ with a note naming the source repo, commit and licence.
 - The JP original and the English patch stay separate.
 - Do not bypass Cloudflare or other bot protection.
-- Commit only verified matches: the function's bytes are identical and `python3 tools/build.py` prints OK.
+- Commit changes in `src/` and `include/` only when the bytes are still identical: `python3 tools/verify_changed.py` reports 0 problems and
+  `python3 tools/build.py` prints OK. `build.py` alone does not compile C files. `python3 tools/guard.py` has to report 0 problems as well.
 - `git pull --rebase` before every push (the owner also edits on GitHub).
 - Do not add a "Style" section to the README.
 
@@ -42,21 +51,72 @@ loops only match with `-O3`, and every `-O2` match tested also matches with `-O3
   another function had one with the same name.
 - `symbols/matches.tsv` has one line per function, so a file can have many lines.
 
-## The port
-- `port/` builds the same sources for other machines; read port/README.md first and port/ROADMAP.md for what is planned. Code there is normal C and C++ without matching rules.
-- `CCC_PORT` is only defined in the port. Use it in `src/` where the original code cannot work elsewhere, and keep the PSP side as it was.
-- Virtual functions, method pointers and constructors with an original name go through the macros of `include/game/dispatch.h`.
+## How the port is built
+It is not an emulator and not a translation of machine code. The same sources in `src/` are compiled for the new machine, and `port/` provides
+what the PSP provided:
+
+1. **The game's code** (`src/`, `include/`) is shared. Where the original cannot work elsewhere, `#ifdef CCC_PORT` has another version; the PSP
+   side stays as it was. In `port/` ordinary C and C++ is fine, there are no matching rules.
+2. **The PSP's system calls** (`port/psp/`) are written again: threads, files, sound mixing, and the display lists of the graphics chip. All 170 of
+   them are listed in `psp/imports.txt`. The sound, graphics and CRI libraries of the game are in `src/` and run as they are.
+3. **The machine** (`port/platform/<name>/`) is hidden behind `platform.h`: window, input, sound output, files, threads. `sdl` serves Windows,
+   Linux and macOS, `null` does nothing and is for tests and as a start for new platforms. Only these folders may use system or library headers.
+4. **Data.** No data of the game is in the program. The installer copies the game's files from the player's disc image, and `psp/game_data.c`
+   fills the tables and texts of the original executable into the program at every start, with its relocation table for the pointers.
+5. **Picture.** `psp/ge.c` reads the display lists and `psp/vertex.c` the vertices. Then `psp/raster.c` draws exactly and slowly, or
+   `psp/hardware.c` hands over to the graphics card through a small interface (`platform/graphics.h`: Vulkan, Direct3D 12, Metal, OpenGL).
+   `psp/motion.c` makes the pictures between the game's 30 per second.
+6. **What the compilers differ in** is in `port/compat/` and the macros of `include/game/dispatch.h`. Virtual functions, method pointers and
+   constructors with an original name always go through those macros. The vector unit's code is translated to C at build time.
+
+Things that decide whether something works:
+
+- **One thread at a time.** The PSP has one processor and the game relies on it. `psp/kernel.c` switches threads only inside system calls.
+  Window functions belong to the program's first thread, the game runs in others.
+- **Pointers have 4 bytes in the game's memory**, also in 64-bit programs, because files and sizes depend on it: `REF(T)` in structures, `Addr`
+  for a number that holds a pointer, `AS_POINTER(number)` for the way back. What the game keeps the address of comes from
+  `Platform_NewLowMemory`. On macOS the 4 bytes count from 4 GB.
+- **Declarations must agree with the function.** Many files declare functions themselves. The PSP forgives wrong sizes, other processors do not.
+  `tools/check_calls.py` and `tools/check_stack_calls.py` in `port/` find them.
+- **Byte order.** Port code puts numbers in files together from bytes. The game's own code and files are little-endian (see below).
+
+## Working on the port
+1. Look into port/ROADMAP.md and claim a part with the owner. **Features and options that are not listed there need the owner's yes first.**
+2. Build a test version, for example `cd port && cmake --preset linux-x64-test && cmake --build --preset linux-x64-test`. It has no window and its
+   own clock, so a run is always the same and as fast as the machine allows. It needs an installed game (`--install game.iso`), never in the repo.
+3. Test with the same run before and after: `--frames N`, `--press FRAME:BUTTONS`, `--pictures N`, `--area FRAME:AREA:ENTRANCE`. The last line
+   counts frames, draw commands and vertices. It should be the same on every system and with 32 and 64 bits; a difference is a bug.
+4. Before a commit: no compiler warnings, a 32-bit and a 64-bit build, `port/tools/check_portable.py` with 0 places, and the checks for `src/` above
+   if it changed. Everything the null platform lacks breaks the test builds, so add new functions there too.
+5. GitHub builds all systems with every push, and tests window and graphics on Macs without the game. **No game data on GitHub's machines.**
+   Releases, tags `port-*` and `port/newest.txt` are the owner's.
+
+Say what was tested and what was not. A system nobody has tried with the game is not "supported".
+
+### Big-endian machines (PS3, Wii and others)
+Not started. It has to stay out of the way of the PC and PSP builds. Starting points:
+
+- The preset `linux-ppc-test` (`cmake/linux-ppc.cmake`) is for 32-bit big-endian PowerPC Linux, to run in QEMU. It is not built with every
+  change, so check first that it still compiles. It needs `g++-powerpc-linux-gnu`
+  and `qemu-user`. Getting a run with the same last line as `linux-x86-test` is the first goal, long before a console.
+- Affected are the numbers in the executable's tables (`psp/game_data.c`), in every file of the game (models, animations, textures, layouts, scripts,
+  packs, sound banks), the CRI file system in `src/cri/`, and saves, which are the game's memory as it is and have to stay exchangeable.
+- `ge.c`, `vertex.c`, `texture.c` and `raster.c` read numbers straight from game memory. `check_portable.py BUILD --bytes` lists such places in the
+  port's own code. The game's code has more: wherever a word is read as bytes or halves, or a structure is laid over a file.
+- The owner works in the same files: ask before changing those four, file loading (`src/system/`, `psp/files.c`, `psp/mods.c`) or `psp/address.h`.
+- A console needs its own folder in `platform/` and a renderer behind `platform/graphics.h`. Console SDKs follow the same rule as Sony's: nothing of
+  them in this repository.
 
 ## Working together
-- Claim an address range (or a list of functions) with the owner before starting, so two people never
-  draft the same function. Use your own `BT_ID` and your own accumulation folder.
-- Hand in matches as commits or pull requests that contain only the new `src/` files, the
+- Claim a part of the roadmap, a folder or a list of functions with the owner before starting, so that two people never do the same work.
+- Pull often and push small commits. Both sides change the same sources, and a large change that waits for days is hard to merge.
+- When matching, use your own `BT_ID` and your own accumulation folder. Hand in only the new `src/` files, the
   symbols/matches.tsv lines and any new headers. Regenerate the progress pictures and docs/REMAINING.md
   (`python3 tools/progress.py --readme`, `python3 tools/remaining.py`) or leave them to the owner.
 - Report near misses (function, diff count, what is left) instead of committing them; they are good
   permuter jobs.
 
-## Everyday loop
+## Matching a function
 1. Pick work: docs/REMAINING.md (smallest first), docs/FAMILIES.md and docs/SIMILAR.md (look-alikes of
    matched code; `tools/fromtemplate.py` copies a template).
 2. Facts before writing: `python3 tools/pipeline/asmfacts.py NAME` (real signature, call arguments,
@@ -74,6 +134,7 @@ loops only match with `-O3`, and every `-O2` match tested also matches with `-O3
 6. Stop rule: when only s-register numbers differ after two or three rounds, log it and move on.
 
 ## Findings that decide most matches
+For matching, and for not breaking a match while making code readable.
 The full list with examples is in docs/MATCHING.md ("Patterns that matter with this compiler").
 These are the ones that come up again and again.
 
