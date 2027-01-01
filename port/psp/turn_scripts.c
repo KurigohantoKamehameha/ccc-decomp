@@ -8,7 +8,10 @@
 #include <string.h>
 
 enum {
-    PLAY_VOICE = 0x2311
+    PLAY_VOICE = 0x2311,
+    SET_POINT_NAMES = 0x0E16,
+    // Its name can be a single digit.
+    SET_PART_NAME = 0x0F28
 };
 
 // A command, and how many words after it its text comes
@@ -114,6 +117,7 @@ static const TextPlace s_Places[] = {
     {0x16, 0x3F, 1},
     {0x16, 0x57, 1},
     {0x16, 0x5B, 1},
+    {0x19, 0x10, 1},
     {0x19, 0x20, 3},
     {0x19, 0x29, 1},
     {0x1A, 0x02, 11},
@@ -277,6 +281,27 @@ static void TurnVoices(TurnFile *file)
     }
 }
 
+// The names of the paths in a map, often of two letters only: their number, then where each one starts
+static void TurnPointNames(TurnFile *file)
+{
+    int at, i;
+    for (at = 0; at + 8 <= file->size; at += 4) {
+        const uint32_t table = Turn_Get4(file, at + 4);
+        uint32_t count;
+        if (Turn_Get4(file, at) != SET_POINT_NAMES || table % 4 || table + 4 > (uint32_t)file->size)
+            continue;
+        count = Turn_Get4(file, table);
+        if (count > 0xFF || count > (file->size - table - 4) / 4)
+            continue;
+        for (i = 1; i <= (int)count; i++) {
+            const uint32_t name = Turn_Get4(file, table + i * 4);
+            const int length = name % 4 == 0 && name < (uint32_t)file->size ? MeasureText(file, name) : 0;
+            if (length)
+                TurnText(file, name, length);
+        }
+    }
+}
+
 static void TurnTexts(Script *script)
 {
     TurnFile *file = script->file;
@@ -290,7 +315,8 @@ static void TurnTexts(Script *script)
             const int text = at + s_Places[i].distance * 4;
             if (word == (uint32_t)(s_Places[i].group | s_Places[i].command << 8) && text < file->size) {
                 const int length = MeasureText(file, text);
-                if (length > 3 || (length && s_Places[i].command && IsShortText(file, text, length)))
+                if (length > 3 || (length && word == SET_PART_NAME) ||
+                    (length && s_Places[i].command && IsShortText(file, text, length)))
                     TurnText(file, text, length);
             }
         }
@@ -330,6 +356,7 @@ void Turn_Script(TurnFile *file)
         return;
     }
     TurnVoices(file);
+    TurnPointNames(file);
     script.isPointedTo = calloc(1, file->size / 4 + 1);
     if (script.isPointedTo) {
         for (at = 0; at + 4 <= file->size; at += 4) {

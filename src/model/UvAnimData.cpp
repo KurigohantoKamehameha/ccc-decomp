@@ -169,7 +169,7 @@ void UvAnimData_Relocate(UvAnimData *uvAnimData)
 
 struct UvAnim {
     int a;
-    BITS2(char, b0 : 2, active : 1);
+    BITS3(char, b0 : 2, active : 1, : 5);
     char p[3];
     float u;
     float v;

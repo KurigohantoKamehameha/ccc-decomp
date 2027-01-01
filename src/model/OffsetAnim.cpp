@@ -10,7 +10,7 @@
 
 struct OffsetKeyAnim {
     int time;
-    BITS2(char, b0 : 2, active : 1);
+    BITS3(char, b0 : 2, active : 1, : 5);
     char pad[3];
     Vec3 offset;
 };
