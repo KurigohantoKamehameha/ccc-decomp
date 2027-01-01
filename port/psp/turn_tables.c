@@ -122,7 +122,6 @@ static const TableLayout s_Tables[] = {
     {"school_area_", 0x10, 0x40, {{4, 0x3C}}},
     {"infomatrix_t_", 4, 1, {{0, 1}}},
     {"infomatrix_d_", 4, 1, {{0, 1}}},
-    {"minimap.", 0x10, 1, {{0, 1}}},
     {"kanzi.", 4, 6, {{2, 4}}},
     {"ruby.", 4, 6, {{2, 4}}},
     {"interface/poem/poem.", 4, 6, {{2, 4}}},
@@ -167,6 +166,10 @@ void Turn_Table(TurnFile *file)
         for (at = 0; at + 4 <= file->size; at += 20)
             Turn_Halves(file, at, 2);
         Turn_Rest(file, 0, file->size);
+    } else if (strstr(file->name, "minimap.")) {
+        Turn_Words(file, 0, 3);
+        Turn_Halves(file, 0xC, 2);
+        Turn_Bytes(file, 0x10, file->size - 0x10);
     } else if (strstr(file->name, "shopList.")) {
         int at;
         for (at = 0; at + 0x1C <= file->size; at += 0x1C)
