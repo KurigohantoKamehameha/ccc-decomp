@@ -78,6 +78,7 @@ static const char *s_Battles = "";
 #define PACK_FRAMES 100
 // The credits are the longest command, with about seven minutes.
 #define STUCK_FRAMES 18000
+static const int TALK_WAIT_FRAMES = 1200;
 // From here on the story has dressed the servant in an outfit that has files of its own.
 #define ENDING_PROGRESS 7551
 #define ENDING_COSTUME 3
@@ -97,6 +98,8 @@ static int s_Enemy = -1;
 static int s_Progress = -1;
 static int s_Scene;
 static unsigned int s_EventPlace;
+// The place is part of the area's own script, such as a conversation, and not of an event.
+static bool s_IsTalk;
 static int s_IdleFrames;
 static int s_Answer = -1;
 static int s_Money;
@@ -193,6 +196,8 @@ void Jump_ReadArguments(int argc, char **argv)
             sscanf(argv[i + 1], "%d:%d", &s_SceneStart, &s_Scene);
         else if (!strcmp(argv[i], "--event"))
             sscanf(argv[i + 1], "%d:%x", &s_SceneStart, &s_EventPlace);
+        else if (!strcmp(argv[i], "--talk"))
+            s_IsTalk = sscanf(argv[i + 1], "%d:%x", &s_SceneStart, &s_EventPlace) == 2;
         else if (!strcmp(argv[i], "--select"))
             s_SelectStart = atoi(argv[i + 1]);
         else if (!strcmp(argv[i], "--shop"))
@@ -318,6 +323,33 @@ static void BeginAtPlace(FieldScene *field, int place)
         ((int *)(char *)field->script.base)[s_SceneCommands[s_Scene] + 1] = place;
 }
 
+// Whether the conversation still goes on
+static bool IsTalking(FieldScene *field, int frame)
+{
+    static bool s_WasTalking;
+    static const int *s_Command;
+    static int s_Frame;
+    char text[80];
+    if (!s_IsTalk)
+        return false;
+    const Script *sub = &((Script *)field->script.subs)[FREE_SCRIPT];
+    const bool isTalking = sub->pc != 0;
+    if (isTalking != s_WasTalking) {
+        snprintf(text, sizeof(text), "test: conversation %s at frame %d", isTalking ? "begins" : "ends", frame);
+        Platform_Log(text);
+    }
+    s_WasTalking = isTalking;
+    if (sub->pc != s_Command) {
+        s_Command = sub->pc;
+        s_Frame = frame;
+    } else if (isTalking && frame - s_Frame == TALK_WAIT_FRAMES) {
+        snprintf(text, sizeof(text), "test: conversation waits at %X: %X %X %X", (int)((char *)sub->pc - sub->base), sub->pc[0],
+            sub->pc[1], sub->pc[2]);
+        Platform_Log(text);
+    }
+    return isTalking;
+}
+
 static int PlayScene(int frame)
 {
     char text[80];
@@ -325,7 +357,7 @@ static int PlayScene(int frame)
     if (frame == s_SceneStart) {
         if (field)
             FindScenes(field);
-        if (field && s_EventPlace)
+        if (field && s_EventPlace && !s_IsTalk)
             BeginAtPlace(field, s_EventPlace);
         snprintf(text, sizeof(text), "test: scene %d of %d", s_Scene, s_SceneCount);
         Platform_Log(text);
@@ -337,10 +369,10 @@ static int PlayScene(int frame)
         } else {
             if (!s_IsHiding)
                 ShowCast();
-            Script_PrepareSubAt(&field->script, FREE_SCRIPT, s_Scenes[s_Scene]);
+            Script_PrepareSubAt(&field->script, FREE_SCRIPT, s_IsTalk ? (int)s_EventPlace : s_Scenes[s_Scene]);
         }
     }
-    if (!field || field->state != FIELD_STATE_RUNNING || Event_Get() || Battle_Get())
+    if (!field || field->state != FIELD_STATE_RUNNING || Event_Get() || Battle_Get() || IsTalking(field, frame))
         s_IdleFrames = 0;
     if (IsStuck(frame))
         return 0;
@@ -458,7 +490,8 @@ static void LogBattle(int frame)
             battle->slotIds[2], battle->slotIds[1], battle->slotIds[3], frame);
         Platform_Log(text);
     } else if (!battle && s_WasOpen) {
-        snprintf(text, sizeof(text), "test: battle over at frame %d, outcome %d", frame, Field_GetBattleParam().outcome);
+        snprintf(text, sizeof(text), "test: battle over at frame %d, outcome %d, progress %d", frame, Field_GetBattleParam().outcome,
+            Var_Get(VAR_STORY_PROGRESS));
         Platform_Log(text);
     }
     if (battle && s_UsesSkills)
