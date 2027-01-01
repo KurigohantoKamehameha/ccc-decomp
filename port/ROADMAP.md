@@ -244,8 +244,8 @@ Features these need, besides the ones under Input and Picture:
       and the page for reports. It holds nothing of the game and nothing personal, such as names in paths. Nothing is sent by itself.
       The installer offers it too when an installation fails.
 - [x] A notice when a newer version is out. It can be switched off, a missing connection is no error and causes no wait, and the program
-      only asks for the number of the newest version. It downloads and installs nothing by itself. It is off by default; the first installation has
-      a line for it, where it can be switched on, and so do the PC settings. On the title screen it stays until a button is pressed.
+      only asks for the number of the newest version. It downloads and installs nothing by itself. It is on by default; the first installation has
+      a line for it, where it can be switched off, and so do the PC settings. On the title screen it stays until a button is pressed.
 - [ ] One file for Windows instead of a ZIP: SDL, the short guide and the licences are inside the program, which writes the texts into its folder.
 - [ ] "Check for updates" in PC Settings, System, together with the single file. It asks at once, also when the notice above is off, and says
       whether this is the newest version, a newer one is out, or there is no connection.
