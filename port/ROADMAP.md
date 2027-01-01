@@ -44,7 +44,10 @@ Still to do:
   - [x] The archive and its file system, and the numbers in its files. The title screen is the same as on a PC, picture for picture
   - [x] Colours that are read as bytes, and flags that are also bit fields
   - [x] Saves: the same file on every machine
-  - [ ] Fields, battles, effects, sound and movies compared with a PC
+  - [x] Fields, battles, effects, sound and movies compared with a PC: 22 areas, battles with all four servants, menus, the shop, one movie and
+        two scenes of the story have the same pictures in QEMU, and the same sound where it was recorded. Installing writes the same files
+  - [ ] The rest of the story, which was not compared scene by scene
+  - [ ] A real machine: nothing has run outside QEMU yet. It needs a folder in `platform/` and a renderer behind `platform/graphics.h`
 - [x] Files of the game that hold 4-byte pointers: they stay as they are, because stored pointers have 4 bytes
 - [x] Pointers kept in `int` in `src/`, as native 64-bit code, no translated or emulated program. `include/game/addr.h` has `Addr`, a number that
       can hold a pointer and stays an `int` on the PSP.
