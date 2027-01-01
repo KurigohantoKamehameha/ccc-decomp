@@ -315,7 +315,7 @@ static const Row s_KeyRows[] = {
     {KIND_KEY, SETTING_KEYS + INPUT_RIGHT, {{"十字キー右", "D-pad right"}}, KEY_HELP},
     {KIND_KEY, SETTING_KEYS + INPUT_QUICK_SAVE, {{"クイックセーブ", "Quick save"}}, KEY_HELP},
     {KIND_KEY, SETTING_KEYS + INPUT_QUICK_LOAD, {{"クイックロード", "Quick load"}}, KEY_HELP},
-    {KIND_KEY, SETTING_KEYS + INPUT_PHOTO, {{"フォトモード", "Photo mode"}}, KEY_HELP},
+    {KIND_KEY, SETTING_KEYS + INPUT_PHOTO, {{"フォトモード（試験的）", "Photo (experimental)"}}, KEY_HELP},
 };
 static const Row s_ButtonRows[] = {
     {KIND_BUTTON, SETTING_BUTTONS + INPUT_CIRCLE, {{"○ボタン", "○ button"}}, BUTTON_HELP},
@@ -335,7 +335,7 @@ static const Row s_ButtonRows[] = {
     {KIND_BUTTON, SETTING_BUTTONS + INPUT_QUICK_SAVE, {{"クイックセーブ", "Quick save"}}, BUTTON_HELP},
     {KIND_BUTTON, SETTING_BUTTONS + INPUT_QUICK_LOAD, {{"クイックロード", "Quick load"}}, BUTTON_HELP},
     {KIND_BUTTON, SETTING_BUTTONS + INPUT_HIDE, {{"画面表示を消す", "Hide interface"}}, BUTTON_HELP},
-    {KIND_BUTTON, SETTING_BUTTONS + INPUT_PHOTO, {{"フォトモード", "Photo mode"}}, BUTTON_HELP},
+    {KIND_BUTTON, SETTING_BUTTONS + INPUT_PHOTO, {{"フォトモード（試験的）", "Photo (experimental)"}}, BUTTON_HELP},
     {KIND_CHOICE, SETTING_SWAPS_CONFIRM, {{"○×ボタンの入替", "Swap ○ and ×"}}, {{"決定と戻るを入れ替えます", "Of the controller."}}, s_OffOn, COUNT(s_OffOn)},
     {KIND_CHOICE, SETTING_SYMBOLS, {{"ボタンの表示", "Button symbols"}}, {{"自動では使っている機器に合わせます", "Shown in the game."}}, s_Symbols, COUNT(s_Symbols)},
 };

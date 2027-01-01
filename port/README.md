@@ -137,7 +137,7 @@ as they are: the import decrypts them. What the port exports is not encrypted. P
 | F5, F9 | quick save, quick load; only where the player can walk around |
 | F11 or Alt+Enter, F12 | full screen, save a picture into `pictures/` |
 | H, or pressing the left stick of a gamepad | hide or show the interface; in a scene any button brings it back |
-| P, or pressing the right stick | photo mode: the game stands still, mouse or right stick look around, L and R or the wheel zoom, ○ takes a picture, × goes back |
+| P, or pressing the right stick | photo mode (experimental): the game stands still, mouse or right stick look around, L and R or the wheel zoom, ○ takes a picture, × goes back |
 
 Keys and buttons can be changed in the PC Settings. Space, Escape, B and the mouse keep working next to the chosen ones.
 

@@ -28,7 +28,7 @@ static const float DEGREES = 180.0f / 3.14159265f;
 // The message goes away first, and the pictures between two steps need a moment.
 static const int STEPS_BEFORE_PICTURE = 3;
 
-static const char *const s_Help[LANGUAGE_COUNT] = {"フォトモード　○撮影　Ｌ／Ｒズーム　×戻る", "Photo mode: × take, L/R zoom, ○ back"};
+static const char *const s_Help[LANGUAGE_COUNT] = {"フォトモード（試験的）　○撮影　Ｌ／Ｒズーム　×戻る", "Photo mode (experimental): × take, L/R zoom, ○ back"};
 static const char *const s_Saved[LANGUAGE_COUNT] = {"写真を保存しました", "Picture saved"};
 static const char *const s_NotHere[LANGUAGE_COUNT] = {"ここでは使えません", "Not possible here"};
 static const char *const s_Hidden[LANGUAGE_COUNT] = {"表示 OFF", "Interface off"};

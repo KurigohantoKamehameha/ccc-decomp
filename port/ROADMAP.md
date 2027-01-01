@@ -225,7 +225,7 @@ Features these need, besides the ones under Input and Picture:
   - [x] Turning in every picture and not only in every step of the game, so that the hand feels no delay (above 30 pictures per second)
 - [x] Auto mode (T, or the left trigger of a gamepad), which turns the page when the voice line has ended
 - [x] Hearing the voice of a line again from the backlog
-- [x] Hiding the interface (H), and a photo mode with the free camera (P, or a click on the right stick), within the same limits per area.
+- [x] Hiding the interface (H), and a photo mode, still experimental, with the free camera (P, or a click on the right stick), within the same limits per area.
       Views the game fixes can be zoomed, and moved within what they show.
 - [x] A small picture of the location in every save. The game has 100 places, so more are not needed.
 - [x] Backups of older saves, so that a damaged file never costs progress

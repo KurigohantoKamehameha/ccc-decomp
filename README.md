@@ -135,7 +135,7 @@ The names are from the README of their patch. If something is wrong with the Eng
 - **Auto mode**, which turns the page when the voice has ended, and the voices again from the backlog.
 - **Quick save and quick load**, an autosave when changing areas, and backups of older saves.
 - **PSP saves** can be imported and exported.
-- **Photo mode**, screenshots, and hiding the interface.
+- **Photo mode** (experimental), screenshots, and hiding the interface.
 - Options for less shaking and less flashing.
 
 ![Fast-forward in a scene](docs/pictures/fast-forward.webp)
