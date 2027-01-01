@@ -13,6 +13,8 @@ void GraphicsSdl_ReadArguments(int argc, char **argv);
 // software renderer, which is also the answer when this computer has nothing suitable.
 const GraphicsDevice *GraphicsSdl_Open(SDL_Window **window, GraphicsOptions *options);
 void GraphicsSdl_Close(void);
+// The graphics card cannot keep up with the pictures, so the next ones get smaller where the program chose their size.
+void GraphicsSdl_TellSlow(void);
 // Puts the newest picture into the window, if there is one. Windows belong to the first thread of a program.
 void GraphicsSdl_Update(int isWindowOld);
 // How much larger the picture is shown so that it fits, with the margin for televisions. It always is in the middle.

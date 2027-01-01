@@ -10,6 +10,7 @@
 // Without a wish the picture fills screens up to this many times the size of the PSP's.
 #define USUAL_MOST_SCALE 8
 #define MOST_SCALE 16
+#define LEAST_SCALE 2
 
 static const GraphicsBackend *s_Backend;
 
@@ -51,17 +52,45 @@ void GraphicsSdl_ReadArguments(int argc, char **argv)
 static SDL_Window **s_Window;
 static int s_MostScale = MOST_SCALE;
 
+// On screens with very small points the edges need less to look smooth.
+#define FINE_SCREEN 1.5f
+// How much of its size a picture keeps each time the graphics card turns out too slow for it
+#define SLOW_SHARE 0.8f
+
+static float s_Share = 1;
+static int s_LastScale;
+
+// Only what the program chose by itself gets smaller, never below the size that was asked for.
+static int MakeSmaller(int scale, int least)
+{
+    static int wanted;
+    if (scale != wanted)
+        s_Share = 1;
+    wanted = scale;
+    return SDL_max((int)(scale * s_Share), SDL_min(scale, least));
+}
+
+void GraphicsSdl_TellSlow(void)
+{
+    SDL_Log("the graphics card is too slow for %d times the size", s_LastScale);
+    s_Share *= SLOW_SHARE;
+}
+
 static int GetScale(int width, int height)
 {
     SDL_Window *window = s_Window ? *s_Window : 0;
     const SDL_DisplayMode *mode = window ? SDL_GetDesktopDisplayMode(SDL_GetDisplayForWindow(window)) : 0;
-    int scale = Settings_Get(SETTING_SCALE);
+    const float density = mode ? mode->pixel_density : 1;
+    const int chosen = Settings_Get(SETTING_SCALE);
+    int scale = chosen;
     if (!scale)
         scale = mode ? SDL_clamp(((int)(mode->h * mode->pixel_density) + height - 1) / height, 1, USUAL_MOST_SCALE) : 1;
     // Twice the points in both directions, four of which become one on the screen
     if (Settings_Get(SETTING_SMOOTHS_EDGES))
-        scale *= 2;
-    return SDL_max(SDL_min(scale, s_MostScale * SCREEN_STRIDE / width), 1);
+        scale = density >= FINE_SCREEN ? scale * 3 / 2 : scale * 2;
+    scale = SDL_max(SDL_min(scale, s_MostScale * SCREEN_STRIDE / width), 1);
+    s_LastScale = MakeSmaller(scale, chosen ? chosen : LEAST_SCALE);
+    return s_LastScale;
 }
 
 // Asking the system for the monitor every time would cost more than it is worth.
@@ -70,11 +99,13 @@ int GraphicsSdl_GetScale(int width, int height)
     static int version = -1;
     static SDL_DisplayID display;
     static int scale, lastWidth, lastHeight;
+    static float share;
     const SDL_DisplayID now = s_Window && *s_Window ? SDL_GetDisplayForWindow(*s_Window) : 0;
-    if (version != Settings_GetVersion() || display != now || width != lastWidth || height != lastHeight)
+    if (version != Settings_GetVersion() || display != now || width != lastWidth || height != lastHeight || share != s_Share)
         scale = GetScale(width, height);
     lastWidth = width;
     lastHeight = height;
+    share = s_Share;
     version = Settings_GetVersion();
     display = now;
     return scale;

@@ -469,6 +469,43 @@ static void Copy(SDL_GPUCommandBuffer *commands, int from, int to)
     SDL_EndGPUCopyPass(pass);
 }
 
+// The pictures the graphics card has not finished yet, the oldest first. Without a limit a slow card would fall behind more and more, and
+// everything the player does would show later and later.
+#define MOST_PLAYED 3
+// Waiting for two pictures is late. One late picture in three is enough to get here within a few seconds, and a short hitch is not.
+#define LATE_STEP 2
+#define MOST_LATE 60
+
+static SDL_GPUFence *s_Played[MOST_PLAYED];
+static SDL_GPUFence *s_LastPlayed;
+static int s_PlayedCount;
+
+static void ForgetOldest(void)
+{
+    SDL_ReleaseGPUFence(s_Device, s_Played[0]);
+    s_PlayedCount--;
+    memmove(s_Played, s_Played + 1, s_PlayedCount * sizeof(s_Played[0]));
+}
+
+static void WatchSpeed(void)
+{
+    static int late;
+    while (s_PlayedCount && SDL_QueryGPUFence(s_Device, s_Played[0]))
+        ForgetOldest();
+    late = SDL_max(late + (s_PlayedCount >= 2 ? LATE_STEP : -1), 0);
+    if (late >= MOST_LATE) {
+        late = 0;
+        GraphicsSdl_TellSlow();
+    }
+    if (s_PlayedCount == MOST_PLAYED) {
+        SDL_WaitForGPUFences(s_Device, true, s_Played, 1);
+        ForgetOldest();
+    }
+    if (s_LastPlayed)
+        s_Played[s_PlayedCount++] = s_LastPlayed;
+    s_LastPlayed = 0;
+}
+
 static void Play(const GraphicsVertex *vertices, int vertexCount, const GraphicsCommand *list, int count)
 {
     SDL_GPUCommandBuffer *commands = SDL_AcquireGPUCommandBuffer(s_Device);
@@ -502,7 +539,9 @@ static void Play(const GraphicsVertex *vertices, int vertexCount, const Graphics
         }
     }
     EndPass(&pass);
-    Check(SDL_SubmitGPUCommandBuffer(commands), "picture");
+    SDL_ReleaseGPUFence(s_Device, s_LastPlayed);
+    s_LastPlayed = SDL_SubmitGPUCommandBufferAndAcquireFence(commands);
+    Check(s_LastPlayed != 0, "picture");
 }
 
 static uint32_t *ReadShown(int *width, int *height)
@@ -549,6 +588,7 @@ static void Show(int image, int width, int height)
     s_ShownWidth = width;
     s_ShownHeight = height;
     s_IsShownNew = 1;
+    WatchSpeed();
     if (!s_Window) {
         static const uint32_t nothing[1];
         uint32_t *pixels = Platform_WantsPicture() ? ReadShown(&width, &height) : 0;
@@ -741,6 +781,10 @@ static void Close(void)
     if (!s_Device)
         return;
     SDL_WaitForGPUIdle(s_Device);
+    while (s_PlayedCount)
+        ForgetOldest();
+    SDL_ReleaseGPUFence(s_Device, s_LastPlayed);
+    s_LastPlayed = 0;
     for (i = 1; i < MAX_IMAGES; i++)
         SDL_ReleaseGPUTexture(s_Device, s_Images[i].texture);
     for (i = 0; i < PIPELINE_COUNT; i++)
