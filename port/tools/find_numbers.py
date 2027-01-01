@@ -11,6 +11,7 @@ has no type is text or 4-byte numbers. Bytes, texts and pointers are not listed.
 import bisect
 import collections
 import os
+import re
 import struct
 import sys
 from concurrent.futures import ProcessPoolExecutor
@@ -185,6 +186,11 @@ class Tables:
             end += 1
         return end + 1 + RODATA
 
+    def is_named_after_text(self, at, name):
+        end = self.data.find(b'\0', at - RODATA)
+        text = re.sub(r'[^0-9A-Za-z]+', '_', self.data[at - RODATA:end].decode('latin1')).strip('_')
+        return len(text) > 3 and name[2:].startswith(text[:24])
+
     def put_text(self, at, who):
         if RODATA <= at < BSS and self.owner[at - RODATA] is None:
             for place in range(at, self.text_end(at)):
@@ -216,9 +222,13 @@ def fill(tables, types):
     known = sorted([entry for entry in types if entry[0] in tables.names and entry[0] not in COPIED], key=str)
     for name, count in COPIED.items():
         tables.lay(tables.names[name], count, 4, ((0, 4),), name)
+    # Texts are named after what they say, and some are declared as a number.
+    for name, size, *_ in known:
+        if name.startswith('s_') and size > 0 and tables.is_named_after_text(tables.names[name], name):
+            tables.put_text(tables.names[name], name)
     # One method lies over the table behind it.
     for name, size, fields, _ in sorted(known, key=lambda entry: entry[0].endswith('_method')):
-        if size > 0:
+        if size > 0 and not tables.is_named_after_text(tables.names[name], name):
             tables.lay(tables.names[name], 1, size, fields, name)
     for name, size, fields, leads in known:
         at = tables.names[name]
