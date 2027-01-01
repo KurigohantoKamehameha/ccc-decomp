@@ -59,7 +59,7 @@ cmake --preset windows-x86 && cmake --build --preset windows-x86      # needs Mi
 Point `SDL3_DIR` at SDL3's `cmake` folder when CMake does not find it. `port/tools/build_sdl.sh` builds it for Linux as a part of the
 program. `port/tools/package.py` packs a finished program with the licences of everything in it, about 4 MB. The automatic builds on GitHub do all
 of this for Windows and Linux with every change; the packages are at the end of each run. A tag such as `port-0.1` puts them into a draft of a
-release.
+release, if `version.h` has the same number. `newest.txt` gets it once the release is public: that is where players see that it is out.
 
 Music and voices are stored as ATRAC3plus, the movies as H.264. The port decodes them with FFmpeg 7.1 (LGPL 2.1 or later), cut down to these decoders without
 processor-specific code; it adds less than 1 MB. Without it everything still builds and runs, only silent in those places.
@@ -114,7 +114,7 @@ Each save is one file in `save/`, named after its place in the list (`NPJH50505D
 saves before it are in `save/backup/`; when a save is damaged, the newest good one of them is used. For the bonus of a finished Fate/Extra, copy its
 save folder from the PSP (`NPJH50247DATA00`, or `ULUS10576DATA00` of the American version) into `save/`.
 
-PSP saves can be brought over in the PC Settings (System, PSP saves). Import takes the folders in `save/psp/import/` to free places and replaces
+PSP saves can be brought over in the PC Settings (System, Saves and pictures). Import takes the folders in `save/psp/import/` to free places and replaces
 nothing; export writes all saves to `save/psp/export/`. Saves of PPSSPP and of a PSP can be put there
 as they are: the import decrypts them. What the port exports is not encrypted. PPSSPP reads that, and its next save of the game is one for a real PSP.
 

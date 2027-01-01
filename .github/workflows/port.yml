@@ -172,6 +172,9 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v5
+      - name: Compare the version
+        run: grep -q "\"${GITHUB_REF_NAME#port-}\"" port/version.h
       - uses: actions/download-artifact@v5
         with:
           merge-multiple: true

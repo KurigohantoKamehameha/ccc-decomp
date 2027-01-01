@@ -1,5 +1,6 @@
 #include "setup.h"
 
+#include "../dialog/report.h"
 #include "../install/english_patch.h"
 #include "../install/install.h"
 #include "../language.h"
@@ -34,6 +35,7 @@
 #define TEXT_STEP 12.0f
 #define BUTTON_TOP 238.0f
 #define BUTTON_WIDTH 96.0f
+#define REPORT_WIDTH 150.0f
 #define PROBLEM_TOP 220.0f
 #define GRID_STEP 16
 #define BIG_SIZE 46.0f
@@ -46,6 +48,9 @@
 #define MOST_PATH 1024
 // Two directions count as the same way when the second is this much smaller.
 #define SIDEWAYS 2.5f
+
+#define NOT_HERE "This file does not belong here."
+#define NO_REPORT "The report could not be written."
 
 typedef enum Page { PAGE_LANGUAGE, PAGE_DISC, PAGE_LANGUAGES, PAGE_EXTRAS, PAGE_ADVANCED, PAGE_READY, PAGE_CLOSED } Page;
 
@@ -62,6 +67,7 @@ static struct {
     char textures[MOST_PATH];
     int options;
     int wantsShortcut;
+    int wantsNews;
     int wantsPictures;
     int wantsVoices;
 } s_Choice;
@@ -256,6 +262,15 @@ static float DrawNote(float y, uint32_t color, const char *text)
     return y + TEXT_STEP * Painter_DrawParagraph(FONT_TEXT, TEXT_SIZE, LEFT, y, WIDE, TEXT_STEP, color, Texts_Get(text));
 }
 
+// Beside the other two at the bottom, when something went wrong that the player did not choose
+static void AddReportButton(void)
+{
+    if (!s_Problem || strstr(s_Problem, "was cancelled") || !strcmp(s_Problem, NOT_HERE) || !strcmp(s_Problem, NO_REPORT))
+        return;
+    if (AddButton(PAINTER_WIDTH / 2 - REPORT_WIDTH / 2, BUTTON_TOP, REPORT_WIDTH, "Report a problem") && !Report_Make())
+        s_Problem = NO_REPORT;
+}
+
 // What the page is about, or in its place what is wrong with a file. Returns where the rows begin.
 static float DrawIntro(const char *text)
 {
@@ -295,10 +310,12 @@ static int TakeFile(const char *path)
     InstallFile kind;
     s_FramesToDraw = 2;
     s_Problem = Install_Check(path, &kind);
-    if (s_Problem)
+    if (s_Problem) {
+        Platform_Log(s_Problem);
         return 0;
+    }
     if (s_IsNew && !BelongsHere(kind)) {
-        s_Problem = "This file does not belong here.";
+        s_Problem = NOT_HERE;
         return 0;
     }
     switch (kind) {
@@ -477,6 +494,8 @@ static int InstallAll(void)
 static void StartInstall(void)
 {
     const char *problem;
+    Settings_Set(SETTING_TELLS_UPDATES, s_Choice.wantsNews);
+    Settings_Save();
     if (InstallAll()) {
         problem = s_Problem;
         GoTo(PAGE_READY);
@@ -503,6 +522,8 @@ static void DrawExtras(void)
         y += ROW_STEP;
         AddSwitch(y, "Shortcut on the desktop", &s_Choice.wantsShortcut);
     }
+    y += ROW_STEP;
+    AddSwitch(y, "Tell me when a new version is out", &s_Choice.wantsNews);
     y += ROW_STEP;
     if (AddRow(y, "Advanced...", "", 0)) {
         GoTo(PAGE_ADVANCED);
@@ -607,6 +628,8 @@ static void DrawPageNow(void)
         DrawReady();
         break;
     }
+    if (page == s_Page && page != PAGE_READY)
+        AddReportButton();
     if (s_Problem && (page == PAGE_LANGUAGE || page == PAGE_READY))
         Painter_DrawParagraph(FONT_TEXT, TEXT_SIZE, LEFT, PROBLEM_TOP, WIDE, TEXT_STEP, WARNING, Texts_Get(s_Problem));
 }
@@ -640,10 +663,17 @@ static int RunPages(void)
     return 1;
 }
 
+static void ShowProblem(void)
+{
+    if (s_Problem && Setup_Ask("Problem", s_Problem, "OK", "Report a problem") == 1)
+        Report_Make();
+}
+
 int Setup_Run(const char *file)
 {
     Language_Set(Settings_Get(SETTING_LANGUAGE));
     s_IsNew = Install_GetState() != INSTALL_COMPLETE;
+    s_Choice.wantsNews = Settings_Get(SETTING_TELLS_UPDATES);
     s_Choice.wantsShortcut = Platform_HasShortcuts() && !Platform_IsHandheld();
     if (s_IsNew) {
         Platform_Log("The game's data is not installed yet.");
@@ -653,8 +683,7 @@ int Setup_Run(const char *file)
         return RunPages();
     }
     if (!file || !TakeFile(file)) {
-        if (s_Problem)
-            Setup_Ask("Problem", s_Problem, "OK", 0);
+        ShowProblem();
         return 1;
     }
     // Only this file is new. The patch has questions of its own.
@@ -664,8 +693,10 @@ int Setup_Run(const char *file)
         GoTo(PAGE_LANGUAGES);
         return RunPages();
     }
-    if (!InstallAll())
-        Setup_Ask("Problem", s_Problem, "OK", 0);
+    if (!InstallAll()) {
+        Platform_Log(s_Problem);
+        ShowProblem();
+    }
     return 1;
 }
 

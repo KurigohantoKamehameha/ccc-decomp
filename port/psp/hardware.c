@@ -1309,8 +1309,8 @@ static void MoveThing(float left, float top, float right, float bottom)
     move.y = s_MarginY;
     move.isSpreadY = s_Thing.place == LABEL_AROUND;
     move.isWindow = s_Thing.place == LABEL_BOTTOM && left < WINDOW_LEFT && right > WINDOW_RIGHT;
-    move.isSpreadX = !isDialogue && (move.isSpreadY || right - left >= SPREAD_WIDTH);
-    move.moveX = move.isWindow || move.isSpreadX ? s_MarginX : isDialogue ? GetDialogueMove(left, right) : left >= RIGHT_HALF ? s_MarginX : -s_MarginX;
+    move.isSpreadX = !isDialogue && s_Thing.place != LABEL_RIGHT && (move.isSpreadY || right - left >= SPREAD_WIDTH);
+    move.moveX = move.isWindow || move.isSpreadX ? s_MarginX : isDialogue ? GetDialogueMove(left, right) : left >= RIGHT_HALF || s_Thing.place == LABEL_RIGHT ? s_MarginX : -s_MarginX;
     if (s_Thing.place == LABEL_TOP)
         move.moveY = -s_MarginY;
     else

@@ -25,6 +25,7 @@ typedef struct Setting {
 static const Setting s_Settings[SETTING_COUNT] = {
     // One of language.h
     [SETTING_LANGUAGE] = {"language", 0, 0, 1},
+    [SETTING_TELLS_UPDATES] = {"tells about updates", 0, 0, 1},
     [SETTING_WINDOW] = {"window", WINDOW_NORMAL, WINDOW_NORMAL, WINDOW_FULL_SCREEN},
     [SETTING_MONITOR] = {"monitor", 0, 0, 15},
     // Width * 65536 + height, or 0 for the one that suits
@@ -222,6 +223,11 @@ int Settings_Get(SettingId id)
 int Settings_GetDefault(SettingId id)
 {
     return s_Settings[id].usual;
+}
+
+const char *Settings_GetName(SettingId id)
+{
+    return s_Settings[id].name;
 }
 
 void Settings_Set(SettingId id, int value)

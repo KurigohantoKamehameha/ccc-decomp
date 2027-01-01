@@ -64,6 +64,7 @@
 #ifdef CCC_PORT
 #include "menu_pointer.h"
 #include "quick_save.h"
+#include "../dialog/update_notice.h"
 
 #define TITLE_LOAD 1
 #endif
@@ -491,6 +492,7 @@ void Title_UpdateMenu(Title *title)
         // The chosen row is marked by a bar and not by a symbol.
         MenuPointer_ReportMark(20.0f, 108.0f + title->cursor * 23.5f);
         MenuPointer_ReportList(title, title->cursor, 3, title->cursor, 3);
+        UpdateNotice_ShowOnTitle();
 #endif
         if (IsPressed(PAD_CIRCLE) || IsPressed(PAD_START)) {
             switch (oldCursor) {

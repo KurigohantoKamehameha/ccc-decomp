@@ -1,5 +1,7 @@
 // Says where the program was when it crashes. Feed the addresses to `addr2line -fipe ccc`.
 #define _GNU_SOURCE
+#include "crash.h"
+
 #ifdef _WIN32
 #include <stdint.h>
 #include <stdio.h>
@@ -49,6 +51,20 @@ __attribute__((constructor)) static void LogCrashes(void)
 #include <ucontext.h>
 #include <unistd.h>
 
+static int s_File = -1;
+
+void Crash_SetFile(int file)
+{
+    s_File = file;
+}
+
+static void PrintCalls(void *const *calls, int count)
+{
+    backtrace_symbols_fd(calls, count, 2);
+    if (s_File >= 0)
+        backtrace_symbols_fd(calls, count, s_File);
+}
+
 // Prints where the program was, for `addr2line -fipe ccc`, and lets the crash happen.
 static void LogCrash(int number, siginfo_t *info, void *context)
 {
@@ -58,11 +74,11 @@ static void LogCrash(int number, siginfo_t *info, void *context)
 #if defined(__i386__)
     // The rest does not work when the stack is damaged, so this comes first.
     calls[0] = (void *)((ucontext_t *)context)->uc_mcontext.gregs[REG_EIP];
-    backtrace_symbols_fd(calls, 1, 2);
+    PrintCalls(calls, 1);
 #elif defined(__x86_64__)
     // The game's code has no tables for following its calls, so every word on the stack that points into the program is printed.
     calls[0] = (void *)((ucontext_t *)context)->uc_mcontext.gregs[REG_RIP];
-    backtrace_symbols_fd(calls, 1, 2);
+    PrintCalls(calls, 1);
     if (number != SIGABRT) {
         extern char __executable_start[], etext[];
         char *const *stack = (char *const *)((ucontext_t *)context)->uc_mcontext.gregs[REG_RSP];
@@ -70,7 +86,7 @@ static void LogCrash(int number, siginfo_t *info, void *context)
         for (i = 0; i < 1024 && lines < 32 && ((uintptr_t)(stack + i) & 0xFFFF); i++) {
             if (stack[i] >= __executable_start && stack[i] < etext) {
                 calls[0] = stack[i];
-                backtrace_symbols_fd(calls, 1, 2);
+                PrintCalls(calls, 1);
                 lines++;
             }
         }
@@ -80,8 +96,10 @@ static void LogCrash(int number, siginfo_t *info, void *context)
 #endif
     (void)info;
     (void)context;
+    if (s_File >= 0 && write(s_File, text, sizeof(text) - 1) < 0)
+        s_File = -1;
     if (write(2, text, sizeof(text) - 1) > 0)
-        backtrace_symbols_fd(calls, backtrace(calls, 32), 2);
+        PrintCalls(calls, backtrace(calls, 32));
     raise(number);
 }
 

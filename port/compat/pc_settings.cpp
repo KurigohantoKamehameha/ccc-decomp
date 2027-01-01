@@ -21,6 +21,8 @@
 
 #include "../dialog/notice.h"
 #include "../dialog/psp_save.h"
+#include "../dialog/report.h"
+#include "../dialog/update_notice.h"
 #include "../language.h"
 #include "../platform/platform.h"
 #include "../psp/game_data.h"
@@ -120,6 +122,7 @@ enum Kind {
     KIND_FOLDER,
     KIND_IMPORT,
     KIND_EXPORT,
+    KIND_REPORT,
     KIND_KEY,
     KIND_BUTTON
 };
@@ -152,7 +155,7 @@ enum PageId {
     PAGE_KEYS,
     PAGE_BUTTONS,
     PAGE_GAMEPAD,
-    PAGE_PSP_SAVES,
+    PAGE_FILES,
     PAGE_COUNT,
     PAGE_NONE = -1
 };
@@ -225,14 +228,15 @@ static const Row s_SystemRows[] = {
     {KIND_CHOICE, SETTING_READS_ALONE, {{"オートモード", "Auto mode"}}, {{"会話を自動で進めます", "Dialogues go on by themselves."}}, s_OffOn, COUNT(s_OffOn)},
     {KIND_CHOICE, SETTING_AUTOSAVES, {{"オートセーブ", "Autosave"}}, {{"場所が変わるとセーブします", "When the area changes."}}, s_OffOn, COUNT(s_OffOn)},
     {KIND_CHOICE, SETTING_WAITS_BEHIND, {{"背面で一時停止", "Pause behind"}}, {{"背面では一時停止します", "Waits behind other windows."}}, s_OffOn, COUNT(s_OffOn)},
-    {KIND_PAGE, PAGE_PSP_SAVES, {{"ＰＳＰのセーブ", "PSP saves"}}, {{"取り込みと書き出しをします", "Import and export."}}},
+    {KIND_PAGE, PAGE_FILES, {{"セーブと画像", "Saves and pictures"}}, {{"ＰＳＰのセーブとフォルダーです", "PSP saves and folders."}}},
+    {KIND_CHOICE, SETTING_TELLS_UPDATES, {{"更新のお知らせ", "Update notice"}}, {{"新しい版があれば起動時に表示します", "At the start of the game."}}, s_OffOn, COUNT(s_OffOn)},
+    {KIND_REPORT, 0, {{"不具合を報告", "Report a problem"}}, {{"報告用のファイルとページを開きます", "Makes a file, opens the page."}}},
+};
+static const Row s_FileRows[] = {
+    {KIND_IMPORT, 0, {{"ＰＳＰから取り込む", "Import PSP saves"}}, {{"psp/import のセーブを読み込みます", "From the folder psp/import."}}},
+    {KIND_EXPORT, 0, {{"ＰＳＰ用に書き出す", "Export PSP saves"}}, {{"ＰＰＳＳＰＰなどで使えます", "For PPSSPP and others."}}},
     {KIND_FOLDER, PLATFORM_FOLDER_SAVE, {{"セーブフォルダー", "Folder of saves"}}, {{"セーブデータのフォルダーを開きます", "Opens the folder."}}},
     {KIND_FOLDER, PLATFORM_FOLDER_PICTURES, {{"画像フォルダー", "Folder of pictures"}}, {{"Ｆ１２で保存した画像を開きます", "Pictures saved with F12."}}},
-};
-static const Row s_PspSaveRows[] = {
-    {KIND_IMPORT, 0, {{"取り込む", "Import"}}, {{"psp/import のセーブを読み込みます", "From the folder psp/import."}}},
-    {KIND_EXPORT, 0, {{"書き出す", "Export"}}, {{"ＰＰＳＳＰＰなどで使えます", "For PPSSPP and others."}}},
-    {KIND_FOLDER, PLATFORM_FOLDER_SAVE, {{"フォルダーを開く", "Open the folder"}}, {{"セーブデータのフォルダーを開きます", "Both are in psp there."}}},
 };
 static const Row s_DisplayRows[] = {
     {KIND_CHOICE, SETTING_WINDOW, {{"表示モード", "Window"}}, {{"画面の表示方法を変更します", "Window or full screen."}}, s_Windows, COUNT(s_Windows)},
@@ -349,10 +353,13 @@ static const Page s_Pages[PAGE_COUNT] = {
     PAGE("キーの割り当て", "Keyboard keys", s_KeyRows),
     PAGE("ボタンの割り当て", "Controller buttons", s_ButtonRows),
     PAGE("ＰＳコントローラー", "PlayStation controller", s_GamepadRows),
-    PAGE("ＰＳＰのセーブ", "PSP saves", s_PspSaveRows),
+    PAGE("セーブと画像", "Saves and pictures", s_FileRows),
 };
 static const char *const s_OneLanguage[LANGUAGE_COUNT] = {
     "英語版のディスクイメージをプログラムにドロップすると選べます", "Drop the other disc image on the program first"};
+static const char *const s_Reported[LANGUAGE_COUNT] = {
+    "problem-report.txt を作成しました", "Made problem-report.txt"};
+static const char *const s_NotReported[LANGUAGE_COUNT] = {"ファイルを作成できませんでした", "The file could not be written"};
 static const char *const s_NextStart[LANGUAGE_COUNT] = {"次の起動から変わります", "From the next start on"};
 static const Text s_WaitText = {{"入力待ち", "Press it"}};
 static const Text s_BackText = {{"戻る", "Back"}};
@@ -451,7 +458,7 @@ static bool HasValue(const Row &row)
 
 static int GetParent(int page)
 {
-    return page == PAGE_MAIN ? PAGE_NONE : page == PAGE_PSP_SAVES ? PAGE_SYSTEM : page >= PAGE_KEYS && page <= PAGE_GAMEPAD ? PAGE_CONTROLS : PAGE_MAIN;
+    return page == PAGE_MAIN ? PAGE_NONE : page == PAGE_FILES ? PAGE_SYSTEM : page >= PAGE_KEYS && page <= PAGE_GAMEPAD ? PAGE_CONTROLS : PAGE_MAIN;
 }
 
 static PlatformDevice GetDevice(const Row &row)
@@ -740,6 +747,8 @@ static void NoteChange(const Row &row)
         UsePreset(Settings_Get(SETTING_PRESET));
     else
         FindPreset();
+    if (row.target == SETTING_TELLS_UPDATES && Settings_Get(SETTING_TELLS_UPDATES))
+        UpdateNotice_Ask();
 }
 
 static void Choose(const Row &row, int index)
@@ -914,6 +923,9 @@ static void Confirm(OptionMenu *menu, const Row &row)
             PspSave_Import();
         else
             PspSave_Export();
+    } else if (row.kind == KIND_REPORT) {
+        Se_Play(SE_CONFIRM);
+        Notice_Show(Report_Make() ? s_Reported : s_NotReported);
     } else if (IsInput(row)) {
         Se_Play(SE_CONFIRM);
         s_IsWaiting = true;

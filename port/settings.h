@@ -64,6 +64,7 @@ typedef enum SymbolKind {
 
 typedef enum SettingId {
     SETTING_LANGUAGE,
+    SETTING_TELLS_UPDATES,
     SETTING_WINDOW,
     SETTING_MONITOR,
     SETTING_SIZE,
@@ -138,6 +139,7 @@ void Settings_Load(void);
 void Settings_Save(void);
 int Settings_Get(SettingId id);
 int Settings_GetDefault(SettingId id);
+const char *Settings_GetName(SettingId id);
 void Settings_Set(SettingId id, int value);
 // For this run only: a wish given when the program was started. It lasts until the player chooses something else.
 void Settings_Override(SettingId id, int value);

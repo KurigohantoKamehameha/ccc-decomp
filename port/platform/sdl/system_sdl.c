@@ -5,7 +5,14 @@
 #include <stdio.h>
 #ifdef _WIN32
 #include <windows.h>
+#else
+#include "../common/crash.h"
+
+#include <sys/utsname.h>
 #endif
+
+#define LOG_NAME "log.txt"
+#define OLD_LOG_NAME "log-before.txt"
 
 struct PlatformFile {
     SDL_IOStream *stream;
@@ -73,6 +80,9 @@ void System_MakeParentFolder(const char *path)
     SDL_CreateDirectory(parent);
 }
 
+// Besides the terminal, where the messages would be lost
+static FILE *s_Log;
+
 static void SDLCALL WriteLog(void *data, int category, SDL_LogPriority priority, const char *text)
 {
     (void)data;
@@ -80,20 +90,53 @@ static void SDLCALL WriteLog(void *data, int category, SDL_LogPriority priority,
     (void)priority;
     fprintf(stderr, "%s\n", text);
     fflush(stderr);
+    if (s_Log) {
+        fprintf(s_Log, "%s\n", text);
+        fflush(s_Log);
+    }
+}
+
+void Platform_GetSystemName(char *name, int size)
+{
+#ifdef _WIN32
+    // The usual functions give every program the version that it was made for.
+    typedef LONG(WINAPI * GetVersionFunction)(OSVERSIONINFOW *);
+    OSVERSIONINFOW version = {sizeof(version)};
+    const HMODULE system = GetModuleHandleW(L"ntdll.dll");
+    const GetVersionFunction get = (GetVersionFunction)(void *)GetProcAddress(system, "RtlGetVersion");
+    if (get)
+        get(&version);
+    SDL_snprintf(name, size, "Windows %lu.%lu.%lu%s", version.dwMajorVersion, version.dwMinorVersion, version.dwBuildNumber,
+        GetProcAddress(system, "wine_get_version") ? ", Wine" : "");
+#else
+    struct utsname system;
+    uname(&system);
+    SDL_snprintf(name, size, "%s %s %s", system.sysname, system.release, system.machine);
+#endif
 }
 
 void System_StartLog(void)
 {
 #ifdef _WIN32
     const HANDLE terminal = GetStdHandle(STD_ERROR_HANDLE);
+    // After a crash the log of that time is needed.
+    Platform_Rename(PLATFORM_FOLDER_SAVE, LOG_NAME, OLD_LOG_NAME);
     if (!terminal || terminal == INVALID_HANDLE_VALUE) {
         char path[1024];
         WCHAR name[1024];
-        System_GetPath(path, sizeof(path), PLATFORM_FOLDER_SAVE, "log.txt");
+        System_GetPath(path, sizeof(path), PLATFORM_FOLDER_SAVE, LOG_NAME);
         System_MakeParentFolder(path);
         if (MultiByteToWideChar(CP_UTF8, 0, path, -1, name, 1024))
             _wfreopen(name, L"w", stderr);
     }
+#else
+    char path[1024];
+    Platform_Rename(PLATFORM_FOLDER_SAVE, LOG_NAME, OLD_LOG_NAME);
+    System_GetPath(path, sizeof(path), PLATFORM_FOLDER_SAVE, LOG_NAME);
+    System_MakeParentFolder(path);
+    s_Log = fopen(path, "w");
+    if (s_Log)
+        Crash_SetFile(fileno(s_Log));
 #endif
     SDL_SetLogOutputFunction(WriteLog, 0);
 }

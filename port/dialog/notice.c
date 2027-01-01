@@ -3,6 +3,7 @@
 #include "../psp/kernel.h"
 #include "../settings.h"
 #include "overlay.h"
+#include "update_notice.h"
 
 #include <stdio.h>
 #include <string.h>
@@ -24,6 +25,8 @@ static int s_Until;
 void Notice_Show(const char *const text[LANGUAGE_COUNT])
 {
     s_Text = text;
+    if (!text)
+        return;
     s_Until = Kernel_GetVblankCount() + SHOWN_TIME + (int)strlen(text[Language_Get()]) * TIME_PER_BYTE;
 }
 
@@ -39,19 +42,20 @@ void Notice_Draw(void)
     const int isCounting = Settings_Get(SETTING_SHOWS_RATE);
     int right = SCREEN_WIDTH - MARGIN;
     char text[16];
+    UpdateNotice_Answer();
     if (s_Text && Kernel_GetVblankCount() > s_Until)
         s_Text = 0;
     if (!s_Text && !isCounting)
         return;
     Overlay_Begin();
-    Overlay_Place(LABEL_EDGE);
+    Overlay_Place(LABEL_RIGHT);
     if (isCounting) {
         snprintf(text, sizeof(text), "%3d", Kernel_GetPictureRate());
         DrawBox(text, right);
         right -= Overlay_GetTextWidth(TEXT_SIZE, text) + 3 * MARGIN;
     }
     if (s_Text) {
-        Overlay_Place(LABEL_EDGE);
+        Overlay_Place(LABEL_RIGHT);
         DrawBox(s_Text[Language_Get()], right);
     }
     Overlay_End();

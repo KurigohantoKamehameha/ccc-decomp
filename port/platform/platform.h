@@ -65,6 +65,10 @@ int Platform_HasShortcuts(void);
 int Platform_MakeShortcut(void);
 // Shows a web page in the browser of the system. Returns 0 when it did not work.
 int Platform_OpenWebPage(const char *address);
+// Loads a short text from the web, which may take many seconds. Returns its length, or 0 when there is none, as without a connection.
+int Platform_LoadWebText(const char *address, char *text, int size);
+// The name and version of the system, without anything that belongs to the player
+void Platform_GetSystemName(char *name, int size);
 
 // Input, already mapped to PSP buttons (the bits of sceCtrlReadBufferPositive). The stick runs from 0 to 255, centre 128.
 typedef struct PlatformPad {

@@ -1,3 +1,4 @@
+#include "dialog/update_notice.h"
 #include "install/english_patch.h"
 #include "install/install.h"
 #include "language.h"
@@ -131,6 +132,7 @@ int Port_Main(int argc, char **argv)
     Mods_Start(Language_Get() == LANGUAGE_ENGLISH ? ENGLISH_FOLDER : 0);
     UseGameIcon();
     AskForShape();
+    UpdateNotice_Start();
     graphics = Platform_GetGraphics(&options);
     if (Hardware_Start(graphics, &options) && (pack || Settings_Get(SETTING_TEXTURE_PACK)) && !Pack_Open(pack) && pack)
         Platform_Log("the texture pack cannot be used");

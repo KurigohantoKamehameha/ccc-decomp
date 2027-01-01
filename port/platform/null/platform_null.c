@@ -59,6 +59,8 @@ static int s_WindowWidth, s_WindowHeight;
 // --monitor WIDTHxHEIGHT, for the question about its shape
 static int s_MonitorWidth, s_MonitorHeight;
 static const char *s_Drops = "";
+// --newest TEXT is the answer of the web, which stays away without it.
+static const char *s_Newest;
 
 int main(int argc, char **argv)
 {
@@ -102,6 +104,8 @@ int Platform_Init(int argc, char **argv)
             sscanf(argv[i + 1], "%dx%d", &s_WindowWidth, &s_WindowHeight);
         else if (!strcmp(argv[i], "--monitor"))
             sscanf(argv[i + 1], "%dx%d", &s_MonitorWidth, &s_MonitorHeight);
+        else if (!strcmp(argv[i], "--newest"))
+            s_Newest = argv[i + 1];
         else if (!strcmp(argv[i], "--drop"))
             s_Drops = argv[i + 1];
         else if (!strcmp(argv[i], "--point"))
@@ -431,6 +435,19 @@ int Platform_OpenWebPage(const char *address)
     Platform_Log(address);
     return 1;
 }
+
+int Platform_LoadWebText(const char *address, char *text, int size)
+{
+    Platform_Log(address);
+    return s_Newest ? snprintf(text, (size_t)size, "%s", s_Newest) : 0;
+}
+
+#ifndef _WIN32
+void Platform_GetSystemName(char *name, int size)
+{
+    snprintf(name, (size_t)size, "Test");
+}
+#endif
 
 static void SavePicture(const char *name, const uint32_t *pixels, int width, int height)
 {
