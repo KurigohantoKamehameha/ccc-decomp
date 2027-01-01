@@ -1,6 +1,6 @@
 # Fate/Extra CCC decompilation and PC port
 
-**English** | [日本語](README.ja.md)
+**English** | [日本語](README.ja.md) | [简体中文](README.zh.md)
 
 ![The title screen in 21:9](docs/pictures/title-21-9.webp)
 
@@ -91,16 +91,26 @@ Long sentences in dialogues use the extra width:
 |---|---|
 | ![The main menu](docs/pictures/menu.webp) | ![The shop](docs/pictures/shop.webp) |
 
-### Japanese and English
+### Japanese, English and Chinese
 
-The language can be changed in the game, which then goes on in the same place. English needs the fan translation, which is made by its own team and
-is not part of this project; the installation adds it from the ZIP file its team hands out.
+The language can be changed in the game, which then goes on in the same place, with the same saves. One installation can hold all three.
 
-![The same dialogue in Japanese and English](docs/pictures/languages.webp)
+| | What it needs |
+|---|---|
+| **Japanese** | Your disc image of the original game, nothing else |
+| **English** | The ZIP file of the fan translation (version 1.0), which the installation puts on top of your Japanese game |
+| **Simplified Chinese** | A disc image with the finished fan translation (V3.2), alone or beside the Japanese one. This comes with the next version |
+
+Both translations are made by teams of their own and are not part of this project. It contains, hosts and links none of their files that hold
+parts of the game.
+
+![The same dialogue in Japanese, English and Chinese](docs/pictures/languages.webp)
 
 #### Thank you
 
-The English text of this game exists because the CCC Translation Team translated it and shared their work with everyone. Thank you to:
+This game can be played in English and Chinese because two teams of fans translated all of it and shared their work with everyone.
+
+**English: CCC Translation Team**
 
 | | |
 |---|---|
@@ -117,7 +127,21 @@ The English text of this game exists because the CCC Translation Team translated
 | khikari | Translator; art of the patcher |
 | Telephone_ghost | Tester |
 
-The names are from the README of their patch. If something is wrong with the English version in this port, please tell us first, not them.
+**Simplified Chinese: 月海原外语研究社**
+
+| | |
+|---|---|
+| 泠 | Lead |
+| 菜菜萝卜 | Programming |
+| 泠, Dye, T, 根号三, 六条, 山酱, Poyo, misato, Godstick, 阿飞, 污羽, 莲姐, 黑绘式 | Translation |
+| 泠, Dye, Y, sumu, T, 邻人, 天然音, SSeP, 根号三 | Proofreading |
+| anti_paradox, 阿灯, 梨央, 娅刻拉, 松鼠, 一缕花, 桂枝, 意林, 苍崎阴谋论, 恨盈蠹纸 | Polishing |
+| 助手, 十十浣, 小羽, 阿祈, 酱油 | Image editing |
+| 梨央 | Revision of the whole story |
+| 来歌, 琉璃 | Special thanks of the team, also to its fans and testers |
+
+The names are from the texts that come with the translations. If something is wrong with English or Chinese in this port, please tell us first,
+not them.
 
 ### Controls
 
@@ -196,7 +220,7 @@ The numbers behind both pictures are in [docs/PROGRESS.md](docs/PROGRESS.md).
 ## Found a bug?
 
 Your reports are what makes the port better, and small things count too: a picture out of place, a line that does not fit, a sound that is
-missing. Please [open an issue](https://github.com/KurigohantoKamehameha/ccc-decomp/issues), in English or Japanese, with:
+missing. Please [open an issue](https://github.com/KurigohantoKamehameha/ccc-decomp/issues), in English, Japanese or Chinese, with:
 
 - what you did, what happened, and what you expected
 - the version, from the first line of `READ ME.txt`, and your system and graphics card
