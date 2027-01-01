@@ -9,7 +9,7 @@
 extern "C++" {
 template <class T> T *Print_Open(const Ref<T> &pointer) { return pointer; }
 template <class T> const T &Print_Open(const T &value) { return value; }
-#if CCC_ADDRESS_START
+#if HAS_ADDRESS_START
 // The address of a text is often in an int. A number loses nothing when it is wider.
 inline intptr_t Print_Open(int value) { return Addr(value); }
 inline intptr_t Print_Open(unsigned int value) { return Addr(value); }

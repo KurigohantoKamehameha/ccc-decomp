@@ -1,6 +1,7 @@
 #!/bin/sh
 # build_sdl.sh SOURCE PRESET OUTPUT: builds SDL3 as a static library, so that the program is a single file.
-# SOURCE is the unpacked source of SDL 3.4 (https://github.com/libsdl-org/SDL, zlib license), PRESET windows-x86, windows-x64, linux-x86 or linux-x64.
+# SOURCE is the unpacked source of SDL 3.4 (https://github.com/libsdl-org/SDL, zlib license), PRESET windows-x86, windows-x64, linux-x86, linux-x64 or
+# macos-arm64, which needs a Mac.
 # On Linux it finds the libraries of the desktop when the program starts, so the program runs where some of them are missing. Their headers are
 # needed here, on Debian and Ubuntu as packages, with :i386 for linux-x86: libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxfixes-dev libxi-dev
 # libxss-dev libxtst-dev libxkbcommon-dev libwayland-dev libegl-dev libasound2-dev libpulse-dev libpipewire-0.3-dev libdbus-1-dev
@@ -36,10 +37,16 @@ build_linux() {
         -DSDL_X11_XTEST=OFF -DSDL_LIBTHAI=OFF -DSDL_FRIBIDI=OFF
 }
 
+build_macos() {
+    cmake -G Ninja -S "$source" -B "$output/work" -DCMAKE_INSTALL_PREFIX="$output" -DCMAKE_OSX_ARCHITECTURES=arm64 \
+        -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0 $common -DSDL_X11=OFF -DSDL_VULKAN=OFF -DSDL_RENDER_VULKAN=OFF
+}
+
 case $2 in
 windows-x86) build_windows i686 -msse2 ;;
 windows-x64) build_windows x86_64 ;;
 linux-x86) build_linux i386-linux-gnu i686 "-m32 -msse2 -mfpmath=sse" -m32 ;;
+macos-arm64) build_macos ;;
 linux-x64) build_linux x86_64-linux-gnu x86_64 -m64 -m64 ;;
 *) echo "unknown preset $2" && exit 1 ;;
 esac

@@ -99,6 +99,7 @@ static Language FindLanguage(const char *name)
 
 int Port_Main(int argc, char **argv)
 {
+    static char dropped[1024];
     const GraphicsDevice *graphics;
     GraphicsOptions options = {1, 0};
     const char *image = 0;
@@ -130,8 +131,8 @@ int Port_Main(int argc, char **argv)
         Report(Install_Run(image));
     if (patch)
         Report(Install_AddPatch(patch, patchOptions));
-    // A file dropped on the program arrives as its only argument.
-    if (!Setup_Run(argc == 2 ? argv[1] : 0)) {
+    // A file dropped on the program arrives as its only argument, or as an event.
+    if (!Setup_Run(argc == 2 ? argv[1] : Platform_TakeDropped(dropped, sizeof(dropped)) ? dropped : 0)) {
         Platform_Shutdown();
         return 1;
     }

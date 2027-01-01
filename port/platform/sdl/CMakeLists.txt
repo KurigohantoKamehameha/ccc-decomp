@@ -40,6 +40,13 @@ if(WIN32)
     endif()
     # Without this Windows opens a terminal beside the game.
     target_link_options(ccc_platform PUBLIC -mwindows)
+elseif(APPLE)
+    target_link_libraries(ccc_platform PUBLIC "-framework CoreFoundation")
+    # The places of platform/common/memory.c, 4 GB further. The program itself begins where the forbidden part ends. The system wants the parts
+    # in the order of their places, so the large empty variables go behind the video memory. Apple's newer linker gets this wrong in Xcode 16.
+    target_link_options(ccc_platform PUBLIC -Wl,-ld_classic -Wl,-pagezero_size,0x103400000 -Wl,-segaddr,__VIDEO,0x104000000
+        -Wl,-rename_section,__DATA,__bss,__BSS,__bss -Wl,-rename_section,__DATA,__common,__BSS,__common -Wl,-segaddr,__BSS,0x105000000
+        -Wl,-segaddr,__GAME,0x10B000000 -Wl,-segaddr,__LOW,0x110000000)
 else()
     # So that it also starts on systems with older ones.
     target_link_options(ccc_platform PUBLIC -static-libgcc -static-libstdc++)

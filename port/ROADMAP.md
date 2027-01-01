@@ -53,7 +53,7 @@ Still to do:
     - [x] Fields in the headers (about 550), then those in the sources, folder by folder, each tested with the 32-bit version
     - [x] Addresses kept in `int` fields and globals (about 180), tables of the executable, scripts
     - [x] Compared with the 32-bit version on Windows and Linux: pictures, sound, saves and installation are the same
-    - [ ] A start other than 0 for stored pointers, for systems without low addresses such as macOS on ARM
+    - [x] A start other than 0 for stored pointers, for systems without low addresses such as macOS on ARM
 - [ ] Renderer behind a small interface, with a simple one for old graphics chips and today's software renderer always as a fallback.
       Shaders in one source for all.
 - [ ] Budgets for memory and processor time, measured now and then, for small machines; settings for texture size and effects to reach them
@@ -81,7 +81,7 @@ Still to do:
 6. [x] English and Chinese, and changing the language in the game. [ ] The Chinese texts of the port read by a native speaker
 7. [x] An installer: the program shows its own window at the first start, the same on every system, for the language, the disc image, the English
    patch with its options, a texture pack, a shortcut and, under "Advanced", the files for modding. [x] Game data out of the executable
-8. [x] 64-bit. [ ] macOS
+8. [x] 64-bit. [ ] macOS: it builds, and starts and draws with Metal on macOS 15 and 26. Not yet played on a Mac
 9. [ ] Last polish: achievements. [x] On a Steam Deck the first start chooses the full screen and its aspect ratio (not tested on one yet)
 
 Parts of 3 to 6 can be done side by side. PC Settings gets each option when the feature behind it works; there are no options without effect.
@@ -251,6 +251,8 @@ Features these need, besides the ones under Input and Picture:
 - [x] "Check for updates" in PC Settings, System, Updates and help. It asks at once, also when the notice above is off, and says whether this is
       the newest version, a newer one is out, or there is no connection. With a newer one it opens the download page.
 - [ ] Updating by itself. Not before the owner says so.
+- [ ] Later, with the first console version: an installer of its own for consoles, such as the Switch and the PS5. It runs on Windows, Linux and
+      macOS and prepares the files for the console there. The installer of the PC version stays as it is and does not ask for a platform.
 
 The original menu is in `src/menu/OptionMenu.cpp` and `src/menu/OptionConfig.cpp`. The language has its hooks in `language.h`.
 

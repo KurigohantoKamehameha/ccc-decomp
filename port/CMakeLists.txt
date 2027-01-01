@@ -19,6 +19,11 @@ if(CCC_ADDRESS_START)
     add_compile_definitions(CCC_ADDRESS_START=${CCC_ADDRESS_START})
     set(FIXED_PLACE -fPIE)
 endif()
+# Where the program brings all of its memory along: its own place in the game's addresses. The linker puts the parts at the places of
+# platform/common/memory.c.
+if(CCC_PROGRAM_PLACE)
+    add_compile_definitions(CCC_PROGRAM_PLACE=${CCC_PROGRAM_PLACE})
+endif()
 
 set(GEN ${CMAKE_CURRENT_BINARY_DIR}/generated)
 file(MAKE_DIRECTORY ${GEN})
@@ -33,7 +38,7 @@ endforeach()
 list(FILTER GAME_SOURCES EXCLUDE REGEX "/(guSetMatrix_internal|sceGuBoneMatrix)\\.c$")
 
 # The C++ runtime of the original compiler: arrays with its own header, which other game code reads.
-file(GLOB RUNTIME_SOURCES CONFIGURE_DEPENDS ${CCC_ROOT}/src/libc/__vec_*.cpp ${CCC_ROOT}/src/libc/__0F[RU]*.c
+file(GLOB RUNTIME_SOURCES CONFIGURE_DEPENDS ${CCC_ROOT}/src/libc/__vec_*.cpp ${CCC_ROOT}/src/libc/__0FR*.c ${CCC_ROOT}/src/libc/__0FU*.c
     ${CCC_ROOT}/src/libc/__0FKfree*.c ${CCC_ROOT}/src/libc/EhStack_*.cpp ${CCC_ROOT}/src/libc/func_0898[48]*.cpp
     ${CCC_ROOT}/src/libc/__record_needed_destruction.c)
 list(FILTER RUNTIME_SOURCES EXCLUDE REGEX "/func_(08988028|08988230)\\.cpp$")
@@ -191,9 +196,14 @@ if(CCC_LINK)
     endif()
     add_library(ccc_platform OBJECT)
     add_subdirectory(platform/${CCC_PLATFORM})
-    add_executable(ccc main.c language.c settings.c install/archive.c install/disc.c install/install.c install/english_patch.c install/game_cipher.c install/json.c install/translation.c setup/painter.c setup/setup.c setup/texts.c $<TARGET_OBJECTS:ccc_game> $<TARGET_OBJECTS:ccc_missing> $<TARGET_OBJECTS:ccc_psp>)
-    target_link_libraries(ccc PRIVATE ccc_platform ${CODEC_LIBRARIES})
-    set_target_properties(ccc PROPERTIES LINKER_LANGUAGE CXX)
+    set(PROGRAM_SOURCES language.c settings.c install/archive.c install/disc.c install/install.c install/english_patch.c install/game_cipher.c install/json.c install/translation.c setup/painter.c setup/setup.c setup/texts.c $<TARGET_OBJECTS:ccc_game> $<TARGET_OBJECTS:ccc_missing> $<TARGET_OBJECTS:ccc_psp>)
+    add_executable(ccc main.c ${PROGRAM_SOURCES})
+    # Tries a system without the game's data (cmake --build ... -t platform_test).
+    add_executable(platform_test EXCLUDE_FROM_ALL tests/platform_test.c ${PROGRAM_SOURCES})
+    foreach(program ccc platform_test)
+        target_link_libraries(${program} PRIVATE ccc_platform ${CODEC_LIBRARIES})
+        set_target_properties(${program} PROPERTIES LINKER_LANGUAGE CXX)
+    endforeach()
     if(WIN32 AND TARGET SDL3::SDL3-shared)
         add_custom_command(TARGET ccc POST_BUILD
             COMMAND ${CMAKE_COMMAND} -E copy_if_different $<TARGET_FILE:SDL3::SDL3-shared> $<TARGET_FILE_DIR:ccc> VERBATIM)

@@ -8,6 +8,9 @@
 #else
 #include "../common/crash.h"
 
+#ifdef __APPLE__
+#include <sys/sysctl.h>
+#endif
 #include <sys/utsname.h>
 #endif
 
@@ -88,6 +91,12 @@ static const char *FindHome(void)
         return "";
 #ifdef _WIN32
     base = FindOwnFolder(base);
+#elif defined(__APPLE__)
+    // A finished app must not change, and the system may start it from a copy.
+    if (SDL_strstr(base, ".app/")) {
+        own = SDL_GetPrefPath(0, "Fate Extra CCC");
+        return own ? own : base;
+    }
 #endif
     SDL_snprintf(path, sizeof(path), "%ssave", base);
     if (SDL_GetPathInfo(path, 0) || CanWriteTo(base))
@@ -163,6 +172,13 @@ void Platform_GetSystemName(char *name, int size)
         get(&version);
     SDL_snprintf(name, size, "Windows %lu.%lu.%lu%s", version.dwMajorVersion, version.dwMinorVersion, version.dwBuildNumber,
         GetProcAddress(system, "wine_get_version") ? ", Wine" : "");
+#elif defined(__APPLE__)
+    char version[32] = "";
+    size_t length = sizeof(version) - 1;
+    struct utsname system;
+    uname(&system);
+    sysctlbyname("kern.osproductversion", version, &length, 0, 0);
+    SDL_snprintf(name, size, "macOS %s %s", version, system.machine);
 #else
     struct utsname system;
     uname(&system);

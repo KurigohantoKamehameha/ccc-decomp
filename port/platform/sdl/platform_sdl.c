@@ -14,6 +14,9 @@
 
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
+#ifdef __APPLE__
+#include <CoreFoundation/CoreFoundation.h>
+#endif
 #include <stdlib.h>
 #include <string.h>
 
@@ -90,6 +93,7 @@ static int s_PictureCount;
 static int s_PictureStep;
 static int s_FramesLeft = -1;
 static char s_Dropped[1024];
+static int s_DrawableWidth = WINDOW_START_WIDTH, s_DrawableHeight = WINDOW_START_HEIGHT;
 
 int main(int argc, char **argv)
 {
@@ -164,6 +168,23 @@ int Platform_Restart(void)
     return s_StartsAgain;
 }
 
+#ifdef __APPLE__
+#define FIRST_FILE_TRIES 20
+
+// A file that was dropped on the app is not an argument there. The system sends it right after the start.
+static void TakeFirstFile(void)
+{
+    SDL_Event event;
+    int i;
+    for (i = 0; i < FIRST_FILE_TRIES && !s_Dropped[0]; i++) {
+        SDL_PumpEvents();
+        while (SDL_PeepEvents(&event, 1, SDL_GETEVENT, SDL_EVENT_DROP_FILE, SDL_EVENT_DROP_FILE) > 0)
+            SDL_strlcpy(s_Dropped, event.drop.data, sizeof(s_Dropped));
+        SDL_Delay(10);
+    }
+}
+#endif
+
 int Platform_Init(int argc, char **argv)
 {
     int i;
@@ -185,12 +206,15 @@ int Platform_Init(int argc, char **argv)
         return 0;
     }
     GraphicsSdl_ReadArguments(argc, argv);
-    s_Window = SDL_CreateWindow("Fate/Extra CCC", WINDOW_START_WIDTH, WINDOW_START_HEIGHT, SDL_WINDOW_RESIZABLE);
+    s_Window = SDL_CreateWindow("Fate/Extra CCC", WINDOW_START_WIDTH, WINDOW_START_HEIGHT, WINDOW_FLAGS);
     if (!s_Window) {
         Platform_Log(SDL_GetError());
         return 0;
     }
     Window_SetOwnIcon(s_Window);
+#ifdef __APPLE__
+    TakeFirstFile();
+#endif
     OpenSound();
     return 1;
 }
@@ -243,11 +267,25 @@ static const char *BreakLines(const char *text)
     return broken;
 }
 
+static void ShowError(const char *text)
+{
+#ifdef __APPLE__
+    // SDL's would wait for the first thread here, which may be waiting for this one.
+    const CFStringRef message = CFStringCreateWithCString(0, text, kCFStringEncodingUTF8);
+    CFOptionFlags answer;
+    if (!SDL_IsMainThread()) {
+        CFUserNotificationDisplayAlert(0, kCFUserNotificationStopAlertLevel, 0, 0, 0, CFSTR("Fate/Extra CCC"), message, 0, 0, 0, &answer);
+        return;
+    }
+#endif
+    SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Fate/Extra CCC", BreakLines(text), 0);
+}
+
 void Platform_Fatal(const char *text)
 {
     Platform_Log(text);
     if (s_FramesLeft < 0)
-        SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Fate/Extra CCC", BreakLines(text), 0);
+        ShowError(text);
     exit(1);
 }
 
@@ -579,11 +617,13 @@ static void HandleExtras(const SDL_Event *event)
 int Platform_PumpEvents(void)
 {
     SDL_Event event;
+    int width, height;
     if (s_TapFramesLeft && !--s_TapFramesLeft)
         s_Tapped = s_IsClicked = 0;
     UpdateTyping();
     UpdateWheel();
     Window_Update(s_Window);
+    Platform_GetDrawableSize(&width, &height);
     UpdateSound();
     while (SDL_PollEvent(&event)) {
         if (Input_Capture(&event))
@@ -740,9 +780,13 @@ void Platform_Present(const uint32_t *pixels, int width, int height)
     s_PictureCount++;
 }
 
+// macOS only tells the first thread, and the game asks too.
 void Platform_GetDrawableSize(int *width, int *height)
 {
-    SDL_GetWindowSizeInPixels(s_Window, width, height);
+    if (SDL_IsMainThread())
+        SDL_GetWindowSizeInPixels(s_Window, &s_DrawableWidth, &s_DrawableHeight);
+    *width = s_DrawableWidth;
+    *height = s_DrawableHeight;
 }
 
 static uint8_t ToStick(int value)

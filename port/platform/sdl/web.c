@@ -87,7 +87,7 @@ static size_t TakePart(char *part, size_t one, size_t count, void *argument)
 
 static void *OpenLibrary(void)
 {
-    static const char *const names[] = {"libcurl.so.4", "libcurl-gnutls.so.4", "libcurl.4.dylib"};
+    static const char *const names[] = {"libcurl.so.4", "libcurl-gnutls.so.4", "/usr/lib/libcurl.4.dylib"};
     void *library = 0;
     size_t i;
     for (i = 0; !library && i < sizeof(names) / sizeof(names[0]); i++)

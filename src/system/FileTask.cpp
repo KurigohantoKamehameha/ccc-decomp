@@ -112,6 +112,11 @@ void FileTask_Update(void)
         switch ((int)task->state) {
         case FILE_TASK_NEW:
             Binder_GetFileSize((Addr)path, (Addr)&task->size);
+#ifdef CCC_PORT
+            // A missing file has the size -1, and that much memory would be cleared.
+            if (task->size < 0)
+                break;
+#endif
             if (task->flags & FILE_COMPRESSED)
                 task->data = Heap_NewTaggedOrFail(Heap_Get(task->heap), (int)task->size, 3, 0x10,
                     "p:/Game2/Fate/Fate/IePSPlib/System/ielib_objftask.cpp", 0xF7);

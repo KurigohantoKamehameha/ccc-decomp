@@ -5,7 +5,9 @@
 #include "../../settings.h"
 
 #include "../../shaders/game_shaders.h"
+#include "../../shaders/game_shaders_msl.h"
 #include "../../shaders/movie_shaders.h"
+#include "../../shaders/movie_shaders_msl.h"
 #include "../platform.h"
 
 #include <stddef.h>
@@ -609,7 +611,7 @@ static SDL_GPUShader *MakeShader(SDL_GPUShaderStage stage, int isForMovie)
 {
 #define SET_CODE(name) \
     do { \
-        info.code = name; \
+        info.code = (const Uint8 *)name; \
         info.code_size = sizeof(name); \
     } while (0)
     const int isVertex = stage == SDL_GPU_SHADERSTAGE_VERTEX;
@@ -624,6 +626,16 @@ static SDL_GPUShader *MakeShader(SDL_GPUShaderStage stage, int isForMovie)
             SET_CODE(s_VertexSpirv);
         else
             SET_CODE(s_PixelSpirv);
+    } else if (SDL_GetGPUShaderFormats(s_Device) & SDL_GPU_SHADERFORMAT_MSL) {
+        info.format = SDL_GPU_SHADERFORMAT_MSL;
+        if (isForMovie && isVertex)
+            SET_CODE(s_MovieVertexMsl);
+        else if (isForMovie)
+            SET_CODE(s_MoviePixelMsl);
+        else if (isVertex)
+            SET_CODE(s_VertexMsl);
+        else
+            SET_CODE(s_PixelMsl);
     } else {
         info.format = SDL_GPU_SHADERFORMAT_DXIL;
         if (isForMovie && isVertex)
@@ -680,6 +692,7 @@ static SDL_GPUDevice *OpenDevice(const char *driver, int savesPower, int hasAnis
     SDL_SetBooleanProperty(wishes, SDL_PROP_GPU_DEVICE_CREATE_DEBUGMODE_BOOLEAN, false);
     SDL_SetBooleanProperty(wishes, SDL_PROP_GPU_DEVICE_CREATE_SHADERS_SPIRV_BOOLEAN, true);
     SDL_SetBooleanProperty(wishes, SDL_PROP_GPU_DEVICE_CREATE_SHADERS_DXIL_BOOLEAN, true);
+    SDL_SetBooleanProperty(wishes, SDL_PROP_GPU_DEVICE_CREATE_SHADERS_MSL_BOOLEAN, true);
     SDL_SetBooleanProperty(wishes, SDL_PROP_GPU_DEVICE_CREATE_D3D12_ALLOW_FEWER_RESOURCE_SLOTS_BOOLEAN, true);
     SDL_SetBooleanProperty(wishes, SDL_PROP_GPU_DEVICE_CREATE_VULKAN_REQUIRE_HARDWARE_ACCELERATION_BOOLEAN, true);
     SDL_SetBooleanProperty(wishes, SDL_PROP_GPU_DEVICE_CREATE_PREFERLOWPOWER_BOOLEAN, savesPower);

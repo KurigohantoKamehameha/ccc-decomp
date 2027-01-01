@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Turns the shaders in port/shaders into headers: for Vulkan, for Direct3D 12 and as text for OpenGL.
+"""Turns the shaders in port/shaders into headers: for Vulkan, for Direct3D 12, and as text for Metal and OpenGL.
 
 Only needed after a change of a shader. Takes the folder of Microsoft's DirectXShaderCompiler (with bin/ and lib/) and the
 spirv-cross program.
@@ -34,6 +34,19 @@ def make_glsl(converter, spirv, stage):
     return re.sub(r"\n\s*\n+", "\n", text).strip().split("\n")
 
 
+def make_msl(converter, spirv):
+    """SDL gives the uniform buffer and the textures of each stage the numbers that they have in the HLSL code."""
+    text = subprocess.run([converter, spirv, "--msl", "--msl-version", "20100", "--msl-decoration-binding"], check=True, capture_output=True,
+                          text=True).stdout
+    return re.sub(r"\n\s*\n+", "\n", text).strip().split("\n")
+
+
+def add_text(lines, name, text):
+    lines.append(f"static const char {name}[] =")
+    lines += ['    "' + line.replace("\\", "\\\\").replace('"', '\\"') + '\\n"' for line in text]
+    lines[-1] += ";"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("dxc", type=pathlib.Path, help="folder of the DirectXShaderCompiler")
@@ -47,6 +60,7 @@ def main():
 def convert(dxc, converter, file, prefix, texts_of):
     binary = [f"// Made by tools/build_shaders.py from {file}.hlsl. Do not edit."]
     texts = list(binary)
+    metal = list(binary)
     for stage, profile in STAGES:
         for name, options in FORMATS:
             with tempfile.TemporaryDirectory() as folder:
@@ -54,6 +68,8 @@ def convert(dxc, converter, file, prefix, texts_of):
                 subprocess.run([dxc / "bin/dxc", "-T", profile, "-E", "Main" + stage, "-O3", *options, "-Fo", out, SHADERS / f"{file}.hlsl"],
                                check=True, env={**os.environ, "LD_LIBRARY_PATH": str(dxc / "lib")}, stdout=subprocess.DEVNULL)
                 data = out.read_bytes()
+                if name == "Spirv":
+                    msl = make_msl(converter, out)
                 if name == "Spirv" and stage in texts_of:
                     glsl = make_glsl(converter, out, stage)
             binary.append(f"static const unsigned char s_{prefix}{stage}{name}[] = {{")
@@ -61,10 +77,10 @@ def convert(dxc, converter, file, prefix, texts_of):
                 binary.append("    " + ", ".join(str(byte) for byte in data[i:i + 24]) + ",")
             binary.append("};")
         if stage in texts_of:
-            texts.append(f"static const char s_{prefix}{stage}Glsl[] =")
-            texts += [f'    "{line}\\n"' for line in glsl]
-            texts[-1] += ";"
+            add_text(texts, f"s_{prefix}{stage}Glsl", glsl)
+        add_text(metal, f"s_{prefix}{stage}Msl", msl)
     (SHADERS / f"{file}_shaders.h").write_text("\n".join(binary) + "\n")
+    (SHADERS / f"{file}_shaders_msl.h").write_text("\n".join(metal) + "\n")
     (SHADERS / f"{file}_shaders_glsl.h").write_text("\n".join(texts) + "\n")
 
 

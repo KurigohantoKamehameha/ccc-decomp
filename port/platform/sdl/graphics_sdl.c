@@ -57,7 +57,7 @@ static int GetScale(int width, int height)
     const SDL_DisplayMode *mode = window ? SDL_GetDesktopDisplayMode(SDL_GetDisplayForWindow(window)) : 0;
     int scale = Settings_Get(SETTING_SCALE);
     if (!scale)
-        scale = mode ? SDL_clamp((mode->h + height - 1) / height, 1, USUAL_MOST_SCALE) : 1;
+        scale = mode ? SDL_clamp(((int)(mode->h * mode->pixel_density) + height - 1) / height, 1, USUAL_MOST_SCALE) : 1;
     // Twice the points in both directions, four of which become one on the screen
     if (Settings_Get(SETTING_SMOOTHS_EDGES))
         scale *= 2;

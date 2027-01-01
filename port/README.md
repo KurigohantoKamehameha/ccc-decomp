@@ -20,7 +20,7 @@ port/codec/          decoders for music, voices and movies, through a small FFmp
 port/dialog/         the system's own windows: list of saves and messages, and the save files
 port/language.h      which language is on; it can change while the game runs
 port/platform/       what a machine has to provide: window, input, sound output, files, threads (platform.h)
-port/platform/sdl/   Windows and Linux with window, keyboard and gamepad, on SDL3
+port/platform/sdl/   Windows, Linux and macOS with window, keyboard and gamepad, on SDL3
 port/platform/null/  a platform that does nothing; copy it to start a new one
 port/shaders/        what the graphics card runs; tools/build_shaders.py compiles it, only needed after a change
 port/platform/common/ files, threads and memory for POSIX systems, shared by platforms
@@ -55,6 +55,13 @@ cmake --preset windows-x86 && cmake --build --preset windows-x86      # needs Mi
 ```
 
 `linux-x64-test`, `linux-x64` and `windows-x64` are the same with 64 bits, from the same sources, and need the 64-bit libraries.
+`linux-arm64-test` needs Clang and the libraries of 64-bit ARM; an emulator (`qemu-aarch64`) runs it on a PC.
+
+`macos-arm64` needs a Mac with an Apple processor, macOS 11 or later and Xcode's command line tools. macOS draws with Metal. The port is
+tested there only by the automatic builds so far, and only without the game's data.
+
+`platform_test` (`cmake --build ... -t platform_test`, with a window system) tries a new system or graphics card without the game: memory, threads,
+and a picture with every kind of blending and texture, which can be compared between renderers.
 
 Point `SDL3_DIR` at SDL3's `cmake` folder when CMake does not find it. `port/tools/build_sdl.sh` builds it as a part of the
 program. `port/tools/package.py` makes what players get: for Windows a single file of about 9 MB, for Linux a small archive. The guide and the

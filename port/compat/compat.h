@@ -16,8 +16,13 @@
 #if defined(__clang__) && defined(__cplusplus) && !defined(PORT_OWN_CODE)
 #define GLOBAL_INLINE __inline__
 #define inline inline __attribute__((internal_linkage))
-void *operator new(__SIZE_TYPE__) __asm__("Game_New");
-void *operator new[](__SIZE_TYPE__) __asm__("Game_NewArray");
+#ifdef __APPLE__
+#define SYMBOL_OF(name) "_" name
+#else
+#define SYMBOL_OF(name) name
+#endif
+void *operator new(__SIZE_TYPE__) __asm__(SYMBOL_OF("Game_New"));
+void *operator new[](__SIZE_TYPE__) __asm__(SYMBOL_OF("Game_NewArray"));
 #endif
 
 // Before the C files, which are compiled inside extern "C" on 64-bit systems
@@ -30,6 +35,8 @@ void *operator new[](__SIZE_TYPE__) __asm__("Game_NewArray");
 
 // The game also shortens a text in place, which only works when the copy runs forwards as on the PSP.
 #define strcpy Port_CopyText
+// Compilers for macOS call the system's own, with a wider size.
+#define bzero Port_Clear
 
 #define __builtin_allegrex_abs_s(x) __builtin_fabsf(x)
 #define __builtin_allegrex_sqrt_s(x) __builtin_sqrtf(x)

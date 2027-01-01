@@ -4,7 +4,7 @@
 
 #include "../psp/address.h"
 
-#if CCC_ADDRESS_START
+#if HAS_ADDRESS_START
 #include "addr64.h"
 
 // Callbacks often get an address as an int. It has to be whole again when the other function takes a pointer.

@@ -48,7 +48,7 @@ __attribute__((constructor)) static void LogCrashes(void)
 #include <signal.h>
 #include <stdint.h>
 #include <string.h>
-#include <ucontext.h>
+#include <sys/ucontext.h>
 #include <unistd.h>
 
 static int s_File = -1;
@@ -93,6 +93,14 @@ static void LogCrash(int number, siginfo_t *info, void *context)
         raise(number);
         return;
     }
+#elif defined(__aarch64__)
+    // The calls that follow come from the frames that programs for this processor always keep.
+#ifdef __APPLE__
+    calls[0] = (void *)((ucontext_t *)context)->uc_mcontext->__ss.__pc;
+#else
+    calls[0] = (void *)((ucontext_t *)context)->uc_mcontext.pc;
+#endif
+    PrintCalls(calls, 1);
 #endif
     (void)info;
     (void)context;

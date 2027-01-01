@@ -3,6 +3,7 @@
 #include "graphics_backend.h"
 #include "graphics_sdl.h"
 #include "movie.h"
+#include "window.h"
 #include "../../settings.h"
 
 #include "../../shaders/game_shaders_glsl.h"
@@ -65,6 +66,7 @@
     X(GLint, GetUniformLocation, (GLuint, const char *)) \
     X(void, LinkProgram, (GLuint)) \
     X(void, PixelStorei, (GLenum, GLint)) \
+    X(void, Finish, (void)) \
     X(void, ReadPixels, (GLint, GLint, GLsizei, GLsizei, GLenum, GLenum, void *)) \
     X(void, RenderbufferStorage, (GLenum, GLenum, GLsizei, GLsizei)) \
     X(void, Scissor, (GLint, GLint, GLsizei, GLsizei)) \
@@ -523,6 +525,7 @@ static uint32_t *ReadShown(int *width, int *height)
         glFramebufferTexture2D_(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, s_Images[s_Shown].texture, 0);
     }
     glBindFramebuffer_(GL_FRAMEBUFFER, s_Images[s_Shown].framebuffer);
+    glFinish_();
     glReadPixels_(0, 0, s_ShownWidth, s_ShownHeight, GL_RGBA, GL_UNSIGNED_BYTE, pixels);
     *width = s_ShownWidth;
     *height = s_ShownHeight;
@@ -719,7 +722,7 @@ static SDL_Window *ReplaceWindow(SDL_Window *old)
     SDL_Window *window;
     SDL_GetWindowSize(old, &width, &height);
     SDL_GetWindowPosition(old, &x, &y);
-    window = SDL_CreateWindow(SDL_GetWindowTitle(old), width, height, SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE);
+    window = SDL_CreateWindow(SDL_GetWindowTitle(old), width, height, SDL_WINDOW_OPENGL | WINDOW_FLAGS);
     if (window) {
         SDL_SetWindowPosition(window, x, y);
         SDL_DestroyWindow(old);
