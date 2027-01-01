@@ -50,4 +50,8 @@ float tanf(float);
 }
 #endif
 
+#if defined(CCC_PORT) && defined(__cplusplus) && __SIZEOF_POINTER__ > 4
+#include "../../port/compat/print64.h"
+#endif
+
 #endif
