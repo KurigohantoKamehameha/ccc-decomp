@@ -4,7 +4,7 @@ Byte-matching decompilation of Fate/Extra CCC (PSP, Japanese, NPJH50505) and a n
 C/C++ that compiles to exactly the original instructions.
 
 **Where it stands (January 2027):** the game's own code is fully matched and made readable. The port plays the whole game on Windows and Linux,
-32 and 64 bit, in Japanese, English and Chinese. A macOS version is being tested. Nearly all current work is in `port/`.
+32 and 64 bit, and on Macs with Apple processors, in Japanese, English and Chinese. Nearly all current work is in `port/`.
 
 **Read first**, depending on the work:
 

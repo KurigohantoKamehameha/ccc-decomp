@@ -85,7 +85,7 @@ Still to do:
 6. [x] English and Chinese, and changing the language in the game. [ ] The Chinese texts of the port read by a native speaker
 7. [x] An installer: the program shows its own window at the first start, the same on every system, for the language, the disc image, the English
    patch with its options, a texture pack, a shortcut and, under "Advanced", the files for modding. [x] Game data out of the executable
-8. [x] 64-bit. [ ] macOS: it builds, and starts and draws with Metal on macOS 15 and 26. Not yet played on a Mac
+8. [x] 64-bit. [x] macOS, drawn with Metal. Played on a MacBook Air M5; GitHub starts it on macOS 15 and 26
 9. [ ] Last polish: achievements. [x] On a Steam Deck the first start chooses the full screen and its aspect ratio (not tested on one yet)
 
 Parts of 3 to 6 can be done side by side. PC Settings gets each option when the feature behind it works; there are no options without effect.

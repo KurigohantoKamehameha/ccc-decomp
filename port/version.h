@@ -2,7 +2,7 @@
 #ifndef PORT_VERSION_H
 #define PORT_VERSION_H
 
-#define PORT_VERSION "0.1.3"
+#define PORT_VERSION "0.2.0"
 #define PORT_WEB_PAGE "https://github.com/KurigohantoKamehameha/ccc-decomp"
 
 #endif

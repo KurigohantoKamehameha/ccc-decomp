@@ -8,18 +8,18 @@ This project has two parts:
 
 - **A decompilation** of **Fate/Extra CCC** for the PSP (Japanese release, NPJH50505). Every function is rewritten in C or C++
   that compiles, with the game's original compiler, to exactly the original machine code. All of the game's own code is done.
-- **A native port** made from that code. It is not an emulator: the game runs as an ordinary program on Windows and Linux.
+- **A native port** made from that code. It is not an emulator: the game runs as an ordinary program on Windows, macOS and Linux.
 
 ## The port
 
-**[Download version 0.1.3](https://github.com/KurigohantoKamehameha/ccc-decomp/releases)** for Windows and Linux. You need your own disc image (`.iso`) of the game; the program asks for it at the first
+**[Download version 0.2.0](https://github.com/KurigohantoKamehameha/ccc-decomp/releases)** for Windows, macOS and Linux. You need your own disc image (`.iso`) of the game; the program asks for it at the first
 start. This is an early version, so please keep more than one save and [report bugs](#found-a-bug).
 
 The program is not signed, so Windows may say "Windows protected your PC" at the first start: click **More info**, then **Run anyway**. The
 checksums on the download page show whether your file is the real one.
 
-**macOS:** a version for Macs with Apple's processors (M1 and later) is being tested and is not among the downloads yet. It will be a single app: drag it into
-Applications. It is not signed either, so macOS refuses the first start. Open **System Settings**, then **Privacy & Security**, and click **Open Anyway** at the
+**macOS:** for Macs with Apple's processors (M1 and later). It is a single app: unzip it and drag it into Applications. It is not signed either, so macOS
+refuses the first start. Open **System Settings**, then **Privacy & Security**, and click **Open Anyway** at the
 bottom. This is needed only once.
 
 ### Picture
@@ -188,7 +188,7 @@ WAV for that. How it works is in the [port's own guide](port/README.md).
 
 ### What comes next
 
-macOS, touch controls and achievements. The full list is in the [roadmap](port/ROADMAP.md).
+Touch controls and achievements. The full list is in the [roadmap](port/ROADMAP.md).
 
 # The decompilation
 
