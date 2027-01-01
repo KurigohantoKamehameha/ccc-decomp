@@ -12,7 +12,7 @@ This project has two parts:
 
 ## The port
 
-**[Download version 0.1.1](https://github.com/KurigohantoKamehameha/ccc-decomp/releases)** for Windows and Linux. You need your own disc image (`.iso`) of the game; the program asks for it at the first
+**[Download version 0.1.2](https://github.com/KurigohantoKamehameha/ccc-decomp/releases)** for Windows and Linux. You need your own disc image (`.iso`) of the game; the program asks for it at the first
 start. This is an early version, so please keep more than one save and [report bugs](#found-a-bug).
 
 The program is not signed, so Windows may say "Windows protected your PC" at the first start: click **More info**, then **Run anyway**. The
@@ -201,7 +201,8 @@ missing. Please [open an issue](https://github.com/KurigohantoKamehameha/ccc-dec
 - what you did, what happened, and what you expected
 - the version, from the first line of `READ ME.txt`, and your system and graphics card
 - a screenshot, if it can be seen
-- the file `log.txt` from the folder `save`; on Linux, what the terminal shows
+- the file `problem-report.txt`: **Report a problem** in the PC Settings (System) writes it and opens the folder and the page for it. If the game does
+  not start any more, send `log.txt` and `log-before.txt` from the folder `save` instead
 - the save from just before it, if it happens again from there
 
 AMD graphics cards, the Steam Deck, and the DualSense's vibration and triggers have not been tried on real hardware yet, so reports that they
