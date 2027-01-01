@@ -1,3 +1,4 @@
+#include "game/byte_order.h"
 #include "game/addr.h"
 #include "game/effect.h"
 #include "game/effect_context_funcs.h"
@@ -261,7 +262,7 @@ struct EffectSetupView {
         short all;
 
         struct {
-            unsigned short lo : 7, f7 : 1, f8 : 1, f9 : 1, f10 : 1, f11 : 1, hi : 4;
+            BITS7(unsigned short, lo : 7, f7 : 1, f8 : 1, f9 : 1, f10 : 1, f11 : 1, hi : 4);
         } f;
     } flags;
 

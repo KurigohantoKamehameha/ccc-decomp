@@ -1,3 +1,4 @@
+#include "game/byte_order.h"
 #include "game/ref.h"
 #include "game/addr.h"
 #include "game/effect_list.h"
@@ -78,9 +79,7 @@ struct EffectFlagView {
     REF(void) list;
     REF(void) pack;
     char pad[0x90 - 12];
-    unsigned short lo : 14;
-    unsigned short drawnBack : 1;
-    unsigned short overlay : 1;
+    BITS3(unsigned short, lo : 14, drawnBack : 1, overlay : 1);
     char pad2[0x170 - 0x92];
 };
 

@@ -1,3 +1,4 @@
+#include "game/byte_order.h"
 #include "game/ref.h"
 #include "game/addr.h"
 #include "game/effect_model_funcs.h"
@@ -42,7 +43,7 @@ void Slot_ClearNoFail_089498A8(Item *item)
 typedef struct Slot {
     int id;
     char pad04[0x14];
-    unsigned int b0 : 1, b1 : 1, b2 : 1, rest : 29;
+    BITS4(unsigned int, b0 : 1, b1 : 1, b2 : 1, rest : 29);
     char pad1C[8];
 } Slot;
 

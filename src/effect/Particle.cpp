@@ -1797,7 +1797,15 @@ void Particle_InitModel(Particle *particle, void *arg1)
 void Particle_PrepareDraw(Particle *particle)
 {
     ParticleNode *matrix = (ParticleNode *)ParticlePool_GetMatrix(particle->node);
+#ifdef CCC_BIG_ENDIAN
+    Rgba color = ColorAnim_GetColor(particle->colorAnim, (Vec4View *)g_EffectRenderContext.color);
+    matrix->color[0] = color.r;
+    matrix->color[1] = color.g;
+    matrix->color[2] = color.b;
+    matrix->color[3] = color.a;
+#else
     *(Rgba *)matrix->color = ColorAnim_GetColor(particle->colorAnim, (Vec4View *)g_EffectRenderContext.color);
+#endif
     particle->visible = matrix->color[3] != 0;
     if (g_EffectRenderContext.needsMatrix || particle->visible)
         matrix->radius = Particle_BuildMatrix(particle, (Mat44A *)matrix, 0);

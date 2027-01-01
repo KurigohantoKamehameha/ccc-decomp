@@ -1,6 +1,7 @@
 #ifndef GAME_MODEL_PARTS_H
 #define GAME_MODEL_PARTS_H
 
+#include "game/byte_order.h"
 #include "game/ref.h"
 #include "game/vec.h"
 
@@ -78,7 +79,7 @@ typedef struct MaterialColorTween {
     int duration;
     union {
         int current;
-        unsigned char currentBytes[4];
+        COLOR_BYTES(currentBytes);
     };
     int from;
     int to;

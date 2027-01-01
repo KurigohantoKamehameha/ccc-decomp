@@ -1,14 +1,16 @@
 #ifndef GAME_MOB_H
 #define GAME_MOB_H
 
+#include "game/byte_order.h"
 #include "game/ref.h"
 #include "game/vec.h"
 
 typedef union LayoutColor {
     unsigned int word;
-    unsigned char rgba[4];
+    COLOR_BYTES(rgba);
+
     struct {
-        unsigned char r, g, b, a;
+        RGBA_BYTES;
     };
 } LayoutColor;
 

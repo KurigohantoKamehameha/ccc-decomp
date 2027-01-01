@@ -1,6 +1,7 @@
 #ifndef GAME_MODEL_H
 #define GAME_MODEL_H
 
+#include "game/byte_order.h"
 #include "game/ref.h"
 #include "game/vec.h"
 
@@ -84,7 +85,7 @@ typedef struct Model {
     char pad1DC[0x4];
     union {
         int color;
-        unsigned char colorBytes[4];
+        COLOR_BYTES(colorBytes);
     };
     REF(void) rotations;
     int f1E8;

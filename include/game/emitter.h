@@ -1,6 +1,7 @@
 #ifndef GAME_EMITTER_H
 #define GAME_EMITTER_H
 
+#include "game/byte_order.h"
 #include "game/ref.h"
 #include "game/vec.h"
 
@@ -147,23 +148,13 @@ typedef struct Emitter {
             union {
                 signed char flags;
                 struct {
-                    unsigned char firstUpdate : 1;
-                    unsigned char endless : 1;
-                    unsigned char flag2 : 1;
-                    unsigned char flag3 : 1;
-                    unsigned char onScreen : 1;
-                    unsigned char flag5 : 1;
-                    unsigned char fadesIn : 1;
-                    unsigned char fadesOut : 1;
+                    BITS8(unsigned char, firstUpdate : 1, endless : 1, flag2 : 1, flag3 : 1, onScreen : 1, flag5 : 1, fadesIn : 1, fadesOut : 1);
                 };
             };
             union {
                 signed char flags2;
                 struct {
-                    unsigned char lit : 1;
-                    unsigned char followMode : 2;
-                    unsigned char blendMode : 2;
-                    unsigned char : 3;
+                    BITS4(unsigned char, lit : 1, followMode : 2, blendMode : 2, : 3);
                 };
             };
         };

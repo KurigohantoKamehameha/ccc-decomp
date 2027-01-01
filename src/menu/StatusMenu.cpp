@@ -1,3 +1,4 @@
+#include "game/byte_order.h"
 #include "game/ref.h"
 #include "game/addr.h"
 #include "game/by_language.h"
@@ -1161,7 +1162,7 @@ void StatusMenu_UpdatePlayerPanel(StatusMenu *statusMenu)
 
 union TintColor {
     int word;
-    unsigned char rgba[4];
+    COLOR_BYTES(rgba);
 };
 
 struct Name {

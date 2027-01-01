@@ -1,3 +1,4 @@
+#include "game/byte_order.h"
 #include "game/ref.h"
 #include "game/addr.h"
 #include "game/uv_anim_data.h"
@@ -168,8 +169,7 @@ void UvAnimData_Relocate(UvAnimData *uvAnimData)
 
 struct UvAnim {
     int a;
-    char b0 : 2;
-    char active : 1;
+    BITS2(char, b0 : 2, active : 1);
     char p[3];
     float u;
     float v;

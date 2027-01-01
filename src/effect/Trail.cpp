@@ -21,6 +21,15 @@ int Trail_CountActive(Trail *trail)
     return count;
 }
 
+#ifdef CCC_BIG_ENDIAN
+// A particle has its color as bytes, red first.
+typedef struct ParticleColor {
+    unsigned char r, g, b, a;
+} ParticleColor;
+#else
+typedef Rgba ParticleColor;
+#endif
+
 struct TrailView {
     Vec3 pos;
     float u;
@@ -28,7 +37,7 @@ struct TrailView {
     unsigned char a;
 };
 
-int Trail_BuildVertices(Trail *trail, TrailView *out, Rgba *rgba, int arg3)
+int Trail_BuildVertices(Trail *trail, TrailView *out, ParticleColor *rgba, int arg3)
 {
     float invLen = 0.0f;
     int count = 0;
@@ -67,7 +76,7 @@ struct I {
     I(int x) : v(x) {}
 };
 
-int Trail_BuildTexVertices(Trail *trail, TrailView *out, Rgba *color, int arg3)
+int Trail_BuildTexVertices(Trail *trail, TrailView *out, ParticleColor *color, int arg3)
 {
     float invLength = 1.0f / trail->length;
     float invAge = 0.0f;
@@ -204,7 +213,7 @@ void Trail_DrawStrip(Trail *trail, unsigned char type, unsigned char count, unsi
         sceGuSetMatrix(GU_MATRIX_WORLD, &identity);
         switch (type) {
         case 0: {
-            int vertexCount = Trail_BuildVertices(trail, (TrailView *)vertex, (Rgba *)color, count);
+            int vertexCount = Trail_BuildVertices(trail, (TrailView *)vertex, (ParticleColor *)color, count);
             ColorVertex *verts = (ColorVertex *)sceGuGetMemory(vertexCount * sizeof(ColorVertex));
             int last = vertexCount - 2;
             for (i = 0; i < vertexCount; i++) {
@@ -215,7 +224,7 @@ void Trail_DrawStrip(Trail *trail, unsigned char type, unsigned char count, unsi
             break;
         }
         case 1: {
-            int vertexCount = Trail_BuildTexVertices(trail, (TrailView *)vertex, (Rgba *)color, count);
+            int vertexCount = Trail_BuildTexVertices(trail, (TrailView *)vertex, (ParticleColor *)color, count);
             verts = (TexColorVertex *)sceGuGetMemory(vertexCount * sizeof(TexColorVertex));
             int last = vertexCount - 2;
             for (i = 0; i < vertexCount; i++) {
@@ -228,7 +237,7 @@ void Trail_DrawStrip(Trail *trail, unsigned char type, unsigned char count, unsi
             break;
         }
         case 2: {
-            int vertexCount = Trail_BuildTexVertices(trail, (TrailView *)vertex, (Rgba *)color, count);
+            int vertexCount = Trail_BuildTexVertices(trail, (TrailView *)vertex, (ParticleColor *)color, count);
             verts = (TexColorVertex *)sceGuGetMemory(vertexCount * sizeof(TexColorVertex));
             for (i = 0; i < vertexCount; i++) {
                 // Original bug: every round writes the first vertex only.

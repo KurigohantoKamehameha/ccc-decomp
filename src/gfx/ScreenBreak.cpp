@@ -1,3 +1,4 @@
+#include "game/byte_order.h"
 #include "game/ref.h"
 #include "game/addr.h"
 #include "game/screen_break.h"
@@ -177,7 +178,7 @@ typedef struct Snap {
         signed char flags;
 
         struct {
-            signed char busy : 1, ready : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 3;
+            BITS6(signed char, busy : 1, ready : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 3);
         };
     };
 

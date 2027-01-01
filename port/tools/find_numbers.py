@@ -70,6 +70,10 @@ def members(die):
         place = has.get('DW_AT_data_member_location')
         at = place.value if place and isinstance(place.value, int) else 0
         fields += [(at + o, kind, to) for o, kind, to in shape(member.get_DIE_from_attribute('DW_AT_type'))[1]]
+    # A colour is one number, although the game names its bytes.
+    if {m.attributes['DW_AT_name'].value for m in die.iter_children() if 'DW_AT_name' in m.attributes} == {b'r', b'g', b'b', b'a'}:
+        if [kind for _, kind, _ in fields] == [1, 1, 1, 1]:
+            return [(0, 4, None)]
     if die.tag == 'DW_TAG_union_type':
         sizes = collections.defaultdict(set)
         for at, kind, _ in fields:

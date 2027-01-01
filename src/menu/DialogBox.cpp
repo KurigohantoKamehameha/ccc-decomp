@@ -1,3 +1,4 @@
+#include "game/byte_order.h"
 #include "game/ref.h"
 #include "game/by_language.h"
 #include "game/dialog_box_funcs.h"
@@ -138,7 +139,7 @@ struct Sub1 {
         unsigned int color;
 
         struct {
-            unsigned char r, g, b, a;
+            RGBA_BYTES;
         } c;
     } u;
 };

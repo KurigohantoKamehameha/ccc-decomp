@@ -1,6 +1,7 @@
 #ifndef GAME_PARTICLE_H
 #define GAME_PARTICLE_H
 
+#include "game/byte_order.h"
 #include "game/ref.h"
 #include "game/vec.h"
 
@@ -81,10 +82,7 @@ typedef struct Particle {
             union {
                 signed char flags;
                 struct {
-                    unsigned char blendMode : 3;
-                    unsigned char visible : 1;
-                    unsigned char isNew : 1;
-                    unsigned char : 3;
+                    BITS4(unsigned char, blendMode : 3, visible : 1, isNew : 1, : 3);
                 };
             };
         };

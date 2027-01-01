@@ -1,6 +1,7 @@
 #ifndef GAME_ACTOR_H
 #define GAME_ACTOR_H
 
+#include "game/byte_order.h"
 #include "game/ref.h"
 #include "game/bool.h"
 #include "game/vec.h"
@@ -26,7 +27,7 @@ typedef struct ActorLink {
 
 typedef union ActorColor {
     struct {
-        unsigned char r, g, b, a;
+        RGBA_BYTES;
     } c;
     int v;
 } ActorColor;

@@ -1,3 +1,4 @@
+#include "game/byte_order.h"
 #include "game/addr.h"
 #include "game/palette.h"
 #include "game/color4444_funcs.h"
@@ -11,7 +12,7 @@ typedef unsigned short u16;
 
 union Pixel {
     struct {
-        unsigned char r, g, b, a;
+        RGBA_BYTES;
     } c;
 
     int word;

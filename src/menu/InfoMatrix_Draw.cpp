@@ -1,3 +1,4 @@
+#include "game/byte_order.h"
 #include "game/ref.h"
 #include "game/addr.h"
 #include "game/unsized.h"
@@ -16,7 +17,7 @@
 #include "game/menu_indicator_funcs.h"
 
 struct Color {
-    unsigned char r, g, b, a;
+    RGBA_BYTES;
 
     Color() {}
 

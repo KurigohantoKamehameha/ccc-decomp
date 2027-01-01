@@ -1,3 +1,4 @@
+#include "game/byte_order.h"
 #include "game/ref.h"
 #include "game/addr.h"
 #include "game/effect.h"
@@ -23,7 +24,7 @@ void EffectSystem_InitStub(void)
 }
 
 typedef struct Flags {
-    unsigned int b0 : 1, b1 : 3, b4 : 1, rest : 27;
+    BITS4(unsigned int, b0 : 1, b1 : 3, b4 : 1, rest : 27);
 } Flags;
 
 char *EffectSystem_Init(int arg0, int arg1)
@@ -155,7 +156,7 @@ void *EffectSystem_CreateWithCallback(unsigned int id, int tagged, unsigned char
 }
 
 typedef struct CreateByNameFlags {
-    unsigned int b0 : 1, b1 : 1, b2 : 1, b3 : 1, rest : 28;
+    BITS5(unsigned int, b0 : 1, b1 : 1, b2 : 1, b3 : 1, rest : 28);
 } CreateByNameFlags;
 
 typedef struct Hdr {

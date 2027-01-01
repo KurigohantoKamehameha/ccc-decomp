@@ -1,3 +1,4 @@
+#include "game/byte_order.h"
 #include "game/addr.h"
 #include "game/key_anim_funcs.h"
 #include "game/offset_anim_funcs.h"
@@ -9,8 +10,7 @@
 
 struct OffsetKeyAnim {
     int time;
-    char b0 : 2;
-    char active : 1;
+    BITS2(char, b0 : 2, active : 1);
     char pad[3];
     Vec3 offset;
 };

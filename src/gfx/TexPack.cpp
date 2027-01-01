@@ -85,7 +85,11 @@ void *TexPack_Load(const char *name, ActorTextures *actorTextures, unsigned char
                 unsigned char *d = (unsigned char *)((char *)palette->colors);
                 count = palette->count;
                 for (j = 0; j < count; j++, d += 4, count = palette->count) {
+#ifdef CCC_BIG_ENDIAN
+                    if ((*(unsigned int *)d & 0xFFFFFF) == 0xFF00)
+#else
                     if (d[0] == 0 && d[1] == 0xFF && d[2] == 0)
+#endif
                         *(int *)d = 0;
                 }
                 break;
