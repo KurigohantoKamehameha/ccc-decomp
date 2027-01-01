@@ -94,7 +94,7 @@ Things that decide whether something works:
 Say what was tested and what was not. A system nobody has tried with the game is not "supported".
 
 ### Big-endian machines (PS3, Wii and others)
-Not started. It has to stay out of the way of the PC and PSP builds. Starting points:
+Taken by lepoissonauchocolat (January 2027). It has to stay out of the way of the PC and PSP builds. Starting points:
 
 - The preset `linux-ppc-test` (`cmake/linux-ppc.cmake`) is for 32-bit big-endian PowerPC Linux, to run in QEMU. It is not built with every
   change, so check first that it still compiles. It needs `g++-powerpc-linux-gnu`

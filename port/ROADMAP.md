@@ -35,8 +35,9 @@ Still to do:
 - [x] Clang: builds the whole game and draws the same pictures. An attribute keeps private helpers with the same name apart.
 - [x] A test that compares the sizes and places of the game's structures with the PSP's (`-t layout`). 32-bit PCs need `-malign-double` for
       them, and ARM processors need `-fsigned-char`. On a 64-bit system it names every structure that has to change: half of them.
-- [ ] Big-endian processors: not a goal for now, only kept possible. New code does not assume a byte order, and the preset `linux-ppc-test` has to
-      go on compiling. For a port, the numbers in the executable's tables and in the game's files would have to be turned while loading, and
+- [ ] Big-endian processors, with the PS3 as the aim: taken by lepoissonauchocolat since 2027-01-01, so ask there before working on it. First
+      step: `linux-ppc-test` runs the game in QEMU like the PC test builds. New code does not assume a byte order, and that preset has to go on
+      compiling. For a port, the numbers in the executable's tables and in the game's files would have to be turned while loading, and
       `ge.c`, `vertex.c`, `texture.c` and `raster.c` would have to read numbers byte by byte.
 - [x] Files of the game that hold 4-byte pointers: they stay as they are, because stored pointers have 4 bytes
 - [x] Pointers kept in `int` in `src/`, as native 64-bit code, no translated or emulated program. `include/game/addr.h` has `Addr`, a number that
