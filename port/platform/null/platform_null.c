@@ -569,7 +569,13 @@ int Platform_ReadText(char text[PLATFORM_TEXT_SIZE])
 
 void Platform_WriteAudio(const int16_t *samples, const int16_t *effects, int frames)
 {
+    int i;
     (void)effects;
-    if (s_Sound)
-        fwrite(samples, 4, frames, s_Sound);
+    if (!s_Sound)
+        return;
+    // Low byte first on every machine, so that two recordings can be compared
+    for (i = 0; i < frames * 2; i++) {
+        putc(samples[i] & 0xFF, s_Sound);
+        putc(samples[i] >> 8 & 0xFF, s_Sound);
+    }
 }
