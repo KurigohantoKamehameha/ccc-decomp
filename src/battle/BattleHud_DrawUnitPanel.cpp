@@ -69,11 +69,25 @@ int BattleHud_DrawSprite(float x, float y, float sx, float sy, float angle, unsi
 void BattleHud_DrawStatusIcons(BattleHud *hud, int who);
 void BattleHud_DrawUnitName(BattleUnit *view, int which, int pri);
 void BattleHud_DrawUnitPanel(void *sArg, int side);
+#ifdef CCC_BIG_ENDIAN
+void BattleHud_DrawNumber4(int, int, int, LayoutColor, int, int, int);
+#else
 void BattleHud_DrawNumber4(int, int, int, unsigned int, int, int, int);
+#endif
 extern const char s_hp_no_pc[UNSIZED], s_hp_no_enm[UNSIZED], s_hp_gage_pc[UNSIZED], s_hp_gage_enm[UNSIZED],
     s_mp_no_pc[UNSIZED], s_mp_gage_pc[UNSIZED], s_extra_00[UNSIZED], s_houg_icon_00[UNSIZED], s_extra_01[UNSIZED],
     s_houg_icon_01[UNSIZED];
 }
+
+#ifdef CCC_BIG_ENDIAN
+// PowerPC passes a union in another way than a number.
+static inline void BattleHud_DrawNumber4(int value, int x, int y, unsigned int rgba, int priority, int base, int step)
+{
+    LayoutColor color;
+    color.word = rgba;
+    BattleHud_DrawNumber4(value, x, y, color, priority, base, step);
+}
+#endif
 
 inline bool Get(const Flags *flags, int q, int r)
 {

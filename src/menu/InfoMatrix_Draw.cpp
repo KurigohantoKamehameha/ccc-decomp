@@ -111,7 +111,9 @@ int InfoMatrix_GetEntryState(S *, int);
 #ifndef CCC_PORT
 int Layout_GetPartColorNamed(void *, const char *);
 #endif
+#ifndef CCC_BIG_ENDIAN
 void Layout_SetPartColorNamed(void *, const char *, int);
+#endif
 void Layout_Draw(void *);
 }
 
@@ -122,6 +124,18 @@ void Layout_Draw(void *);
 #endif
 
 extern "C" LayoutColor Layout_GetPartColorNamed(void *, const char *);
+#endif
+
+#ifdef CCC_BIG_ENDIAN
+// PowerPC passes a union in another way than a number.
+extern "C" void Layout_SetPartColorNamed(void *, const char *, LayoutColor);
+
+static inline void Layout_SetPartColorNamed(void *layout, const char *name, int rgba)
+{
+    LayoutColor color;
+    color.word = rgba;
+    Layout_SetPartColorNamed(layout, name, color);
+}
 #endif
 
 inline void GetCol4(Color &c, void *lay, const char *name)
