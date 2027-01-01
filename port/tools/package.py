@@ -4,7 +4,7 @@
 
 BUILD is the folder of a finished build for Windows, Linux or macOS with a window. OUTPUT is the name of the package without its ending. For Windows it is
 the program alone, which has the guide, the licences and SDL inside. For Linux it is a .tar.gz, which keeps the right to start the program, with
-the texts beside it. For macOS, which has to be the system this runs on, it is a .zip with the app. Every folder of a library has its licence in licenses/. Nothing of the game is in the package.
+the texts beside it. For macOS, which has to be the system this runs on, it is a .zip with nothing but the app, which has the texts inside. Every folder of a library has its licence in licenses/. Nothing of the game is in the package.
 """
 
 import argparse
@@ -113,21 +113,21 @@ def pack_macos(program, output, libraries):
         sys.exit(f"the program needs {', '.join(others)}, which not every Mac has")
     package = output.with_name(output.name + ".zip")
     with tempfile.TemporaryDirectory() as temporary:
-        folder = pathlib.Path(temporary) / APP
-        app = folder / f"{APP}.app"
+        app = pathlib.Path(temporary) / f"{APP}.app"
+        resources = app / "Contents/Resources"
         (app / "Contents/MacOS").mkdir(parents=True)
-        (app / "Contents/Resources").mkdir()
+        resources.mkdir()
         shutil.copy(program, app / "Contents/MacOS/ccc")
-        (app / "Contents/Resources/icon.icns").write_bytes(get_app_icon())
+        (resources / "icon.icns").write_bytes(get_app_icon())
         (app / "Contents/Info.plist").write_bytes(plistlib.dumps(get_app_facts()))
         for name, data in player_files.get_files("macOS", True, libraries).items():
-            (folder / name).parent.mkdir(exist_ok=True)
-            (folder / name).write_bytes(data)
+            (resources / name).parent.mkdir(exist_ok=True)
+            (resources / name).write_bytes(data)
         # Without at least a signature of nobody these Macs do not start a program.
         subprocess.run(["codesign", "--force", "--sign", "-", str(app)], check=True)
         subprocess.run(["codesign", "--verify", "--strict", str(app)], check=True)
         package.unlink(missing_ok=True)
-        subprocess.run(["ditto", "-c", "-k", "--keepParent", str(folder), str(package)], check=True)
+        subprocess.run(["ditto", "-c", "-k", "--keepParent", str(app), str(package)], check=True)
     return package
 
 

@@ -256,7 +256,11 @@ jobs:
       - name: Start the app without the game's data
         run: |
           ditto -x -k macos-arm64/fate-extra-ccc-macos-arm64.zip .
-          open "Fate Extra CCC/Fate Extra CCC.app"
+          # The app is all there is, with the texts inside.
+          [ "$(unzip -Z1 macos-arm64/fate-extra-ccc-macos-arm64.zip | cut -d/ -f1 | sort -u)" = "Fate Extra CCC.app" ]
+          [ -s "Fate Extra CCC.app/Contents/Resources/LICENSE.txt" ]
+          codesign --verify --strict "Fate Extra CCC.app"
+          open "Fate Extra CCC.app"
           sleep 8
           screencapture -x pictures/screen.png || true
           pgrep -x ccc
