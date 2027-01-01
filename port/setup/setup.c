@@ -38,7 +38,12 @@
 #define REPORT_WIDTH 150.0f
 #define PROBLEM_TOP 220.0f
 #define GRID_STEP 16
-#define BIG_SIZE 46.0f
+// The three languages of the first page
+#define BIG_SIZE 36.0f
+#define BIG_TOP 48
+#define BIG_HEIGHT 60
+#define BIG_STEP 68
+#define BIG_BASE 43
 #define FRAME_TIME 16000
 #define SHOW_AGAIN 20
 #define PROGRESS_TIME 33000
@@ -64,6 +69,7 @@ static struct {
     char image[MOST_PATH];
     char executable[MOST_PATH];
     char patch[MOST_PATH];
+    char chinese[MOST_PATH];
     char textures[MOST_PATH];
     int options;
     int wantsShortcut;
@@ -176,9 +182,14 @@ static int AddItem(float x, float y, float width, float height, int *hasFocus)
     return 1;
 }
 
+static PainterFont GetTextFont(void)
+{
+    return Language_Get() == LANGUAGE_CHINESE ? FONT_CHINESE : FONT_TEXT;
+}
+
 static PainterFont GetTitleFont(void)
 {
-    return Language_Get() == LANGUAGE_ENGLISH ? FONT_TITLE : FONT_TEXT;
+    return Language_Get() == LANGUAGE_ENGLISH ? FONT_TITLE : GetTextFont();
 }
 
 static void DrawCentered(PainterFont font, float size, float x, float y, uint32_t color, const char *text)
@@ -202,13 +213,13 @@ static int AddRow(float y, const char *label, const char *value, int isGood)
     int hasFocus;
     const int isChosen = AddItem(LEFT, y, WIDE, ROW_HEIGHT, &hasFocus);
     const char *shown = Texts_Get(value);
-    const float width = Painter_GetTextWidth(FONT_TEXT, 9.5f, shown);
+    const float width = Painter_GetTextWidth(GetTextFont(), 9.5f, shown);
     Painter_FillBox(LEFT, y, WIDE, ROW_HEIGHT, 3, PANEL);
     Painter_DrawFrame(LEFT, y, WIDE, ROW_HEIGHT, 3, hasFocus ? 1.4f : 0.6f, hasFocus ? ACCENT : FAINT);
     if (hasFocus)
         Painter_FillBox(LEFT, y + 4, 3, ROW_HEIGHT - 8, 1.5f, ACCENT);
-    Painter_DrawText(FONT_TEXT, 9.5f, LEFT + 12, y + 14.4f, WHITE, Texts_Get(label));
-    Painter_DrawText(FONT_TEXT, 9.5f, LEFT + WIDE - 12 - width, y + 14.4f, isGood ? ACCENT : GREY, shown);
+    Painter_DrawText(GetTextFont(), 9.5f, LEFT + 12, y + 14.4f, WHITE, Texts_Get(label));
+    Painter_DrawText(GetTextFont(), 9.5f, LEFT + WIDE - 12 - width, y + 14.4f, isGood ? ACCENT : GREY, shown);
     if (isGood) {
         const float x = LEFT + WIDE - 25 - width;
         Painter_DrawLine(x, y + 11.5f, x + 3, y + 14.5f, 1.4f, ACCENT);
@@ -228,12 +239,12 @@ static void AddWords(float y, const char *label, const char *first, const char *
 {
     const int isSecond = (s_Choice.options & option) != 0;
     const float right = LEFT + WIDE - 12;
-    const float secondX = right - Painter_GetTextWidth(FONT_TEXT, 9.5f, second);
-    const float firstX = secondX - 14 - Painter_GetTextWidth(FONT_TEXT, 9.5f, first);
+    const float secondX = right - Painter_GetTextWidth(GetTextFont(), 9.5f, second);
+    const float firstX = secondX - 14 - Painter_GetTextWidth(GetTextFont(), 9.5f, first);
     if (AddRow(y, label, "", 0))
         s_Choice.options ^= option;
-    Painter_DrawText(FONT_TEXT, 9.5f, firstX, y + 14.4f, isSecond ? GREY : ACCENT, first);
-    Painter_DrawText(FONT_TEXT, 9.5f, secondX, y + 14.4f, isSecond ? ACCENT : GREY, second);
+    Painter_DrawText(GetTextFont(), 9.5f, firstX, y + 14.4f, isSecond ? GREY : ACCENT, first);
+    Painter_DrawText(GetTextFont(), 9.5f, secondX, y + 14.4f, isSecond ? ACCENT : GREY, second);
     Painter_FillBox(isSecond ? secondX : firstX, y + 17, isSecond ? right - secondX : secondX - 14 - firstX, 1, 0, ACCENT);
 }
 
@@ -259,7 +270,7 @@ static void DrawPage(const char *title)
 
 static float DrawNote(float y, uint32_t color, const char *text)
 {
-    return y + TEXT_STEP * Painter_DrawParagraph(FONT_TEXT, TEXT_SIZE, LEFT, y, WIDE, TEXT_STEP, color, Texts_Get(text));
+    return y + TEXT_STEP * Painter_DrawParagraph(GetTextFont(), TEXT_SIZE, LEFT, y, WIDE, TEXT_STEP, color, Texts_Get(text));
 }
 
 // Beside the other two at the bottom, when something went wrong that the player did not choose
@@ -295,6 +306,8 @@ static int BelongsHere(InstallFile kind)
     switch (kind) {
     case INSTALL_FILE_EXECUTABLE:
         return s_Page == PAGE_LANGUAGES && s_Choice.imageKind == INSTALL_FILE_JAPANESE_LOCKED;
+    case INSTALL_FILE_CHINESE:
+        return s_Page == PAGE_LANGUAGE || s_Page == PAGE_DISC || (s_Page == PAGE_LANGUAGES && s_Choice.imageKind != INSTALL_FILE_JAPANESE_LOCKED);
     case INSTALL_FILE_PATCH:
         return s_Page == PAGE_LANGUAGES && s_Choice.imageKind == INSTALL_FILE_JAPANESE;
     case INSTALL_FILE_TEXTURES:
@@ -302,6 +315,12 @@ static int BelongsHere(InstallFile kind)
     default:
         return s_Page == PAGE_LANGUAGE || s_Page == PAGE_DISC;
     }
+}
+
+static int NeedsLanguages(void)
+{
+    return s_Choice.imageKind == INSTALL_FILE_JAPANESE || s_Choice.imageKind == INSTALL_FILE_JAPANESE_ALONE ||
+           s_Choice.imageKind == INSTALL_FILE_JAPANESE_LOCKED;
 }
 
 // Puts a file where it belongs, whichever way it came. Returns 0 when it cannot be used now.
@@ -328,12 +347,20 @@ static int TakeFile(const char *path)
     case INSTALL_FILE_PATCH:
         SetPath(s_Choice.patch, path);
         break;
+    case INSTALL_FILE_CHINESE:
+        if (s_IsNew && s_Page == PAGE_LANGUAGES) {
+            SetPath(s_Choice.chinese, path);
+            break;
+        }
+        // fall through
     default:
         SetPath(s_Choice.image, path);
         s_Choice.imageKind = kind;
         // Another disc may need less than the one before.
         if (kind != INSTALL_FILE_JAPANESE)
             s_Choice.executable[0] = s_Choice.patch[0] = 0;
+        if (!NeedsLanguages())
+            s_Choice.chinese[0] = 0;
         break;
     }
     return 1;
@@ -347,27 +374,22 @@ static void AskForFile(const char *label, PlatformFileKind kind)
     s_FramesToDraw = 2;
 }
 
-static int NeedsLanguages(void)
-{
-    return s_Choice.imageKind == INSTALL_FILE_JAPANESE || s_Choice.imageKind == INSTALL_FILE_JAPANESE_ALONE ||
-           s_Choice.imageKind == INSTALL_FILE_JAPANESE_LOCKED;
-}
-
 static void DrawLanguage(void)
 {
-    static const char *const names[LANGUAGE_COUNT] = {"日本語", "English"};
-    static const Language order[LANGUAGE_COUNT] = {LANGUAGE_ENGLISH, LANGUAGE_JAPANESE};
+    static const char *const names[LANGUAGE_COUNT] = {"日本語", "English", "中文"};
+    static const Language order[LANGUAGE_COUNT] = {LANGUAGE_ENGLISH, LANGUAGE_JAPANESE, LANGUAGE_CHINESE};
+    static const PainterFont fonts[LANGUAGE_COUNT] = {FONT_TEXT, FONT_TITLE, FONT_CHINESE};
+    static const float sizes[LANGUAGE_COUNT] = {BIG_SIZE * 1.12f, BIG_SIZE * 0.88f, BIG_SIZE * 1.12f};
     int i;
     DrawPage(0);
     for (i = 0; i < LANGUAGE_COUNT; i++) {
-        const float x = LEFT + i * 214;
+        const float y = BIG_TOP + i * BIG_STEP;
         int hasFocus;
-        const int isChosen = AddItem(x, 74, 206, 130, &hasFocus);
-        Painter_FillBox(x, 74, 206, 130, 6, hasFocus ? ACCENT : PANEL);
+        const int isChosen = AddItem(LEFT, y, WIDE, BIG_HEIGHT, &hasFocus);
+        Painter_FillBox(LEFT, y, WIDE, BIG_HEIGHT, 6, hasFocus ? ACCENT : PANEL);
         if (!hasFocus)
-            Painter_DrawFrame(x, 74, 206, 130, 6, 0.8f, ACCENT);
-        DrawCentered(order[i] == LANGUAGE_ENGLISH ? FONT_TITLE : FONT_TEXT, order[i] == LANGUAGE_ENGLISH ? BIG_SIZE * 0.88f : BIG_SIZE * 1.12f,
-            x + 103, 154, hasFocus ? DARK : WHITE, names[order[i]]);
+            Painter_DrawFrame(LEFT, y, WIDE, BIG_HEIGHT, 6, 0.8f, ACCENT);
+        DrawCentered(fonts[order[i]], sizes[order[i]], PAINTER_WIDTH / 2, y + BIG_BASE, hasFocus ? DARK : WHITE, names[order[i]]);
         if (isChosen) {
             Language_Set(order[i]);
             Settings_Set(SETTING_LANGUAGE, order[i]);
@@ -384,6 +406,8 @@ static const char *GetImageName(void)
         return "Choose...";
     case INSTALL_FILE_ENGLISH:
         return "English game";
+    case INSTALL_FILE_CHINESE:
+        return "Chinese game";
     default:
         return "Japanese game";
     }
@@ -393,7 +417,7 @@ static void DrawDisc(void)
 {
     const int hasImage = s_Choice.imageKind != INSTALL_FILE_UNKNOWN;
     DrawPage("Your game");
-    DrawIntro("Choose your own disc image (.iso) of Fate/Extra CCC: the Japanese game, or the game with the English patch already in it. "
+    DrawIntro("Choose your own disc image (.iso) of Fate/Extra CCC: the Japanese game, or one with the English or Chinese translation already in it. "
               "You can also drop the file on this window. About 1 GB is copied. After that the image is not needed any more.");
     if (AddRow(140, "Disc image", GetImageName(), hasImage))
         AskForFile("Disc image", PLATFORM_FILE_IMAGE);
@@ -401,6 +425,10 @@ static void DrawDisc(void)
         DrawNote(140 + ROW_STEP + 12, GREY, "This disc image has only English. To switch between both languages in the game, choose the original Japanese "
                                             "disc image here and then the ZIP file of the English patch. You can also add Japanese later: drop the "
                                             "Japanese disc image on the program.");
+    if (s_Choice.imageKind == INSTALL_FILE_CHINESE)
+        DrawNote(140 + ROW_STEP + 12, GREY, "This disc image has only Chinese. To switch between languages in the game, choose the original Japanese disc "
+                                            "image here, and this one on the next page. You can also add Japanese later: drop the Japanese disc image on "
+                                            "the program.");
     if (hasImage && AddButton(LEFT + WIDE - BUTTON_WIDTH, BUTTON_TOP, BUTTON_WIDTH, "Next")) {
         GoTo(NeedsLanguages() ? PAGE_LANGUAGES : PAGE_EXTRAS);
         return;
@@ -416,7 +444,7 @@ static void DrawLanguages(void)
     float y;
     DrawPage("Languages");
     y = DrawIntro(isLocked ? "The executable on this image cannot be read. Please choose a decrypted EBOOT.BIN of the game, which PPSSPP can write."
-            : canPatch     ? "This is the Japanese game. For English, add the ZIP file of the English patch. You can then change the language in the game."
+            : canPatch     ? "This is the Japanese game. English needs the ZIP file of the English patch, Chinese a disc image of the Chinese version. You can then change the language in the game."
                            : "This is the Japanese game, but not the unchanged disc version. The English patch does not fit it. For English, use an image "
                              "of the disc, or one with the patch already in it.");
     if (isLocked && AddRow(y, "Executable (EBOOT.BIN)", s_Choice.executable[0] ? "Chosen" : "Choose...", s_Choice.executable[0] != 0))
@@ -427,6 +455,9 @@ static void DrawLanguages(void)
         s_Problem = "The web page could not be opened.";
         s_FramesToDraw = 2;
     }
+    if (!isLocked && AddRow(y + (canPatch ? 2 * ROW_STEP : 0) + (s_Choice.patch[0] ? 2 * ROW_STEP - 4 : 0), "Chinese version (.iso)",
+                         s_Choice.chinese[0] ? "Chosen" : "Choose...", s_Choice.chinese[0] != 0))
+        AskForFile("Chinese version (.iso)", PLATFORM_FILE_IMAGE);
     if (canPatch && s_Choice.patch[0]) {
         y += ROW_STEP;
         AddWords(y, "Nero calls you", "Praetor", "Maestro", PATCH_MAESTRO);
@@ -471,7 +502,7 @@ static int InstallAll(void)
             return 0;
         s_Choice.patch[0] = 0;
     }
-    if (!InstallOne(s_Choice.textures))
+    if (!InstallOne(s_Choice.chinese) || !InstallOne(s_Choice.textures))
         return 0;
     for (i = 0; s_Choice.wantsPictures && i < 2; i++) {
         s_Problem = Unpack_Run(kinds[i]);
@@ -631,7 +662,7 @@ static void DrawPageNow(void)
     if (page == s_Page && page != PAGE_READY)
         AddReportButton();
     if (s_Problem && (page == PAGE_LANGUAGE || page == PAGE_READY))
-        Painter_DrawParagraph(FONT_TEXT, TEXT_SIZE, LEFT, PROBLEM_TOP, WIDE, TEXT_STEP, WARNING, Texts_Get(s_Problem));
+        Painter_DrawParagraph(GetTextFont(), TEXT_SIZE, LEFT, PROBLEM_TOP, WIDE, TEXT_STEP, WARNING, Texts_Get(s_Problem));
 }
 
 static int RunPages(void)

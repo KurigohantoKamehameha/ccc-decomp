@@ -1,5 +1,5 @@
-// Copies the game's data from the player's disc image into the data folder. After that the image is not needed any more. The image with
-// the English patch adds the second language to an installed Japanese version, and also works alone.
+// Copies the game's data from the player's disc image into the data folder. After that the image is not needed any more. An image with
+// a translation adds its language to an installed Japanese version, and also works alone.
 #ifndef PORT_INSTALL_H
 #define PORT_INSTALL_H
 
@@ -20,6 +20,7 @@ typedef enum InstallFile {
     // Its executable cannot be read and has to come as a file of its own.
     INSTALL_FILE_JAPANESE_LOCKED,
     INSTALL_FILE_ENGLISH,
+    INSTALL_FILE_CHINESE,
     INSTALL_FILE_EXECUTABLE,
     INSTALL_FILE_TEXTURES,
     INSTALL_FILE_PATCH

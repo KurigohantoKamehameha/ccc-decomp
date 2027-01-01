@@ -19,7 +19,10 @@ static const int MOST_IDLE_STEPS = 15;
 static const int MOST_PRESSES = 60;
 static const int MOST_CORRECTIONS = 3;
 static const int NOTHING = -1;
-static const int MAX_SPOTS = 8;
+static const int MAX_SPOTS = 10;
+// Of a click between two commands of a battle, which are not taken all the time
+static const int MOST_WAITING = 8;
+static const int MOST_ABSENCE = 30;
 
 struct List {
     const void *id;
@@ -46,6 +49,8 @@ struct Spot {
 // A picture that names a button, or one with its left and one with its right half. The numbers are those of the game.
 struct Prompt {
     int image, button, otherButton;
+    // Only the lower part of some, such as half for a 2
+    int part;
 };
 
 // Pictures in a row, each with another tab in front
@@ -64,7 +69,7 @@ static const Prompt PROMPTS[] = {
     {0x1300027, PAD_CIRCLE, PAD_CIRCLE}, {0x1300028, PAD_CROSS, PAD_CROSS},    {0x130002A, PAD_CIRCLE, PAD_CIRCLE}, {0x1350005, PAD_SQUARE, PAD_SQUARE},
     {0x1350006, PAD_SQUARE, PAD_SQUARE}, {0x1360022, PAD_SQUARE, PAD_SQUARE},   {0x1360023, PAD_SQUARE, PAD_SQUARE}, {0x1360024, PAD_R, PAD_R},
     {0x1360025, PAD_R, PAD_R},      {0x13B000E, PAD_SQUARE, PAD_SQUARE},   {0x13D002D, PAD_CROSS, PAD_CROSS},  {0x13D0084, PAD_CIRCLE, PAD_CIRCLE},
-    {0x2580031, PAD_CROSS, PAD_CROSS}, {0x2EE0001, PAD_CIRCLE, PAD_CROSS},
+    {0x2580031, PAD_CROSS, PAD_CROSS}, {0x2EE0001, PAD_CIRCLE, PAD_CROSS}, {0x1F40024, PAD_CROSS, PAD_CIRCLE, 2},
 };
 static const Tabs TABS[] = {{0x135000C, 2}, {0x13D0078, 4}};
 static const int TAB_PAUSE = 12;
@@ -89,6 +94,10 @@ static int s_WantedTab = NOTHING;
 static int s_TabPause, s_TabPresses;
 static Spot s_Spots[MAX_SPOTS];
 static int s_SpotCount;
+// For how many steps there were no spots of a battle, and for how many a click still counts
+static int s_SpotAbsence = MOST_ABSENCE;
+static int s_WaitingSteps;
+static bool s_IsInBattle;
 static List s_List;
 static int s_IdleSteps = MOST_IDLE_STEPS;
 static Mark s_NewMark, s_Mark;
@@ -160,14 +169,31 @@ void MenuPointer_ReportSpot(float x, float y, float halfWidth, float halfHeight,
         s_Spots[s_SpotCount++] = spot;
 }
 
+void MenuPointer_ReportBattleSpot(float x, float y, float halfWidth, float halfHeight, int button, int isChoice)
+{
+    Wide_MoveToSide(&x, &y);
+    MenuPointer_ReportSpot(x, y, halfWidth, halfHeight, button, isChoice);
+    s_IsInBattle = true;
+}
+
 void MenuPointer_ReportPicture(int image, int alpha, float left, float top, float right, float bottom)
 {
     unsigned int i;
     if (alpha < LEAST_ALPHA)
         return;
+    if (Wide_IsAtSides()) {
+        const float oldX = (left + right) / 2, oldY = (top + bottom) / 2;
+        float x = oldX, y = oldY;
+        Wide_MoveToSide(&x, &y);
+        left += x - oldX;
+        right += x - oldX;
+        top += y - oldY;
+        bottom += y - oldY;
+    }
     for (i = 0; i < sizeof(PROMPTS) / sizeof(PROMPTS[0]); i++) {
         if (PROMPTS[i].image == image && s_PromptCount + 1 < MAX_SPOTS) {
-            const float quarter = (right - left) / 4, y = (top + bottom) / 2, halfHeight = (bottom - top) / 2;
+            const float halfHeight = (bottom - top) / (PROMPTS[i].part ? PROMPTS[i].part * 2 : 2);
+            const float quarter = (right - left) / 4, y = bottom - halfHeight;
             const Spot spot = {left + quarter, y, quarter, halfHeight, PROMPTS[i].button, false};
             const Spot other = {right - quarter, y, quarter, halfHeight, PROMPTS[i].otherButton, false};
             s_Prompts[s_PromptCount++] = spot;
@@ -292,15 +318,36 @@ static void Follow(const PlatformPointer *pointer)
     }
 }
 
+// They can overlap, and then the nearest one counts.
 static const Spot *FindSpot(const Spot *spots, int count, const PlatformPointer *pointer)
 {
+    const Spot *nearest = 0;
+    float least = 0;
     int i;
     for (i = 0; i < count; i++) {
         const Spot *spot = &spots[i];
-        if (GetSize(pointer->x - spot->x) <= spot->halfWidth && GetSize(pointer->y - spot->y) <= spot->halfHeight)
-            return spot;
+        const float x = (pointer->x - spot->x) / spot->halfWidth, y = (pointer->y - spot->y) / spot->halfHeight;
+        const float way = x * x + y * y;
+        if (GetSize(x) <= 1.0f && GetSize(y) <= 1.0f && (!nearest || way < least)) {
+            nearest = spot;
+            least = way;
+        }
     }
-    return 0;
+    return nearest;
+}
+
+// A click that came a moment too early counts as soon as the battle takes the next command.
+static bool IsLateClick(bool isClicked)
+{
+    s_SpotAbsence = s_IsInBattle ? 0 : s_SpotAbsence + 1;
+    if (!s_IsInBattle) {
+        s_WaitingSteps = isClicked && s_SpotAbsence < MOST_ABSENCE ? MOST_WAITING : s_WaitingSteps - (s_WaitingSteps > 0);
+        return false;
+    }
+    const bool isLate = s_WaitingSteps > 0;
+    s_IsInBattle = false;
+    s_WaitingSteps = 0;
+    return isLate;
 }
 
 static void UseSpots(PadRepeat *pad, const PlatformPointer *pointer, bool isClicked)
@@ -400,7 +447,8 @@ void MenuPointer_Update(PadRepeat *pad)
     s_Sides = s_NewSides;
     s_NewSides.areThere = false;
     s_Way = 0;
-    isClicked = pointer.isPressed && !last.isPressed;
+    isClicked = pointer.isPressed && (!last.isPressed || pointer.clicks != last.clicks);
+    isClicked |= IsLateClick(isClicked);
     if (isClicked && !hasBox)
         prompt = FindSpot(s_Prompts, s_PromptCount, &pointer);
     isForTab = isClicked && !hasBox && !prompt && ChooseTab(&pointer);

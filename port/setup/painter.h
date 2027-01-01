@@ -12,7 +12,9 @@ typedef enum PainterFont {
     // Japanese and longer texts
     FONT_TEXT,
     // Titles and buttons in Latin letters; what it lacks comes from the other one
-    FONT_TITLE
+    FONT_TITLE,
+    // Chinese, which writes some letters differently
+    FONT_CHINESE
 } PainterFont;
 
 // Colours are 0xAARRGGBB.

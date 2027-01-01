@@ -94,6 +94,7 @@ static void WriteLog(PlatformFile *file, const char *name, const char *title, in
 static int WriteFile(void)
 {
     PlatformFile *file = Platform_Open(PLATFORM_FOLDER_SAVE, FILE_NAME, 1);
+    static const char *const languages[LANGUAGE_COUNT] = {"Japanese", "English", "Chinese"};
     char line[256], name[128];
     int isFine = 1;
     int i;
@@ -101,7 +102,7 @@ static int WriteFile(void)
         return 0;
     Platform_GetSystemName(name, sizeof(name));
     snprintf(line, sizeof(line), "Fate/Extra CCC port %s, %d-bit\r\nSystem: %s\r\nLanguage: %s\r\n\r\nChanged settings\r\n", PORT_VERSION,
-        (int)sizeof(void *) * 8, name, Language_Get() == LANGUAGE_ENGLISH ? "English" : "Japanese");
+        (int)sizeof(void *) * 8, name, languages[Language_Get()]);
     Write(file, line, &isFine);
     for (i = 0; i < SETTING_COUNT; i++) {
         if (Settings_Get((SettingId)i) == Settings_GetDefault((SettingId)i))
@@ -126,6 +127,7 @@ int Report_Make(void)
     static const char *const questions[LANGUAGE_COUNT] = {
         "何が起きましたか？\n\n\nその前に何をしていましたか？\n\n\nここに " FILE_NAME " をドロップしてください（「save」フォルダーにあります）。\n",
         "What happened?\n\n\nWhat did you do before?\n\n\nPlease drop " FILE_NAME " here (it is in the folder \"save\").\n",
+        "发生了什么？\n\n\n在那之前做了什么？\n\n\n请把 " FILE_NAME " 拖到这里（在“save”文件夹中）。\n",
     };
     char address[2048] = NEW_PAGE;
     if (!WriteFile())

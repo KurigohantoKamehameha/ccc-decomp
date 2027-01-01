@@ -97,6 +97,8 @@ typedef struct PlatformPointer {
     float x, y;
     int isThere;
     int isPressed;
+    // How often it was pressed so far, as two quick clicks can look like one long one
+    int clicks;
 } PlatformPointer;
 void Platform_GetPointer(PlatformPointer *pointer);
 // Whether the player holds the button for fast-forward.
@@ -128,12 +130,13 @@ PlatformDevice Platform_GetButtonLabel(uint32_t button, char *name, int size);
 int Platform_GetLabelChange(void);
 
 // Typing with the input methods of the system. While it is on, keys that write something are not buttons of the game.
-// For Japanese it starts with a Japanese input method if the system has one. What that shows appears at the given place,
+// For Japanese and Chinese it starts with an input method of that language if the system has one. What that shows appears at the given place,
 // in points of the PSP's screen.
 typedef enum PlatformTyping {
     PLATFORM_TYPING_OFF,
     PLATFORM_TYPING_LATIN,
-    PLATFORM_TYPING_JAPANESE
+    PLATFORM_TYPING_JAPANESE,
+    PLATFORM_TYPING_CHINESE
 } PlatformTyping;
 void Platform_SetTyping(PlatformTyping typing, int x, int y);
 // Gets the next character in UTF-8, "\b" to erase one and "\n" for the Enter key. Returns 0 when there is none.

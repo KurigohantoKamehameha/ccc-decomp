@@ -81,8 +81,8 @@ bool Reading_IsPressed(int button)
 
 void Reading_Update(void)
 {
-    static const char *const on[LANGUAGE_COUNT] = {"オート ON", "Auto ON"};
-    static const char *const off[LANGUAGE_COUNT] = {"オート OFF", "Auto OFF"};
+    static const char *const on[LANGUAGE_COUNT] = {"オート ON", "Auto ON", "自动 ON"};
+    static const char *const off[LANGUAGE_COUNT] = {"オート OFF", "Auto OFF", "自动 OFF"};
     // Whoever comes back from the backlog needs a moment.
     if (Backlog_IsOpen()) {
         s_VoiceEnd = Kernel_GetVblankCount() + AFTER_BACKLOG;

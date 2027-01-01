@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Takes the outlines of the letters the installer shows out of two fonts, so that it needs no font files.
+"""Takes the outlines of the letters the installer shows out of three fonts, so that it needs no font files.
 
-make_installer_letters.py MPLUS1p-Medium.ttf Orbitron-Medium.ttf   (both under the SIL Open Font License 1.1)
+make_installer_letters.py MPLUS1p-Medium.ttf Orbitron-Medium.ttf NotoSansSC-Medium.ttf   (all under the SIL Open Font License 1.1)
 
 All letters come from setup/texts.c. Curves stay as they are in the fonts; setup/painter.c draws them in any size.
 """
@@ -111,10 +111,12 @@ def pack(outlines, units):
 
 def main():
     source = open(os.path.join(PORT, 'setup', 'texts.c'), encoding='utf-8').read() + open(os.path.join(PORT, 'setup', 'setup.c'), encoding='utf-8').read()
-    texts = ''.join(re.findall(r'"((?:[^"\\]|\\.)*)"', source))
-    wanted = sorted(set(ASCII) | {letter for letter in texts if ord(letter) > 126})
+    string = r'(?:"(?:[^"\\]|\\.)*"\s*)+'
+    chinese = set(''.join(re.findall(r',\s*(%s)\},\n' % string, source)) + '中文')
+    texts = set(''.join(re.findall(string, re.sub(r',\s*%s\},\n' % string, '},', source))))
+    wanted, chinese = (sorted(set(ASCII) | {letter for letter in text if ord(letter) > 126}) for text in (texts, chinese))
     points, lists = [], []
-    for path, letters in ((sys.argv[1], wanted), (sys.argv[2], list(ASCII))):
+    for path, letters in ((sys.argv[1], wanted), (sys.argv[2], list(ASCII)), (sys.argv[3], chinese)):
         font, rows = Font(path), []
         for letter in letters:
             glyph = font.find(letter)
@@ -126,9 +128,9 @@ def main():
             points += pack(outlines, font.units)
         lists.append(rows)
     with open(os.path.join(PORT, 'setup', 'letters.h'), 'w') as out:
-        out.write('// Made by port/tools/make_installer_letters.py from M PLUS 1p Medium and Orbitron Medium, which are under the SIL Open Font\n'
-                  '// License 1.1 (licenses/).\n#define LETTER_UNITS %d\n#define TEXT_GLYPHS %d\n#define TITLE_GLYPHS %d\n' % (UNITS, *map(len, lists)))
-        for name, rows in zip(('Text', 'Title'), lists):
+        out.write('// Made by port/tools/make_installer_letters.py from M PLUS 1p, Orbitron and Noto Sans SC Medium, which are under the SIL Open Font\n'
+                  '// License 1.1 (licenses/).\n#define LETTER_UNITS %d\n#define TEXT_GLYPHS %d\n#define TITLE_GLYPHS %d\n#define CHINESE_GLYPHS %d\n' % (UNITS, *map(len, lists)))
+        for name, rows in zip(('Text', 'Title', 'Chinese'), lists):
             out.write('static const Glyph s_%sGlyphs[] = {\n' % name)
             for i in range(0, len(rows), 6):
                 out.write('    %s,\n' % ', '.join(rows[i:i + 6]))
@@ -138,7 +140,7 @@ def main():
         for i in range(0, len(points), 24):
             out.write('    %s,\n' % ', '.join(map(str, points[i:i + 24])))
         out.write('};\n')
-    print(len(lists[0]), 'and', len(lists[1]), 'letters,', 2 * len(points), 'bytes')
+    print(*map(len, lists), 'letters,', 2 * len(points), 'bytes')
 
 
 main()

@@ -244,7 +244,9 @@ static const Glyph *FindIn(const Glyph *glyphs, int count, int letter)
 
 static const Glyph *FindGlyph(PainterFont font, int letter)
 {
-    const Glyph *glyph = font == FONT_TITLE ? FindIn(s_TitleGlyphs, TITLE_GLYPHS, letter) : 0;
+    const Glyph *glyph = font == FONT_TITLE ? FindIn(s_TitleGlyphs, TITLE_GLYPHS, letter) :
+        font == FONT_CHINESE            ? FindIn(s_ChineseGlyphs, CHINESE_GLYPHS, letter) :
+                                          0;
     if (!glyph)
         glyph = FindIn(s_TextGlyphs, TEXT_GLYPHS, letter);
     return glyph ? glyph : FindIn(s_TextGlyphs, TEXT_GLYPHS, '?');

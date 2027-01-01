@@ -6,6 +6,7 @@
 #include "mods.h"
 
 #include <ctype.h>
+#include <stdio.h>
 #include <string.h>
 
 #define MAX_FILES 32
@@ -60,9 +61,9 @@ static int OpenFile(File *file, const char *path, int forWriting)
     name[i] = 0;
     if (isOnDisc && forWriting)
         return 0;
-    if (isOnDisc && Language_Get() == LANGUAGE_ENGLISH) {
-        char translated[sizeof(name) + sizeof(ENGLISH_FOLDER) + 1];
-        strcat(strcpy(translated, ENGLISH_FOLDER "/"), name);
+    if (isOnDisc && GameData_GetFolder(Language_Get())) {
+        char translated[sizeof(name) + 32];
+        snprintf(translated, sizeof(translated), "%s/%s", GameData_GetFolder(Language_Get()), name);
         file->file = Platform_Open(PLATFORM_FOLDER_DATA, translated, 0);
     }
     if (!file->file)

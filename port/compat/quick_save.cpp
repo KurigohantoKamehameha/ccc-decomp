@@ -34,11 +34,11 @@ static const int WAIT_FOR_AUTOSAVE = 30;
 static const int KIND_MAIN_MENU = 0;
 static const int KIND_SAVE_POINT = 5;
 
-static const char *const s_Autosaved[LANGUAGE_COUNT] = {"オートセーブ", "Autosaved"};
-static const char *const s_Saved[LANGUAGE_COUNT] = {"クイックセーブしました", "Quick save done"};
-static const char *const s_NotHere[LANGUAGE_COUNT] = {"ここではセーブできません", "Saving is not possible here"};
-static const char *const s_Failed[LANGUAGE_COUNT] = {"セーブできませんでした", "Could not save"};
-static const char *const s_NoSave[LANGUAGE_COUNT] = {"クイックセーブがありません", "There is no quick save"};
+static const char *const s_Autosaved[LANGUAGE_COUNT] = {"オートセーブ", "Autosaved", "已自动存档"};
+static const char *const s_Saved[LANGUAGE_COUNT] = {"クイックセーブしました", "Quick save done", "已快速存档"};
+static const char *const s_NotHere[LANGUAGE_COUNT] = {"ここではセーブできません", "Saving is not possible here", "此处无法存档"};
+static const char *const s_Failed[LANGUAGE_COUNT] = {"セーブできませんでした", "Could not save", "存档失败"};
+static const char *const s_NoSave[LANGUAGE_COUNT] = {"クイックセーブがありません", "There is no quick save", "没有快速存档"};
 
 static unsigned long long s_Buffer[(HEAD_SIZE + SAVE_SIZE) / 8];
 static SaveInfo s_Info;

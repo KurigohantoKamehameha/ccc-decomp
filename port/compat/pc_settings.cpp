@@ -162,207 +162,207 @@ enum PageId {
 
 #define COUNT(list) ((int)(sizeof(list) / sizeof((list)[0])))
 
-static const Option s_OffOn[] = {{0, {{"OFF", "OFF"}}}, {1, {{"ON", "ON"}}}};
+static const Option s_OffOn[] = {{0, {{"OFF", "OFF", "OFF"}}}, {1, {{"ON", "ON", "ON"}}}};
 static const Option s_Windows[] = {
-    {WINDOW_NORMAL, {{"ウィンドウ", "Window"}}},
-    {WINDOW_BORDERLESS, {{"ボーダーレス", "Borderless"}}},
-    {WINDOW_FULL_SCREEN, {{"フルスクリーン", "Full screen"}}},
+    {WINDOW_NORMAL, {{"ウィンドウ", "Window", "窗口化"}}},
+    {WINDOW_BORDERLESS, {{"ボーダーレス", "Borderless", "无边框"}}},
+    {WINDOW_FULL_SCREEN, {{"フルスクリーン", "Full screen", "全屏"}}},
 };
-static const Option s_Sizes[] = {{0, {{"自動", "Automatic"}}}};
-static const Option s_Renderers[] = {{RENDERER_AUTOMATIC, {{"自動", "Automatic"}}}};
-static const Option s_Cards[] = {{0, {{"自動", "Automatic"}}}, {1, {{"省電力", "Power saving"}}}};
+static const Option s_Sizes[] = {{0, {{"自動", "Automatic", "自动"}}}};
+static const Option s_Renderers[] = {{RENDERER_AUTOMATIC, {{"自動", "Automatic", "自动"}}}};
+static const Option s_Cards[] = {{0, {{"自動", "Automatic", "自动"}}}, {1, {{"省電力", "Power saving", "省电"}}}};
 static const Option s_Scales[] = {
-    {0, {{"自動", "Automatic"}}},
-    {1, {{"480×272", "480x272"}}},
-    {2, {{"960×544", "960x544"}}},
-    {3, {{"1440×816", "1440x816"}}},
-    {4, {{"1920×1088", "1920x1088"}}},
-    {6, {{"2880×1632", "2880x1632"}}},
-    {8, {{"3840×2176", "3840x2176"}}},
+    {0, {{"自動", "Automatic", "自动"}}},
+    {1, {{"480×272", "480x272", "480×272"}}},
+    {2, {{"960×544", "960x544", "960×544"}}},
+    {3, {{"1440×816", "1440x816", "1440×816"}}},
+    {4, {{"1920×1088", "1920x1088", "1920×1088"}}},
+    {6, {{"2880×1632", "2880x1632", "2880×1632"}}},
+    {8, {{"3840×2176", "3840x2176", "3840×2176"}}},
 };
 static const Option s_Shapes[] = {
-    {SHAPE_ORIGINAL, {{"16:9", "16:9"}}},
-    {SHAPE_AUTOMATIC, {{"自動", "Automatic"}}},
-    {1600, {{"16:10", "16:10"}}},
-    {1500, {{"3:2", "3:2"}}},
-    {1333, {{"4:3", "4:3"}}},
-    {2370, {{"21:9", "21:9"}}},
-    {3556, {{"32:9", "32:9"}}},
+    {SHAPE_ORIGINAL, {{"16:9", "16:9", "16:9"}}},
+    {SHAPE_AUTOMATIC, {{"自動", "Automatic", "自动"}}},
+    {1600, {{"16:10", "16:10", "16:10"}}},
+    {1500, {{"3:2", "3:2", "3:2"}}},
+    {1333, {{"4:3", "4:3", "4:3"}}},
+    {2370, {{"21:9", "21:9", "21:9"}}},
+    {3556, {{"32:9", "32:9", "32:9"}}},
 };
 static const Option s_Frames[] = {
-    {0, {{"格子", "Grid"}}},
-    {1, {{"黒", "Black"}}},
+    {0, {{"格子", "Grid", "格子"}}},
+    {1, {{"黒", "Black", "黑色"}}},
 };
 static const Option s_Cameras[] = {
-    {CAMERA_CONTROL_BUTTONS, {{"OFF", "Off"}}},
-    {CAMERA_CONTROL_STICK, {{"スティック", "Stick"}}},
-    {CAMERA_CONTROL_STICK_AND_MOUSE, {{"スティックとマウス", "Stick and mouse"}}},
+    {CAMERA_CONTROL_BUTTONS, {{"OFF", "Off", "OFF"}}},
+    {CAMERA_CONTROL_STICK, {{"スティック", "Stick", "摇杆"}}},
+    {CAMERA_CONTROL_STICK_AND_MOUSE, {{"スティックとマウス", "Stick and mouse", "摇杆和鼠标"}}},
 };
 static const Option s_Symbols[] = {
-    {SYMBOLS_AUTOMATIC, {{"自動", "Automatic"}}},
-    {SYMBOLS_PLAYSTATION, {{"PlayStation", "PlayStation"}}},
-    {SYMBOLS_XBOX, {{"Xbox", "Xbox"}}},
-    {SYMBOLS_KEYBOARD, {{"キーボード", "Keyboard"}}},
+    {SYMBOLS_AUTOMATIC, {{"自動", "Automatic", "自动"}}},
+    {SYMBOLS_PLAYSTATION, {{"PlayStation", "PlayStation", "PlayStation"}}},
+    {SYMBOLS_XBOX, {{"Xbox", "Xbox", "Xbox"}}},
+    {SYMBOLS_KEYBOARD, {{"キーボード", "Keyboard", "键盘"}}},
 };
 static const Option s_Presets[] = {
-    {PRESET_LOW, {{"低", "Low"}}},
-    {PRESET_MEDIUM, {{"中", "Medium"}}},
-    {PRESET_HIGH, {{"高", "High"}}},
-    {PRESET_ULTRA, {{"最高", "Ultra"}}},
+    {PRESET_LOW, {{"低", "Low", "低"}}},
+    {PRESET_MEDIUM, {{"中", "Medium", "中"}}},
+    {PRESET_HIGH, {{"高", "High", "高"}}},
+    {PRESET_ULTRA, {{"最高", "Ultra", "最高"}}},
 };
-static const Option s_Languages[] = {{LANGUAGE_JAPANESE, {{"日本語", "日本語"}}}, {LANGUAGE_ENGLISH, {{"English", "English"}}}};
-static const Option s_Devices[] = {{0, {{"自動", "Automatic"}}}};
-static const Option s_Rates[] = {{30, {{"30", "30"}}}, {60, {{"60", "60"}}}};
+static const Option s_Languages[] = {{LANGUAGE_JAPANESE, {{"日本語", "日本語", "日本語"}}}, {LANGUAGE_ENGLISH, {{"English", "English", "English"}}}, {LANGUAGE_CHINESE, {{"中文", "中文", "中文"}}}};
+static const Option s_Devices[] = {{0, {{"自動", "Automatic", "自动"}}}};
+static const Option s_Rates[] = {{30, {{"30", "30", "30"}}}, {60, {{"60", "60", "60"}}}};
 
 static const Row s_MainRows[] = {
-    {KIND_PAGE, PAGE_SYSTEM, {{"システム", "System"}}, {{"言語やセーブの設定を変更します", "Language and saves."}}},
-    {KIND_PAGE, PAGE_DISPLAY, {{"ディスプレイ", "Display"}}, {{"ウィンドウや解像度を変更します", "The window and its size."}}},
-    {KIND_PAGE, PAGE_GRAPHICS, {{"グラフィック", "Graphics"}}, {{"描画の方法や細かさを変更します", "How the picture is drawn."}}},
-    {KIND_PAGE, PAGE_PERFORMANCE, {{"パフォーマンス", "Performance"}}, {{"フレームレートを変更します", "Pictures per second."}}},
-    {KIND_PAGE, PAGE_AUDIO, {{"オーディオ", "Audio"}}, {{"全体の音量などを変更します", "The volume of everything."}}},
-    {KIND_PAGE, PAGE_CAMERA, {{"カメラ", "Camera"}}, {{"カメラの操作を変更します", "How it is turned."}}},
-    {KIND_PAGE, PAGE_CONTROLS, {{"操作", "Controls"}}, {{"キー、ボタン、振動を変更します", "Keys, buttons and vibration."}}},
+    {KIND_PAGE, PAGE_SYSTEM, {{"システム", "System", "系统"}}, {{"言語やセーブの設定を変更します", "Language and saves.", "更改语言和存档的设置"}}},
+    {KIND_PAGE, PAGE_DISPLAY, {{"ディスプレイ", "Display", "显示"}}, {{"ウィンドウや解像度を変更します", "The window and its size.", "更改窗口和分辨率"}}},
+    {KIND_PAGE, PAGE_GRAPHICS, {{"グラフィック", "Graphics", "图像"}}, {{"描画の方法や細かさを変更します", "How the picture is drawn.", "更改画面的绘制方式"}}},
+    {KIND_PAGE, PAGE_PERFORMANCE, {{"パフォーマンス", "Performance", "性能"}}, {{"フレームレートを変更します", "Pictures per second.", "更改ＦＰＳ"}}},
+    {KIND_PAGE, PAGE_AUDIO, {{"オーディオ", "Audio", "声音"}}, {{"全体の音量などを変更します", "The volume of everything.", "更改整体音量等设置"}}},
+    {KIND_PAGE, PAGE_CAMERA, {{"カメラ", "Camera", "镜头"}}, {{"カメラの操作を変更します", "How it is turned.", "更改镜头的操作方式"}}},
+    {KIND_PAGE, PAGE_CONTROLS, {{"操作", "Controls", "操作"}}, {{"キー、ボタン、振動を変更します", "Keys, buttons and vibration.", "更改按键、按钮和振动"}}},
 };
 static const Row s_SystemRows[] = {
-    {KIND_CHOICE, SETTING_LANGUAGE, {{"言語／Language", "Language"}}, {{"ゲームが再起動します", "The game starts again."}}, s_Languages, COUNT(s_Languages)},
-    {KIND_CHOICE, SETTING_READS_ALONE, {{"オートモード", "Auto mode"}}, {{"会話を自動で進めます", "Dialogues go on by themselves."}}, s_OffOn, COUNT(s_OffOn)},
-    {KIND_CHOICE, SETTING_AUTOSAVES, {{"オートセーブ", "Autosave"}}, {{"場所が変わるとセーブします", "When the area changes."}}, s_OffOn, COUNT(s_OffOn)},
-    {KIND_CHOICE, SETTING_WAITS_BEHIND, {{"背面で一時停止", "Pause behind"}}, {{"背面では一時停止します", "Waits behind other windows."}}, s_OffOn, COUNT(s_OffOn)},
-    {KIND_PAGE, PAGE_FILES, {{"セーブと画像", "Saves and pictures"}}, {{"ＰＳＰのセーブとフォルダーです", "PSP saves and folders."}}},
-    {KIND_CHOICE, SETTING_TELLS_UPDATES, {{"更新のお知らせ", "Update notice"}}, {{"新しい版があれば起動時に表示します", "At the start of the game."}}, s_OffOn, COUNT(s_OffOn)},
-    {KIND_REPORT, 0, {{"不具合を報告", "Report a problem"}}, {{"報告用のファイルとページを開きます", "Makes a file, opens the page."}}},
+    {KIND_CHOICE, SETTING_LANGUAGE, {{"言語／Language", "Language", "语言／Language"}}, {{"ゲームが再起動します", "The game starts again.", "游戏会重新启动"}}, s_Languages, COUNT(s_Languages)},
+    {KIND_CHOICE, SETTING_READS_ALONE, {{"オートモード", "Auto mode", "自动模式"}}, {{"会話を自動で進めます", "Dialogues go on by themselves.", "对话会自动继续"}}, s_OffOn, COUNT(s_OffOn)},
+    {KIND_CHOICE, SETTING_AUTOSAVES, {{"オートセーブ", "Autosave", "自动存档"}}, {{"場所が変わるとセーブします", "When the area changes.", "切换场所时自动存档"}}, s_OffOn, COUNT(s_OffOn)},
+    {KIND_CHOICE, SETTING_WAITS_BEHIND, {{"背面で一時停止", "Pause behind", "后台时暂停"}}, {{"背面では一時停止します", "Waits behind other windows.", "切换到其他窗口时暂停"}}, s_OffOn, COUNT(s_OffOn)},
+    {KIND_PAGE, PAGE_FILES, {{"セーブと画像", "Saves and pictures", "存档和图片"}}, {{"ＰＳＰのセーブとフォルダーです", "PSP saves and folders.", "ＰＳＰ存档和文件夹"}}},
+    {KIND_CHOICE, SETTING_TELLS_UPDATES, {{"更新のお知らせ", "Update notice", "更新提示"}}, {{"新しい版があれば起動時に表示します", "At the start of the game.", "有新版本时在启动后提示"}}, s_OffOn, COUNT(s_OffOn)},
+    {KIND_REPORT, 0, {{"不具合を報告", "Report a problem", "报告问题"}}, {{"報告用のファイルとページを開きます", "Makes a file, opens the page.", "生成报告文件并打开网页"}}},
 };
 static const Row s_FileRows[] = {
-    {KIND_IMPORT, 0, {{"ＰＳＰから取り込む", "Import PSP saves"}}, {{"psp/import のセーブを読み込みます", "From the folder psp/import."}}},
-    {KIND_EXPORT, 0, {{"ＰＳＰ用に書き出す", "Export PSP saves"}}, {{"ＰＰＳＳＰＰなどで使えます", "For PPSSPP and others."}}},
-    {KIND_FOLDER, PLATFORM_FOLDER_SAVE, {{"セーブフォルダー", "Folder of saves"}}, {{"セーブデータのフォルダーを開きます", "Opens the folder."}}},
-    {KIND_FOLDER, PLATFORM_FOLDER_PICTURES, {{"画像フォルダー", "Folder of pictures"}}, {{"Ｆ１２で保存した画像を開きます", "Pictures saved with F12."}}},
+    {KIND_IMPORT, 0, {{"ＰＳＰから取り込む", "Import PSP saves", "导入ＰＳＰ存档"}}, {{"psp/import のセーブを読み込みます", "From the folder psp/import.", "读取 psp/import 里的存档"}}},
+    {KIND_EXPORT, 0, {{"ＰＳＰ用に書き出す", "Export PSP saves", "导出ＰＳＰ存档"}}, {{"ＰＰＳＳＰＰなどで使えます", "For PPSSPP and others.", "可用于ＰＰＳＳＰＰ等"}}},
+    {KIND_FOLDER, PLATFORM_FOLDER_SAVE, {{"セーブフォルダー", "Folder of saves", "存档文件夹"}}, {{"セーブデータのフォルダーを開きます", "Opens the folder.", "打开存档所在的文件夹"}}},
+    {KIND_FOLDER, PLATFORM_FOLDER_PICTURES, {{"画像フォルダー", "Folder of pictures", "图片文件夹"}}, {{"Ｆ１２で保存した画像を開きます", "Pictures saved with F12.", "打开用Ｆ１２保存的图片"}}},
 };
 static const Row s_DisplayRows[] = {
-    {KIND_CHOICE, SETTING_WINDOW, {{"表示モード", "Window"}}, {{"画面の表示方法を変更します", "Window or full screen."}}, s_Windows, COUNT(s_Windows)},
-    {KIND_CHOICE, SETTING_MONITOR, {{"モニター", "Monitor"}}, {{"表示するモニターを変更します", "Where the game is shown."}}},
-    {KIND_CHOICE, SETTING_SIZE, {{"解像度", "Resolution"}}, {{"画面の大きさを変更します", "The size of window or screen."}}, s_Sizes, COUNT(s_Sizes)},
-    {KIND_CHOICE, SETTING_SHAPE, {{"画面比率", "Aspect ratio"}}, {{"１６：９がこのゲーム本来の比率です", "16:9 is the original."}}, s_Shapes, COUNT(s_Shapes)},
-    {KIND_CHOICE, SETTING_VSYNC, {{"垂直同期", "VSync"}}, {{"画面のちらつきを防ぎます", "Prevents tearing."}}, s_OffOn, COUNT(s_OffOn)},
-    {KIND_BAR, SETTING_MARGIN, {{"テレビ用の余白", "TV margin"}}, {{"画面の端が切れるときに使います", "If a TV cuts off the edges."}}, 0, BAR_STEPS},
-    {KIND_BAR, SETTING_BRIGHTNESS, {{"明るさ", "Brightness"}}, {{"画面の明るさを変更します", "Of the picture."}}, 0, BAR_STEPS},
+    {KIND_CHOICE, SETTING_WINDOW, {{"表示モード", "Window", "显示模式"}}, {{"画面の表示方法を変更します", "Window or full screen.", "更改画面的显示方式"}}, s_Windows, COUNT(s_Windows)},
+    {KIND_CHOICE, SETTING_MONITOR, {{"モニター", "Monitor", "显示器"}}, {{"表示するモニターを変更します", "Where the game is shown.", "更改显示游戏的显示器"}}},
+    {KIND_CHOICE, SETTING_SIZE, {{"解像度", "Resolution", "分辨率"}}, {{"画面の大きさを変更します", "The size of window or screen.", "更改画面的大小"}}, s_Sizes, COUNT(s_Sizes)},
+    {KIND_CHOICE, SETTING_SHAPE, {{"画面比率", "Aspect ratio", "画面比例"}}, {{"１６：９がこのゲーム本来の比率です", "16:9 is the original.", "１６：９是本作原本的比例"}}, s_Shapes, COUNT(s_Shapes)},
+    {KIND_CHOICE, SETTING_VSYNC, {{"垂直同期", "VSync", "垂直同步"}}, {{"画面のちらつきを防ぎます", "Prevents tearing.", "防止画面撕裂"}}, s_OffOn, COUNT(s_OffOn)},
+    {KIND_BAR, SETTING_MARGIN, {{"テレビ用の余白", "TV margin", "电视边距"}}, {{"画面の端が切れるときに使います", "If a TV cuts off the edges.", "电视画面边缘被切掉时使用"}}, 0, BAR_STEPS},
+    {KIND_BAR, SETTING_BRIGHTNESS, {{"明るさ", "Brightness", "亮度"}}, {{"画面の明るさを変更します", "Of the picture.", "更改画面的亮度"}}, 0, BAR_STEPS},
 };
 static const Row s_GraphicsRows[] = {
-    {KIND_CHOICE, SETTING_SCALE, {{"３Ｄ解像度", "3D resolution"}}, {{"３Ｄの細かさを変更します", "How fine everything is drawn."}}, s_Scales, COUNT(s_Scales)},
-    {KIND_CHOICE, SETTING_SMOOTHS_EDGES, {{"輪郭を滑らかに", "Smooth edges"}}, {{"高い性能が必要になります", "Needs a fast graphics card."}}, s_OffOn, COUNT(s_OffOn)},
-    {KIND_CHOICE, SETTING_SMOOTHS_DISTANCE, {{"遠景を滑らかに", "Smooth distance"}}, {{"次の場所から有効になります", "From the next area on."}}, s_OffOn, COUNT(s_OffOn)},
-    {KIND_CHOICE, SETTING_SHARPENS, {{"文字と２Ｄをくっきり", "Sharp text and 2D"}}, {{"拡大した文字と絵の輪郭を整えます", "Cleaner edges when enlarged."}}, s_OffOn, COUNT(s_OffOn)},
-    {KIND_CHOICE, SETTING_REDRAWS_MOVIES, {{"ムービーをきれいに", "Redrawn movies"}}, {{"Ａｎｉｍｅ４Ｋで描き直します", "Clean lines with Anime4K."}}, s_OffOn, COUNT(s_OffOn)},
-    {KIND_CHOICE, SETTING_PLAIN_FRAME, {{"余白", "Frame"}}, {{"ムービーやメニューの周りの表示です", "Around movies and menus."}}, s_Frames, COUNT(s_Frames)},
-    {KIND_CHOICE, SETTING_TEXTURE_PACK, {{"テクスチャパック", "Texture pack"}}, {{"次の起動から有効になります", "From the next start on."}}, s_OffOn, COUNT(s_OffOn)},
+    {KIND_CHOICE, SETTING_SCALE, {{"３Ｄ解像度", "3D resolution", "３Ｄ分辨率"}}, {{"３Ｄの細かさを変更します", "How fine everything is drawn.", "更改３Ｄ画面的精细度"}}, s_Scales, COUNT(s_Scales)},
+    {KIND_CHOICE, SETTING_SMOOTHS_EDGES, {{"輪郭を滑らかに", "Smooth edges", "边缘平滑"}}, {{"高い性能が必要になります", "Needs a fast graphics card.", "需要性能较高的显卡"}}, s_OffOn, COUNT(s_OffOn)},
+    {KIND_CHOICE, SETTING_SMOOTHS_DISTANCE, {{"遠景を滑らかに", "Smooth distance", "远景平滑"}}, {{"次の場所から有効になります", "From the next area on.", "从下一个场所开始生效"}}, s_OffOn, COUNT(s_OffOn)},
+    {KIND_CHOICE, SETTING_SHARPENS, {{"文字と２Ｄをくっきり", "Sharp text and 2D", "文字和２Ｄ锐化"}}, {{"拡大した文字と絵の輪郭を整えます", "Cleaner edges when enlarged.", "让放大的文字和图像更清晰"}}, s_OffOn, COUNT(s_OffOn)},
+    {KIND_CHOICE, SETTING_REDRAWS_MOVIES, {{"ムービーをきれいに", "Redrawn movies", "动画重绘"}}, {{"Ａｎｉｍｅ４Ｋで描き直します", "Clean lines with Anime4K.", "用Ａｎｉｍｅ４Ｋ重绘"}}, s_OffOn, COUNT(s_OffOn)},
+    {KIND_CHOICE, SETTING_PLAIN_FRAME, {{"余白", "Frame", "边框"}}, {{"ムービーやメニューの周りの表示です", "Around movies and menus.", "动画和菜单周围的显示"}}, s_Frames, COUNT(s_Frames)},
+    {KIND_CHOICE, SETTING_TEXTURE_PACK, {{"テクスチャパック", "Texture pack", "纹理包"}}, {{"次の起動から有効になります", "From the next start on.", "下次启动时生效"}}, s_OffOn, COUNT(s_OffOn)},
 };
 static const Row s_PerformanceRows[] = {
-    {KIND_CHOICE, SETTING_PRESET, {{"画質プリセット", "Preset"}}, {{"描画の設定をまとめて変更します", "Several options at once."}}, s_Presets, COUNT(s_Presets)},
-    {KIND_CHOICE, SETTING_RATE, {{"フレームレート", "Frame rate"}}, {{"１秒間に表示する枚数です", "Pictures per second."}}, s_Rates, COUNT(s_Rates)},
-    {KIND_CHOICE, SETTING_SHOWS_RATE, {{"レート表示", "Show frame rate"}}, {{"画面の右上に枚数を表示します", "In the corner."}}, s_OffOn, COUNT(s_OffOn)},
-    {KIND_CHOICE, SETTING_RENDERER, {{"レンダラー", "Renderer"}}, {{"次の起動から有効になります", "From the next start on."}}, s_Renderers, COUNT(s_Renderers)},
-    {KIND_CHOICE, SETTING_SAVES_POWER, {{"グラフィックカード", "Graphics card"}}, {{"次の起動から有効になります", "From the next start on."}}, s_Cards, COUNT(s_Cards)},
+    {KIND_CHOICE, SETTING_PRESET, {{"画質プリセット", "Preset", "画质预设"}}, {{"描画の設定をまとめて変更します", "Several options at once.", "一次更改多项画面设置"}}, s_Presets, COUNT(s_Presets)},
+    {KIND_CHOICE, SETTING_RATE, {{"フレームレート", "Frame rate", "ＦＰＳ"}}, {{"１秒間に表示する枚数です", "Pictures per second.", "每秒显示的画面数"}}, s_Rates, COUNT(s_Rates)},
+    {KIND_CHOICE, SETTING_SHOWS_RATE, {{"レート表示", "Show frame rate", "显示ＦＰＳ"}}, {{"画面の右上に枚数を表示します", "In the corner.", "在画面右上角显示"}}, s_OffOn, COUNT(s_OffOn)},
+    {KIND_CHOICE, SETTING_RENDERER, {{"レンダラー", "Renderer", "渲染器"}}, {{"次の起動から有効になります", "From the next start on.", "下次启动时生效"}}, s_Renderers, COUNT(s_Renderers)},
+    {KIND_CHOICE, SETTING_SAVES_POWER, {{"グラフィックカード", "Graphics card", "显卡"}}, {{"次の起動から有効になります", "From the next start on.", "下次启动时生效"}}, s_Cards, COUNT(s_Cards)},
 };
 static const Row s_AudioRows[] = {
-    {KIND_BAR, SETTING_VOLUME, {{"全体の音量", "Volume"}}, {{"すべての音の大きさを変更します", "The volume of everything."}}, 0, BAR_STEPS},
-    {KIND_BAR, SETTING_MOVIE_VOLUME, {{"ムービーの音量", "Movie volume"}}, {{"ムービーの音量を変更します", "The volume of movies."}}, 0, BAR_STEPS},
-    {KIND_CHOICE, SETTING_SOUND_DEVICE, {{"出力デバイス", "Output device"}}, {{"音を出す機器を変更します", "Where the sound comes from."}}, s_Devices, COUNT(s_Devices)},
-    {KIND_CHOICE, SETTING_IS_QUIET_BEHIND, {{"背面でミュート", "Mute behind"}}, {{"背面では音を消します", "Silent behind other windows."}}, s_OffOn, COUNT(s_OffOn)},
+    {KIND_BAR, SETTING_VOLUME, {{"全体の音量", "Volume", "整体音量"}}, {{"すべての音の大きさを変更します", "The volume of everything.", "更改所有声音的大小"}}, 0, BAR_STEPS},
+    {KIND_BAR, SETTING_MOVIE_VOLUME, {{"ムービーの音量", "Movie volume", "动画音量"}}, {{"ムービーの音量を変更します", "The volume of movies.", "更改动画的音量"}}, 0, BAR_STEPS},
+    {KIND_CHOICE, SETTING_SOUND_DEVICE, {{"出力デバイス", "Output device", "输出设备"}}, {{"音を出す機器を変更します", "Where the sound comes from.", "更改播放声音的设备"}}, s_Devices, COUNT(s_Devices)},
+    {KIND_CHOICE, SETTING_IS_QUIET_BEHIND, {{"背面でミュート", "Mute behind", "后台时静音"}}, {{"背面では音を消します", "Silent behind other windows.", "切换到其他窗口时静音"}}, s_OffOn, COUNT(s_OffOn)},
 };
 static const Row s_CameraRows[] = {
-    {KIND_CHOICE, SETTING_CAMERA, {{"フリーカメラ", "Free camera"}}, {{"カメラを動かす方法を選びます", "What turns it."}}, s_Cameras, COUNT(s_Cameras)},
-    {KIND_BAR, SETTING_CAMERA_TURN, {{"左右の速さ", "Turning speed"}}, {{"カメラを左右に動かす速さです", "To the sides."}}, 0, BAR_STEPS},
-    {KIND_BAR, SETTING_CAMERA_TILT, {{"上下の速さ", "Tilting speed"}}, {{"カメラを上下に動かす速さです", "Up and down."}}, 0, BAR_STEPS},
-    {KIND_CHOICE, SETTING_CAMERA_UPSIDE_DOWN, {{"上下反転", "Invert up and down"}}, {{"カメラの上下を反対にします", "For tilting."}}, s_OffOn, COUNT(s_OffOn)},
-    {KIND_CHOICE, SETTING_MOTION, {{"傾きでカメラ操作", "Motion camera"}}, {{"傾けてカメラを動かします", "Turn it to look around."}}, s_OffOn, COUNT(s_OffOn)},
-    {KIND_CHOICE, SETTING_CALMS_SHAKES, {{"画面の揺れを軽減", "Less shaking"}}, {{"画面の揺れを小さくします", "Of the screen."}}, s_OffOn, COUNT(s_OffOn)},
-    {KIND_CHOICE, SETTING_CALMS_FLASHES, {{"画面の点滅を軽減", "Less flashing"}}, {{"強い光を暗くします", "Darker bright lights."}}, s_OffOn, COUNT(s_OffOn)},
+    {KIND_CHOICE, SETTING_CAMERA, {{"フリーカメラ", "Free camera", "自由镜头"}}, {{"カメラを動かす方法を選びます", "What turns it.", "选择转动镜头的方式"}}, s_Cameras, COUNT(s_Cameras)},
+    {KIND_BAR, SETTING_CAMERA_TURN, {{"左右の速さ", "Turning speed", "左右速度"}}, {{"カメラを左右に動かす速さです", "To the sides.", "镜头左右转动的速度"}}, 0, BAR_STEPS},
+    {KIND_BAR, SETTING_CAMERA_TILT, {{"上下の速さ", "Tilting speed", "上下速度"}}, {{"カメラを上下に動かす速さです", "Up and down.", "镜头上下转动的速度"}}, 0, BAR_STEPS},
+    {KIND_CHOICE, SETTING_CAMERA_UPSIDE_DOWN, {{"上下反転", "Invert up and down", "上下反转"}}, {{"カメラの上下を反対にします", "For tilting.", "反转镜头的上下方向"}}, s_OffOn, COUNT(s_OffOn)},
+    {KIND_CHOICE, SETTING_MOTION, {{"傾きでカメラ操作", "Motion camera", "体感镜头"}}, {{"傾けてカメラを動かします", "Turn it to look around.", "倾斜手柄来转动镜头"}}, s_OffOn, COUNT(s_OffOn)},
+    {KIND_CHOICE, SETTING_CALMS_SHAKES, {{"画面の揺れを軽減", "Less shaking", "减轻画面晃动"}}, {{"画面の揺れを小さくします", "Of the screen.", "让画面晃动变小"}}, s_OffOn, COUNT(s_OffOn)},
+    {KIND_CHOICE, SETTING_CALMS_FLASHES, {{"画面の点滅を軽減", "Less flashing", "减轻画面闪烁"}}, {{"強い光を暗くします", "Darker bright lights.", "让强光变暗"}}, s_OffOn, COUNT(s_OffOn)},
 };
 static const Row s_GamepadRows[] = {
-    {KIND_CHOICE, SETTING_HAPTICS, {{"ハプティック", "Haptic feedback"}}, {{"ＰＳ５用、ＵＳＢ接続のみです", "PS5 controller with a cable."}}, s_OffOn, COUNT(s_OffOn)},
-    {KIND_CHOICE, SETTING_LIGHT, {{"ライトバー", "Light bar"}}, {{"サーヴァントの色で光ります", "The colour of the Servant."}}, s_OffOn, COUNT(s_OffOn)},
-    {KIND_CHOICE, SETTING_TOUCHPAD, {{"タッチパッド", "Touchpad"}}, {{"マウスのように使います", "Works like a mouse."}}, s_OffOn, COUNT(s_OffOn)},
-    {KIND_CHOICE, SETTING_TRIGGERS, {{"トリガーの抵抗", "Trigger resistance"}}, {{"ＰＳ５のコントローラーだけです", "Only for PS5 controllers."}}, s_OffOn, COUNT(s_OffOn)},
+    {KIND_CHOICE, SETTING_HAPTICS, {{"ハプティック", "Haptic feedback", "触觉反馈"}}, {{"ＰＳ５用、ＵＳＢ接続のみです", "PS5 controller with a cable.", "仅限用ＵＳＢ连接的ＰＳ５手柄"}}, s_OffOn, COUNT(s_OffOn)},
+    {KIND_CHOICE, SETTING_LIGHT, {{"ライトバー", "Light bar", "灯条"}}, {{"サーヴァントの色で光ります", "The colour of the Servant.", "以从者的颜色发光"}}, s_OffOn, COUNT(s_OffOn)},
+    {KIND_CHOICE, SETTING_TOUCHPAD, {{"タッチパッド", "Touchpad", "触摸板"}}, {{"マウスのように使います", "Works like a mouse.", "像鼠标一样使用"}}, s_OffOn, COUNT(s_OffOn)},
+    {KIND_CHOICE, SETTING_TRIGGERS, {{"トリガーの抵抗", "Trigger resistance", "扳机阻力"}}, {{"ＰＳ５のコントローラーだけです", "Only for PS5 controllers.", "仅限ＰＳ５手柄"}}, s_OffOn, COUNT(s_OffOn)},
 };
 static const Row s_ControlRows[] = {
-    {KIND_PAGE, PAGE_KEYS, {{"キーの割り当て", "Keyboard keys"}}, {{"キーの割り当てを変更します", "What each key does."}}},
-    {KIND_PAGE, PAGE_BUTTONS, {{"ボタンの割り当て", "Controller buttons"}}, {{"ボタンの割り当てを変更します", "What each button does."}}},
-    {KIND_BAR, SETTING_VIBRATION, {{"振動の強さ", "Vibration"}}, {{"コントローラーの振動の強さです", "Of the controller."}}, 0, BAR_STEPS},
-    {KIND_BAR, SETTING_DEAD_ZONE, {{"スティックの遊び", "Dead zone"}}, {{"勝手に動くときは大きくします", "Larger for worn sticks."}}, 0, 50},
-    {KIND_PAGE, PAGE_GAMEPAD, {{"ＰＳコントローラー", "PlayStation controller"}}, {{"専用機能の設定を変更します", "What only those can do."}}},
+    {KIND_PAGE, PAGE_KEYS, {{"キーの割り当て", "Keyboard keys", "键盘按键"}}, {{"キーの割り当てを変更します", "What each key does.", "更改各个按键的功能"}}},
+    {KIND_PAGE, PAGE_BUTTONS, {{"ボタンの割り当て", "Controller buttons", "手柄按钮"}}, {{"ボタンの割り当てを変更します", "What each button does.", "更改各个按钮的功能"}}},
+    {KIND_BAR, SETTING_VIBRATION, {{"振動の強さ", "Vibration", "振动强度"}}, {{"コントローラーの振動の強さです", "Of the controller.", "手柄振动的强度"}}, 0, BAR_STEPS},
+    {KIND_BAR, SETTING_DEAD_ZONE, {{"スティックの遊び", "Dead zone", "摇杆死区"}}, {{"勝手に動くときは大きくします", "Larger for worn sticks.", "摇杆自己乱动时请调大"}}, 0, 50},
+    {KIND_PAGE, PAGE_GAMEPAD, {{"ＰＳコントローラー", "PlayStation controller", "ＰＳ手柄"}}, {{"専用機能の設定を変更します", "What only those can do.", "更改专用功能的设置"}}},
 };
-#define KEY_HELP {{"決定のあと新しいキーを押します", "Confirm, then press a key."}}
-#define BUTTON_HELP {{"決定のあと新しいボタンを押します", "Confirm, then press a button."}}
+#define KEY_HELP {{"決定のあと新しいキーを押します", "Confirm, then press a key.", "确定后请按新的按键"}}
+#define BUTTON_HELP {{"決定のあと新しいボタンを押します", "Confirm, then press a button.", "确定后请按新的按钮"}}
 static const Row s_KeyRows[] = {
-    {KIND_KEY, SETTING_KEYS + INPUT_CIRCLE, {{"決定", "Confirm"}}, KEY_HELP},
-    {KIND_KEY, SETTING_KEYS + INPUT_CROSS, {{"キャンセル", "Cancel, jump"}}, KEY_HELP},
-    {KIND_KEY, SETTING_KEYS + INPUT_SQUARE, {{"スキル、アイテム、ログ", "Skills, items, log"}}, KEY_HELP},
-    {KIND_KEY, SETTING_KEYS + INPUT_TRIANGLE, {{"メインメニュー", "Main menu"}}, KEY_HELP},
-    {KIND_KEY, SETTING_KEYS + INPUT_L, {{"左のタブ、カメラ左", "Tab, camera left"}}, KEY_HELP},
-    {KIND_KEY, SETTING_KEYS + INPUT_R, {{"右のタブ、カメラ右", "Tab, camera right"}}, KEY_HELP},
-    {KIND_KEY, SETTING_KEYS + INPUT_START, {{"スキップ、ヒント", "Skip scene, hints"}}, KEY_HELP},
-    {KIND_KEY, SETTING_KEYS + INPUT_SELECT, {{"マップ", "Map"}}, KEY_HELP},
-    {KIND_KEY, SETTING_KEYS + INPUT_FAST, {{"早送り", "Fast-forward"}}, KEY_HELP},
-    {KIND_KEY, SETTING_KEYS + INPUT_AUTO, {{"オートモード", "Auto mode"}}, KEY_HELP},
-    {KIND_KEY, SETTING_KEYS + INPUT_HIDE, {{"画面表示を消す", "Hide interface"}}, KEY_HELP},
-    {KIND_KEY, SETTING_KEYS + INPUT_STICK_UP, {{"移動：上", "Walk up"}}, KEY_HELP},
-    {KIND_KEY, SETTING_KEYS + INPUT_STICK_DOWN, {{"移動：下", "Walk down"}}, KEY_HELP},
-    {KIND_KEY, SETTING_KEYS + INPUT_STICK_LEFT, {{"移動：左", "Walk left"}}, KEY_HELP},
-    {KIND_KEY, SETTING_KEYS + INPUT_STICK_RIGHT, {{"移動：右", "Walk right"}}, KEY_HELP},
-    {KIND_KEY, SETTING_KEYS + INPUT_UP, {{"十字キー上", "D-pad up"}}, KEY_HELP},
-    {KIND_KEY, SETTING_KEYS + INPUT_DOWN, {{"十字キー下", "D-pad down"}}, KEY_HELP},
-    {KIND_KEY, SETTING_KEYS + INPUT_LEFT, {{"十字キー左", "D-pad left"}}, KEY_HELP},
-    {KIND_KEY, SETTING_KEYS + INPUT_RIGHT, {{"十字キー右", "D-pad right"}}, KEY_HELP},
-    {KIND_KEY, SETTING_KEYS + INPUT_QUICK_SAVE, {{"クイックセーブ", "Quick save"}}, KEY_HELP},
-    {KIND_KEY, SETTING_KEYS + INPUT_QUICK_LOAD, {{"クイックロード", "Quick load"}}, KEY_HELP},
-    {KIND_KEY, SETTING_KEYS + INPUT_PHOTO, {{"フォトモード（試験的）", "Photo (experimental)"}}, KEY_HELP},
+    {KIND_KEY, SETTING_KEYS + INPUT_CIRCLE, {{"決定", "Confirm", "确定"}}, KEY_HELP},
+    {KIND_KEY, SETTING_KEYS + INPUT_CROSS, {{"キャンセル", "Cancel, jump", "取消"}}, KEY_HELP},
+    {KIND_KEY, SETTING_KEYS + INPUT_SQUARE, {{"スキル、アイテム、ログ", "Skills, items, log", "技能、道具、记录"}}, KEY_HELP},
+    {KIND_KEY, SETTING_KEYS + INPUT_TRIANGLE, {{"メインメニュー", "Main menu", "主菜单"}}, KEY_HELP},
+    {KIND_KEY, SETTING_KEYS + INPUT_L, {{"左のタブ、カメラ左", "Tab, camera left", "左标签、镜头左"}}, KEY_HELP},
+    {KIND_KEY, SETTING_KEYS + INPUT_R, {{"右のタブ、カメラ右", "Tab, camera right", "右标签、镜头右"}}, KEY_HELP},
+    {KIND_KEY, SETTING_KEYS + INPUT_START, {{"スキップ、ヒント", "Skip scene, hints", "跳过、提示"}}, KEY_HELP},
+    {KIND_KEY, SETTING_KEYS + INPUT_SELECT, {{"マップ", "Map", "地图"}}, KEY_HELP},
+    {KIND_KEY, SETTING_KEYS + INPUT_FAST, {{"早送り", "Fast-forward", "快进"}}, KEY_HELP},
+    {KIND_KEY, SETTING_KEYS + INPUT_AUTO, {{"オートモード", "Auto mode", "自动模式"}}, KEY_HELP},
+    {KIND_KEY, SETTING_KEYS + INPUT_HIDE, {{"画面表示を消す", "Hide interface", "隐藏界面"}}, KEY_HELP},
+    {KIND_KEY, SETTING_KEYS + INPUT_STICK_UP, {{"移動：上", "Walk up", "移动：上"}}, KEY_HELP},
+    {KIND_KEY, SETTING_KEYS + INPUT_STICK_DOWN, {{"移動：下", "Walk down", "移动：下"}}, KEY_HELP},
+    {KIND_KEY, SETTING_KEYS + INPUT_STICK_LEFT, {{"移動：左", "Walk left", "移动：左"}}, KEY_HELP},
+    {KIND_KEY, SETTING_KEYS + INPUT_STICK_RIGHT, {{"移動：右", "Walk right", "移动：右"}}, KEY_HELP},
+    {KIND_KEY, SETTING_KEYS + INPUT_UP, {{"十字キー上", "D-pad up", "十字键上"}}, KEY_HELP},
+    {KIND_KEY, SETTING_KEYS + INPUT_DOWN, {{"十字キー下", "D-pad down", "十字键下"}}, KEY_HELP},
+    {KIND_KEY, SETTING_KEYS + INPUT_LEFT, {{"十字キー左", "D-pad left", "十字键左"}}, KEY_HELP},
+    {KIND_KEY, SETTING_KEYS + INPUT_RIGHT, {{"十字キー右", "D-pad right", "十字键右"}}, KEY_HELP},
+    {KIND_KEY, SETTING_KEYS + INPUT_QUICK_SAVE, {{"クイックセーブ", "Quick save", "快速存档"}}, KEY_HELP},
+    {KIND_KEY, SETTING_KEYS + INPUT_QUICK_LOAD, {{"クイックロード", "Quick load", "快速读档"}}, KEY_HELP},
+    {KIND_KEY, SETTING_KEYS + INPUT_PHOTO, {{"フォトモード（試験的）", "Photo (experimental)", "拍照（试验）"}}, KEY_HELP},
 };
 static const Row s_ButtonRows[] = {
-    {KIND_BUTTON, SETTING_BUTTONS + INPUT_CIRCLE, {{"○ボタン", "○ button"}}, BUTTON_HELP},
-    {KIND_BUTTON, SETTING_BUTTONS + INPUT_CROSS, {{"×ボタン", "× button"}}, BUTTON_HELP},
-    {KIND_BUTTON, SETTING_BUTTONS + INPUT_SQUARE, {{"□ボタン", "□ button"}}, BUTTON_HELP},
-    {KIND_BUTTON, SETTING_BUTTONS + INPUT_TRIANGLE, {{"△ボタン", "△ button"}}, BUTTON_HELP},
-    {KIND_BUTTON, SETTING_BUTTONS + INPUT_L, {{"Ｌボタン", "L button"}}, BUTTON_HELP},
-    {KIND_BUTTON, SETTING_BUTTONS + INPUT_R, {{"Ｒボタン", "R button"}}, BUTTON_HELP},
-    {KIND_BUTTON, SETTING_BUTTONS + INPUT_START, {{"ＳＴＡＲＴ", "START"}}, BUTTON_HELP},
-    {KIND_BUTTON, SETTING_BUTTONS + INPUT_SELECT, {{"ＳＥＬＥＣＴ", "SELECT"}}, BUTTON_HELP},
-    {KIND_BUTTON, SETTING_BUTTONS + INPUT_FAST, {{"早送り", "Fast-forward"}}, BUTTON_HELP},
-    {KIND_BUTTON, SETTING_BUTTONS + INPUT_AUTO, {{"オートモード", "Auto mode"}}, BUTTON_HELP},
-    {KIND_BUTTON, SETTING_BUTTONS + INPUT_UP, {{"十字キー上", "D-pad up"}}, BUTTON_HELP},
-    {KIND_BUTTON, SETTING_BUTTONS + INPUT_DOWN, {{"十字キー下", "D-pad down"}}, BUTTON_HELP},
-    {KIND_BUTTON, SETTING_BUTTONS + INPUT_LEFT, {{"十字キー左", "D-pad left"}}, BUTTON_HELP},
-    {KIND_BUTTON, SETTING_BUTTONS + INPUT_RIGHT, {{"十字キー右", "D-pad right"}}, BUTTON_HELP},
-    {KIND_BUTTON, SETTING_BUTTONS + INPUT_QUICK_SAVE, {{"クイックセーブ", "Quick save"}}, BUTTON_HELP},
-    {KIND_BUTTON, SETTING_BUTTONS + INPUT_QUICK_LOAD, {{"クイックロード", "Quick load"}}, BUTTON_HELP},
-    {KIND_BUTTON, SETTING_BUTTONS + INPUT_HIDE, {{"画面表示を消す", "Hide interface"}}, BUTTON_HELP},
-    {KIND_BUTTON, SETTING_BUTTONS + INPUT_PHOTO, {{"フォトモード（試験的）", "Photo (experimental)"}}, BUTTON_HELP},
-    {KIND_CHOICE, SETTING_SWAPS_CONFIRM, {{"○×ボタンの入替", "Swap ○ and ×"}}, {{"決定と戻るを入れ替えます", "Of the controller."}}, s_OffOn, COUNT(s_OffOn)},
-    {KIND_CHOICE, SETTING_SYMBOLS, {{"ボタンの表示", "Button symbols"}}, {{"自動では使っている機器に合わせます", "Shown in the game."}}, s_Symbols, COUNT(s_Symbols)},
+    {KIND_BUTTON, SETTING_BUTTONS + INPUT_CIRCLE, {{"○ボタン", "○ button", "○按钮"}}, BUTTON_HELP},
+    {KIND_BUTTON, SETTING_BUTTONS + INPUT_CROSS, {{"×ボタン", "× button", "×按钮"}}, BUTTON_HELP},
+    {KIND_BUTTON, SETTING_BUTTONS + INPUT_SQUARE, {{"□ボタン", "□ button", "□按钮"}}, BUTTON_HELP},
+    {KIND_BUTTON, SETTING_BUTTONS + INPUT_TRIANGLE, {{"△ボタン", "△ button", "△按钮"}}, BUTTON_HELP},
+    {KIND_BUTTON, SETTING_BUTTONS + INPUT_L, {{"Ｌボタン", "L button", "Ｌ按钮"}}, BUTTON_HELP},
+    {KIND_BUTTON, SETTING_BUTTONS + INPUT_R, {{"Ｒボタン", "R button", "Ｒ按钮"}}, BUTTON_HELP},
+    {KIND_BUTTON, SETTING_BUTTONS + INPUT_START, {{"ＳＴＡＲＴ", "START", "ＳＴＡＲＴ"}}, BUTTON_HELP},
+    {KIND_BUTTON, SETTING_BUTTONS + INPUT_SELECT, {{"ＳＥＬＥＣＴ", "SELECT", "ＳＥＬＥＣＴ"}}, BUTTON_HELP},
+    {KIND_BUTTON, SETTING_BUTTONS + INPUT_FAST, {{"早送り", "Fast-forward", "快进"}}, BUTTON_HELP},
+    {KIND_BUTTON, SETTING_BUTTONS + INPUT_AUTO, {{"オートモード", "Auto mode", "自动模式"}}, BUTTON_HELP},
+    {KIND_BUTTON, SETTING_BUTTONS + INPUT_UP, {{"十字キー上", "D-pad up", "十字键上"}}, BUTTON_HELP},
+    {KIND_BUTTON, SETTING_BUTTONS + INPUT_DOWN, {{"十字キー下", "D-pad down", "十字键下"}}, BUTTON_HELP},
+    {KIND_BUTTON, SETTING_BUTTONS + INPUT_LEFT, {{"十字キー左", "D-pad left", "十字键左"}}, BUTTON_HELP},
+    {KIND_BUTTON, SETTING_BUTTONS + INPUT_RIGHT, {{"十字キー右", "D-pad right", "十字键右"}}, BUTTON_HELP},
+    {KIND_BUTTON, SETTING_BUTTONS + INPUT_QUICK_SAVE, {{"クイックセーブ", "Quick save", "快速存档"}}, BUTTON_HELP},
+    {KIND_BUTTON, SETTING_BUTTONS + INPUT_QUICK_LOAD, {{"クイックロード", "Quick load", "快速读档"}}, BUTTON_HELP},
+    {KIND_BUTTON, SETTING_BUTTONS + INPUT_HIDE, {{"画面表示を消す", "Hide interface", "隐藏界面"}}, BUTTON_HELP},
+    {KIND_BUTTON, SETTING_BUTTONS + INPUT_PHOTO, {{"フォトモード（試験的）", "Photo (experimental)", "拍照（试验）"}}, BUTTON_HELP},
+    {KIND_CHOICE, SETTING_SWAPS_CONFIRM, {{"○×ボタンの入替", "Swap ○ and ×", "○×按钮互换"}}, {{"決定と戻るを入れ替えます", "Of the controller.", "互换确定和返回"}}, s_OffOn, COUNT(s_OffOn)},
+    {KIND_CHOICE, SETTING_SYMBOLS, {{"ボタンの表示", "Button symbols", "按钮图标"}}, {{"自動では使っている機器に合わせます", "Shown in the game.", "自动时与正在使用的设备一致"}}, s_Symbols, COUNT(s_Symbols)},
 };
 
-#define PAGE(japanese, english, rows) {{{japanese, english}}, rows, COUNT(rows)}
+#define PAGE(japanese, english, chinese, rows) {{{japanese, english, chinese}}, rows, COUNT(rows)}
 static const Page s_Pages[PAGE_COUNT] = {
-    PAGE("ＰＣ設定", "PC Settings", s_MainRows),
-    PAGE("システム", "System", s_SystemRows),
-    PAGE("ディスプレイ", "Display", s_DisplayRows),
-    PAGE("グラフィック", "Graphics", s_GraphicsRows),
-    PAGE("パフォーマンス", "Performance", s_PerformanceRows),
-    PAGE("オーディオ", "Audio", s_AudioRows),
-    PAGE("カメラ", "Camera", s_CameraRows),
-    PAGE("操作", "Controls", s_ControlRows),
-    PAGE("キーの割り当て", "Keyboard keys", s_KeyRows),
-    PAGE("ボタンの割り当て", "Controller buttons", s_ButtonRows),
-    PAGE("ＰＳコントローラー", "PlayStation controller", s_GamepadRows),
-    PAGE("セーブと画像", "Saves and pictures", s_FileRows),
+    PAGE("ＰＣ設定", "PC Settings", "ＰＣ设置", s_MainRows),
+    PAGE("システム", "System", "系统", s_SystemRows),
+    PAGE("ディスプレイ", "Display", "显示", s_DisplayRows),
+    PAGE("グラフィック", "Graphics", "图像", s_GraphicsRows),
+    PAGE("パフォーマンス", "Performance", "性能", s_PerformanceRows),
+    PAGE("オーディオ", "Audio", "声音", s_AudioRows),
+    PAGE("カメラ", "Camera", "镜头", s_CameraRows),
+    PAGE("操作", "Controls", "操作", s_ControlRows),
+    PAGE("キーの割り当て", "Keyboard keys", "键盘按键", s_KeyRows),
+    PAGE("ボタンの割り当て", "Controller buttons", "手柄按钮", s_ButtonRows),
+    PAGE("ＰＳコントローラー", "PlayStation controller", "ＰＳ手柄", s_GamepadRows),
+    PAGE("セーブと画像", "Saves and pictures", "存档和图片", s_FileRows),
 };
 static const char *const s_OneLanguage[LANGUAGE_COUNT] = {
-    "英語版のディスクイメージをプログラムにドロップすると選べます", "Drop the other disc image on the program first"};
+    "別の言語のイメージをプログラムにドロップすると選べます", "Drop the other disc image on the program first", "把另一种语言的镜像拖到程序上即可选择"};
 static const char *const s_Reported[LANGUAGE_COUNT] = {
-    "problem-report.txt を作成しました", "Made problem-report.txt"};
-static const char *const s_NotReported[LANGUAGE_COUNT] = {"ファイルを作成できませんでした", "The file could not be written"};
-static const char *const s_NextStart[LANGUAGE_COUNT] = {"次の起動から変わります", "From the next start on"};
-static const Text s_WaitText = {{"入力待ち", "Press it"}};
-static const Text s_BackText = {{"戻る", "Back"}};
+    "problem-report.txt を作成しました", "Made problem-report.txt", "已生成 problem-report.txt"};
+static const char *const s_NotReported[LANGUAGE_COUNT] = {"ファイルを作成できませんでした", "The file could not be written", "无法生成文件"};
+static const char *const s_NextStart[LANGUAGE_COUNT] = {"次の起動から変わります", "From the next start on", "下次启动时生效"};
+static const Text s_WaitText = {{"入力待ち", "Press it", "等待输入"}};
+static const Text s_BackText = {{"戻る", "Back", "返回"}};
 
 // Pictures the options show and the pages do not
 static const char *const s_OwnParts[] = {"opt_cgr_00", "opt_cgr_01", "opt_cgr_02", "opt_cgr_03", "opt_cgr_04", "opt_cgr_05",
@@ -390,13 +390,13 @@ static const char *Get(const Text &text)
     return text.in[Language_Get()];
 }
 
-// The image with the English patch in it has no Japanese to change to, so the first row is left out.
-static const Page s_EnglishSystemPage = {{{"システム", "System"}}, s_SystemRows + 1, COUNT(s_SystemRows) - 1};
+// An image with a translation in it has no other language to change to, so the first row is left out.
+static const Page s_TranslatedSystemPage = {{{"システム", "System", "系统"}}, s_SystemRows + 1, COUNT(s_SystemRows) - 1};
 
 static const Page &GetPage()
 {
-    const bool isEnglishOnly = Language_Get() == LANGUAGE_ENGLISH && !GameData_HasBothLanguages();
-    return s_Page == PAGE_SYSTEM && isEnglishOnly ? s_EnglishSystemPage : s_Pages[s_Page];
+    const bool isTranslationOnly = Language_Get() != LANGUAGE_JAPANESE && GameData_CountLanguages() == 1;
+    return s_Page == PAGE_SYSTEM && isTranslationOnly ? s_TranslatedSystemPage : s_Pages[s_Page];
 }
 
 // More than fits below each other, so it is a table.
@@ -422,7 +422,7 @@ static bool IsUsable(const Row &row)
         return true;
     switch (row.target) {
     case SETTING_LANGUAGE:
-        return GameData_HasBothLanguages() != 0;
+        return GameData_CountLanguages() > 1;
     case SETTING_SIZE:
         return Settings_Get(SETTING_WINDOW) != WINDOW_BORDERLESS;
     case SETTING_VSYNC:
@@ -469,6 +469,9 @@ static PlatformDevice GetDevice(const Row &row)
 // First the options every machine has, then those of this one.
 static bool GetOption(const Row &row, int index, int *value, char *name, int size)
 {
+    // Only the languages that are installed
+    for (int i = 0; row.target == SETTING_LANGUAGE && i <= index && i < row.optionCount; i++)
+        index += !GameData_HasLanguage((Language)row.options[i].value);
     if (index < row.optionCount) {
         *value = row.options[index].value;
         snprintf(name, size, "%s", Get(row.options[index].name));
@@ -507,7 +510,7 @@ static int FindOption(const Row &row, char *name, int size, int *count)
     *count = i;
     if (found < 0 && name) {
         // Written into the file by hand, or a monitor or sound device that is not there today
-        static const Text other = {{"カスタム", "Custom"}};
+        static const Text other = {{"カスタム", "Custom", "自定义"}};
         snprintf(name, size, "%s", Get(other));
     }
     return found;
@@ -596,7 +599,7 @@ void PcSettings_Open(OptionMenu *menu)
 // The texts are loaded all over the game, so the other language needs a new start. It goes on in the same place.
 static void ChangeLanguage()
 {
-    const bool isOther = GameData_HasBothLanguages() && Settings_Get(SETTING_LANGUAGE) != Language_Get();
+    const bool isOther = GameData_CountLanguages() > 1 && Settings_Get(SETTING_LANGUAGE) != Language_Get();
     if (isOther && !(QuickSave_SaveForRestart() && Platform_Restart()))
         Notice_Show(s_NextStart);
 }
@@ -1171,7 +1174,7 @@ static void DrawHelp(OptionMenu *menu, const char *help, const LayoutColor &like
 
 const char *PcSettings_GetRowHelp(void)
 {
-    static const Text help = {{"ＰＣ版の設定を変更します", "Settings of the PC version."}};
+    static const Text help = {{"ＰＣ版の設定を変更します", "Settings of the PC version.", "更改ＰＣ版的设置"}};
     static char converted[MAX_TEXT];
     GameText_Convert(Get(help), converted, sizeof(converted));
     return converted;

@@ -77,6 +77,7 @@ static char s_Text[MAX_TEXT];
 static uint32_t s_Tapped;
 static int s_TapFramesLeft;
 static int s_IsClicked;
+static int s_Clicks;
 static float s_Wheel;
 static int s_WheelFramesLeft;
 static SDL_AudioStream *s_Audio;
@@ -407,7 +408,7 @@ static void UpdateTyping(void)
         if (now)
             InputMethod_Stop();
         if (s_Typing && SDL_StartTextInput(s_Window))
-            InputMethod_Start(s_Window, s_Typing == PLATFORM_TYPING_JAPANESE);
+            InputMethod_Start(s_Window, s_Typing);
         else
             SDL_StopTextInput(s_Window);
         now = s_Typing;
@@ -596,7 +597,7 @@ int Platform_PumpEvents(void)
         case SDL_EVENT_WINDOW_FOCUS_GAINED:
             // Windows gives a window in front the keyboard of the one before it.
             if (s_Typing)
-                InputMethod_Start(s_Window, s_Typing == PLATFORM_TYPING_JAPANESE);
+                InputMethod_Start(s_Window, s_Typing);
             break;
         case SDL_EVENT_WINDOW_FOCUS_LOST:
             InputMethod_Stop();
@@ -613,6 +614,7 @@ int Platform_PumpEvents(void)
             if (event.gbutton.button == SDL_GAMEPAD_BUTTON_TOUCHPAD && s_IsPointing) {
                 Tap(PAD_CIRCLE);
                 s_IsClicked = 1;
+                s_Clicks++;
             } else {
                 s_IsPointing = 0;
             }
@@ -643,6 +645,7 @@ int Platform_PumpEvents(void)
             Input_NoteDevice(1);
             Tap(GetMouseButton(event.button.button));
             s_IsClicked |= event.button.button == SDL_BUTTON_LEFT;
+            s_Clicks += event.button.button == SDL_BUTTON_LEFT;
             break;
         case SDL_EVENT_GAMEPAD_ADDED:
             if (!s_Gamepad) {
@@ -849,6 +852,7 @@ void Platform_GetPointer(PlatformPointer *pointer)
     pointer->y = (y - (height - PICTURE_HEIGHT * scale) / 2) / scale;
     pointer->isThere = !s_IsMouseCaught && (s_IsPointing || s_Device == PLATFORM_DEVICE_KEYBOARD) && SDL_GetMouseFocus() == s_Window;
     pointer->isPressed = s_IsClicked || buttons & SDL_BUTTON_LMASK;
+    pointer->clicks = s_Clicks;
 }
 
 int Platform_WantsFast(void)

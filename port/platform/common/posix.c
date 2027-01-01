@@ -110,6 +110,8 @@ void Platform_ListFolder(
     opened = opendir(full);
     while (opened && (entry = readdir(opened)) != 0) {
         char inside[2048];
+        if (!strcmp(entry->d_name, ".") || !strcmp(entry->d_name, ".."))
+            continue;
         snprintf(inside, sizeof(inside), "%s/%s", full, entry->d_name);
         if (!stat(inside, &status))
             take(argument, entry->d_name, S_ISDIR(status.st_mode));

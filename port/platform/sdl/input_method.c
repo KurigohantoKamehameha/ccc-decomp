@@ -15,42 +15,44 @@ static HWND GetHandle(SDL_Window *window)
     return SDL_GetPointerProperty(SDL_GetWindowProperties(window), SDL_PROP_WINDOW_WIN32_HWND_POINTER, 0);
 }
 
-static int IsJapanese(HKL keyboard)
+static int GetLanguage(HKL keyboard)
 {
-    return PRIMARYLANGID(LOWORD((UINT_PTR)keyboard)) == LANG_JAPANESE;
+    return PRIMARYLANGID(LOWORD((UINT_PTR)keyboard));
 }
 
-static HKL FindJapanese(void)
+static HKL FindKeyboard(int language)
 {
     HKL list[MAX_KEYBOARDS];
     const int count = GetKeyboardLayoutList(MAX_KEYBOARDS, list);
     int i;
     for (i = 0; i < count; i++) {
-        if (IsJapanese(list[i]))
+        if (GetLanguage(list[i]) == language)
             return list[i];
     }
     return 0;
 }
 
-void InputMethod_Start(SDL_Window *window, int isJapanese)
+void InputMethod_Start(SDL_Window *window, PlatformTyping typing)
 {
+    const int wanted = typing == PLATFORM_TYPING_JAPANESE ? LANG_JAPANESE : typing == PLATFORM_TYPING_CHINESE ? LANG_CHINESE : 0;
     const HWND handle = GetHandle(window);
     HKL keyboard = GetKeyboardLayout(0);
     HIMC context;
-    if (isJapanese && !IsJapanese(keyboard) && FindJapanese()) {
+    if (wanted && GetLanguage(keyboard) != wanted && FindKeyboard(wanted)) {
         s_Before = keyboard;
-        keyboard = FindJapanese();
+        keyboard = FindKeyboard(wanted);
         ActivateKeyboardLayout(keyboard, 0);
     }
     context = ImmGetContext(handle);
     if (!context)
         return;
-    // Hiragana, typed in Latin letters or on the kana keys as the player is used to
-    if (IsJapanese(keyboard)) {
+    // Hiragana, typed in Latin letters or on the kana keys as the player is used to. Full width is only for Japanese.
+    if (GetLanguage(keyboard) == LANG_JAPANESE || GetLanguage(keyboard) == LANG_CHINESE) {
+        const DWORD width = wanted == LANG_JAPANESE ? IME_CMODE_FULLSHAPE : 0;
         DWORD conversion, sentence;
-        ImmSetOpenStatus(context, isJapanese);
-        if (isJapanese && ImmGetConversionStatus(context, &conversion, &sentence))
-            ImmSetConversionStatus(context, (conversion & ~IME_CMODE_KATAKANA) | IME_CMODE_NATIVE | IME_CMODE_FULLSHAPE, sentence);
+        ImmSetOpenStatus(context, wanted != 0);
+        if (wanted && ImmGetConversionStatus(context, &conversion, &sentence))
+            ImmSetConversionStatus(context, (conversion & ~IME_CMODE_KATAKANA) | IME_CMODE_NATIVE | width, sentence);
     }
     ImmReleaseContext(handle, context);
 }
@@ -64,10 +66,10 @@ void InputMethod_Stop(void)
 
 #else
 
-void InputMethod_Start(SDL_Window *window, int isJapanese)
+void InputMethod_Start(SDL_Window *window, PlatformTyping typing)
 {
     (void)window;
-    (void)isJapanese;
+    (void)typing;
 }
 
 void InputMethod_Stop(void)

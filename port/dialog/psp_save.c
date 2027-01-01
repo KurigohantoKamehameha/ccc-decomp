@@ -64,13 +64,14 @@ typedef struct Buffers {
 } Buffers;
 
 static char s_Told[LANGUAGE_COUNT][160];
-static const char *const s_ToldTexts[LANGUAGE_COUNT] = {s_Told[0], s_Told[1]};
+static const char *const s_ToldTexts[LANGUAGE_COUNT] = {s_Told[0], s_Told[1], s_Told[2]};
 
 static const char s_Help[] =
     "Put folders of PSP saves (NPJH50505DATA00 and so on) here, then choose \"Import\" in the PC Settings.\r\n"
     "The saves of PPSSPP are in PSP/SAVEDATA, those of a PSP in the same folder of its memory stick.\r\n"
     "\r\n"
-    "PSPのセーブフォルダー（NPJH50505DATA00など）をここに入れてください。\r\n";
+    "PSPのセーブフォルダー（NPJH50505DATA00など）をここに入れてください。\r\n"
+    "请把PSP存档文件夹（NPJH50505DATA00等）放到这里，然后在ＰＣ设置中选择“导入”。\r\n";
 
 static void PutNumber(uint8_t *to, uint32_t value, int size)
 {
@@ -248,9 +249,9 @@ static void ImportFolder(void *argument, const char *name, int isFolder)
         counts->bad++;
 }
 
-static void AddTold(const char *japanese, const char *english, int number)
+static void AddTold(const char *japanese, const char *english, const char *chinese, int number)
 {
-    const char *const formats[LANGUAGE_COUNT] = {japanese, english};
+    const char *const formats[LANGUAGE_COUNT] = {japanese, english, chinese};
     int i;
     for (i = 0; number && i < LANGUAGE_COUNT; i++) {
         const size_t used = strlen(s_Told[i]);
@@ -264,7 +265,7 @@ static void AddTold(const char *japanese, const char *english, int number)
 void PspSave_Import(void)
 {
     static const char *const nothing[LANGUAGE_COUNT] = {
-        "ＰＳＰのセーブを psp/import に入れてください", "Put PSP saves in the folder psp/import first"};
+        "ＰＳＰのセーブを psp/import に入れてください", "Put PSP saves in the folder psp/import first", "请把ＰＳＰ存档放入 psp/import"};
     Buffers *buffers = calloc(1, sizeof(*buffers));
     Counts *counts;
     if (!buffers)
@@ -274,10 +275,10 @@ void PspSave_Import(void)
     Platform_ListFolder(PLATFORM_FOLDER_SAVE, IMPORT, ImportFolder, buffers);
     counts = &buffers->counts;
     memset(s_Told, 0, sizeof(s_Told));
-    AddTold("取り込み：%d", "Imported: %d", counts->done);
-    AddTold("取り込み済み：%d", "Already here: %d", counts->known);
-    AddTold("読めない：%d", "Not readable: %d", counts->bad);
-    AddTold("空きなし：%d", "No free place: %d", counts->full);
+    AddTold("取り込み：%d", "Imported: %d", "已导入：%d", counts->done);
+    AddTold("取り込み済み：%d", "Already here: %d", "已存在：%d", counts->known);
+    AddTold("読めない：%d", "Not readable: %d", "无法读取：%d", counts->bad);
+    AddTold("空きなし：%d", "No free place: %d", "没有空位：%d", counts->full);
     Notice_Show(s_Told[0][0] ? s_ToldTexts : nothing);
     free(buffers);
 }
@@ -414,7 +415,7 @@ static int ExportPlace(int place, Buffers *buffers)
 
 void PspSave_Export(void)
 {
-    static const char *const nothing[LANGUAGE_COUNT] = {"セーブデータがありません", "There are no saves yet"};
+    static const char *const nothing[LANGUAGE_COUNT] = {"セーブデータがありません", "There are no saves yet", "没有存档"};
     Buffers *buffers = calloc(1, sizeof(*buffers));
     int count = 0;
     int i;
@@ -423,7 +424,7 @@ void PspSave_Export(void)
     for (i = 0; i < PLACES; i++)
         count += ExportPlace(i, buffers);
     memset(s_Told, 0, sizeof(s_Told));
-    AddTold("psp/export に書き出し：%d", "Written to psp/export: %d", count);
+    AddTold("psp/export に書き出し：%d", "Written to psp/export: %d", "已导出到 psp/export：%d", count);
     Notice_Show(count ? s_ToldTexts : nothing);
     free(buffers);
 }

@@ -42,6 +42,8 @@ void MenuPointer_ReportIndicator(struct Layout *indicator);
 void MenuPointer_ReportPopup(struct Layout *indicator);
 // A place on the picture that stands for a button. If it is a choice, pointing presses the button and a click also confirms.
 void MenuPointer_ReportSpot(float x, float y, float halfWidth, float halfHeight, int button, int isChoice);
+// The same for a place of the display in a battle, which is further to the side in a wide picture.
+void MenuPointer_ReportBattleSpot(float x, float y, float halfWidth, float halfHeight, int button, int isChoice);
 // Called when the player may choose a picture. If there are pages, a click left or right of all of them turns them.
 void MenuPointer_ReportGrid(const MenuGrid *shape, int column, int row);
 // Called for every picture of a menu. Those that name a button, such as "□ > HELP", and the tabs can be clicked.

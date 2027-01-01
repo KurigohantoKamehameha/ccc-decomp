@@ -162,6 +162,19 @@ void Wide_FollowMenu(PlatformPointer *pointer)
         pointer->x += marginX;
 }
 
+void Wide_MoveToSide(float *x, float *y)
+{
+    int marginX, marginY;
+    Hardware_GetMargins(&marginX, &marginY);
+    *x += *x < WIDTH / 2 ? -marginX : marginX;
+    *y += *y < HEIGHT / 2 ? -marginY : marginY;
+}
+
+bool Wide_IsAtSides()
+{
+    return s_Place == LABEL_SIDES;
+}
+
 LabelPlace Wide_FindPopupPlace()
 {
     return IsMenu(s_Place) ? LABEL_DISPLAY : s_Place;

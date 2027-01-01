@@ -274,6 +274,16 @@ static uint8_t *Decompress(const uint8_t *data, int size, int *fullSize)
     return out;
 }
 
+// Some tools leave the mark out, and the game does not miss it. The sizes still tell.
+static int IsCompressed(const uint8_t *data, int size)
+{
+    static const uint8_t noMark[8];
+    if (size < COMPRESSED_HEAD + PLAIN_START)
+        return 0;
+    return !memcmp(data, COMPRESSED_MARK, 8) ||
+           (!memcmp(data, noMark, 8) && ReadLow32(data + 12) == (uint32_t)(size - COMPRESSED_HEAD - PLAIN_START) && ReadLow32(data + 8));
+}
+
 uint8_t *Archive_Load(const Archive *archive, const ArchiveFile *file, int *size)
 {
     uint8_t *data = malloc((size_t)file->size + 1);
@@ -283,7 +293,7 @@ uint8_t *Archive_Load(const Archive *archive, const ArchiveFile *file, int *size
         free(data);
         return 0;
     }
-    if (file->size < COMPRESSED_HEAD || memcmp(data, COMPRESSED_MARK, 8))
+    if (!IsCompressed(data, file->size))
         return data;
     full = Decompress(data, file->size, size);
     free(data);

@@ -5,6 +5,7 @@
 #include "../codec/png.h"
 #include "game_pack.h"
 #include "kernel.h"
+#include "letters.h"
 #include "pack.h"
 
 #include <ctype.h>
@@ -255,7 +256,7 @@ static int HasParts(const char *name)
         return 0;
     strcat(strcpy(folder, name), "/");
     first = FindFirst(folder);
-    return first < s_FileCount && !CompareNames(s_Files[first].name, folder, length + 1);
+    return (first < s_FileCount && !CompareNames(s_Files[first].name, folder, length + 1)) || Letters_AreMissing(name);
 }
 
 static BuiltPack *FindBuilt(const char *name)
@@ -268,7 +269,7 @@ static BuiltPack *FindBuilt(const char *name)
 
 int Mods_HasFile(const char *name)
 {
-    return s_FileCount && (FindFile(name) || HasParts(name));
+    return FindFile(name) || HasParts(name);
 }
 
 int Mods_NeedsPack(const char *name)
@@ -345,6 +346,15 @@ static uint8_t *LoadPart(const char *pack, const GamePackFile *file, int *size)
         data = LoadFile(whole, size);
     if (!data && HasParts(name))
         data = BuildPack(name, file->data, file->size, size);
+    if (Letters_AreMissing(pack)) {
+        int newSize;
+        uint8_t *withLetters = Letters_Add(file->name, data ? data : file->data, data ? *size : file->size, &newSize);
+        if (withLetters) {
+            free(data);
+            data = withLetters;
+            *size = newSize;
+        }
+    }
     return data;
 }
 

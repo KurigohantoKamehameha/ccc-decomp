@@ -6,6 +6,8 @@
 typedef enum Language {
     LANGUAGE_JAPANESE,
     LANGUAGE_ENGLISH,
+    // Simplified, as in the fan translation by 月海原外语研究社
+    LANGUAGE_CHINESE,
     LANGUAGE_COUNT
 } Language;
 

@@ -14,8 +14,8 @@ start to finish yet. What comes next is in [ROADMAP.md](ROADMAP.md).
 src/                 the game, gu, CRI and sound libraries, shared with the PSP build
 port/compat/         what other compilers lack: vector unit, C++ runtime differences, a few C functions
 port/psp/            the PSP's system calls (kernel, display lists, audio, files, ...), the same for every platform
-port/install/        copies the game's data from a disc image and applies the English patch
-port/setup/          the window of the installation, with its own letters and texts in both languages
+port/install/        copies the game's data from a disc image and applies translations
+port/setup/          the window of the installation, with its own letters and texts in all languages
 port/codec/          decoders for music, voices and movies, through a small FFmpeg or none at all
 port/dialog/         the system's own windows: list of saves and messages, and the save files
 port/language.h      which language is on; it can change while the game runs
@@ -97,9 +97,14 @@ the game reads, about 1 GB, into `data/` next to itself. The image is not needed
   the Japanese disc, about 130 MB, in `data/english/`. Dropping the ZIP file on the program later adds it, or changes its options. It only fits
   the disc version: the executable of the PlayStation Store version is encrypted in another way.
 - A disc image that has the patch already works as it is, alone or beside the Japanese game.
+- **The Chinese version** by 月海原外语研究社 (not part of this project) is a whole disc image. It works alone, or beside the Japanese game, and then
+  only what differs is kept, about 130 MB, in `data/chinese/`. The program knows it by the texts alone, so later versions of it should work too.
 
-With both languages, the PC Settings change between them (System); the game starts again and goes on in the same place. Saves work in both. As
-on the English PSP, × means yes and ○ means no then on the controller.
+With more than one language, the PC Settings change between them (System); the game starts again and goes on in the same place. Saves work in all
+of them. As on the English PSP, × means yes and ○ means no then on the controller. Names with simplified letters stay readable in Japanese and
+English as long as the Chinese version is installed, because its letters are added to the font (`psp/letters.h`).
+
+The Chinese texts of the port itself have not been read by a native speaker yet; corrections are welcome.
 
 `ccc --install FILE` installs a file without questions, and `--english patch.zip --english-options maestro,meltryllis,small-ruby` the patch. The
 environment variables `CCC_DATA_FOLDER` and `CCC_SAVE_FOLDER` choose other folders. To remove the game, delete its folder; the saves are in it.
@@ -200,7 +205,8 @@ build/port/linux-x86-test/ccc --window 960x544 --drop 60:game.iso,120:patch.zip 
 ```
 
 Its texts are in `setup/texts.c`. After a change, `tools/check_installer_texts.py` looks for missing ones and `tools/make_installer_letters.py`
-takes the letters out of the two fonts, M PLUS 1p and Orbitron.
+takes the letters out of the three fonts, M PLUS 1p, Orbitron and Noto Sans SC. In the game only the letters of the Chinese version's own font
+can be used.
 
 - `cmake --build --preset compile-only -t layout` compares the sizes of the game's structures with the PSP's. After a change in `include/game`,
   `tools/struct_layout.py` writes the numbers again; it needs the original compiler.

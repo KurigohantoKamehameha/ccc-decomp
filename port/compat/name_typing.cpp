@@ -190,10 +190,8 @@ void NameTyping_Update(NameEntry *entry, NameTypingField typed, bool isReady)
     char text[PLATFORM_TEXT_SIZE];
     char letter[2];
     const int x = (int)entry->cursorOffset.x + NAME_LEFT;
-    Platform_SetTyping(typed == NAME_TYPING_NONE              ? PLATFORM_TYPING_OFF
-            : Language_Get() == LANGUAGE_JAPANESE ? PLATFORM_TYPING_JAPANESE
-                                                  : PLATFORM_TYPING_LATIN,
-        x, isNick ? NICK_TOP : NAME_TOP);
+    static const PlatformTyping typings[LANGUAGE_COUNT] = {PLATFORM_TYPING_JAPANESE, PLATFORM_TYPING_LATIN, PLATFORM_TYPING_CHINESE};
+    Platform_SetTyping(typed == NAME_TYPING_NONE ? PLATFORM_TYPING_OFF : typings[Language_Get()], x, isNick ? NICK_TOP : NAME_TOP);
     if (typed == NAME_TYPING_NONE) {
         if (Platform_GetDevice() == PLATFORM_DEVICE_KEYBOARD && g_Pad.btn[PAD_START].pressed == PAD_PRESSED)
             Confirm();
@@ -253,7 +251,8 @@ static void DrawHelp(NameEntry *entry, float x, float y, const char *text)
 void NameTyping_Draw(NameEntry *entry)
 {
     static const char *const help[LANGUAGE_COUNT][4] = {
-        {"Enter：決定", "Space：次へ", "Tab：おまかせ", "Esc：戻る"}, {"Enter: OK", "Space: next", "Tab: automatic", "Esc: back"}};
+        {"Enter：決定", "Space：次へ", "Tab：おまかせ", "Esc：戻る"}, {"Enter: OK", "Space: next", "Tab: automatic", "Esc: back"},
+        {"Enter：确定", "Space：下一项", "Tab：自动", "Esc：返回"}};
     if (s_IsTableHidden != NameTyping_HidesTable()) {
         s_IsTableHidden = !s_IsTableHidden;
         ShowTable(entry, !s_IsTableHidden);

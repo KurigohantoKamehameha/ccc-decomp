@@ -77,9 +77,10 @@ void UpdateNotice_Ask(void)
 static void Show(void)
 {
     static char texts[LANGUAGE_COUNT][80];
-    static const char *const shown[LANGUAGE_COUNT] = {texts[LANGUAGE_JAPANESE], texts[LANGUAGE_ENGLISH]};
+    static const char *const shown[LANGUAGE_COUNT] = {texts[0], texts[1], texts[2]};
     snprintf(texts[LANGUAGE_JAPANESE], sizeof(texts[0]), "新しいバージョン %s が公開されています", s_Newest);
     snprintf(texts[LANGUAGE_ENGLISH], sizeof(texts[0]), "Version %s is out", s_Newest);
+    snprintf(texts[LANGUAGE_CHINESE], sizeof(texts[0]), "新版本 %s 已发布", s_Newest);
     Notice_Show(shown);
 }
 
@@ -112,8 +113,8 @@ void UpdateNotice_ShowOnTitle(void)
 
 void UpdateNotice_Answer(void)
 {
-    static const char *const same[LANGUAGE_COUNT] = {"最新のバージョンです", "This is the newest version"};
-    static const char *const failed[LANGUAGE_COUNT] = {"確認できませんでした", "No answer now"};
+    static const char *const same[LANGUAGE_COUNT] = {"最新のバージョンです", "This is the newest version", "已是最新版本"};
+    static const char *const failed[LANGUAGE_COUNT] = {"確認できませんでした", "No answer now", "无法确认"};
     const State state = GetState();
     if (!s_WantsAnswer || state == STATE_ASKING || state == STATE_NOTHING)
         return;

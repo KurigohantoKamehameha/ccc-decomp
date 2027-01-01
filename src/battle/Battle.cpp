@@ -232,13 +232,15 @@ int Battle_RollFoeCmd(Battle *battle, int side, int *action, int slot)
         }
     } else {
 #ifdef CCC_PORT
-        // The three commands of the dial, then the words next to it
-        MenuPointer_ReportSpot(125.0f, 188.0f, 15.0f, 15.0f, PAD_UP, 1);
-        MenuPointer_ReportSpot(94.0f, 233.0f, 15.0f, 15.0f, PAD_LEFT, 1);
-        MenuPointer_ReportSpot(155.0f, 233.0f, 15.0f, 15.0f, PAD_RIGHT, 1);
-        MenuPointer_ReportSpot(42.0f, 198.0f, 42.0f, 8.0f, PAD_SQUARE, 0);
-        MenuPointer_ReportSpot(30.0f, 254.0f, 24.0f, 7.0f, PAD_L, 0);
-        MenuPointer_ReportSpot(76.0f, 254.0f, 20.0f, 7.0f, PAD_R, 0);
+        // The three commands of the dial and its middle, then the words next to it
+        MenuPointer_ReportBattleSpot(125.0f, 188.0f, 24.0f, 20.0f, PAD_UP, 1);
+        MenuPointer_ReportBattleSpot(94.0f, 233.0f, 20.0f, 20.0f, PAD_LEFT, 1);
+        MenuPointer_ReportBattleSpot(155.0f, 233.0f, 20.0f, 20.0f, PAD_RIGHT, 1);
+        MenuPointer_ReportBattleSpot(125.0f, 219.0f, 16.0f, 16.0f, PAD_CIRCLE, 0);
+        MenuPointer_ReportBattleSpot(42.0f, 198.0f, 42.0f, 9.0f, PAD_SQUARE, 0);
+        MenuPointer_ReportBattleSpot(38.0f, 219.0f, 38.0f, 9.0f, PAD_CIRCLE, 0);
+        MenuPointer_ReportBattleSpot(28.0f, 255.0f, 26.0f, 10.0f, PAD_L, 0);
+        MenuPointer_ReportBattleSpot(77.0f, 255.0f, 22.0f, 10.0f, PAD_R, 0);
 #endif
         BattleCmd_ChangeByInput(&battle->side[side].pickedCmd, battle->hud);
         if (Trig(g_Pad.btn[7].pressed)) {

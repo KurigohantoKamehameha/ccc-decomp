@@ -5,6 +5,7 @@
 #include "hash.h"
 #include "kernel.h"
 
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -23,6 +24,11 @@
 // The Japanese disc. What follows after this length is only left over from the encryption.
 #define GAME_DATA_LENGTH 2858833
 #define GOOD_MARK 0x52B7BCA756DCC651ull
+// Everything before its texts, and everything behind them
+#define CODE_MARK 0x5F09D1B2544B5169ull
+#define DATA_MARK 0x202E850715E17C8Aull
+// The name of the school yard
+#define YARD 0x218048
 
 // Version 1.0 of the English patch. Its program asks how a name is written and which small letters to use, and both change the executable.
 static const uint64_t s_EnglishMarks[] = {0x95FFD7D14A68C768ull, 0x80E9D53C959FBDA6ull, 0xF31929AF33C6D678ull, 0xC0CCC5C09BB6F512ull};
@@ -43,6 +49,16 @@ static uint32_t Read32(const uint8_t *p)
     return Read16(p) | Read16(p + 2) << 16;
 }
 
+// The Chinese version only has other texts. Later ones will have others again, so this looks at everything else and at the name of a place.
+static int IsChinese(const uint8_t *file)
+{
+    static const uint8_t yard[] = {0x91, 0x80, 0x99, 0xB7, 0};
+    const int texts = FIRST_SEGMENT + (RODATA - BASE);
+    const int rest = FIRST_SEGMENT + (DATA - BASE);
+    return !memcmp(file + YARD, yard, sizeof(yard)) && Hash_Make64(file, texts, 0) == CODE_MARK &&
+           Hash_Make64(file + rest, GAME_DATA_LENGTH - rest, 0) == DATA_MARK;
+}
+
 GameDataKind GameData_Check(const uint8_t *file, int size)
 {
     uint64_t mark;
@@ -60,7 +76,7 @@ GameDataKind GameData_Check(const uint8_t *file, int size)
         if (mark == s_EnglishMarks[i])
             return GAME_DATA_ENGLISH;
     }
-    return mark == GOOD_MARK ? GAME_DATA_GOOD : GAME_DATA_OTHER;
+    return mark == GOOD_MARK ? GAME_DATA_GOOD : IsChinese(file) ? GAME_DATA_CHINESE : GAME_DATA_OTHER;
 }
 
 uint8_t *GameData_GetPlace(uint32_t address)
@@ -133,10 +149,28 @@ static int LoadFile(const char *path, GameDataKind kind)
     return isGood;
 }
 
-// Both files are there after an installation from both disc images, and only the first one after a single one.
-int GameData_Load(GameDataKind kind)
+const char *GameData_GetFolder(Language language)
 {
-    return (kind == GAME_DATA_ENGLISH && LoadFile(GAME_DATA_ENGLISH_PATH, kind)) || LoadFile(GAME_DATA_PATH, kind);
+    static const char *const folders[LANGUAGE_COUNT] = {0, ENGLISH_FOLDER, CHINESE_FOLDER};
+    return folders[language];
+}
+
+static void GetTranslatedPath(char *path, size_t size, Language language)
+{
+    snprintf(path, size, "%s/" TRANSLATED_EXECUTABLE, GameData_GetFolder(language));
+}
+
+// A translation has a folder of its own beside the Japanese version. Installed alone it is in the place of that.
+int GameData_Load(Language language)
+{
+    static const GameDataKind kinds[LANGUAGE_COUNT] = {GAME_DATA_GOOD, GAME_DATA_ENGLISH, GAME_DATA_CHINESE};
+    char path[64];
+    if (GameData_GetFolder(language)) {
+        GetTranslatedPath(path, sizeof(path), language);
+        if (LoadFile(path, kinds[language]))
+            return 1;
+    }
+    return LoadFile(GAME_DATA_PATH, kinds[language]);
 }
 
 static int IsThere(const char *path)
@@ -147,10 +181,37 @@ static int IsThere(const char *path)
     return file != 0;
 }
 
-int GameData_HasBothLanguages(void)
+// Folders of translations are only made beside the Japanese version.
+static void FindLanguages(uint8_t *hasLanguage)
 {
-    static int hasBoth = -1;
-    if (hasBoth < 0)
-        hasBoth = IsThere(GAME_DATA_ENGLISH_PATH) && IsThere(GAME_DATA_PATH);
-    return hasBoth;
+    int i;
+    for (i = 0; i < LANGUAGE_COUNT; i++) {
+        char path[64];
+        if (!GameData_GetFolder((Language)i))
+            continue;
+        GetTranslatedPath(path, sizeof(path), (Language)i);
+        hasLanguage[i] = (uint8_t)IsThere(path);
+        hasLanguage[LANGUAGE_JAPANESE] |= hasLanguage[i];
+    }
+    hasLanguage[LANGUAGE_JAPANESE] &= (uint8_t)IsThere(GAME_DATA_PATH);
+    hasLanguage[Language_Get()] = 1;
+}
+
+int GameData_HasLanguage(Language language)
+{
+    static uint8_t hasLanguage[LANGUAGE_COUNT];
+    static int isKnown;
+    if (!isKnown)
+        FindLanguages(hasLanguage);
+    isKnown = 1;
+    return hasLanguage[language];
+}
+
+int GameData_CountLanguages(void)
+{
+    int count = 0;
+    int i;
+    for (i = 0; i < LANGUAGE_COUNT; i++)
+        count += GameData_HasLanguage((Language)i);
+    return count;
 }

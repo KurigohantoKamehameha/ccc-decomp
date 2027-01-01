@@ -110,7 +110,7 @@ static void DrawArrows(int time, int left, int top)
 
 void FastForward_Draw(void)
 {
-    static const char *const texts[LANGUAGE_COUNT] = {"早送り", "FAST FORWARD"};
+    static const char *const texts[LANGUAGE_COUNT] = {"早送り", "FAST FORWARD", "快进"};
     static int shown, time, width, top;
     const int isOn = Kernel_GetSpeed() > 1;
     int left;

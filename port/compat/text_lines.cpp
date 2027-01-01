@@ -1,6 +1,7 @@
 #include "text_lines.h"
 
 #include "english.h"
+#include "game_text.h"
 
 #include "game/render_task.h"
 #include "game/text_funcs.h"
@@ -55,10 +56,22 @@ static bool IsOneOf(const char *letter, const char *list)
     return false;
 }
 
-// In Shift JIS: what a Japanese line ends with when the next one is not its continuation, and what begins something new
-static const char JAPANESE_ENDS[] = "\x81\x42\x81\x48\x81\x49\x81\x63\x81\x5C\x81\x5B\x81\x76\x81\x78\x81\x6A.!?";
-static const char JAPANESE_STARTS[] = "\x81\x75\x81\x77\x81\x69\x81\x40\x81\x63\x81\x5C\x81\x45 ";
+// In Shift JIS: what a Japanese line ends with when the next one is not its continuation, and what begins something new. Chinese has the same
+// marks, and other quotation marks.
+static const char JAPANESE_ENDS[] = "\x81\x42\x81\x48\x81\x49\x81\x63\x81\x5C\x81\x5B\x81\x76\x81\x78\x81\x6A\x81\x68.!?";
+static const char JAPANESE_STARTS[] = "\x81\x75\x81\x77\x81\x69\x81\x67\x81\x40\x81\x63\x81\x5C\x81\x45 ";
 static const char ENGLISH_ENDS[] = ".!?:;\x81\x63\x81\x5C\x81\x5B";
+
+static bool IsChineseDash(const char *letter)
+{
+    static char dash[4];
+    if (Language_Get() != LANGUAGE_CHINESE)
+        return false;
+    // Its code comes from the font of the translation.
+    if (!dash[0])
+        GameText_Convert("—", dash, sizeof(dash));
+    return IsOneOf(letter, dash);
+}
 
 static bool GoesOn(const char *last, const char *next)
 {
@@ -66,7 +79,8 @@ static bool GoesOn(const char *last, const char *next)
     if (!last || !*next)
         return false;
     if (Language_Get() != LANGUAGE_ENGLISH)
-        return !IsOneOf(last, JAPANESE_ENDS) && !IsOneOf(next, JAPANESE_STARTS) && IsWide(next);
+        return !IsOneOf(last, JAPANESE_ENDS) && !IsOneOf(next, JAPANESE_STARTS) && IsWide(next) && !IsChineseDash(last) &&
+               !IsChineseDash(next);
     if (IsWide(next) || IsOneOf(last, ENGLISH_ENDS))
         return false;
     return islower((unsigned char)*next) || (*next == 'I' && (next[1] == ' ' || next[1] == '\''));

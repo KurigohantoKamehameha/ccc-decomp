@@ -29,6 +29,10 @@ void Wide_FollowMenu(PlatformPointer *pointer);
 void Wide_ReportPage();
 // A box in front of a menu stays in the middle.
 LabelPlace Wide_FindPopupPlace();
+// Moves a place at the sides of a battle's display to where it is drawn.
+void Wide_MoveToSide(float *x, float *y);
+// Whether what is drawn now belongs to that display
+bool Wide_IsAtSides();
 struct GfxCmd;
 struct MobLayout;
 struct RenderTask;

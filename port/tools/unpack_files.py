@@ -124,9 +124,10 @@ class Archive:
             self.files[name] = (base + row['FileOffset'], row['FileSize'], row['ExtractSize'])
 
     def read(self, name):
-        at, size, _ = self.files[name]
+        at, size, full = self.files[name]
         data = self.data[at:at + size]
-        return decompress(data) if data[:8] == b'CRILAYLA' else data
+        # Some tools leave out the mark at the start.
+        return decompress(data) if size < full else data
 
 
 def decode_cmp(data):

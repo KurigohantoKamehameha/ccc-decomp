@@ -49,19 +49,21 @@ static void AskForShape(void)
     Settings_Save();
 }
 
-// Both languages belong to the same program, and only one is there when only one disc image was installed.
+// All languages belong to the same program, and only one is there when only one disc image was installed.
 static int LoadGame(void)
 {
-    static const GameDataKind kinds[LANGUAGE_COUNT] = {GAME_DATA_GOOD, GAME_DATA_ENGLISH};
-    Language language = Settings_Get(SETTING_LANGUAGE);
-    if (!GameData_Load(kinds[language])) {
-        language = language == LANGUAGE_ENGLISH ? LANGUAGE_JAPANESE : LANGUAGE_ENGLISH;
-        if (!GameData_Load(kinds[language]))
-            return 0;
-        Settings_Override(SETTING_LANGUAGE, language);
+    const int wanted = Settings_Get(SETTING_LANGUAGE);
+    int i;
+    for (i = 0; i < LANGUAGE_COUNT; i++) {
+        const int language = (wanted + i) % LANGUAGE_COUNT;
+        if (!GameData_Load((Language)language))
+            continue;
+        if (i)
+            Settings_Override(SETTING_LANGUAGE, language);
+        Language_Set((Language)language);
+        return 1;
     }
-    Language_Set(language);
-    return 1;
+    return 0;
 }
 
 static void UseGameIcon(void)
@@ -82,6 +84,17 @@ static int ReadPatchOptions(const char *text)
 {
     return (strstr(text, "maestro") ? PATCH_MAESTRO : 0) | (strstr(text, "meltryllis") ? PATCH_MELTRYLLIS : 0) |
            (strstr(text, "small-ruby") ? PATCH_SMALL_RUBY : 0);
+}
+
+static Language FindLanguage(const char *name)
+{
+    int i;
+    for (i = 0; i < LANGUAGE_COUNT; i++) {
+        const char *folder = GameData_GetFolder((Language)i);
+        if (folder && !strcmp(name, folder))
+            return (Language)i;
+    }
+    return LANGUAGE_JAPANESE;
 }
 
 int Port_Main(int argc, char **argv)
@@ -111,7 +124,7 @@ int Port_Main(int argc, char **argv)
         else if (!strcmp(argv[i], "--unpack"))
             unpacked = Unpack_FindKind(argv[i + 1]);
         else if (!strcmp(argv[i], "--language"))
-            Settings_Override(SETTING_LANGUAGE, !strcmp(argv[i + 1], "english"));
+            Settings_Override(SETTING_LANGUAGE, FindLanguage(argv[i + 1]));
     }
     if (image)
         Report(Install_Run(image));
@@ -129,7 +142,7 @@ int Port_Main(int argc, char **argv)
     }
     if (!LoadGame())
         Platform_Fatal("the game's executable in the data folder is damaged. To replace it, drop your decrypted EBOOT.BIN on the program.");
-    Mods_Start(Language_Get() == LANGUAGE_ENGLISH ? ENGLISH_FOLDER : 0);
+    Mods_Start(GameData_GetFolder(Language_Get()));
     UseGameIcon();
     AskForShape();
     UpdateNotice_Start();

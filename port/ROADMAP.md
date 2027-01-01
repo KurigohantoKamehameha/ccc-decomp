@@ -78,7 +78,7 @@ Still to do:
 3. [x] Keyboard, mouse and text input; button symbols
 4. [ ] PC Settings
 5. [ ] Better 2D pictures, font and movies
-6. [x] English, and changing the language in the game
+6. [x] English and Chinese, and changing the language in the game. [ ] The Chinese texts of the port read by a native speaker
 7. [x] An installer: the program shows its own window at the first start, the same on every system, for the language, the disc image, the English
    patch with its options, a texture pack, a shortcut and, under "Advanced", the files for modding. [x] Game data out of the executable
 8. [x] 64-bit. [ ] macOS
@@ -91,8 +91,9 @@ Parts of 3 to 6 can be done side by side. PC Settings gets each option when the 
 - [x] Proper keyboard and mouse control everywhere: the field, menus, battles, dungeons, dialogs.
 - [x] Mouse in menus: pointing selects, left click confirms, right click goes back, the wheel scrolls. Prompts, tabs, the gallery and the
       floors of the dungeon can be clicked.
+- [x] In battles everything on the dial can be clicked, at every aspect ratio, and quick clicks all count.
 - [x] Typing with the system's own input methods (Windows IME and Japanese keyboards, and every other layout) wherever the game asks for text.
-      The Japanese input method is the default while the game is in Japanese, plain Latin letters while it is in English.
+      The Japanese input method is the default while the game is in Japanese, the Chinese one in Chinese, plain Latin letters while it is in English.
 - [x] English names as in the English patch, together with the English game: up to 11 letters of one byte in each of the three names, 7 points
       apart, the second name 85 points after the first, the given name first, and Hakuno, Kishinami and Hakunon as the automatic names.
 - [x] The on-screen keyboard depends on the device in use: with a keyboard the player types and it does not appear, with a controller it

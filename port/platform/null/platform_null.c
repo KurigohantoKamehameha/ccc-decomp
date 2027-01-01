@@ -209,6 +209,7 @@ void Platform_GetPointer(PlatformPointer *pointer)
         pointer->x = x;
         pointer->y = y;
         pointer->isThere = 1;
+        pointer->clicks += isClick;
         pointer->isPressed = isClick && s_Frame < frame + PRESS_LENGTH;
         next += strcspn(next, ",");
         next += *next == ',';

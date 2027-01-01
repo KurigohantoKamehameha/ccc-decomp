@@ -15,7 +15,10 @@
 #define PATH_SIZE 512
 
 static const char s_CannotRead[] = "The disc image cannot be read to its end. It may be damaged.";
-static const char s_CannotWrite[] = "The data could not be written. Is the drive full? The English version needs about 130 MB.";
+static const char s_CannotWrite[] = "The data could not be written. Is the drive full? A translation needs about 160 MB.";
+
+// Of the translation that is installed now
+static const char *s_Folder;
 
 static uint32_t Read32(const uint8_t *p)
 {
@@ -27,7 +30,7 @@ static const char *Save(const char *name, const char *part, const uint8_t *data,
     char path[PATH_SIZE];
     PlatformFile *file;
     int isGood;
-    if (snprintf(path, sizeof(path), ENGLISH_FOLDER "/%s%s%s", name, part ? "/" : "", part ? part : "") >= (int)sizeof(path) ||
+    if (snprintf(path, sizeof(path), "%s/%s%s%s", s_Folder, name, part ? "/" : "", part ? part : "") >= (int)sizeof(path) ||
         strstr(path, ".."))
         return s_CannotRead;
     file = Platform_Open(PLATFORM_FOLDER_DATA, path, 1);
@@ -129,17 +132,17 @@ static int IsStoredTheSame(const Archive *a, const ArchiveFile *x, const Archive
     return 1;
 }
 
-static const char *CompareFile(const Archive *japanese, const Archive *english, const ArchiveFile *file, uint8_t *chunks)
+static const char *CompareFile(const Archive *japanese, const Archive *translated, const ArchiveFile *file, uint8_t *chunks)
 {
     const ArchiveFile *original = Archive_Find(japanese, file->name);
     const char *problem = 0;
     uint8_t *before, *after;
     int oldSize = 0;
     int size = 0;
-    if (original && IsStoredTheSame(japanese, original, english, file, chunks))
+    if (original && IsStoredTheSame(japanese, original, translated, file, chunks))
         return 0;
     before = original ? Archive_Load(japanese, original, &oldSize) : 0;
-    after = Archive_Load(english, file, &size);
+    after = Archive_Load(translated, file, &size);
     if (!after || (original && !before))
         problem = s_CannotRead;
     else if (before)
@@ -151,8 +154,30 @@ static const char *CompareFile(const Archive *japanese, const Archive *english, 
     return problem;
 }
 
-const char *Translation_Install(ArchiveReader readJapanese, void *japanese, ArchiveReader readEnglish, void *english)
+static void RemoveEntry(void *argument, const char *name, int isFolder)
 {
+    char path[PATH_SIZE];
+    if (name[0] == '.' || snprintf(path, sizeof(path), "%s/%s", (const char *)argument, name) >= (int)sizeof(path))
+        return;
+    if (isFolder)
+        Platform_ListFolder(PLATFORM_FOLDER_DATA, path, RemoveEntry, path);
+    else
+        Platform_Remove(PLATFORM_FOLDER_DATA, path);
+}
+
+void Translation_Remove(Language language)
+{
+    char path[PATH_SIZE];
+    const char *folder = GameData_GetFolder(language);
+    // Without the executable the rest does not count, so that goes first.
+    snprintf(path, sizeof(path), "%s/" TRANSLATED_EXECUTABLE, folder);
+    Platform_Remove(PLATFORM_FOLDER_DATA, path);
+    Platform_ListFolder(PLATFORM_FOLDER_DATA, folder, RemoveEntry, (void *)folder);
+}
+
+const char *Translation_Install(Language language, ArchiveReader readJapanese, void *japanese, ArchiveReader readTranslated, void *source)
+{
+    static const char *const texts[LANGUAGE_COUNT] = {0, "Installing the English version", "Installing the Chinese version"};
     Archive old, translated;
     const char *problem = 0;
     uint8_t *chunks = malloc(2 * CHUNK);
@@ -161,7 +186,8 @@ const char *Translation_Install(ArchiveReader readJapanese, void *japanese, Arch
     int i;
     int percent = -1;
     const int hasOld = Archive_Open(&old, readJapanese, japanese);
-    const int hasTranslated = Archive_Open(&translated, readEnglish, english);
+    const int hasTranslated = Archive_Open(&translated, readTranslated, source);
+    s_Folder = GameData_GetFolder(language);
     if (!chunks || !hasOld || !hasTranslated)
         problem = "GAME.DNS cannot be read. Is it still encrypted on this disc image?";
     for (i = 0; i < translated.count; i++)
@@ -171,7 +197,7 @@ const char *Translation_Install(ArchiveReader readJapanese, void *japanese, Arch
         done += translated.files[i].size;
         if (!problem && percent != (int)(done * 100 / total)) {
             percent = (int)(done * 100 / total);
-            if (!Setup_ShowProgress("Installing the English version", percent))
+            if (!Setup_ShowProgress(texts[language], percent))
                 problem = "The installation was cancelled.";
         }
     }
