@@ -246,6 +246,8 @@ Features these need, besides the ones under Input and Picture:
       only asks for the number of the newest version. It downloads and installs nothing by itself. It is off by default; the first installation has
       a line for it, where it can be switched on, and so do the PC settings. On the title screen it stays until a button is pressed.
 - [ ] One file for Windows instead of a ZIP: SDL, the short guide and the licences are inside the program, which writes the texts into its folder.
+- [ ] "Check for updates" in PC Settings, System, together with the single file. It asks at once, also when the notice above is off, and says
+      whether this is the newest version, a newer one is out, or there is no connection.
 
 The original menu is in `src/menu/OptionMenu.cpp` and `src/menu/OptionConfig.cpp`. The language has its hooks in `language.h`.
 
