@@ -48,6 +48,15 @@ void Turn_Check(const TurnFile *file)
         printf("%s: %d of %d bytes unknown, the first at 0x%X\n", file->name, unknown, file->size, first);
 }
 
+// The game names a file without the pack it is in.
+static const char *InsidePack(const char *path)
+{
+    const char *pack;
+    while ((pack = strstr(path, ".pak/")) != 0)
+        path = pack + strlen(".pak/");
+    return path;
+}
+
 int main(void)
 {
     char path[1024];
@@ -65,7 +74,7 @@ int main(void)
         rewind(file);
         data = malloc(size + 1);
         if (data && fread(data, 1, size, file) == (size_t)size) {
-            Turn_File(path, data, (int)size);
+            Turn_File(InsidePack(path), data, (int)size);
             total += size;
         }
         free(data);

@@ -107,11 +107,14 @@ typedef struct TableLayout {
 } TableLayout;
 
 static const TableLayout s_Tables[] = {
-    {"item_param_01.", 8, 0xE4, {{8, 0x18}, {0x64, 0x60}}},
+    {"item_param_01.", 8, 0xE4, {{8, 0x18}, {0x64, 0x80}}},
     {"item_param_04.", 8, 0xB8, {{8, 0x20}, {0x58, 0x60}}},
     {"interface/select/i_move.", 8, 0x44, {{4, 0x40}}},
+    {"interface/nameentry/msg.", 8, 0x44, {{4, 0x40}}},
     {"interface/sg/0000.", 0, 0x60, {{0, 0x30}}},
     {"interface/dungeonselect/0000.", 0, 0x90, {{0, 0x60}}},
+    // Switches of one byte each
+    {"FieldParamList.", 0x10, 0x7C, {{0x10, 4}, {0x48, 4}, {0x68, 4}}},
     {"FieldLoadListTable.", 4, 0x30, {{0, 0x30}}},
     {"event/", 0x10, 0x48, {{4, 0x3C}}},
     {"_resident.", 0x10, 0x40, {{4, 0x3C}}},
@@ -152,7 +155,12 @@ static void TurnTable(TurnFile *file, const TableLayout *layout)
 void Turn_Table(TurnFile *file)
 {
     size_t i;
-    if (strstr(file->name, "paramData/")) {
+    if (strstr(file->name, "ServentParamTbl.")) {
+        int at;
+        for (at = 0; at + 70 <= file->size; at += 70)
+            Turn_Words(file, at + 0x10, 1);
+        Turn_AllHalves(file);
+    } else if (strstr(file->name, "paramData/")) {
         Turn_AllHalves(file);
     } else if (strstr(file->name, "treasure_")) {
         int at;
