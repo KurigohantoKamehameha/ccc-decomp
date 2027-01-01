@@ -252,6 +252,9 @@ new platform until something in `psp/` calls them.
   pointers; those get the addresses of this program. `gen_data.py` writes the names and places at build time, and
   `tools/pointed_functions.txt` lists the functions the data points to. The order stays the same, because some code reads from one table
   into the next.
+- **Byte order of the tables.** On big-endian machines `psp/game_data.c` turns the numbers in them after loading. `psp/number_places.h` has
+  their places and sizes; `tools/find_numbers.py` writes it from the debug information of a `linux-ppc-test` build. Run it again when the type
+  of a table in `src/` changes.
 - **Vector unit.** `gen_vfpu.py` translates the instructions in `src/vfpu` to C at build time.
 - **Virtual functions and method pointers.** The game's tables have the layout of the original compiler.
   `include/game/dispatch.h` reads them by hand. New code must use its macros, never a bare `virtual` or `->*`.

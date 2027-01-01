@@ -39,6 +39,9 @@ Still to do:
       step: `linux-ppc-test` runs the game in QEMU like the PC test builds. New code does not assume a byte order, and that preset has to go on
       compiling. For a port, the numbers in the executable's tables and in the game's files would have to be turned while loading, and
       `ge.c`, `vertex.c`, `texture.c` and `raster.c` would have to read numbers byte by byte.
+  - [x] `linux-ppc-test` compiles and starts in QEMU, and the structures have the sizes of the PSP
+  - [x] Numbers in the tables of the executable
+  - [ ] The archive and its file system, then the files in it, one kind after the other
 - [x] Files of the game that hold 4-byte pointers: they stay as they are, because stored pointers have 4 bytes
 - [x] Pointers kept in `int` in `src/`, as native 64-bit code, no translated or emulated program. `include/game/addr.h` has `Addr`, a number that
       can hold a pointer and stays an `int` on the PSP.

@@ -4,6 +4,9 @@
 #include "address.h"
 #include "hash.h"
 #include "kernel.h"
+#if __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
+#include "number_places.h"
+#endif
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -126,6 +129,26 @@ static void SetPointers(const uint8_t *file, const uint8_t *relocations, uint32_
     }
 }
 
+#if __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
+// The file has the lowest byte of every number first.
+static void TurnNumbers(void)
+{
+    size_t i;
+    int j, k;
+    for (i = 0; i < sizeof(s_NumberPlaces) / sizeof(s_NumberPlaces[0]); i++) {
+        const int size = s_NumberPlaces[i].size;
+        uint8_t *number = GameData_GetPlace(s_NumberPlaces[i].address);
+        for (j = 0; j < s_NumberPlaces[i].count; j++, number += size) {
+            for (k = 0; k < size / 2; k++) {
+                const uint8_t low = number[k];
+                number[k] = number[size - 1 - k];
+                number[size - 1 - k] = low;
+            }
+        }
+    }
+}
+#endif
+
 static int LoadFile(const char *path, GameDataKind kind)
 {
     PlatformFile *file = Platform_Open(PLATFORM_FOLDER_DATA, path, 0);
@@ -139,6 +162,9 @@ static int LoadFile(const char *path, GameDataKind kind)
     if (isGood) {
         memcpy(g_PortRodata, data + FIRST_SEGMENT + (RODATA - BASE), DATA - RODATA);
         memcpy(g_PortData, data + FIRST_SEGMENT + (DATA - BASE), BSS - DATA);
+#if __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
+        TurnNumbers();
+#endif
         section = data + Read32(data + 32);
         for (i = 0; i < Read16(data + 48); i++, section += SECTION_SIZE) {
             if (Read32(section + 4) == SECTION_RELOCATIONS)
