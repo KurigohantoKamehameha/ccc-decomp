@@ -166,20 +166,26 @@ static void FillTexture(const GraphicsDevice *graphics, int image, int width, in
 
 static int s_IsDone;
 
-// The game draws on a thread of its own, and the first thread shows it.
+// The game draws on a thread of its own, and the first thread shows it. There they take turns, and the renderers rely on that.
+static SDL_Mutex *s_Turn;
+
 static void DrawOnThread(void *argument)
 {
     const GraphicsDevice *graphics = argument;
-    const int color = graphics->newImage(GRAPHICS_TARGET, WIDTH * SCALE, HEIGHT * SCALE);
-    const int depth = graphics->newImage(GRAPHICS_DEPTH, WIDTH * SCALE, HEIGHT * SCALE);
-    const int copy = graphics->newImage(GRAPHICS_TARGET, WIDTH * SCALE, HEIGHT * SCALE);
-    const int texture = graphics->newImage(GRAPHICS_IMAGE, TEXTURE_SIZE, TEXTURE_SIZE);
-    const int small = graphics->newImage(GRAPHICS_IMAGE, MOVIE_WIDTH, MOVIE_HEIGHT);
-    const int large = graphics->newImage(GRAPHICS_TARGET, MOVIE_WIDTH * 2, MOVIE_HEIGHT * 2);
+    int color, depth, copy, texture, small, large;
     GraphicsDraw *draw;
     int i;
+    SDL_LockMutex(s_Turn);
+    color = graphics->newImage(GRAPHICS_TARGET, WIDTH * SCALE, HEIGHT * SCALE);
+    depth = graphics->newImage(GRAPHICS_DEPTH, WIDTH * SCALE, HEIGHT * SCALE);
+    copy = graphics->newImage(GRAPHICS_TARGET, WIDTH * SCALE, HEIGHT * SCALE);
+    texture = graphics->newImage(GRAPHICS_IMAGE, TEXTURE_SIZE, TEXTURE_SIZE);
+    small = graphics->newImage(GRAPHICS_IMAGE, MOVIE_WIDTH, MOVIE_HEIGHT);
+    large = graphics->newImage(GRAPHICS_TARGET, MOVIE_WIDTH * 2, MOVIE_HEIGHT * 2);
+    SDL_UnlockMutex(s_Turn);
     Need(color && depth && copy && texture && small && large, "no images");
     for (i = 0; i < 30; i++) {
+        SDL_LockMutex(s_Turn);
         s_VertexCount = s_CommandCount = 0;
         FillTexture(graphics, texture, TEXTURE_SIZE, TEXTURE_SIZE);
         if (graphics->enlarge) {
@@ -201,6 +207,7 @@ static void DrawOnThread(void *argument)
         Need(s_CommandCount < MOST_DRAWS, "too much to draw");
         graphics->play(s_Vertices, s_VertexCount, s_Commands, s_CommandCount);
         graphics->show(copy, WIDTH * SCALE, HEIGHT * SCALE);
+        SDL_UnlockMutex(s_Turn);
         Platform_Sleep(20000);
     }
     __atomic_store_n(&s_IsDone, 1, __ATOMIC_RELEASE);
@@ -239,6 +246,7 @@ int Port_Main(int argc, char **argv)
     CheckMemory();
     graphics = isHidden ? GraphicsSdl_Open(0, &options) : Platform_GetGraphics(&options);
     Need(graphics != 0, "no graphics");
+    s_Turn = SDL_CreateMutex();
     // Without a window OpenGL draws at once, and only the thread that opened it can do that.
     if (isHidden)
         DrawOnThread((void *)graphics);
@@ -247,7 +255,9 @@ int Port_Main(int argc, char **argv)
     while (!__atomic_load_n(&s_IsDone, __ATOMIC_ACQUIRE)) {
         if (!isHidden) {
             Platform_PumpEvents();
+            SDL_LockMutex(s_Turn);
             Platform_UpdatePicture();
+            SDL_UnlockMutex(s_Turn);
         }
         Platform_Sleep(5000);
     }
