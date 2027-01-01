@@ -42,8 +42,9 @@ Still to do:
   - [x] `linux-ppc-test` compiles and starts in QEMU, and the structures have the sizes of the PSP
   - [x] Numbers in the tables of the executable
   - [x] The archive and its file system, and the numbers in its files. The title screen is the same as on a PC, picture for picture
-  - [ ] Colours that are read as bytes, and flags that are also bit fields
-  - [ ] Fields, battles, effects, sound, movies and saves compared with a PC
+  - [x] Colours that are read as bytes, and flags that are also bit fields
+  - [x] Saves: the same file on every machine
+  - [ ] Fields, battles, effects, sound and movies compared with a PC
 - [x] Files of the game that hold 4-byte pointers: they stay as they are, because stored pointers have 4 bytes
 - [x] Pointers kept in `int` in `src/`, as native 64-bit code, no translated or emulated program. `include/game/addr.h` has `Addr`, a number that
       can hold a pointer and stays an `int` on the PSP.
