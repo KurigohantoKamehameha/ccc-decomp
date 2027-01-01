@@ -3,7 +3,11 @@
 
 extern int D_08A2B7F8;
 struct In { char pad[16]; unsigned char d[1]; };
+#ifdef CCC_BIG_ENDIAN
+struct H { char p[0x20]; long long f20; char p2[0x30]; unsigned f58; char p3[0x40]; int f9C; };
+#else
 struct H { char p[0x20]; int f20; char p2[0x34]; unsigned f58; char p3[0x40]; int f9C; };
+#endif
 extern int func_08980B88(struct In *), func_0898625C(Addr), func_08986D70(int, struct In *, int);
 struct R { int f0, f4; REF(struct H) f8; };
 int func_08980EF8(struct R *r, struct In *in, struct H *h, int p)

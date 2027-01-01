@@ -20,8 +20,13 @@ struct Header
   int f04;
   int f08;
   int pad0C[17];
+#ifdef CCC_BIG_ENDIAN
+  long long size;
+  int pad58[2];
+#else
   int size;
   int pad54[3];
+#endif
   unsigned hash;
   int pad64[7];
   unsigned short kind;

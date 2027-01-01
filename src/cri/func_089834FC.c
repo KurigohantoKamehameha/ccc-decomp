@@ -1,4 +1,8 @@
+#ifdef CCC_BIG_ENDIAN
+long long func_089835A0(void *);
+#else
 int func_089835A0(void *);
+#endif
 int func_089834FC(void *p)
 {
   int r = 0;

@@ -7,7 +7,11 @@ struct S
 };
 int func_0897B170(Addr, long long, long long, int, long long);
 int func_0897E820(Addr, int);
+#ifdef CCC_BIG_ENDIAN
+Addr func_0897C370(Addr, long long *);
+#else
 long long func_0897C370(Addr, long long *);
+#endif
 long long func_0897EC10(struct S *s, long long a, long long b, int c, long long d)
 {
   long long tmp;

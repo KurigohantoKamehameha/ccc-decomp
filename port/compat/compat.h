@@ -5,6 +5,11 @@
 // Selects the other half of include/game/dispatch.h.
 #define CCC_PORT 1
 
+// The highest byte of a number comes first here, so numbers from files are turned when they load.
+#if __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
+#define CCC_BIG_ENDIAN 1
+#endif
+
 #if defined(_MSC_VER)
 #define PORT_THREAD_LOCAL __declspec(thread)
 #else

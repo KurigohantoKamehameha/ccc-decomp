@@ -1,5 +1,9 @@
 enum Kind { KIND_HEADER, KIND_CONTENT, KIND_TABLE };
+#ifdef CCC_BIG_ENDIAN
+struct Header { int pad00[8]; long long size0; int pad28[6]; long long size1; int pad48[2]; long long size2; unsigned hash0; unsigned hash1; unsigned hash2; };
+#else
 struct Header { int pad00[8]; int size0; int pad24[7]; int size1; int pad44[3]; int size2; int f54; unsigned hash0; unsigned hash1; unsigned hash2; };
+#endif
 extern int func_08980B88(unsigned char *);
 extern int D_08A2B7F8;
 

@@ -1,6 +1,10 @@
 extern int D_08A2C490;
 extern int D_08AF4878[];
+#ifdef CCC_BIG_ENDIAN
+extern int func_0899BF44(int, int, void *);
+#else
 extern long long func_0899BF44(int, int, void *);
+#endif
 extern unsigned short sceSsNote2Pitch(unsigned short, short, unsigned short, short);
 typedef struct
 {
