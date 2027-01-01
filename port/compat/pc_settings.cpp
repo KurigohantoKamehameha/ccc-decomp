@@ -123,6 +123,7 @@ enum Kind {
     KIND_IMPORT,
     KIND_EXPORT,
     KIND_REPORT,
+    KIND_CHECK,
     KIND_KEY,
     KIND_BUTTON
 };
@@ -156,6 +157,7 @@ enum PageId {
     PAGE_BUTTONS,
     PAGE_GAMEPAD,
     PAGE_FILES,
+    PAGE_HELP,
     PAGE_COUNT,
     PAGE_NONE = -1
 };
@@ -229,6 +231,10 @@ static const Row s_SystemRows[] = {
     {KIND_CHOICE, SETTING_AUTOSAVES, {{"オートセーブ", "Autosave", "自动存档"}}, {{"場所が変わるとセーブします", "When the area changes.", "切换场所时自动存档"}}, s_OffOn, COUNT(s_OffOn)},
     {KIND_CHOICE, SETTING_WAITS_BEHIND, {{"背面で一時停止", "Pause behind", "后台时暂停"}}, {{"背面では一時停止します", "Waits behind other windows.", "切换到其他窗口时暂停"}}, s_OffOn, COUNT(s_OffOn)},
     {KIND_PAGE, PAGE_FILES, {{"セーブと画像", "Saves and pictures", "存档和图片"}}, {{"ＰＳＰのセーブとフォルダーです", "PSP saves and folders.", "ＰＳＰ存档和文件夹"}}},
+    {KIND_PAGE, PAGE_HELP, {{"更新とヘルプ", "Updates and help", "更新和帮助"}}, {{"新しい版の確認と不具合の報告です", "New versions, and problems.", "检查新版本和报告问题"}}},
+};
+static const Row s_HelpRows[] = {
+    {KIND_CHECK, 0, {{"更新を確認", "Check for updates", "检查更新"}}, {{"新しい版があればページを開きます", "Opens the page if there is one.", "有新版本时打开下载网页"}}},
     {KIND_CHOICE, SETTING_TELLS_UPDATES, {{"更新のお知らせ", "Update notice", "更新提示"}}, {{"新しい版があれば起動時に表示します", "At the start of the game.", "有新版本时在启动后提示"}}, s_OffOn, COUNT(s_OffOn)},
     {KIND_REPORT, 0, {{"不具合を報告", "Report a problem", "报告问题"}}, {{"報告用のファイルとページを開きます", "Makes a file, opens the page.", "生成报告文件并打开网页"}}},
 };
@@ -354,6 +360,7 @@ static const Page s_Pages[PAGE_COUNT] = {
     PAGE("ボタンの割り当て", "Controller buttons", "手柄按钮", s_ButtonRows),
     PAGE("ＰＳコントローラー", "PlayStation controller", "ＰＳ手柄", s_GamepadRows),
     PAGE("セーブと画像", "Saves and pictures", "存档和图片", s_FileRows),
+    PAGE("更新とヘルプ", "Updates and help", "更新和帮助", s_HelpRows),
 };
 static const char *const s_OneLanguage[LANGUAGE_COUNT] = {
     "別の言語のイメージをプログラムにドロップすると選べます", "Drop the other disc image on the program first", "把另一种语言的镜像拖到程序上即可选择"};
@@ -458,7 +465,7 @@ static bool HasValue(const Row &row)
 
 static int GetParent(int page)
 {
-    return page == PAGE_MAIN ? PAGE_NONE : page == PAGE_FILES ? PAGE_SYSTEM : page >= PAGE_KEYS && page <= PAGE_GAMEPAD ? PAGE_CONTROLS : PAGE_MAIN;
+    return page == PAGE_MAIN ? PAGE_NONE : page == PAGE_FILES || page == PAGE_HELP ? PAGE_SYSTEM : page >= PAGE_KEYS && page <= PAGE_GAMEPAD ? PAGE_CONTROLS : PAGE_MAIN;
 }
 
 static PlatformDevice GetDevice(const Row &row)
@@ -926,6 +933,9 @@ static void Confirm(OptionMenu *menu, const Row &row)
             PspSave_Import();
         else
             PspSave_Export();
+    } else if (row.kind == KIND_CHECK) {
+        Se_Play(SE_CONFIRM);
+        UpdateNotice_Check();
     } else if (row.kind == KIND_REPORT) {
         Se_Play(SE_CONFIRM);
         Notice_Show(Report_Make() ? s_Reported : s_NotReported);

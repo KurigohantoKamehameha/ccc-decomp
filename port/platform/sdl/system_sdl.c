@@ -31,6 +31,53 @@ static int CanWriteTo(const char *folder)
     return 1;
 }
 
+#ifdef _WIN32
+#define OWN_FOLDER "Fate Extra CCC/"
+
+static int Has(const char *folder, const char *name)
+{
+    char path[1024];
+    SDL_snprintf(path, sizeof(path), "%s%s", folder, name);
+    return SDL_GetPathInfo(path, 0);
+}
+
+// The argument becomes 1 when something is in the folder that has nothing to do with the game.
+static SDL_EnumerationResult SDLCALL LookAt(void *hasOthers, const char *folder, const char *name)
+{
+    static const char *const own[] = {"SDL3.dll", "READ ME.txt", "LICENSE.txt", "licenses", "desktop.ini"};
+    WCHAR program[1024], *file;
+    char programName[1024] = "";
+    size_t i;
+    (void)folder;
+    if (GetModuleFileNameW(0, program, 1024) && (file = wcsrchr(program, L'\\')) != 0)
+        WideCharToMultiByte(CP_UTF8, 0, file + 1, -1, programName, sizeof(programName), 0, 0);
+    if (!SDL_strcasecmp(name, programName))
+        return SDL_ENUM_CONTINUE;
+    for (i = 0; i < SDL_arraysize(own); i++) {
+        if (!SDL_strcasecmp(name, own[i]))
+            return SDL_ENUM_CONTINUE;
+    }
+    *(int *)hasOthers = 1;
+    return SDL_ENUM_SUCCESS;
+}
+
+// The program is a single file, which many start where the browser has put it. There the game gets a folder of its own.
+static const char *FindOwnFolder(const char *base)
+{
+    static char own[1024];
+    int hasOthers = 0;
+    SDL_snprintf(own, sizeof(own), "%s" OWN_FOLDER, base);
+    if (Has(base, "save") || Has(base, "data/PSP_GAME"))
+        return base;
+    if (!Has(base, OWN_FOLDER)) {
+        SDL_EnumerateDirectory(base, LookAt, &hasOthers);
+        if (!hasOthers || !CanWriteTo(base) || !SDL_CreateDirectory(own))
+            return base;
+    }
+    return own;
+}
+#endif
+
 // Next to the program, wherever it is started from. An installed program may not write there, so it uses the player's own folder.
 static const char *FindHome(void)
 {
@@ -39,6 +86,9 @@ static const char *FindHome(void)
     char path[1024];
     if (!base)
         return "";
+#ifdef _WIN32
+    base = FindOwnFolder(base);
+#endif
     SDL_snprintf(path, sizeof(path), "%ssave", base);
     if (SDL_GetPathInfo(path, 0) || CanWriteTo(base))
         return base;
@@ -66,6 +116,11 @@ void System_GetPath(char *out, size_t size, PlatformFolder folder, const char *p
         SDL_snprintf(out, size, "%s/%s", root, path);
     else
         SDL_snprintf(out, size, "%s%s/%s", GetHome(), names[folder], path);
+}
+
+void System_GetHomePath(char *out, size_t size, const char *path)
+{
+    SDL_snprintf(out, size, "%s%s", GetHome(), path);
 }
 
 void System_MakeParentFolder(const char *path)

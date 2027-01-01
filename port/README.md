@@ -51,13 +51,14 @@ cmake --preset compile-only && cmake --build --preset compile-only    # no 32-bi
 cmake --preset linux-x86-test && cmake --build --preset linux-x86-test  # needs gcc-multilib g++-multilib
 cmake --preset linux-x86-clang && cmake --build --preset linux-x86-clang  # the same with Clang
 cmake --preset linux-x86 && cmake --build --preset linux-x86          # and the 32-bit SDL3
-cmake --preset windows-x86 && cmake --build --preset windows-x86      # needs MinGW-w64 (i686) and SDL3 for MinGW
+cmake --preset windows-x86 && cmake --build --preset windows-x86      # needs MinGW-w64 (i686) and SDL3 built with it
 ```
 
 `linux-x64-test`, `linux-x64` and `windows-x64` are the same with 64 bits, from the same sources, and need the 64-bit libraries.
 
-Point `SDL3_DIR` at SDL3's `cmake` folder when CMake does not find it. `port/tools/build_sdl.sh` builds it for Linux as a part of the
-program. `port/tools/package.py` packs a finished program with the licences of everything in it, about 4 MB. The automatic builds on GitHub do all
+Point `SDL3_DIR` at SDL3's `cmake` folder when CMake does not find it. `port/tools/build_sdl.sh` builds it as a part of the
+program. `port/tools/package.py` makes what players get: for Windows a single file of about 9 MB, for Linux a small archive. The guide and the
+licences of everything (`tools/player_files.py`) are inside the Windows program, which writes them into its folder. The automatic builds on GitHub do all
 of this for Windows and Linux with every change; the packages are at the end of each run. A tag such as `port-0.1` puts them into a draft of a
 release, if `version.h` has the same number. `newest.txt` gets it once the release is public: that is where players see that it is out.
 
@@ -86,7 +87,8 @@ The option to redraw movies uses two networks of [Anime4K](https://github.com/bl
 
 At its first start the program shows its own window for this, which looks the same on every system and works with mouse, keyboard and gamepad
 (`setup/`). It asks for the language and for your own disc image (`.iso`), by a button or by dropping the file on it, and copies the three files
-the game reads, about 1 GB, into `data/` next to itself. The image is not needed after that. Then it depends on the image:
+the game reads, about 1 GB, into `data/` next to itself. Started in a folder with other files, such as the downloads, the Windows program
+makes a folder `Fate Extra CCC` there for everything. The image is not needed after that. Then it depends on the image:
 
 - **The Japanese game** needs nothing else. The program opens the two encrypted files, `EBOOT.BIN` and `GAME.DNS`, by itself
   (`install/game_cipher.c`), for the disc and for the PlayStation Store version. It knows only the keys of these files and checks that they are

@@ -246,9 +246,11 @@ Features these need, besides the ones under Input and Picture:
 - [x] A notice when a newer version is out. It can be switched off, a missing connection is no error and causes no wait, and the program
       only asks for the number of the newest version. It downloads and installs nothing by itself. It is on by default; the first installation has
       a line for it, where it can be switched off, and so do the PC settings. On the title screen it stays until a button is pressed.
-- [ ] One file for Windows instead of a ZIP: SDL, the short guide and the licences are inside the program, which writes the texts into its folder.
-- [ ] "Check for updates" in PC Settings, System, together with the single file. It asks at once, also when the notice above is off, and says
-      whether this is the newest version, a newer one is out, or there is no connection.
+- [x] One file for Windows instead of a ZIP: SDL, the short guide and the licences are inside the program, which writes the texts into its folder.
+      In a folder with other files, such as the downloads, it makes one of its own.
+- [x] "Check for updates" in PC Settings, System, Updates and help. It asks at once, also when the notice above is off, and says whether this is
+      the newest version, a newer one is out, or there is no connection. With a newer one it opens the download page.
+- [ ] Updating by itself. Not before the owner says so.
 
 The original menu is in `src/menu/OptionMenu.cpp` and `src/menu/OptionConfig.cpp`. The language has its hooks in `language.h`.
 

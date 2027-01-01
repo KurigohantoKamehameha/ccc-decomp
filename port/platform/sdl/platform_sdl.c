@@ -168,6 +168,9 @@ int Platform_Init(int argc, char **argv)
 {
     int i;
     System_StartLog();
+#ifdef CCC_PLAYER_FILES
+    System_WritePlayerFiles();
+#endif
     s_ArgumentCount = argc;
     s_Arguments = argv;
     for (i = 1; i + 1 < argc; i++) {
