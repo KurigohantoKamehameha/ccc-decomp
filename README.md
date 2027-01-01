@@ -18,6 +18,10 @@ start. This is an early version, so please keep more than one save and [report b
 The program is not signed, so Windows may say "Windows protected your PC" at the first start: click **More info**, then **Run anyway**. The
 checksums on the download page show whether your file is the real one.
 
+**macOS:** a version for Macs with Apple's processors (M1 and later) is being tested and is not among the downloads yet. It will be a single app: drag it into
+Applications. It is not signed either, so macOS refuses the first start. Open **System Settings**, then **Privacy & Security**, and click **Open Anyway** at the
+bottom. This is needed only once.
+
 ### Picture
 
 The PSP's own resolution on the left, the port on the right:
